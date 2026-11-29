@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>French Defence — Ellis Knowledge Studio Chess</title>
-<meta name="description" content="Learn the French Defence as Black: key ideas and plans, a move-by-move line trainer for the Classical Steinitz, the Advance and the Tarrasch Variation, a queen-losing trap to avoid and a quick quiz. Free, in your browser.">
+<meta name="description" content="Learn the French Defence as Black: key ideas and plans, a move-by-move line trainer for the Classical Steinitz, the Winawer, the Advance and the Tarrasch Variation, a queen-losing trap to avoid and a quick quiz. Free, in your browser.">
 <link rel="canonical" href="https://chess.ellisknowledgestudio.com/openings/french-defence/">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
@@ -171,7 +171,7 @@ section { padding: 28px 0; }
         <li>ECO C00–C19</li>
         <li>For Black</li>
         <li>Club level</li>
-        <li>Steinitz, Advance &amp; Tarrasch</li>
+        <li>Steinitz, Winawer, Advance &amp; Tarrasch</li>
       </ul>
     </div>
 
@@ -191,6 +191,7 @@ section { padding: 28px 0; }
           <ul>
             <li>Against the Advance, pile up on d4 with <span class="moves-inline">...Nc6</span>, <span class="moves-inline">...Qb6</span> and a knight heading for f5 via h6 or e7.</li>
             <li>In the Steinitz, swap on d4, put the bishop on c5 and expand on the queenside with <span class="moves-inline">...a6</span> and <span class="moves-inline">...b5</span>.</li>
+            <li>In the Winawer, <span class="moves-inline">3...Bb4</span> pins the c3 knight. You give up the dark-squared bishop to double White's c-pawns, then play against them with <span class="moves-inline">...c5</span>, <span class="moves-inline">...Qa5</span> or <span class="moves-inline">...Qc7</span> and often <span class="moves-inline">...c4</span>.</li>
             <li>Against the Tarrasch, <span class="moves-inline">3...c5</span> and <span class="moves-inline">4...Qxd5</span> give an open position with no weak pawns for Black.</li>
           </ul>
         </div>
@@ -210,7 +211,7 @@ section { padding: 28px 0; }
 
     <section id="trainer" aria-labelledby="trainer-h">
       <h2 id="trainer-h">Line trainer</h2>
-      <p class="small">You play Black. White moves automatically. Click or drag a piece to its destination (or tab to a square and press Enter; arrow keys move around the board).</p>
+      <p class="small">You play Black. White moves automatically. Against 3.Nc3 there are two choices: the steadier Classical (3...Nf6) or the sharper Winawer (3...Bb4). Pick one to play and learn the other later. Click or drag a piece to its destination (or tab to a square and press Enter; arrow keys move around the board).</p>
       <div class="tool">
         <div class="board-shell">
           <div id="trainBoard" class="board" role="grid" aria-label="Line trainer board"></div>
@@ -313,6 +314,14 @@ section { padding: 28px 0; }
       blurb: '3.Nc3 Nf6 4.e5 Nfd7 5.f4 — White builds a big centre. Hit it with ...c5, swap on d4, put the bishop on c5 and then expand on the queenside. (If White plays 4.Bg5 instead, 4...dxe4 is a simple, solid reply.)',
       moves: 'e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4 Nxd4 Bc5 Qd2 O-O O-O-O a6 h4 Nxd4 Bxd4 b5',
       note: 'The kings are on opposite wings, so speed matters. Your queenside pawns are already rolling: ...b4 will drive the knight away, ...Bb7 and ...Qc7 or ...Qa5 follow, and a rook comes to c8. White will push the h-pawn, so do not waste time.' },
+    { id: 'winawer-qg4', name: 'Winawer: 3.Nc3 Bb4, main line 7.Qg4',
+      blurb: '3...Bb4 is the sharper alternative to 3...Nf6. After 4.e5 c5 5.a3 you take on c3 and White gets the bishop pair but doubled c-pawns. Against 7.Qg4 this repertoire castles: it is easier to handle than the Poisoned Pawn line 7...Qc7 8.Qxg7.',
+      moves: 'e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 O-O Bd3 Nbc6 Qh5 Ng6 Nf3 Qc7 Be3 c4 Bxg6 fxg6 Qg4 Qf7',
+      note: 'White has given up the dangerous d3 bishop, and your king is safe behind the g6 and g7 pawns with the f-file open for your rook. The centre is closed, so play on the queenside: ...Bd7, ...b5 and ...a5, with ...h6 if a knight lands on g5. White will try h4–h5, so keep the queen near the king.' },
+    { id: 'winawer-nf3', name: 'Winawer: positional 7.Nf3',
+      blurb: 'White develops quietly instead of 7.Qg4, and usually adds a4 to make room for the bishop on a3. Aim your queen at the weak a4 and c3 pawns with ...Qa5, close the queenside with ...c4, then break with ...f6.',
+      moves: 'e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Nf3 Nbc6 a4 Qa5 Bd2 Bd7 Be2 c4 O-O f6 Re1 fxe5 dxe5 O-O',
+      note: 'With ...c4 you shut in White\'s bishops, and ...f6 has left the e5 pawn as a target. Bring a knight to g6 and double rooks on the f-file. The a4 pawn can become weak later, but do not grab it too early.' },
     { id: 'advance', name: 'Advance: 3.e5 c5',
       blurb: '3.e5 locks the centre straight away. Attack the base of the chain with ...c5, then pile up on d4 with ...Nc6, ...Qb6 and a knight on f5.',
       moves: 'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nh6 Nc3 Nf5 Na4 Qa5+ Bd2 Bb4 Bc3 b5 a3 Bxc3+ Nxc3 b4 axb4 Qxb4',
@@ -338,6 +347,8 @@ section { padding: 28px 0; }
       explain: '7...Bd7 stops the check on b5, so that ...Nxd4 really is a threat next move. The immediate 7...Nxd4?? 8.Nxd4 Qxd4 9.Bb5+ loses the queen.' },
     { pre: 'e4 e6 d4 d5 Nc3 Nf6 e5', prompt: 'Your knight is attacked. Where does it go in the Steinitz?', accept: ['Nfd7'],
       explain: '4...Nfd7 keeps the knight in touch with e5 and c5 and clears the way for ...c5. 4...Ne4 is playable but riskier.' },
+    { pre: 'e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 O-O Bd3 Nbc6 Qh5', prompt: 'The Winawer with 7.Qg4. White threatens mate on h7. How do you stop it?', accept: ['Ng6', 'Nf5'],
+      explain: '9...Ng6 is the repertoire move: the knight blocks the bishop\'s diagonal and guards the king. 9...Nf5 also holds. Not 9...h6?, when 10.Bxh6 gives White a dangerous attack, and 9...g6 weakens the dark squares that you no longer have a bishop to cover.' },
     { pre: 'e4 e6 d4 d5 Nd2 c5 exd5', prompt: 'The Tarrasch. Recapture on d5 the repertoire way, without taking on an isolated pawn.', accept: ['Qxd5'],
       explain: '4...Qxd5 keeps the pawn structure intact. With the knight on d2, White cannot gain time with Nc3 straight away. (4...exd5 is also sound, but leads to an isolated d-pawn.)' },
     { pre: 'e4 e6 d4 d5 exd5', prompt: 'The Exchange Variation. Which recapture frees your light-squared bishop?', accept: ['exd5'],
