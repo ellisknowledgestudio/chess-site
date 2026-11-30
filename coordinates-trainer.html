@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<title>Coordinates Trainer — Ellis Knowledge Studio Chess</title>
+<meta name="description" content="A free chess board vision trainer. Find squares by name, name highlighted squares and call light or dark without looking, from White's or Black's side, against a 30-second clock.">
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/coordinates-trainer.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+/* Uses the shared site.css tokens: --bg --panel --panel-2 --line --ivory --muted --gold --gold-dim --felt-dark --felt-light */
+:root{ --ok:#7fb069; --bad:#d9694f; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background: radial-gradient(ellipse at top left, rgba(201,162,75,0.07), transparent 55%), var(--bg);
+  color:var(--ivory); font-family:'Inter',sans-serif; min-height:100vh; font-size:15px; line-height:1.55;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:36px 28px 20px;display:flex;flex-direction:column;gap:24px}
+@media (max-width:600px){.wrap{padding:24px 16px 12px}}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.tag{margin:8px 0 0;color:var(--muted);max-width:62ch}
+
+.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:780px){.main{grid-template-columns:minmax(0,1fr)}}
+.board-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.board{
+  display:grid;
+  grid-template-columns:repeat(8, 1fr);
+  grid-template-rows:repeat(8, 1fr);
+  width:100%; aspect-ratio:1 / 1;
+  border-radius:4px; overflow:hidden;
+  touch-action:manipulation; user-select:none; -webkit-user-select:none;
+}
+.sq{
+  position:relative; border:0; margin:0; padding:0; border-radius:0;
+  font:inherit; cursor:pointer; min-width:0; min-height:0;
+  -webkit-tap-highlight-color:transparent;
+}
+.sq.light{background:var(--felt-light);color:var(--felt-dark)}
+.sq.dark{background:var(--felt-dark);color:var(--felt-light)}
+.sq .co{position:absolute;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:clamp(9px,1.6vw,12px);line-height:1;pointer-events:none;opacity:.85}
+.sq .co.f{right:4px;bottom:3px}
+.sq .co.r{left:4px;top:3px}
+.board.nocoords .co{display:none}
+.board.veil .sq{background:var(--panel-2);box-shadow:inset 0 0 0 1px var(--line)}
+.board.veil .co{display:none}
+.board.idle .sq{cursor:default}
+.sq.target{box-shadow:inset 0 0 0 5px var(--gold), inset 0 0 26px rgba(201,162,75,.75)}
+.sq.good{box-shadow:inset 0 0 0 5px var(--ok), inset 0 0 26px rgba(127,176,105,.7)}
+.sq.miss{box-shadow:inset 0 0 0 5px var(--bad), inset 0 0 26px rgba(217,105,79,.65)}
+.sq:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;z-index:1}
+.side{display:flex;align-items:center;gap:8px;margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.side i{width:12px;height:12px;border-radius:50%;background:var(--ivory);border:1px solid var(--muted);display:inline-block}
+.side i.b{background:#1a1a12}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+@media (max-width:600px){.card{padding:18px}}
+.prompt{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(44px,9vw,72px);line-height:1;margin:0;color:var(--felt-light);min-height:1em;font-variant-numeric:tabular-nums}
+.prompt.small{font-size:clamp(24px,4.5vw,32px);line-height:1.15}
+.task{margin:0;color:var(--muted)}
+.hud{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--ivory)}
+.pill span{color:var(--muted);font-weight:500;margin-right:6px;text-transform:uppercase;letter-spacing:.08em;font-size:10.5px}
+.pill.low{border-color:var(--bad)}
+.msg{border-radius:8px;padding:12px 14px;background:var(--panel-2);border:1px solid var(--line);min-height:48px;font-weight:500}
+.msg.ok{border-color:var(--ok);background:rgba(127,176,105,.12)}
+.msg.bad{border-color:var(--bad);background:rgba(217,105,79,.12)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button.b{font:inherit;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;border-radius:8px;padding:11px 16px;cursor:pointer;border:1px solid var(--line);background:var(--panel-2);color:var(--ivory)}
+button.b:hover:not(:disabled){border-color:var(--gold-dim)}
+button.b.primary{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+button.b[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+button.b:disabled{opacity:.4;cursor:not-allowed}
+button.b:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.answers button.b{font-size:20px;letter-spacing:.02em;text-transform:none;padding:14px 10px}
+.answers.two button.b{font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.opts{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.opt-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.opt-row .lab{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);width:58px}
+.opt-row button.b{padding:8px 12px;font-size:11px}
+
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.info h2{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin:0 0 8px}
+.info p,.info li{color:var(--muted);margin:0 0 8px}
+.info ul{margin:0;padding-left:18px}
+.info a{color:var(--gold)}
+.info strong{color:var(--ivory);font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="index.html" class="brand">Ellis Knowledge Studio<span>Chess</span></a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="analysis-board.html">Analysis Board</a>
+    <a href="openings-trainer.html">Openings Trainer</a>
+    <a href="openings/">Opening Guides</a>
+    <a href="checkmate-academy.html">Checkmate Academy</a>
+    <a href="endgames/">Endgames</a>
+    <a href="coach/">AI Coach</a>
+    <a href="junior-coaching.html">Junior Coaching</a>
+  </div>
+</nav>
+
+<div class="checker-divider">
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<div class="wrap">
+  <div>
+    <p class="eyebrow">Board vision · 30-second drills</p>
+    <h1>Coordinates Trainer</h1>
+    <p class="tag">Know every square without counting. Find squares by name, name the square that lights up, or call light or dark with the board hidden, from White's side or Black's.</p>
+  </div>
+
+  <div class="main">
+    <div class="board-box">
+      <div class="board idle" id="board" role="group" aria-label="Chessboard"></div>
+      <div class="side"><i id="sideDot"></i> <span id="sideTxt">Viewed from White's side</span></div>
+    </div>
+
+    <section class="card">
+      <p class="eyebrow" id="modeName">Find the square</p>
+      <p class="prompt small" id="prompt" aria-live="assertive">Ready?</p>
+      <p class="task" id="task">A square name appears here. Click that square on the board.</p>
+      <div class="answers" id="answers" hidden></div>
+      <div class="hud" aria-live="off">
+        <div class="pill" id="timePill"><span>Time</span><b id="time">30</b></div>
+        <div class="pill"><span>Score</span><b id="score">0</b></div>
+        <div class="pill"><span>Streak</span><b id="streak">0</b></div>
+        <div class="pill"><span>Best</span><b id="best">0</b></div>
+      </div>
+      <div class="msg" id="msg" aria-live="polite">Pick a drill below, then press Start.</div>
+      <div class="btns">
+        <button class="b primary" id="start">Start</button>
+        <button class="b" id="stop" disabled>Stop</button>
+      </div>
+
+      <div class="opts">
+        <div class="opt-row" role="group" aria-label="Drill">
+          <span class="lab">Drill</span>
+          <button class="b" data-mode="find" aria-pressed="true">Find</button>
+          <button class="b" data-mode="name" aria-pressed="false">Name</button>
+          <button class="b" data-mode="colour" aria-pressed="false">Light or dark</button>
+        </div>
+        <div class="opt-row" role="group" aria-label="Side">
+          <span class="lab">Side</span>
+          <button class="b" data-side="w" aria-pressed="true">White</button>
+          <button class="b" data-side="b" aria-pressed="false">Black</button>
+        </div>
+        <div class="opt-row" role="group" aria-label="Round">
+          <span class="lab">Round</span>
+          <button class="b" data-len="30" aria-pressed="true">30 seconds</button>
+          <button class="b" data-len="0" aria-pressed="false">Untimed</button>
+        </div>
+        <div class="opt-row" role="group" aria-label="Board labels">
+          <span class="lab">Labels</span>
+          <button class="b" id="coordsBtn" aria-pressed="true">Coordinates on</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="info">
+    <div>
+      <h2>Why train this?</h2>
+      <p>Strong players don't work out where g5 is: they just see it. Quick square recognition makes it easier to follow a book or a coach, write down your moves under time pressure, and calculate without losing track of the position.</p>
+      <p><strong>A good target:</strong> 20 or more in 30 seconds with the coordinates switched off, from both sides of the board.</p>
+    </div>
+    <div>
+      <h2>How to use it</h2>
+      <ul>
+        <li><strong>Find:</strong> a name appears, you click the square.</li>
+        <li><strong>Name:</strong> a square lights up, you pick its name (or type it, e.g. <strong>e4</strong>).</li>
+        <li><strong>Light or dark:</strong> the board is hidden. Say what colour the square is. Press <strong>L</strong> or <strong>D</strong>.</li>
+        <li>Switch to <strong>Black</strong> often. Most players are much slower from that side.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Next steps</h2>
+      <p>Put it to use in the <a href="checkmate-academy.html">Checkmate Academy</a> or play through a line on the <a href="analysis-board.html">Analysis Board</a>.</p>
+      <p>Teaching a junior to read and write notation? See <a href="junior-coaching.html">Junior Coaching</a>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="site-footer">ELLIS KNOWLEDGE STUDIO · CHESS · COORDINATES TRAINER</div>
+
+<script>
+(function () {
+  'use strict';
+  var FILES = 'abcdefgh';
+  var MODES = {
+    find:   { name: 'Find the square',  task: 'Click the square named above.' },
+    name:   { name: 'Name the square',  task: 'Which square is lit up? Pick its name, or type it.' },
+    colour: { name: 'Light or dark?',   task: 'The board is hidden. Is this square light or dark?' }
+  };
+  var state = { mode: 'find', side: 'w', len: 30, coords: true, running: false,
+                target: null, score: 0, wrong: 0, streak: 0, left: 30, locked: false, typed: '' };
+  var timer = null, nextTimer = null, last = null;
+
+  function $(id) { return document.getElementById(id); }
+  var boardEl = $('board'), promptEl = $('prompt'), taskEl = $('task'), msgEl = $('msg'),
+      answersEl = $('answers'), startBtn = $('start'), stopBtn = $('stop');
+
+  function isDark(sq) { return (FILES.indexOf(sq.charAt(0)) + 1 + parseInt(sq.charAt(1), 10)) % 2 === 0; }
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function allSquares() {
+    var out = [], f, r;
+    for (r = 1; r <= 8; r++) { for (f = 0; f < 8; f++) { out.push(FILES.charAt(f) + r); } }
+    return out;
+  }
+  function sqEl(sq) { return boardEl.querySelector('[data-sq="' + sq + '"]'); }
+
+  function bestKey() { return 'eks-coords-best-' + state.mode + '-' + state.side + '-' + (state.coords || state.mode === 'colour' ? 'c' : 'n'); }
+  function getBest() {
+    try { return parseInt(window.localStorage.getItem(bestKey()), 10) || 0; } catch (e) { return 0; }
+  }
+  function setBest(v) { try { window.localStorage.setItem(bestKey(), String(v)); } catch (e) {} }
+
+  function drawBoard() {
+    var html = '', row, col, rank, file, sq, cls, co;
+    for (row = 0; row < 8; row++) {
+      for (col = 0; col < 8; col++) {
+        rank = state.side === 'w' ? 8 - row : row + 1;
+        file = state.side === 'w' ? col : 7 - col;
+        sq = FILES.charAt(file) + rank;
+        cls = isDark(sq) ? 'dark' : 'light';
+        co = '';
+        if (col === 0) { co += '<span class="co r" aria-hidden="true">' + rank + '</span>'; }
+        if (row === 7) { co += '<span class="co f" aria-hidden="true">' + FILES.charAt(file) + '</span>'; }
+        html += '<button type="button" class="sq ' + cls + '" data-sq="' + sq + '" aria-label="Row ' + (row + 1) +
+                ', column ' + (col + 1) + '">' + co + '</button>';
+      }
+    }
+    boardEl.innerHTML = html;
+    boardEl.className = 'board' + (state.coords ? '' : ' nocoords') +
+      (state.mode === 'colour' ? ' veil' : '') + (state.running ? '' : ' idle');
+    $('sideDot').className = state.side === 'w' ? '' : 'b';
+    $('sideTxt').textContent = 'Viewed from ' + (state.side === 'w' ? "White's" : "Black's") + ' side';
+  }
+
+  function setMsg(text, kind) { msgEl.textContent = text; msgEl.className = 'msg' + (kind ? ' ' + kind : ''); }
+
+  function hud() {
+    $('score').textContent = state.score;
+    $('streak').textContent = state.streak;
+    $('best').textContent = getBest();
+    $('time').textContent = state.len ? state.left : '∞';
+    $('timePill').className = 'pill' + (state.running && state.len && state.left <= 5 ? ' low' : '');
+  }
+
+  function pressed(attr, val) {
+    var list = document.querySelectorAll('[' + attr + ']'), i;
+    for (i = 0; i < list.length; i++) {
+      list[i].setAttribute('aria-pressed', list[i].getAttribute(attr) === String(val) ? 'true' : 'false');
+    }
+  }
+
+  function idleView() {
+    $('modeName').textContent = MODES[state.mode].name;
+    promptEl.className = 'prompt small';
+    promptEl.textContent = 'Ready?';
+    taskEl.textContent = state.mode === 'find' ? 'A square name appears here. Click that square on the board.' :
+      state.mode === 'name' ? 'A square lights up on the board. Pick its name from four choices, or type it.' :
+      'The board is hidden and a square name appears. Say whether it is a light or a dark square.';
+    answersEl.hidden = true; answersEl.innerHTML = '';
+    drawBoard(); hud();
+  }
+
+  function choicesFor(sq) {
+    // Three near misses: same file, same rank, and a neighbour, so guessing is not enough.
+    var f = FILES.indexOf(sq.charAt(0)), r = parseInt(sq.charAt(1), 10), pool = [], out = [sq], df, dr, c, i, j, t;
+    for (df = -2; df <= 2; df++) {
+      for (dr = -2; dr <= 2; dr++) {
+        if ((df || dr) && f + df >= 0 && f + df < 8 && r + dr >= 1 && r + dr <= 8) { pool.push(FILES.charAt(f + df) + (r + dr)); }
+      }
+    }
+    while (out.length < 4) {
+      c = pool.splice(rnd(pool.length), 1)[0];
+      out.push(c);
+    }
+    for (i = out.length - 1; i > 0; i--) { j = rnd(i + 1); t = out[i]; out[i] = out[j]; out[j] = t; }
+    return out;
+  }
+
+  function ask() {
+    var all = allSquares(), sq, opts, i, html = '';
+    do { sq = all[rnd(64)]; } while (sq === last);
+    last = sq; state.target = sq; state.locked = false; state.typed = '';
+    drawBoard();
+    if (state.mode === 'find') {
+      promptEl.className = 'prompt'; promptEl.textContent = sq;
+      answersEl.hidden = true;
+    } else if (state.mode === 'name') {
+      promptEl.className = 'prompt'; promptEl.textContent = '?';
+      sqEl(sq).className += ' target';
+      opts = choicesFor(sq);
+      for (i = 0; i < opts.length; i++) { html += '<button type="button" class="b" data-ans="' + opts[i] + '">' + opts[i] + '</button>'; }
+      answersEl.className = 'answers'; answersEl.innerHTML = html; answersEl.hidden = false;
+    } else {
+      promptEl.className = 'prompt'; promptEl.textContent = sq;
+      answersEl.className = 'answers two';
+      answersEl.innerHTML = '<button type="button" class="b" data-ans="light">Light</button><button type="button" class="b" data-ans="dark">Dark</button>';
+      answersEl.hidden = false;
+    }
+    taskEl.textContent = MODES[state.mode].task;
+  }
+
+  function answer(given) {
+    var t = state.target, right, good, el;
+    if (!state.running || state.locked || !t) { return; }
+    right = state.mode === 'colour' ? (isDark(t) ? 'dark' : 'light') : t;
+    good = given === right;
+    state.locked = true;
+    if (good) { state.score++; state.streak++; } else { state.wrong++; state.streak = 0; }
+    if (state.mode === 'colour') { boardEl.className = boardEl.className.replace(' veil', ''); }
+    el = sqEl(t);
+    if (el) { el.className = el.className.replace(' target', '') + (good ? ' good' : ' target'); }
+    if (!good && state.mode === 'find' && sqEl(given)) { sqEl(given).className += ' miss'; }
+    if (state.mode === 'name') { promptEl.textContent = t; }
+    if (good) {
+      setMsg(state.mode === 'colour' ? 'Yes, ' + t + ' is a ' + right + ' square.' : 'Correct: ' + t + '.', 'ok');
+    } else if (state.mode === 'colour') {
+      setMsg('No, ' + t + ' is a ' + right + ' square.', 'bad');
+    } else if (state.mode === 'find') {
+      setMsg('That was ' + given + '. ' + t + ' is the one outlined in gold.', 'bad');
+    } else {
+      setMsg('Not ' + given + '. That square is ' + t + '.', 'bad');
+    }
+    hud();
+    nextTimer = setTimeout(function () { nextTimer = null; if (state.running) { ask(); } }, good ? (state.mode === 'find' ? 180 : 350) : 900);
+  }
+
+  function start() {
+    if (state.running) { return; }
+    state.running = true; state.score = 0; state.wrong = 0; state.streak = 0; state.left = state.len;
+    startBtn.disabled = true; stopBtn.disabled = false;
+    setMsg(state.len ? 'Go! As many as you can in 30 seconds.' : 'Untimed practice. Press Stop when you have had enough.', '');
+    hud(); ask();
+    if (state.len) {
+      timer = setInterval(function () {
+        state.left--;
+        hud();
+        if (state.left <= 0) { finish(true); }
+      }, 1000);
+    }
+  }
+
+  function finish(completed) {
+    var total = state.score + state.wrong, acc = total ? Math.round(100 * state.score / total) : 0, best = getBest(), text;
+    if (!state.running) { return; }
+    state.running = false;
+    if (timer) { clearInterval(timer); timer = null; }
+    if (nextTimer) { clearTimeout(nextTimer); nextTimer = null; }
+    startBtn.disabled = false; stopBtn.disabled = true; startBtn.textContent = 'Go again';
+    text = (completed ? 'Time! ' : 'Stopped. ') + state.score + ' correct out of ' + total + (total ? ' (' + acc + '% accurate).' : '.');
+    if (completed && state.len && state.score > best) {
+      setBest(state.score);
+      text += ' New best for this drill!';
+    } else if (completed && state.len && best) {
+      text += ' Your best is ' + best + '.';
+    }
+    state.target = null;
+    idleView();
+    promptEl.textContent = completed ? String(state.score) : 'Ready?';
+    if (completed) { promptEl.className = 'prompt'; }
+    setMsg(text, completed ? 'ok' : '');
+    if (completed && typeof window.gtag === 'function') {
+      window.gtag('event', 'coords_round_complete', { drill: state.mode, side: state.side, score: state.score });
+    }
+  }
+
+  boardEl.addEventListener('click', function (e) {
+    var el = e.target;
+    while (el && el !== boardEl && !el.getAttribute('data-sq')) { el = el.parentNode; }
+    if (!el || el === boardEl) { return; }
+    if (state.running && state.mode === 'find') { answer(el.getAttribute('data-sq')); }
+  });
+
+  answersEl.addEventListener('click', function (e) {
+    var a = e.target.getAttribute && e.target.getAttribute('data-ans');
+    if (a) { answer(a); }
+  });
+
+  document.addEventListener('click', function (e) {
+    var el = e.target, m, s, l;
+    if (!el.getAttribute) { return; }
+    m = el.getAttribute('data-mode'); s = el.getAttribute('data-side'); l = el.getAttribute('data-len');
+    if (m === null && s === null && l === null && el.id !== 'coordsBtn') { return; }
+    if (state.running) { finish(false); }
+    if (m !== null) { state.mode = m; pressed('data-mode', m); }
+    if (s !== null) { state.side = s; pressed('data-side', s); }
+    if (l !== null) { state.len = parseInt(l, 10); state.left = state.len; pressed('data-len', l); }
+    if (el.id === 'coordsBtn') {
+      state.coords = !state.coords;
+      el.setAttribute('aria-pressed', state.coords ? 'true' : 'false');
+      el.textContent = state.coords ? 'Coordinates on' : 'Coordinates off';
+    }
+    startBtn.textContent = 'Start';
+    setMsg('Press Start when you are ready.', '');
+    idleView();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    if (!state.running || state.locked || e.ctrlKey || e.metaKey || e.altKey) { return; }
+    if (state.mode === 'colour') {
+      if (k === 'l') { answer('light'); } else if (k === 'd') { answer('dark'); }
+    } else if (state.mode === 'name') {
+      if (k.length === 1 && FILES.indexOf(k) !== -1) { state.typed = k; promptEl.textContent = k + '?'; }
+      else if (state.typed && k.length === 1 && k >= '1' && k <= '8') { answer(state.typed + k); }
+    }
+  });
+
+  startBtn.addEventListener('click', start);
+  stopBtn.addEventListener('click', function () { finish(false); });
+
+  idleView();
+}());
+</script>
+</body>
+</html>
