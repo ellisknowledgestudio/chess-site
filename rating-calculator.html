@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<title>Rating Calculator — Ellis Knowledge Studio Chess</title>
+<meta name="description" content="A free chess rating calculator. Enter your rating, your opponents' ratings and your results to see your expected score, your Elo rating change and a performance rating for a match night or a whole tournament.">
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/rating-calculator.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+/* Uses the shared site.css tokens: --bg --panel --panel-2 --line --ivory --muted --gold --gold-dim --felt-dark --felt-light */
+:root{ --ok:#7fb069; --bad:#d9694f; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background: radial-gradient(ellipse at top left, rgba(201,162,75,0.07), transparent 55%), var(--bg);
+  color:var(--ivory); font-family:'Inter',sans-serif; min-height:100vh; font-size:15px; line-height:1.55;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:36px 28px 20px;display:flex;flex-direction:column;gap:24px}
+@media (max-width:600px){.wrap{padding:24px 16px 12px}}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.tag{margin:8px 0 0;color:var(--muted);max-width:62ch}
+
+.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:780px){.main{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:16px;min-width:0}
+@media (max-width:600px){.card{padding:18px}}
+.card h2{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin:0}
+.lab{display:block;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+input.num{font:inherit;font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:600;width:100%;min-width:0;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;color:var(--ivory);padding:10px 12px;font-variant-numeric:tabular-nums}
+input.num:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+input.num.err{border-color:var(--bad)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px}
+@media (max-width:480px){.top{grid-template-columns:minmax(0,1fr)}}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button.b{font:inherit;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;border-radius:8px;padding:11px 14px;cursor:pointer;border:1px solid var(--line);background:var(--panel-2);color:var(--ivory)}
+button.b:hover:not(:disabled){border-color:var(--gold-dim)}
+button.b.primary{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+button.b[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+button.b:disabled{opacity:.4;cursor:not-allowed}
+button.b:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.games{display:flex;flex-direction:column;gap:10px}
+.game{display:grid;grid-template-columns:22px minmax(0,1fr) auto 34px;gap:8px;align-items:center}
+.game .n{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);text-align:right}
+.game .res{display:flex;gap:4px}
+.game .res button.b{padding:10px 0;width:38px;text-align:center;font-size:12px}
+.game .res button.b[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.game button.del{padding:10px 0;width:34px;color:var(--muted)}
+.check{display:flex;align-items:flex-start;gap:10px;color:var(--muted);font-size:14px;cursor:pointer}
+.check input{margin-top:4px;accent-color:var(--gold);width:16px;height:16px;flex:none}
+
+.big{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(44px,9vw,64px);line-height:1;margin:0;color:var(--felt-light);font-variant-numeric:tabular-nums}
+.big.up{color:var(--ok)} .big.down{color:var(--bad)}
+.sub{margin:0;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.stat b{display:block;font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.stat span{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.bd{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-variant-numeric:tabular-nums}
+table.bd th{font-weight:500;color:var(--muted);text-align:right;padding:6px 4px;border-bottom:1px solid var(--line);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+table.bd td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
+table.bd th:first-child,table.bd td:first-child{text-align:left}
+td.up{color:var(--ok)} td.down{color:var(--bad)}
+
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.info h2{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin:0 0 8px}
+.info p,.info li{color:var(--muted);margin:0 0 8px}
+.info ul{margin:0;padding-left:18px}
+.info a{color:var(--gold)}
+.info strong{color:var(--ivory);font-weight:600}
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="index.html" class="brand">Ellis Knowledge Studio<span>Chess</span></a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="analysis-board.html">Analysis Board</a>
+    <a href="openings-trainer.html">Openings Trainer</a>
+    <a href="openings/">Opening Guides</a>
+    <a href="checkmate-academy.html">Checkmate Academy</a>
+    <a href="endgames/">Endgames</a>
+    <a href="coach/">AI Coach</a>
+    <a href="junior-coaching.html">Junior Coaching</a>
+  </div>
+</nav>
+
+<div class="checker-divider">
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<div class="wrap">
+  <div>
+    <p class="eyebrow">Elo maths · match night or tournament</p>
+    <h1>Rating Calculator</h1>
+    <p class="tag">Put in your rating, who you played and how you got on. See the score you were expected to make, how many points you gain or lose, and a performance rating for the event.</p>
+  </div>
+
+  <div class="main">
+    <div class="card">
+      <div class="top">
+        <div>
+          <label class="lab" for="myRating">Your rating</label>
+          <input class="num" id="myRating" type="number" inputmode="numeric" min="0" max="3500" value="1600">
+        </div>
+        <div>
+          <span class="lab" id="kLab">K-factor</span>
+          <div class="btns" role="group" aria-labelledby="kLab">
+            <button class="b" type="button" data-k="10" aria-pressed="false">10</button>
+            <button class="b" type="button" data-k="20" aria-pressed="true">20</button>
+            <button class="b" type="button" data-k="40" aria-pressed="false">40</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <span class="lab">Your games: opponent's rating and your result</span>
+        <div class="games" id="games"></div>
+      </div>
+      <div class="btns">
+        <button class="b primary" type="button" id="addBtn">+ Add game</button>
+        <button class="b" type="button" id="clearBtn">Clear all</button>
+      </div>
+      <label class="check"><input type="checkbox" id="cap" checked> <span>Use the 400-point rule: a rating gap of more than 400 is counted as 400.</span></label>
+    </div>
+
+    <div class="card" aria-live="polite">
+      <div>
+        <span class="lab">Rating change</span>
+        <p class="big" id="change">0.0</p>
+        <p class="sub" id="summary">Add a game to begin.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="newRating">1600</b><span>New rating</span></div>
+        <div class="stat"><b id="perf">–</b><span>Performance</span></div>
+        <div class="stat"><b id="score">–</b><span>Your score</span></div>
+        <div class="stat"><b id="expected">–</b><span>Expected score</span></div>
+      </div>
+      <table class="bd" aria-label="Game by game breakdown">
+        <thead><tr><th>Game</th><th>Opp</th><th>Exp</th><th>Res</th><th>+/−</th></tr></thead>
+        <tbody id="breakdown"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="info">
+    <div>
+      <h2>How it works</h2>
+      <p>This is the standard Elo calculation. Your <strong>expected score</strong> against each opponent comes from the rating gap: equal ratings give 0.50, a 200-point favourite expects about 0.76.</p>
+      <p>Your <strong>change</strong> for a game is K × (result − expected score), with a win counting 1, a draw ½ and a loss 0. Beat someone stronger and you gain a lot; beat someone much weaker and you gain very little.</p>
+    </div>
+    <div>
+      <h2>Which K-factor?</h2>
+      <ul>
+        <li><strong>20</strong> is the usual figure for an established club player, and FIDE's for players who have never reached 2400.</li>
+        <li><strong>40</strong> is FIDE's for new players (until 30 rated games) and for under-18s rated below 2300.</li>
+        <li><strong>10</strong> is FIDE's for players who have reached 2400.</li>
+      </ul>
+      <p>ECF ratings are Elo-based too, but the ECF applies its own K-factors and adjustments each month, so treat the answer here as an estimate. Your official figure is the one on the ECF or FIDE rating list.</p>
+    </div>
+    <div>
+      <h2>Performance rating</h2>
+      <p>A quick measure of how well you played in one event, using the simple linear method: your opponents' average rating plus 400 × (wins − losses) ÷ games. It needs several games to mean much.</p>
+      <p>Want the number to go up? Work on your <a href="openings/">openings</a> and <a href="endgames/">endgames</a>, or play the <a href="coach/">AI Coach</a> and review your mistakes. Juniors: see <a href="junior-coaching.html">Junior Coaching</a>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="site-footer">ELLIS KNOWLEDGE STUDIO · CHESS · RATING CALCULATOR</div>
+
+<script>
+(function () {
+  var MAX_GAMES = 15;
+  var k = 20;
+  var games = [];   // { opp: string, res: 1 | 0.5 | 0 }
+  var gamesEl = document.getElementById('games');
+  var myEl = document.getElementById('myRating');
+  var capEl = document.getElementById('cap');
+  var addBtn = document.getElementById('addBtn');
+
+  function expectedScore(mine, opp, cap) {
+    var d = opp - mine;
+    if (cap) { if (d > 400) d = 400; if (d < -400) d = -400; }
+    return 1 / (1 + Math.pow(10, d / 400));
+  }
+  function validRating(v) {
+    var n = parseFloat(v);
+    return (v !== '' && !isNaN(n) && n >= 0 && n <= 3500) ? n : null;
+  }
+  function signed(n, dp) {
+    var s = Math.abs(n).toFixed(dp);
+    if (parseFloat(s) === 0) return s;
+    return (n > 0 ? '+' : '−') + s;
+  }
+  function resLabel(r) { return r === 1 ? '1' : (r === 0 ? '0' : '½'); }
+  function scoreText(s) {
+    var whole = Math.floor(s), half = (s - whole) > 0.25;
+    if (!half) return String(whole);
+    return (whole === 0 ? '' : String(whole)) + '½';
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function setText(id, t) { document.getElementById(id).textContent = t; }
+
+  function renderGames() {
+    gamesEl.innerHTML = '';
+    for (var i = 0; i < games.length; i++) { gamesEl.appendChild(gameRow(i)); }
+    addBtn.disabled = games.length >= MAX_GAMES;
+  }
+  function gameRow(i) {
+    var g = games[i];
+    var row = el('div', 'game');
+    row.appendChild(el('span', 'n', String(i + 1)));
+    var inp = el('input', 'num');
+    inp.type = 'number'; inp.min = '0'; inp.max = '3500';
+    inp.setAttribute('inputmode', 'numeric');
+    inp.setAttribute('aria-label', 'Game ' + (i + 1) + ': opponent’s rating');
+    inp.placeholder = 'Opponent';
+    inp.value = g.opp;
+    inp.addEventListener('input', function () { g.opp = inp.value; calc(); });
+    row.appendChild(inp);
+    var res = el('div', 'res');
+    res.setAttribute('role', 'group');
+    res.setAttribute('aria-label', 'Game ' + (i + 1) + ': result');
+    var opts = [[1, 'W', 'Win'], [0.5, 'D', 'Draw'], [0, 'L', 'Loss']];
+    for (var j = 0; j < opts.length; j++) { res.appendChild(resBtn(g, opts[j])); }
+    row.appendChild(res);
+    var del = el('button', 'b del', '×');
+    del.type = 'button';
+    del.setAttribute('aria-label', 'Remove game ' + (i + 1));
+    del.addEventListener('click', function () { games.splice(i, 1); renderGames(); calc(); });
+    row.appendChild(del);
+    return row;
+  }
+  function resBtn(g, o) {
+    var b = el('button', 'b', o[1]);
+    b.type = 'button';
+    b.setAttribute('aria-label', o[2]);
+    b.setAttribute('aria-pressed', g.res === o[0] ? 'true' : 'false');
+    b.addEventListener('click', function () { g.res = o[0]; renderGames(); calc(); });
+    return b;
+  }
+
+  function calc() {
+    var mine = validRating(myEl.value);
+    myEl.className = 'num' + (mine === null ? ' err' : '');
+    var body = document.getElementById('breakdown');
+    body.innerHTML = '';
+    var changeEl = document.getElementById('change');
+    var n = 0, exp = 0, score = 0, sumOpp = 0, wins = 0, losses = 0, total = 0;
+    if (mine !== null) {
+      for (var i = 0; i < games.length; i++) {
+        var opp = validRating(games[i].opp);
+        if (opp === null) continue;
+        var e = expectedScore(mine, opp, capEl.checked);
+        var d = k * (games[i].res - e);
+        n++; exp += e; score += games[i].res; sumOpp += opp; total += d;
+        if (games[i].res === 1) wins++;
+        if (games[i].res === 0) losses++;
+        var tr = el('tr');
+        tr.appendChild(el('td', '', String(i + 1)));
+        tr.appendChild(el('td', '', String(Math.round(opp))));
+        tr.appendChild(el('td', '', e.toFixed(2)));
+        tr.appendChild(el('td', '', resLabel(games[i].res)));
+        tr.appendChild(el('td', d > 0.05 ? 'up' : (d < -0.05 ? 'down' : ''), signed(d, 1)));
+        body.appendChild(tr);
+      }
+    }
+    if (mine === null || n === 0) {
+      changeEl.textContent = '0.0'; changeEl.className = 'big';
+      setText('summary', mine === null ? 'Enter your rating (0 to 3500).' : 'Add a game and type your opponent’s rating to begin.');
+      setText('newRating', mine === null ? '–' : String(Math.round(mine)));
+      setText('perf', '–'); setText('score', '–'); setText('expected', '–');
+      return;
+    }
+    changeEl.textContent = signed(total, 1);
+    changeEl.className = 'big' + (total > 0.05 ? ' up' : (total < -0.05 ? ' down' : ''));
+    setText('newRating', String(Math.round(mine + total)));
+    setText('perf', String(Math.round(sumOpp / n + 400 * (wins - losses) / n)));
+    setText('score', scoreText(score) + ' / ' + n);
+    setText('expected', exp.toFixed(2) + ' / ' + n);
+    var diff = score - exp;
+    setText('summary', Math.abs(diff) < 0.005 ? 'Exactly the score your rating predicted.' :
+      (diff > 0 ? 'You scored ' + diff.toFixed(2) + ' more than expected over ' : 'You scored ' + Math.abs(diff).toFixed(2) + ' less than expected over ') +
+      n + (n === 1 ? ' game.' : ' games.'));
+  }
+
+  var kBtns = document.querySelectorAll('button[data-k]');
+  function setK(v) {
+    k = v;
+    for (var i = 0; i < kBtns.length; i++) {
+      kBtns[i].setAttribute('aria-pressed', parseInt(kBtns[i].getAttribute('data-k'), 10) === v ? 'true' : 'false');
+    }
+    calc();
+  }
+  for (var i = 0; i < kBtns.length; i++) {
+    (function (b) { b.addEventListener('click', function () { setK(parseInt(b.getAttribute('data-k'), 10)); }); })(kBtns[i]);
+  }
+  addBtn.addEventListener('click', function () {
+    if (games.length >= MAX_GAMES) return;
+    games.push({ opp: '', res: 1 });
+    renderGames(); calc();
+    var ins = gamesEl.querySelectorAll('input');
+    if (ins.length) ins[ins.length - 1].focus();
+  });
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    games = [{ opp: '', res: 1 }];
+    renderGames(); calc();
+  });
+  myEl.addEventListener('input', calc);
+  capEl.addEventListener('change', calc);
+
+  games.push({ opp: '', res: 1 });
+  renderGames(); calc();
+})();
+</script>
+</body>
+</html>
