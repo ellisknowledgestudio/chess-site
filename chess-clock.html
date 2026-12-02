@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<title>Chess Clock — Ellis Knowledge Studio Chess</title>
+<meta name="description" content="A free online chess clock for over-the-board practice. Pick a time control or set your own minutes and increment, put your phone between you and tap your side after each move.">
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/chess-clock.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+/* Uses the shared site.css tokens: --bg --panel --panel-2 --line --ivory --muted --gold --gold-dim --felt-dark --felt-light */
+:root{ --ok:#7fb069; --bad:#d9694f; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background: radial-gradient(ellipse at top left, rgba(201,162,75,0.07), transparent 55%), var(--bg);
+  color:var(--ivory); font-family:'Inter',sans-serif; min-height:100vh; font-size:15px; line-height:1.55;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:36px 28px 20px;display:flex;flex-direction:column;gap:24px}
+@media (max-width:600px){.wrap{padding:24px 16px 12px}}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.tag{margin:8px 0 0;color:var(--muted);max-width:62ch}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:16px;min-width:0}
+@media (max-width:600px){.card{padding:18px}}
+.lab{display:block;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+input.num{font:inherit;font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:600;width:100%;min-width:0;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;color:var(--ivory);padding:10px 12px;font-variant-numeric:tabular-nums}
+input.num:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+input.num.err{border-color:var(--bad)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button.b{font:inherit;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;border-radius:8px;padding:11px 14px;cursor:pointer;border:1px solid var(--line);background:var(--panel-2);color:var(--ivory)}
+button.b:hover:not(:disabled){border-color:var(--gold-dim)}
+button.b.primary{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+button.b[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+button.b:disabled{opacity:.4;cursor:not-allowed}
+button.b:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.custom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end;max-width:460px}
+@media (max-width:480px){.custom{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.custom button{grid-column:1 / -1}}
+.check{display:flex;align-items:flex-start;gap:10px;color:var(--muted);font-size:14px;cursor:pointer}
+.check input{margin-top:4px;accent-color:var(--gold);width:16px;height:16px;flex:none}
+.opts{display:flex;flex-wrap:wrap;gap:10px 24px}
+
+.clocks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:700px){.clocks{grid-template-columns:minmax(0,1fr)}}
+button.side{
+  font:inherit;color:var(--ivory);background:var(--panel-2);border:2px solid var(--line);border-radius:14px;
+  min-height:230px;padding:22px 16px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;min-width:0;
+}
+@media (max-width:700px){button.side{min-height:190px}}
+button.side:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button.side .who{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+button.side .time{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:clamp(52px,13vw,104px);line-height:1;font-variant-numeric:tabular-nums}
+button.side .moves{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+button.side.active{background:var(--felt-dark);border-color:var(--gold)}
+button.side.active .who,button.side.active .moves{color:var(--felt-light)}
+button.side.low .time{color:var(--bad)}
+button.side.active.low{border-color:var(--bad)}
+button.side.flag{background:#4a211a;border-color:var(--bad)}
+button.side.flag .time{color:var(--ivory)}
+.clocks.rot #sideB{transform:rotate(180deg)}
+.status{margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--felt-light);min-height:1.6em}
+
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.info h2{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin:0 0 8px}
+.info p,.info li{color:var(--muted);margin:0 0 8px}
+.info ul{margin:0;padding-left:18px}
+.info a{color:var(--gold)}
+.info strong{color:var(--ivory);font-weight:600}
+kbd{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--panel-2);border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--ivory)}
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="index.html" class="brand">Ellis Knowledge Studio<span>Chess</span></a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="analysis-board.html">Analysis Board</a>
+    <a href="openings-trainer.html">Openings Trainer</a>
+    <a href="openings/">Opening Guides</a>
+    <a href="checkmate-academy.html">Checkmate Academy</a>
+    <a href="endgames/">Endgames</a>
+    <a href="coach/">AI Coach</a>
+    <a href="junior-coaching.html">Junior Coaching</a>
+  </div>
+</nav>
+
+<div class="checker-divider">
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<div class="wrap">
+  <div>
+    <p class="eyebrow">Over-the-board practice · no app needed</p>
+    <h1>Chess Clock</h1>
+    <p class="tag">Pick a time control, put your phone or tablet between you, and tap your own side after each move. Works for friendly games, club nights without enough clocks, and practising your time management at home.</p>
+  </div>
+
+  <div class="card">
+    <div class="clocks" id="clocks">
+      <button class="side" type="button" id="sideB" aria-label="Black's clock. Tap after Black moves.">
+        <span class="who">Black</span>
+        <span class="time" id="timeB">10:00</span>
+        <span class="moves" id="movesB">Moves: 0</span>
+      </button>
+      <button class="side" type="button" id="sideW" aria-label="White's clock. Tap after White moves.">
+        <span class="who">White</span>
+        <span class="time" id="timeW">10:00</span>
+        <span class="moves" id="movesW">Moves: 0</span>
+      </button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div class="btns">
+      <button class="b primary" type="button" id="pauseBtn" disabled>Pause</button>
+      <button class="b" type="button" id="resetBtn">Reset</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div>
+      <span class="lab" id="presetLab">Time control: minutes + seconds added per move</span>
+      <div class="btns" id="presets" role="group" aria-labelledby="presetLab">
+        <button class="b" type="button" data-m="3" data-i="2" aria-pressed="false">3 + 2</button>
+        <button class="b" type="button" data-m="5" data-i="0" aria-pressed="false">5 + 0</button>
+        <button class="b" type="button" data-m="5" data-i="3" aria-pressed="false">5 + 3</button>
+        <button class="b" type="button" data-m="10" data-i="0" aria-pressed="true">10 + 0</button>
+        <button class="b" type="button" data-m="10" data-i="5" aria-pressed="false">10 + 5</button>
+        <button class="b" type="button" data-m="15" data-i="10" aria-pressed="false">15 + 10</button>
+        <button class="b" type="button" data-m="30" data-i="0" aria-pressed="false">30 + 0</button>
+        <button class="b" type="button" data-m="60" data-i="0" aria-pressed="false">60 + 0</button>
+        <button class="b" type="button" data-m="90" data-i="30" aria-pressed="false">90 + 30</button>
+      </div>
+    </div>
+    <div class="custom">
+      <div>
+        <label class="lab" for="cMin">Your own: minutes</label>
+        <input class="num" id="cMin" type="number" inputmode="numeric" min="1" max="180" value="20">
+      </div>
+      <div>
+        <label class="lab" for="cInc">Increment (seconds)</label>
+        <input class="num" id="cInc" type="number" inputmode="numeric" min="0" max="60" value="10">
+      </div>
+      <button class="b" type="button" id="customBtn">Set</button>
+    </div>
+    <div class="opts">
+      <label class="check"><input type="checkbox" id="rotChk"> <span>Turn Black's clock round, for two players facing each other.</span></label>
+      <label class="check"><input type="checkbox" id="sndChk" checked> <span>Beep when a flag falls.</span></label>
+    </div>
+  </div>
+
+  <div class="info">
+    <div>
+      <h2>How to use it</h2>
+      <ul>
+        <li>Choose a time control. <strong>10 + 5</strong> means ten minutes each, with five seconds added every time you finish a move.</li>
+        <li>Black taps their side to start White's clock.</li>
+        <li>After each move, tap <strong>your own</strong> side. Use the hand you moved the piece with, as you would in a real game.</li>
+        <li>On a computer: <kbd>Space</kbd> ends the current turn and <kbd>P</kbd> pauses.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Good to know</h2>
+      <p>The clock is correct to the second even if the screen dims, because it works from the real time and not from a counter. Keep this page open and your screen awake while you play.</p>
+      <p>When a clock reaches zero it turns red and stops. In a real game it's up to the players to notice and claim it.</p>
+    </div>
+    <div>
+      <h2>Practise against the clock</h2>
+      <p>Most club players lose more points to the clock than they think. Play a few training games at your league's time control and note where the minutes go.</p>
+      <p>Then put them back with quicker <a href="openings/">openings</a> and surer <a href="endgames/">endgames</a>, or play the <a href="coach/">AI Coach</a> and review the game afterwards. Juniors: see <a href="junior-coaching.html">Junior Coaching</a>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="site-footer">ELLIS KNOWLEDGE STUDIO · CHESS · CHESS CLOCK</div>
+
+<script>
+(function () {
+  var LOW_MS = 20000;
+  var baseMs = 10 * 60000, incMs = 0;
+  var rem = { w: baseMs, b: baseMs };     // time left when the current turn began
+  var moves = { w: 0, b: 0 };
+  var active = null;                      // 'w' | 'b' | null
+  var paused = null;                      // side whose turn it is while paused
+  var turnStart = 0;
+  var flagged = null;
+  var timer = null;
+  var wakeLock = null;
+  var audioCtx = null;
+
+  var el = {
+    clocks: document.getElementById('clocks'),
+    w: document.getElementById('sideW'), b: document.getElementById('sideB'),
+    tw: document.getElementById('timeW'), tb: document.getElementById('timeB'),
+    mw: document.getElementById('movesW'), mb: document.getElementById('movesB'),
+    status: document.getElementById('status'),
+    pause: document.getElementById('pauseBtn'), reset: document.getElementById('resetBtn'),
+    presets: document.getElementById('presets'),
+    cMin: document.getElementById('cMin'), cInc: document.getElementById('cInc'),
+    custom: document.getElementById('customBtn'),
+    rot: document.getElementById('rotChk'), snd: document.getElementById('sndChk')
+  };
+
+  function now() { return Date.now(); }
+  function other(s) { return s === 'w' ? 'b' : 'w'; }
+  function name(s) { return s === 'w' ? 'White' : 'Black'; }
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+  function fmt(ms) {
+    if (ms <= 0) return '0:00';
+    if (ms < LOW_MS) {
+      var tenths = Math.floor(ms / 100);
+      return '0:' + pad(Math.floor(tenths / 10)) + '.' + (tenths % 10);
+    }
+    var total = Math.ceil(ms / 1000);
+    var h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), s = total % 60;
+    if (h > 0) return h + ':' + pad(m) + ':' + pad(s);
+    return m + ':' + pad(s);
+  }
+  function left(s) {
+    if (active === s) return Math.max(0, rem[s] - (now() - turnStart));
+    return rem[s];
+  }
+
+  function render() {
+    var sides = ['w', 'b'], i, s, ms, node;
+    for (i = 0; i < 2; i++) {
+      s = sides[i]; ms = left(s); node = el[s];
+      el['t' + s].textContent = fmt(ms);
+      el['m' + s].textContent = 'Moves: ' + moves[s];
+      node.className = 'side' + (active === s ? ' active' : '') +
+        (ms < LOW_MS && flagged !== s ? ' low' : '') + (flagged === s ? ' flag' : '');
+    }
+    el.pause.disabled = !(active || paused);
+    el.pause.textContent = paused ? 'Resume' : 'Pause';
+    if (flagged) el.status.textContent = name(flagged) + "'s flag has fallen. " + name(other(flagged)) + ' wins on time, if they have enough pieces left to give mate.';
+    else if (paused) el.status.textContent = 'Paused. ' + name(paused) + ' to move.';
+    else if (active) el.status.textContent = name(active) + ' to move.';
+    else el.status.textContent = "Ready. Black taps to start White's clock.";
+  }
+
+  function beep() {
+    if (!el.snd.checked) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.frequency.value = 880; g.gain.value = 0.15;
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + 0.6);
+    } catch (e) {}
+  }
+  function keepAwake(on) {
+    try {
+      if (on && navigator.wakeLock && !wakeLock) {
+        navigator.wakeLock.request('screen').then(function (l) { wakeLock = l; }, function () {});
+      } else if (!on && wakeLock) {
+        wakeLock.release(); wakeLock = null;
+      }
+    } catch (e) {}
+  }
+
+  function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+  function startTimer() { stopTimer(); timer = setInterval(tick, 100); }
+  function tick() {
+    if (active && left(active) <= 0) {
+      rem[active] = 0; flagged = active; active = null;
+      stopTimer(); keepAwake(false); beep();
+    }
+    render();
+  }
+
+  function begin(s) { active = s; turnStart = now(); startTimer(); keepAwake(true); }
+
+  function press(s) {
+    if (flagged || paused) return;
+    if (!active) { begin(other(s)); render(); return; }   // first tap starts the other side
+    if (active !== s) return;                              // not your turn
+    var ms = left(s);
+    if (ms <= 0) { tick(); return; }
+    rem[s] = ms + incMs;
+    moves[s]++;
+    begin(other(s));
+    render();
+  }
+
+  function togglePause() {
+    if (flagged) return;
+    if (active) {
+      rem[active] = left(active); paused = active; active = null;
+      stopTimer(); keepAwake(false);
+    } else if (paused) {
+      var s = paused; paused = null; begin(s);
+    }
+    render();
+  }
+
+  function reset() {
+    stopTimer(); keepAwake(false);
+    rem.w = baseMs; rem.b = baseMs; moves.w = 0; moves.b = 0;
+    active = null; paused = null; flagged = null;
+    render();
+  }
+
+  function markPreset(m, i) {
+    var bs = el.presets.getElementsByTagName('button'), n;
+    for (n = 0; n < bs.length; n++) {
+      bs[n].setAttribute('aria-pressed',
+        (parseInt(bs[n].getAttribute('data-m'), 10) === m && parseInt(bs[n].getAttribute('data-i'), 10) === i) ? 'true' : 'false');
+    }
+  }
+  function setControl(m, i) {
+    if ((active || paused) && !window.confirm('Start a new game with ' + m + ' + ' + i + '? The current clocks will be reset.')) return;
+    baseMs = m * 60000; incMs = i * 1000;
+    markPreset(m, i);
+    reset();
+  }
+
+  el.w.addEventListener('click', function () { press('w'); });
+  el.b.addEventListener('click', function () { press('b'); });
+  el.pause.addEventListener('click', togglePause);
+  el.reset.addEventListener('click', function () {
+    if ((active || paused) && !window.confirm('Reset both clocks?')) return;
+    reset();
+  });
+  el.presets.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.getAttribute || !t.getAttribute('data-m')) return;
+    setControl(parseInt(t.getAttribute('data-m'), 10), parseInt(t.getAttribute('data-i'), 10));
+  });
+  el.custom.addEventListener('click', function () {
+    var m = parseInt(el.cMin.value, 10), i = parseInt(el.cInc.value, 10);
+    var okM = !isNaN(m) && m >= 1 && m <= 180, okI = !isNaN(i) && i >= 0 && i <= 60;
+    el.cMin.className = 'num' + (okM ? '' : ' err');
+    el.cInc.className = 'num' + (okI ? '' : ' err');
+    if (okM && okI) setControl(m, i);
+  });
+  el.rot.addEventListener('change', function () {
+    el.clocks.className = 'clocks' + (el.rot.checked ? ' rot' : '');
+  });
+  document.addEventListener('keydown', function (e) {
+    var tag = e.target && e.target.tagName;
+    if (tag === 'INPUT') return;
+    if (e.key === ' ' || e.code === 'Space') {
+      if (tag === 'BUTTON' && e.target !== el.w && e.target !== el.b) return;   // let other buttons work as normal
+      e.preventDefault();
+      if (active) press(active);
+    } else if (e.key === 'p' || e.key === 'P') {
+      togglePause();
+    }
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') { if (active) { wakeLock = null; keepAwake(true); } tick(); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
