@@ -103,6 +103,24 @@ button.b:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 </style>
 </head>
 <body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
 
 <nav class="site-nav">
   <a href="index.html" class="brand">Ellis Knowledge Studio<span>Chess</span></a>
