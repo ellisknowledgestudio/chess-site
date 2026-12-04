@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<title>Knight's Tour — Ellis Knowledge Studio Chess</title>
+<meta name="description" content="Play the Knight's Tour free in your browser. Hop a knight to every square exactly once on a 5×5, 6×6 or full 8×8 board, with hints, undo and your best score saved. Great knight-move practice for juniors and club players.">
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/knights-tour.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+/* Uses the shared site.css tokens: --bg --panel --panel-2 --line --ivory --muted --gold --gold-dim --felt-dark --felt-light */
+:root{ --ok:#7fb069; --bad:#d9694f; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background: radial-gradient(ellipse at top left, rgba(201,162,75,0.07), transparent 55%), var(--bg);
+  color:var(--ivory); font-family:'Inter',sans-serif; min-height:100vh; font-size:15px; line-height:1.55;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:36px 28px 20px;display:flex;flex-direction:column;gap:24px}
+@media (max-width:600px){.wrap{padding:24px 16px 12px}}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.tag{margin:8px 0 0;color:var(--muted);max-width:62ch}
+
+.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:780px){.main{grid-template-columns:minmax(0,1fr)}}
+.board-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.board{
+  display:grid;
+  grid-template-columns:repeat(8, 1fr);
+  grid-template-rows:repeat(8, 1fr);
+  width:100%; aspect-ratio:1 / 1;
+  border-radius:4px; overflow:hidden;
+  touch-action:manipulation; user-select:none; -webkit-user-select:none;
+}
+.board.n5{grid-template-columns:repeat(5, 1fr);grid-template-rows:repeat(5, 1fr)}
+.board.n6{grid-template-columns:repeat(6, 1fr);grid-template-rows:repeat(6, 1fr)}
+.sq{
+  position:relative; border:0; margin:0; padding:0; border-radius:0;
+  font:inherit; cursor:pointer; min-width:0; min-height:0;
+  display:flex; align-items:center; justify-content:center;
+  -webkit-tap-highlight-color:transparent;
+}
+.sq.light{background:var(--felt-light);color:var(--felt-dark)}
+.sq.dark{background:var(--felt-dark);color:var(--felt-light)}
+.sq .co{position:absolute;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:clamp(9px,1.6vw,12px);line-height:1;pointer-events:none;opacity:.85}
+.sq .co.f{right:4px;bottom:3px}
+.sq .co.r{left:4px;top:3px}
+.sq .num{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:clamp(12px,2.6vw,20px);pointer-events:none;opacity:.9}
+.sq .kn{font-size:clamp(30px,7.5vw,62px);line-height:1;pointer-events:none;color:#14160f;text-shadow:0 0 2px rgba(239,231,210,.9), 0 0 6px rgba(239,231,210,.5)}
+.board.n8 .sq .kn{font-size:clamp(24px,5.4vw,46px)}
+.sq.seen{box-shadow:inset 0 0 0 100px rgba(11,13,9,.42)}
+.sq.seen.light{color:var(--ivory)}
+.sq.here{box-shadow:inset 0 0 0 4px var(--gold), inset 0 0 22px rgba(201,162,75,.7)}
+.sq.can::after{content:"";width:26%;height:26%;border-radius:50%;background:rgba(201,162,75,.9);box-shadow:0 0 0 2px rgba(11,13,9,.35);pointer-events:none}
+.board.nodots .sq.can::after{display:none}
+.sq.tip{box-shadow:inset 0 0 0 5px var(--ok), inset 0 0 26px rgba(127,176,105,.7)}
+.sq.miss{box-shadow:inset 0 0 0 5px var(--bad), inset 0 0 26px rgba(217,105,79,.65)}
+.sq:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;z-index:1}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+@media (max-width:600px){.card{padding:18px}}
+.prompt{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(40px,8vw,64px);line-height:1;margin:0;color:var(--felt-light);font-variant-numeric:tabular-nums}
+.prompt small{font-family:'Inter',sans-serif;font-weight:500;font-size:15px;color:var(--muted);margin-left:8px}
+.hud{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--ivory)}
+.pill span{color:var(--muted);font-weight:500;margin-right:6px;text-transform:uppercase;letter-spacing:.08em;font-size:10.5px}
+.msg{border-radius:8px;padding:12px 14px;background:var(--panel-2);border:1px solid var(--line);min-height:48px;font-weight:500}
+.msg.ok{border-color:var(--ok);background:rgba(127,176,105,.12)}
+.msg.bad{border-color:var(--bad);background:rgba(217,105,79,.12)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button.b{font:inherit;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;border-radius:8px;padding:11px 16px;cursor:pointer;border:1px solid var(--line);background:var(--panel-2);color:var(--ivory)}
+button.b:hover:not(:disabled){border-color:var(--gold-dim)}
+button.b.primary{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+button.b[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+button.b:disabled{opacity:.4;cursor:not-allowed}
+button.b:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.opts{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.opt-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.opt-row .lab{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);width:58px}
+.opt-row button.b{padding:8px 12px;font-size:11px}
+
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.info h2{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin:0 0 8px}
+.info p,.info li{color:var(--muted);margin:0 0 8px}
+.info ul{margin:0;padding-left:18px}
+.info a{color:var(--gold)}
+.info strong{color:var(--ivory);font-weight:600}
+</style>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+
+<nav class="site-nav">
+  <a href="index.html" class="brand">Ellis Knowledge Studio<span>Chess</span></a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="analysis-board.html">Analysis Board</a>
+    <a href="openings-trainer.html">Openings Trainer</a>
+    <a href="openings/">Opening Guides</a>
+    <a href="checkmate-academy.html">Checkmate Academy</a>
+    <a href="endgames/">Endgames</a>
+    <a href="coach/">AI Coach</a>
+    <a href="junior-coaching.html">Junior Coaching</a>
+  </div>
+</nav>
+
+<div class="checker-divider">
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<div class="wrap">
+  <div>
+    <p class="eyebrow">Knight moves · Puzzle</p>
+    <h1>Knight's Tour</h1>
+    <p class="tag">Hop the knight to every square on the board, landing on each one exactly once. Start small on 5×5, then take on the full chessboard.</p>
+  </div>
+
+  <div class="main">
+    <div class="board-box">
+      <div class="board n5" id="board" role="group" aria-label="Knight's Tour board"></div>
+    </div>
+
+    <section class="card">
+      <p class="eyebrow" id="sizeName">5 × 5 board</p>
+      <p class="prompt" aria-live="off"><span id="count">0</span><small id="outOf">of 25 squares</small></p>
+      <div class="hud">
+        <div class="pill"><span>Left</span><b id="left">25</b></div>
+        <div class="pill"><span>Best</span><b id="best">0</b></div>
+        <div class="pill"><span>Hints</span><b id="hints">0</b></div>
+      </div>
+      <div class="msg" id="msg" aria-live="polite">Click any square to place the knight.</div>
+      <div class="btns">
+        <button class="b primary" id="hint">Hint</button>
+        <button class="b" id="undo" disabled>Undo</button>
+        <button class="b" id="reset">Start again</button>
+      </div>
+
+      <div class="opts">
+        <div class="opt-row" role="group" aria-label="Board size">
+          <span class="lab">Board</span>
+          <button class="b" data-size="5" aria-pressed="true">5 × 5</button>
+          <button class="b" data-size="6" aria-pressed="false">6 × 6</button>
+          <button class="b" data-size="8" aria-pressed="false">8 × 8</button>
+        </div>
+        <div class="opt-row" role="group" aria-label="Move markers">
+          <span class="lab">Moves</span>
+          <button class="b" id="dotsBtn" aria-pressed="true">Show knight moves</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="info">
+    <div>
+      <h2>How to play</h2>
+      <ul>
+        <li>Click a square to place the knight. That square is number <strong>1</strong>.</li>
+        <li>Move it like a chess knight: two squares one way, then one to the side. Gold dots show where it can go.</li>
+        <li>You can't land on a numbered square again. Visit every square to finish the tour.</li>
+        <li>Stuck? Use <strong>Undo</strong>, or ask for a <strong>Hint</strong>.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>The trick that works</h2>
+      <p>Keep to the edges and corners early. A rule of thumb published by H. C. von Warnsdorff in 1823: <strong>move to the square with the fewest ways out</strong>. Corners and edge squares are the hardest to reach, so visit them while you still can.</p>
+      <p><strong>On 5×5,</strong> start on a corner or the centre. A tour is only possible from a square the same colour as the corners.</p>
+    </div>
+    <div>
+      <h2>Why it helps your chess</h2>
+      <p>The knight is the piece players of every level misjudge. Planning its route several hops ahead is the same skill you need to find a fork or bring a knight to an outpost.</p>
+      <p>Next, drill your squares in the <a href="coordinates-trainer.html">Coordinates Trainer</a> or put the knight to work in the <a href="checkmate-academy.html">Checkmate Academy</a>. Teaching a child how the pieces move? See <a href="junior-coaching.html">Junior Coaching</a>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="site-footer">ELLIS KNOWLEDGE STUDIO · CHESS · KNIGHT'S TOUR</div>
+
+<script>
+(function () {
+  'use strict';
+  var FILES = 'abcdefgh';
+  var JUMPS = [[1, 2], [2, 1], [2, -1], [1, -2], [-1, -2], [-2, -1], [-2, 1], [-1, 2]];
+  var NODE_CAP = 150000;
+  var state = { n: 5, path: [], seen: [], dots: true, hints: 0, tip: -1, miss: -1, done: false };
+
+  function $(id) { return document.getElementById(id); }
+  var boardEl = $('board'), msgEl = $('msg'), undoBtn = $('undo'), hintBtn = $('hint');
+
+  // Squares are indexes 0..n*n-1: file + rank * n, with a1 = 0.
+  function name(i) { return FILES.charAt(i % state.n) + (Math.floor(i / state.n) + 1); }
+  function isDark(i) { return ((i % state.n) + Math.floor(i / state.n)) % 2 === 0; }
+  function current() { return state.path.length ? state.path[state.path.length - 1] : -1; }
+
+  function movesFrom(i, seen, n) {
+    var f = i % n, r = Math.floor(i / n), out = [], k, nf, nr, t;
+    for (k = 0; k < 8; k++) {
+      nf = f + JUMPS[k][0]; nr = r + JUMPS[k][1];
+      if (nf >= 0 && nf < n && nr >= 0 && nr < n) {
+        t = nf + nr * n;
+        if (!seen[t]) { out.push(t); }
+      }
+    }
+    return out;
+  }
+
+  // Moves ordered by Warnsdorff's rule: fewest onward moves first.
+  function ordered(i, seen, n) {
+    var list = movesFrom(i, seen, n), scored = [], k;
+    for (k = 0; k < list.length; k++) { scored.push({ sq: list[k], deg: movesFrom(list[k], seen, n).length }); }
+    scored.sort(function (a, b) { return a.deg - b.deg || a.sq - b.sq; });
+    for (k = 0; k < scored.length; k++) { list[k] = scored[k].sq; }
+    return list;
+  }
+
+  // Depth-first search for a way to finish the tour. Returns true, false, or null if it ran out of budget.
+  function canFinish(i, seen, n, visited, budget) {
+    var list, k, res, gaveUp = false;
+    if (visited === n * n) { return true; }
+    if (budget.left-- <= 0) { return null; }
+    list = ordered(i, seen, n);
+    for (k = 0; k < list.length; k++) {
+      seen[list[k]] = true;
+      res = canFinish(list[k], seen, n, visited + 1, budget);
+      seen[list[k]] = false;
+      if (res === true) { return true; }
+      if (res === null) { gaveUp = true; break; }
+    }
+    return gaveUp ? null : false;
+  }
+
+  // Returns { sq: index or -1, sure: true if a full tour is known to follow, dead: true if no tour is possible }.
+  function findHint() {
+    var cur = current(), n = state.n, seen = state.seen.slice(), list = ordered(cur, seen, n), k, res, unsure = false, budget, same = 0, other = 0;
+    if (!list.length) { return { sq: -1, sure: false, dead: true }; }
+    // The knight changes square colour every move, so the unvisited squares must split the right way.
+    for (k = 0; k < n * n; k++) { if (!seen[k]) { if (isDark(k) === isDark(cur)) { same++; } else { other++; } } }
+    if (other - same !== 0 && other - same !== 1) { return { sq: -1, sure: false, dead: true }; }
+    for (k = 0; k < list.length; k++) {
+      budget = { left: NODE_CAP };
+      seen[list[k]] = true;
+      res = canFinish(list[k], seen, n, state.path.length + 1, budget);
+      seen[list[k]] = false;
+      if (res === true) { return { sq: list[k], sure: true, dead: false }; }
+      if (res === null) { unsure = true; }
+    }
+    if (unsure) { return { sq: list[0], sure: false, dead: false }; }
+    return { sq: -1, sure: false, dead: true };
+  }
+
+  function bestKey() { return 'eks-knights-tour-best-' + state.n; }
+  function getBest() { try { return parseInt(window.localStorage.getItem(bestKey()), 10) || 0; } catch (e) { return 0; } }
+  function setBest(v) { try { window.localStorage.setItem(bestKey(), String(v)); } catch (e) {} }
+
+  function setMsg(text, kind) { msgEl.textContent = text; msgEl.className = 'msg' + (kind ? ' ' + kind : ''); }
+
+  function draw() {
+    var n = state.n, cur = current(), can = cur === -1 ? [] : movesFrom(cur, state.seen, n);
+    var html = '', row, col, i, cls, inner, label, order, total = n * n;
+    for (row = 0; row < n; row++) {
+      for (col = 0; col < n; col++) {
+        i = col + (n - 1 - row) * n;
+        order = state.path.indexOf(i) + 1;
+        cls = 'sq ' + (isDark(i) ? 'dark' : 'light');
+        inner = ''; label = name(i);
+        if (i === cur) {
+          cls += ' here'; inner = '<span class="kn" aria-hidden="true">♞</span>';
+          label += ', the knight is here, square ' + order;
+        } else if (order) {
+          cls += ' seen'; inner = '<span class="num" aria-hidden="true">' + order + '</span>';
+          label += ', visited, number ' + order;
+        } else if (can.indexOf(i) !== -1) {
+          cls += ' can'; label += ', the knight can move here';
+        } else {
+          label += ', empty';
+        }
+        if (i === state.tip) { cls += ' tip'; }
+        if (i === state.miss) { cls += ' miss'; }
+        if (col === 0) { inner += '<span class="co r" aria-hidden="true">' + (n - row) + '</span>'; }
+        if (row === n - 1) { inner += '<span class="co f" aria-hidden="true">' + FILES.charAt(col) + '</span>'; }
+        html += '<button type="button" class="' + cls + '" data-i="' + i + '" aria-label="' + label + '">' + inner + '</button>';
+      }
+    }
+    boardEl.innerHTML = html;
+    boardEl.className = 'board n' + n + (state.dots ? '' : ' nodots');
+    $('sizeName').textContent = n + ' × ' + n + ' board';
+    $('count').textContent = state.path.length;
+    $('outOf').textContent = 'of ' + total + ' squares';
+    $('left').textContent = total - state.path.length;
+    $('best').textContent = getBest();
+    $('hints').textContent = state.hints;
+    undoBtn.disabled = state.path.length === 0;
+    hintBtn.disabled = state.done;
+  }
+
+  function reset(n) {
+    var i;
+    if (n) { state.n = n; }
+    state.path = []; state.seen = []; state.hints = 0; state.tip = -1; state.miss = -1; state.done = false;
+    for (i = 0; i < state.n * state.n; i++) { state.seen.push(false); }
+    setMsg('Click any square to place the knight.', '');
+    draw();
+  }
+
+  function play(i) {
+    var cur = current(), total = state.n * state.n, visited, onward;
+    if (state.done) { return; }
+    state.tip = -1; state.miss = -1;
+    if (cur !== -1 && i === cur) { return; }
+    if (state.seen[i]) {
+      state.miss = i;
+      setMsg(name(i) + ' has already been visited. Each square only once!', 'bad');
+      draw(); return;
+    }
+    if (cur !== -1 && movesFrom(cur, state.seen, state.n).indexOf(i) === -1) {
+      state.miss = i;
+      setMsg('The knight can\'t jump from ' + name(cur) + ' to ' + name(i) + '. Two squares one way, then one to the side.', 'bad');
+      draw(); return;
+    }
+    state.path.push(i); state.seen[i] = true;
+    visited = state.path.length;
+    if (visited > getBest()) { setBest(visited); }
+    onward = movesFrom(i, state.seen, state.n);
+    if (visited === total) {
+      state.done = true;
+      setMsg('Tour complete! All ' + total + ' squares visited' + (state.hints ? ' with ' + state.hints + (state.hints === 1 ? ' hint.' : ' hints.') : ' without a single hint.') +
+        (state.n < 8 ? ' Now try a bigger board.' : ''), 'ok');
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'knights_tour_complete', { board: state.n, hints: state.hints });
+      }
+    } else if (!onward.length) {
+      setMsg('Stuck on ' + name(i) + ' after ' + visited + ' of ' + total + ' squares. Undo a move or two, or start again.', 'bad');
+    } else if (visited === 1) {
+      setMsg('The knight starts on ' + name(i) + '. Now hop to a gold dot.', '');
+    } else {
+      setMsg(name(i) + '. ' + (total - visited) + ' to go.', '');
+    }
+    draw();
+  }
+
+  function undo() {
+    var i;
+    if (!state.path.length) { return; }
+    i = state.path.pop(); state.seen[i] = false;
+    state.done = false; state.tip = -1; state.miss = -1;
+    setMsg(state.path.length ? 'Back to ' + name(current()) + '.' : 'Click any square to place the knight.', '');
+    draw();
+  }
+
+  function hint() {
+    var h;
+    if (state.done) { return; }
+    state.miss = -1;
+    if (current() === -1) {
+      state.tip = 0;
+      setMsg('Try starting in a corner, such as a1. A full tour is possible from there.', '');
+      draw(); return;
+    }
+    h = findHint();
+    if (h.dead) {
+      state.tip = -1;
+      setMsg('No full tour is possible from this position. Undo a few moves and try another route.', 'bad');
+    } else {
+      state.hints++; state.tip = h.sq;
+      setMsg(h.sure ? 'Try ' + name(h.sq) + '. A full tour is still possible from there.' :
+        'Try ' + name(h.sq) + ': it has the fewest ways out, so visit it now.', '');
+    }
+    draw();
+  }
+
+  boardEl.addEventListener('click', function (e) {
+    var el = e.target, i;
+    while (el && el !== boardEl && !(el.getAttribute && el.getAttribute('data-i') !== null)) { el = el.parentNode; }
+    if (!el || el === boardEl) { return; }
+    i = parseInt(el.getAttribute('data-i'), 10);
+    play(i);
+    el = boardEl.querySelector('[data-i="' + i + '"]');
+    if (el && typeof el.focus === 'function') { el.focus(); }
+  });
+
+  document.addEventListener('click', function (e) {
+    var el = e.target, s, list, k;
+    if (!el.getAttribute) { return; }
+    s = el.getAttribute('data-size');
+    if (s === null) { return; }
+    list = document.querySelectorAll('[data-size]');
+    for (k = 0; k < list.length; k++) { list[k].setAttribute('aria-pressed', list[k] === el ? 'true' : 'false'); }
+    reset(parseInt(s, 10));
+  });
+
+  $('dotsBtn').addEventListener('click', function () {
+    state.dots = !state.dots;
+    this.setAttribute('aria-pressed', state.dots ? 'true' : 'false');
+    this.textContent = state.dots ? 'Show knight moves' : 'Knight moves hidden';
+    draw();
+  });
+  hintBtn.addEventListener('click', hint);
+  undoBtn.addEventListener('click', undo);
+  $('reset').addEventListener('click', function () { reset(0); });
+
+  reset(5);
+}());
+</script>
+</body>
+</html>
