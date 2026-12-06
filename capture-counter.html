@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<title>Capture Counter — Ellis Knowledge Studio Chess</title>
+<meta name="description" content="A free chess quiz on piece values and counting captures. Decide whether a capture wins material, is an even trade or loses material, then see the exchange counted out move by move.">
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/capture-counter.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+/* Uses the shared site.css tokens: --bg --panel --panel-2 --line --ivory --muted --gold --gold-dim --felt-dark --felt-light */
+:root{ --ok:#7fb069; --bad:#d9694f; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background: radial-gradient(ellipse at top left, rgba(201,162,75,0.07), transparent 55%), var(--bg);
+  color:var(--ivory); font-family:'Inter',sans-serif; min-height:100vh; font-size:15px; line-height:1.55;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:36px 28px 20px;display:flex;flex-direction:column;gap:24px}
+@media (max-width:600px){.wrap{padding:24px 16px 12px}}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.tag{margin:8px 0 0;color:var(--muted);max-width:62ch}
+
+.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:780px){.main{grid-template-columns:minmax(0,1fr)}}
+.board-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.board{
+  display:grid;
+  grid-template-columns:repeat(8, 1fr);
+  grid-template-rows:repeat(8, 1fr);
+  width:100%; aspect-ratio:1 / 1;
+  border-radius:4px; overflow:hidden;
+  touch-action:manipulation; user-select:none; -webkit-user-select:none;
+}
+.sq{
+  position:relative; border:0; margin:0; padding:0; border-radius:0;
+  font:inherit; cursor:pointer; min-width:0; min-height:0;
+  display:flex; align-items:center; justify-content:center;
+  -webkit-tap-highlight-color:transparent;
+}
+.sq.light{background:var(--felt-light);color:var(--felt-dark)}
+.sq.dark{background:var(--felt-dark);color:var(--felt-light)}
+.board.look .sq{cursor:default}
+.sq .co{position:absolute;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:clamp(9px,1.6vw,12px);line-height:1;pointer-events:none;opacity:.85}
+.sq .co.f{right:4px;bottom:3px}
+.sq .co.r{left:4px;top:3px}
+.sq .pc{font-size:clamp(26px,8.2vw,50px);line-height:1;pointer-events:none;font-family:'Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',sans-serif}
+@media (min-width:781px){.sq .pc{font-size:clamp(30px,4.6vw,50px)}}
+.sq .pc.w{color:#fff;text-shadow:0 0 1px #000,0 0 1px #000,0 1px 1px #000,1px 0 1px #000,-1px 0 1px #000,0 -1px 1px #000}
+.sq .pc.b{color:#111}
+.sq.from{box-shadow:inset 0 0 0 5px var(--gold), inset 0 0 26px rgba(201,162,75,.75)}
+.sq.to{box-shadow:inset 0 0 0 4px var(--gold);outline:2px dashed var(--bg);outline-offset:-9px}
+.sq.sel{box-shadow:inset 0 0 0 5px var(--ivory), inset 0 0 22px rgba(239,231,210,.6)}
+.sq.last{box-shadow:inset 0 0 0 5px var(--ok), inset 0 0 26px rgba(127,176,105,.7)}
+.sq:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;z-index:1}
+.side{display:flex;align-items:center;gap:8px;margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.side i{width:12px;height:12px;border-radius:50%;background:var(--ivory);border:1px solid var(--muted);display:inline-block}
+.side i.b{background:#1a1a12}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+@media (max-width:600px){.card{padding:18px}}
+.prompt{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(44px,9vw,68px);line-height:1;margin:0;color:var(--felt-light);min-height:1em}
+.prompt.small{font-size:clamp(24px,4.5vw,32px);line-height:1.15}
+.task{margin:0;color:var(--muted)}
+.hud{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--ivory)}
+.pill span{color:var(--muted);font-weight:500;margin-right:6px;text-transform:uppercase;letter-spacing:.08em;font-size:10.5px}
+.msg{border-radius:8px;padding:12px 14px;background:var(--panel-2);border:1px solid var(--line);min-height:48px;font-weight:500}
+.msg.ok{border-color:var(--ok);background:rgba(127,176,105,.12)}
+.msg.bad{border-color:var(--bad);background:rgba(217,105,79,.12)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button.b{font:inherit;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;border-radius:8px;padding:11px 16px;cursor:pointer;border:1px solid var(--line);background:var(--panel-2);color:var(--ivory)}
+button.b:hover:not(:disabled){border-color:var(--gold-dim)}
+button.b.primary{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+button.b[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+button.b:disabled{opacity:.4;cursor:not-allowed}
+button.b:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.answers button.b{font-size:20px;letter-spacing:.02em;text-transform:none;padding:14px 10px}
+.answers button.b.right{border-color:var(--ok);color:var(--ok);opacity:1}
+.answers button.b.wrong{border-color:var(--bad);color:var(--bad);opacity:1}
+.opts{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.opt-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.opt-row .lab{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);width:58px}
+.opt-row button.b{padding:8px 12px;font-size:11px}
+
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.info h2{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin:0 0 8px}
+.info p,.info li{color:var(--muted);margin:0 0 8px}
+.info ul{margin:0;padding-left:18px}
+.info a{color:var(--gold)}
+.info strong{color:var(--ivory);font-weight:600}
+.key{width:100%;border-collapse:collapse}
+.key td{padding:5px 8px 5px 0;color:var(--muted);vertical-align:top;border-bottom:1px solid var(--line)}
+.key td:first-child{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--ivory);white-space:nowrap;width:86px}
+.answers.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.answers.three button.b{font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:14px 6px}
+@media (max-width:420px){.answers.three{grid-template-columns:minmax(0,1fr)}}
+.trade{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;aspect-ratio:2 / 1;text-align:center}
+.trade .bundle{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:16px 8px;height:100%;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.trade .gl{font-size:clamp(34px,8vw,56px);line-height:1.1;color:var(--felt-light);font-family:'Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',sans-serif;word-break:break-word}
+.trade .nm{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.trade .vs{font-family:'Fraunces',serif;font-weight:700;font-size:22px;color:var(--gold)}
+.sq{cursor:default}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+
+<nav class="site-nav">
+  <a href="index.html" class="brand">Ellis Knowledge Studio<span>Chess</span></a>
+  <div class="links">
+    <a href="index.html">Home</a>
+    <a href="analysis-board.html">Analysis Board</a>
+    <a href="openings-trainer.html">Openings Trainer</a>
+    <a href="openings/">Opening Guides</a>
+    <a href="checkmate-academy.html">Checkmate Academy</a>
+    <a href="endgames/">Endgames</a>
+    <a href="coach/">AI Coach</a>
+    <a href="junior-coaching.html">Junior Coaching</a>
+  </div>
+</nav>
+
+<div class="checker-divider">
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<div class="wrap">
+  <div>
+    <p class="eyebrow">Piece values and counting captures · rounds of 10</p>
+    <h1>Capture Counter</h1>
+    <p class="tag">Should you take it? Count the attackers, the defenders and what each piece is worth, then decide whether the capture wins material, is an even trade or loses material.</p>
+  </div>
+
+  <div class="main">
+    <div class="board-box">
+      <div class="board look" id="board" role="img" aria-label="Chessboard"></div>
+      <div class="trade" id="trade" hidden></div>
+      <div class="side" id="sideRow"><i id="sideDot"></i> <span id="sideTxt">White to move</span></div>
+    </div>
+
+    <section class="card">
+      <p class="eyebrow" id="modeName">Is it safe to take?</p>
+      <p class="prompt small" id="prompt" aria-live="assertive">?</p>
+      <p class="task" id="task"></p>
+      <div class="answers three" id="answers"></div>
+      <div class="hud" aria-live="off">
+        <div class="pill"><span>Question</span><b id="qnum">1</b>/10</div>
+        <div class="pill"><span>Score</span><b id="score">0</b></div>
+        <div class="pill"><span>Streak</span><b id="streak">0</b></div>
+        <div class="pill"><span>Best</span><b id="best">0</b></div>
+      </div>
+      <div class="msg" id="msg" aria-live="polite"></div>
+      <div class="btns">
+        <button class="b primary" id="next" disabled>Next question</button>
+        <button class="b" id="flip" aria-pressed="false">Flip board</button>
+      </div>
+
+      <div class="opts">
+        <div class="opt-row" role="group" aria-label="Drill">
+          <span class="lab">Drill</span>
+          <button class="b" data-mode="capture" aria-pressed="true">Is it safe to take?</button>
+          <button class="b" data-mode="values" aria-pressed="false">Piece values</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="info">
+    <div>
+      <h2>What the pieces are worth</h2>
+      <table class="key" aria-label="Chess piece values">
+        <tr><td>Pawn</td><td>1 point</td></tr>
+        <tr><td>Knight</td><td>3 points</td></tr>
+        <tr><td>Bishop</td><td>3 points</td></tr>
+        <tr><td>Rook</td><td>5 points</td></tr>
+        <tr><td>Queen</td><td>9 points</td></tr>
+        <tr><td>King</td><td>No value: it can never be traded.</td></tr>
+      </table>
+      <p style="margin-top:10px">The points are a guide, not a rule of the game. They are how players judge whether a trade is good.</p>
+    </div>
+    <div>
+      <h2>How to count a capture</h2>
+      <ul>
+        <li><strong>Count both sides.</strong> How many of your pieces attack the square, and how many of theirs defend it? Pieces lined up behind each other count too.</li>
+        <li><strong>Cheapest piece first.</strong> Each side normally captures with its least valuable piece.</li>
+        <li><strong>Add it up.</strong> Play the captures in your head and total what each side wins. More attackers is not enough if your first piece is worth more than what it takes.</li>
+        <li><strong>You can stop.</strong> Neither side has to keep capturing. The quiz assumes each side stops when carrying on would lose material.</li>
+        <li><strong>Pinned pieces do not defend.</strong> A piece that cannot legally move cannot recapture.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Next steps</h2>
+      <p>The quiz only counts captures on the highlighted square. In a real game, also check for checks and threats elsewhere before you take. Practise finishing games in the <a href="checkmate-academy.html">Checkmate Academy</a>, or have your own games looked at by the <a href="coach/">AI Coach</a>.</p>
+      <p>Teaching a junior not to give pieces away? See <a href="junior-coaching.html">Junior Coaching</a>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="site-footer">ELLIS KNOWLEDGE STUDIO · CHESS · CAPTURE COUNTER</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var FILES = 'abcdefgh';
+  var GLYPH = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
+  var NAMES = { k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' };
+  var VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
+  var ROUND = 10;
+
+  // f = position, s = the square to count, t = the lesson. The verdict is worked out from the position by count().
+  var POSITIONS = [
+    { f: '6k1/5ppp/8/3n4/8/8/5PPP/3R2K1 w - - 0 1', s: 'd5', t: 'Nothing defends the knight, so it is simply free.' },
+    { f: '6k1/5ppp/4p3/3p4/8/8/5PPP/3R2K1 w - - 0 1', s: 'd5', t: 'One attacker, one defender, and the attacker is worth far more than the pawn it takes.' },
+    { f: '6k1/5ppp/5n2/3p4/8/2N5/5PBP/6K1 w - - 0 1', s: 'd5', t: 'Two attackers against one defender, and the pieces traded are equal, so the pawn is won.' },
+    { f: '6k1/5ppp/4pn2/3p4/8/2N5/5PBP/6K1 w - - 0 1', s: 'd5', t: 'Two attackers against two defenders is not enough, and a pawn recaptures first.' },
+    { f: '6k1/5ppp/3p4/4n3/8/5N2/4QPPP/6K1 w - - 0 1', s: 'e5', t: 'Start with the knight, not the queen: cheapest piece first.' },
+    { f: '6k1/5ppp/5n2/6B1/8/8/5PPP/6K1 w - - 0 1', s: 'f6', t: 'Bishop for knight is three points for three.' },
+    { f: '3r2k1/5ppp/3p4/8/8/8/3R1PPP/3R2K1 w - - 0 1', s: 'd6', t: 'The second rook counts as an attacker even though it stands behind the first.' },
+    { f: '3r2k1/4bppp/3p4/8/8/8/3R1PPP/3R2K1 w - - 0 1', s: 'd6', t: 'Two attackers against two defenders: the first rook is lost for a pawn.' },
+    { f: '4r1k1/1b3ppp/5n2/8/4P3/2NB4/5PPP/6K1 b - - 0 1', s: 'e4', t: 'Three attackers against two defenders, with equal pieces traded along the way.' },
+    { f: '3q2k1/5ppp/2p5/3n4/4P3/8/5PPP/3R2K1 w - - 0 1', s: 'd5', t: 'A pawn taking a piece is almost always good business, however well the piece is defended.' },
+    { f: '3k4/pp3ppp/5n2/3p4/7B/2N5/5PPP/6K1 w - - 0 1', s: 'd5', t: 'The knight on f6 is pinned to its king by the bishop, so it does not defend d5 at all.' },
+    { f: 'r5k1/5ppp/8/8/2B5/8/6PP/5RK1 w - - 0 1', s: 'f7', t: 'A king cannot recapture a piece that is protected, so it does not count as a defender here.' },
+    { f: '2b3k1/1p3ppp/8/8/8/1Q6/5PPP/6K1 w - - 0 1', s: 'b7', t: 'A defended pawn is poison for a queen.' },
+    { f: 'r2r2k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1', s: 'd8', t: 'Rook for rook: five points each.' },
+    { f: '6k1/5ppp/2n5/8/3N4/8/5PPP/3Q2K1 b - - 0 1', s: 'd4', t: 'Knight for knight: the queen recaptures and nothing is won or lost.' },
+    { f: '6k1/5ppp/4p3/3p4/4P3/8/5PPP/6K1 w - - 0 1', s: 'd5', t: 'Pawn takes pawn, pawn takes back.' },
+    { f: '6k1/5ppp/3p4/4p3/8/5N2/5PPP/4R1K1 w - - 0 1', s: 'e5', t: 'Two attackers against one defender, but the knight is worth more than the two pawns White collects.' }
+  ];
+
+  // Piece-value questions: two bundles of pieces to compare.
+  var TRADES = [
+    ['r', 'bp'], ['r', 'npp'], ['q', 'rr'], ['q', 'rbp'], ['b', 'n'], ['bn', 'rp'], ['q', 'bbn'],
+    ['n', 'ppp'], ['b', 'pp'], ['q', 'rn'], ['rr', 'qp'], ['rpp', 'nn'], ['r', 'n'], ['rb', 'q'],
+    ['bb', 'rp'], ['r', 'pppp'], ['q', 'rpppp'], ['rn', 'bbp'], ['rr', 'bbn'], ['b', 'ppp'], ['rb', 'nnp'], ['n', 'pp']
+  ];
+
+  var state = { mode: 'capture', flipped: false, q: 0, score: 0, streak: 0, answered: false, cur: null, queue: [] };
+  var game = null;
+
+  function $(id) { return document.getElementById(id); }
+  var boardEl = $('board'), tradeEl = $('trade'), promptEl = $('prompt'), taskEl = $('task'), msgEl = $('msg'),
+      answersEl = $('answers'), nextBtn = $('next'), flipBtn = $('flip');
+
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function shuffle(a) {
+    var i, j, t;
+    for (i = a.length - 1; i > 0; i--) { j = rnd(i + 1); t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function isDark(sq) { return (FILES.indexOf(sq.charAt(0)) + 1 + parseInt(sq.charAt(1), 10)) % 2 === 0; }
+  function sideName(c) { return c === 'w' ? 'White' : 'Black'; }
+  function points(n) { return n + (n === 1 ? ' point' : ' points'); }
+
+  function bestKey() { return 'eks-capture-best-' + state.mode; }
+  function getBest() {
+    try { return parseInt(window.localStorage.getItem(bestKey()), 10) || 0; } catch (e) { return 0; }
+  }
+  function setBest(v) { try { window.localStorage.setItem(bestKey(), String(v)); } catch (e) {} }
+
+  // Legal captures on sq for the side to move, cheapest capturing piece first.
+  function captures(g, sq) {
+    var all = g.moves({ verbose: true }), out = [], seen = {}, i;
+    for (i = 0; i < all.length; i++) {
+      if (all[i].to === sq && all[i].captured && !seen[all[i].from]) { seen[all[i].from] = true; out.push(all[i]); }
+    }
+    out.sort(function (a, b) { return VAL[a.piece] - VAL[b.piece]; });
+    return out;
+  }
+
+  // Best result for the side to move from captures on sq only. mustTake = the first capture is not optional.
+  // A side stops when carrying on would lose material; when it makes no difference, it recaptures.
+  function exchange(g, sq, mustTake) {
+    var caps = captures(g, sq), best = mustTake ? null : { v: 0, line: [], stop: true }, i, r, v;
+    for (i = 0; i < caps.length; i++) {
+      g.move(caps[i].san);
+      r = exchange(g, sq, false);
+      g.undo();
+      v = VAL[caps[i].captured] - r.v;
+      if (best === null || v > best.v || (best.stop && v === best.v)) { best = { v: v, line: [{ san: caps[i].san, won: VAL[caps[i].captured] }].concat(r.line) }; }
+    }
+    return best;
+  }
+
+  // Full verdict for a position: net points for the side to move, and the line.
+  function count(pos) {
+    var g = new Chess(pos.f), r = exchange(g, pos.s, true), mine = 0, theirs = 0, sans = [], i;
+    if (!r) { throw new Error('No capture on ' + pos.s + ' in ' + pos.f); }
+    for (i = 0; i < r.line.length; i++) {
+      sans.push(r.line[i].san);
+      if (i % 2 === 0) { mine += r.line[i].won; } else { theirs += r.line[i].won; }
+    }
+    return { net: r.v, verdict: r.v > 0 ? 'wins' : (r.v < 0 ? 'loses' : 'even'), line: sans, mine: mine, theirs: theirs, turn: g.turn() };
+  }
+
+  function bundleValue(s) { var t = 0, i; for (i = 0; i < s.length; i++) { t += VAL[s.charAt(i)]; } return t; }
+  function bundleName(s) {
+    var order = 'qrbnp', parts = [], i, n, j, c;
+    for (i = 0; i < order.length; i++) {
+      c = order.charAt(i); n = 0;
+      for (j = 0; j < s.length; j++) { if (s.charAt(j) === c) { n++; } }
+      if (n === 1) { parts.push(NAMES[c]); }
+      else if (n > 1) { parts.push(n + ' ' + NAMES[c] + 's'); }
+    }
+    return parts.join(' + ');
+  }
+  function bundleSum(s) {
+    var parts = [], i;
+    if (s.length === 1) { return String(VAL[s]); }
+    for (i = 0; i < s.length; i++) { parts.push(VAL[s.charAt(i)]); }
+    return parts.join(' + ') + ' = ' + bundleValue(s);
+  }
+  function bundleGlyphs(s) { var out = '', i; for (i = 0; i < s.length; i++) { out += GLYPH[s.charAt(i)] + '︎'; } return out; }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.substring(1); }
+
+  function describe() {
+    var w = [], b = [], r, f, sq, p;
+    for (r = 8; r >= 1; r--) {
+      for (f = 0; f < 8; f++) {
+        sq = FILES.charAt(f) + r; p = game.get(sq);
+        if (p) { (p.color === 'w' ? w : b).push(NAMES[p.type] + ' ' + sq); }
+      }
+    }
+    return 'Chessboard. White: ' + w.join(', ') + '. Black: ' + b.join(', ') + '.';
+  }
+
+  function draw() {
+    var html = '', row, col, rank, file, sq, p, cls, co, target = state.cur && state.cur.s;
+    if (!game) { return; }
+    for (row = 0; row < 8; row++) {
+      for (col = 0; col < 8; col++) {
+        rank = state.flipped ? row + 1 : 8 - row;
+        file = state.flipped ? 7 - col : col;
+        sq = FILES.charAt(file) + rank;
+        p = game.get(sq);
+        cls = 'sq ' + (isDark(sq) ? 'dark' : 'light');
+        if (target === sq) { cls += ' from'; }
+        co = '';
+        if (col === 0) { co += '<span class="co r">' + rank + '</span>'; }
+        if (row === 7) { co += '<span class="co f">' + FILES.charAt(file) + '</span>'; }
+        html += '<div class="' + cls + '" data-sq="' + sq + '" aria-hidden="true">' + co +
+                (p ? '<span class="pc ' + p.color + '">' + GLYPH[p.type] + '︎</span>' : '') + '</div>';
+      }
+    }
+    boardEl.innerHTML = html;
+    boardEl.setAttribute('aria-label', describe());
+    boardEl.setAttribute('data-fen', game.fen());
+  }
+
+  function setMsg(text, kind) { msgEl.textContent = text; msgEl.className = 'msg' + (kind ? ' ' + kind : ''); }
+
+  function hud() {
+    $('qnum').textContent = Math.min(state.q, ROUND);
+    $('score').textContent = state.score;
+    $('streak').textContent = state.streak;
+    $('best').textContent = getBest();
+  }
+
+  function setAnswers(list) {
+    var html = '', i;
+    for (i = 0; i < list.length; i++) { html += '<button type="button" class="b" data-ans="' + list[i][0] + '">' + list[i][1] + '</button>'; }
+    answersEl.innerHTML = html; answersEl.hidden = false;
+  }
+
+  function showMode() {
+    var cap = state.mode === 'capture';
+    boardEl.hidden = !cap; $('sideRow').hidden = !cap; flipBtn.hidden = !cap;
+    boardEl.style.display = cap ? '' : 'none'; $('sideRow').style.display = cap ? '' : 'none';
+    tradeEl.hidden = cap;
+    $('modeName').textContent = cap ? 'Is it safe to take?' : 'Piece values';
+  }
+
+  function ask() {
+    var pos, p, who, tr, a, b;
+    if (!state.queue.length) { state.queue = shuffle((state.mode === 'capture' ? POSITIONS : TRADES).slice()); }
+    state.q++; state.answered = false;
+    nextBtn.disabled = true;
+    nextBtn.textContent = state.q >= ROUND ? 'See my score' : 'Next question';
+    promptEl.className = 'prompt small';
+    if (state.mode === 'capture') {
+      pos = state.queue.pop();
+      game = new Chess(pos.f);
+      p = game.get(pos.s); who = sideName(game.turn());
+      state.cur = { s: pos.s, t: pos.t, res: count(pos) };
+      $('sideDot').className = game.turn() === 'w' ? '' : 'b';
+      $('sideTxt').textContent = who + ' to move';
+      promptEl.textContent = 'Take on ' + pos.s + '?';
+      taskEl.textContent = who + ' to move. If ' + who + ' captures the ' + NAMES[p.type] + ' on ' + pos.s +
+        ' (outlined in gold) and both sides then make their best captures on that square, how does ' + who + ' come out?';
+      setAnswers([['wins', 'Wins material'], ['even', 'Even trade'], ['loses', 'Loses material']]);
+      setMsg('Count the attackers and defenders, then add up the points.', '');
+      draw();
+    } else {
+      tr = state.queue.pop();
+      if (Math.random() < 0.5) { a = tr[0]; b = tr[1]; } else { a = tr[1]; b = tr[0]; }
+      state.cur = { a: a, b: b };
+      promptEl.textContent = 'Which is worth more?';
+      taskEl.textContent = cap(bundleName(a)) + ' against ' + bundleName(b) + ', going by the usual point values.';
+      tradeEl.innerHTML = '<div class="bundle"><div class="gl" aria-hidden="true">' + bundleGlyphs(a) + '</div><div class="nm">' + cap(bundleName(a)) + '</div></div>' +
+        '<div class="vs">v</div>' +
+        '<div class="bundle"><div class="gl" aria-hidden="true">' + bundleGlyphs(b) + '</div><div class="nm">' + cap(bundleName(b)) + '</div></div>';
+      setAnswers([['a', cap(bundleName(a))], ['same', 'Equal'], ['b', cap(bundleName(b))]]);
+      setMsg('Add up the points on each side.', '');
+    }
+    hud();
+  }
+
+  function finishQuestion(good, right, given, text) {
+    var list = answersEl.querySelectorAll('button'), i, a;
+    state.answered = true;
+    for (i = 0; i < list.length; i++) {
+      a = list[i].getAttribute('data-ans');
+      list[i].disabled = true;
+      if (a === right) { list[i].className = 'b right'; } else if (a === given) { list[i].className = 'b wrong'; }
+    }
+    if (good) { state.score++; state.streak++; } else { state.streak = 0; }
+    setMsg((good ? 'Correct. ' : 'Not quite. ') + text, good ? 'ok' : 'bad');
+    nextBtn.disabled = false;
+    hud();
+    nextBtn.focus();
+  }
+
+  function answer(given) {
+    var c = state.cur, r, who, text, va, vb, right, d;
+    if (state.answered || !c) { return; }
+    if (state.mode === 'capture') {
+      r = c.res; who = sideName(r.turn);
+      text = 'Best play is ' + (r.turn === 'b' ? '...' : '') + r.line.join(' ') + '. ' + who + ' wins ' + points(r.mine) +
+        (r.theirs ? ' and gives up ' + r.theirs : ' and gives up nothing') + ', so ' +
+        (r.net > 0 ? who + ' comes out ' + points(r.net) + ' ahead' : (r.net < 0 ? who + ' ends up ' + points(-r.net) + ' down' : 'the trade is level')) + '. ' + c.t;
+      promptEl.textContent = r.verdict === 'wins' ? 'Wins material' : (r.verdict === 'even' ? 'Even trade' : 'Loses material');
+      finishQuestion(given === r.verdict, r.verdict, given, text);
+    } else {
+      va = bundleValue(c.a); vb = bundleValue(c.b); d = Math.abs(va - vb);
+      right = va > vb ? 'a' : (vb > va ? 'b' : 'same');
+      text = cap(bundleName(c.a)) + ': ' + bundleSum(c.a) + '. ' + cap(bundleName(c.b)) + ': ' + bundleSum(c.b) + '. ' +
+        (d ? 'The ' + bundleName(va > vb ? c.a : c.b) + ' side is ' + points(d) + ' ahead.' : 'Level on points.');
+      promptEl.textContent = va + ' v ' + vb;
+      finishQuestion(given === right, right, given, text);
+    }
+  }
+
+  function endRound() {
+    var best = getBest(), text = 'Round finished: ' + state.score + ' out of ' + ROUND + '.';
+    if (state.score > best) { setBest(state.score); text += ' New best for this drill!'; }
+    else if (state.score === ROUND) { text += ' Perfect again!'; }
+    else { text += ' Your best is ' + best + '.'; }
+    promptEl.className = 'prompt'; promptEl.textContent = state.score + '/' + ROUND;
+    taskEl.textContent = 'Press New round to go again, or change the drill below.';
+    answersEl.hidden = true; answersEl.innerHTML = '';
+    state.answered = true; state.cur = null;
+    setMsg(text, 'ok');
+    nextBtn.textContent = 'New round'; nextBtn.disabled = false;
+    draw(); hud();
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'capture_round_complete', { drill: state.mode, score: state.score });
+    }
+  }
+
+  function newRound() {
+    state.q = 0; state.score = 0; state.streak = 0; state.queue = [];
+    showMode();
+    ask();
+  }
+
+  answersEl.addEventListener('click', function (e) {
+    var a = e.target.getAttribute && e.target.getAttribute('data-ans');
+    if (a) { answer(a); }
+  });
+
+  nextBtn.addEventListener('click', function () {
+    if (!state.cur) { newRound(); }
+    else if (state.q >= ROUND) { endRound(); }
+    else { ask(); }
+  });
+
+  flipBtn.addEventListener('click', function () {
+    state.flipped = !state.flipped;
+    flipBtn.setAttribute('aria-pressed', state.flipped ? 'true' : 'false');
+    draw();
+  });
+
+  document.addEventListener('click', function (e) {
+    var el = e.target, m, list, i;
+    if (!el.getAttribute) { return; }
+    m = el.getAttribute('data-mode');
+    if (m === null) { return; }
+    state.mode = m;
+    list = document.querySelectorAll('[data-mode]');
+    for (i = 0; i < list.length; i++) { list[i].setAttribute('aria-pressed', list[i].getAttribute('data-mode') === m ? 'true' : 'false'); }
+    newRound();
+  });
+
+  window.EKS_CAPTURE = { positions: POSITIONS, trades: TRADES, count: count, bundleValue: bundleValue };
+
+  if (typeof Chess !== 'function') {
+    setMsg('The chess engine did not load. Check your connection and refresh the page.', 'bad');
+    return;
+  }
+  newRound();
+}());
+</script>
+</body>
+</html>
