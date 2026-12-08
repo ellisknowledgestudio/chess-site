@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Scandinavian Defence — Ellis Knowledge Studio Chess</title>
-<meta name="description" content="Learn the Scandinavian Defence as Black: key ideas and plans, a move-by-move line trainer for the 3...Qa5 main line with 8.Qe2 and 8.Nd5 and the 3.d4 Nc6 system, plus a quick quiz. Free, in your browser.">
+<meta name="description" content="Learn the Scandinavian Defence as Black: key ideas and plans, a move-by-move line trainer for the 3...Qa5 main line with 8.Qe2 and 8.Nd5, the 3...Qd6 system and 3.d4 Nc6, plus a quick quiz. Free, in your browser.">
 <link rel="canonical" href="https://chess.ellisknowledgestudio.com/openings/scandinavian-defence/">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
@@ -183,12 +183,12 @@ section { padding: 28px 0; }
     <div class="hero">
       <p class="eyebrow">Opening guide · Black repertoire</p>
       <h1>The Scandinavian Defence</h1>
-      <p class="lead">1.e4 d5 challenges the e-pawn on move one. After 2.exd5 Qxd5 3.Nc3 Qa5 Black gets a Caro-Kann style position with far less to learn: the same sturdy c6 and e6 pawns, the bishop out on f5, and a queen that stays active on the queenside.</p>
+      <p class="lead">1.e4 d5 challenges the e-pawn on move one. After 2.exd5 Qxd5 3.Nc3 Qa5 Black gets a Caro-Kann style position with far less to learn: the same sturdy c6 and e6 pawns, the bishop out on f5, and a queen that stays active on the queenside. The modern alternative 3...Qd6 keeps the queen in the centre instead, and is covered here too.</p>
       <ul class="tags" aria-label="Opening details">
         <li>ECO B01</li>
         <li>For Black</li>
         <li>Club level</li>
-        <li>3...Qa5 main line &amp; 3.d4 Nc6</li>
+        <li>3...Qa5, 3...Qd6 &amp; 3.d4 Nc6</li>
       </ul>
     </div>
 
@@ -200,6 +200,7 @@ section { padding: 28px 0; }
           <ul>
             <li><span class="moves-inline">1...d5</span> forces the play at once. White almost always takes, so you choose the opening, not your opponent.</li>
             <li>After <span class="moves-inline">3.Nc3</span> the queen goes to <span class="moves-inline">a5</span>, where it is safe from the knights and eyes the c3 knight.</li>
+            <li>Or play <span class="moves-inline">3...Qd6</span>: the queen watches d4 and the b8–h2 diagonal, and drops back to c7 when a knight comes for it.</li>
             <li>Play <span class="moves-inline">...c6</span> early. It gives the queen a way home to c7 or d8 and blunts White's d4–d5 push.</li>
           </ul>
         </div>
@@ -209,6 +210,7 @@ section { padding: 28px 0; }
             <li>Develop with <span class="moves-inline">...Nf6</span>, <span class="moves-inline">...Bf5</span> and <span class="moves-inline">...e6</span>, getting the bishop out before the e-pawn shuts it in.</li>
             <li>When White plays <span class="moves-inline">Bd2</span>, the c3 knight can move with a hit on your queen. Know where the queen goes: back to d8 after Nd5, or to c7.</li>
             <li>Against a slow 3.d4 or 3.Nf3, develop fast with ...Nc6 and ...Bg4 and castle queenside to press on d4.</li>
+            <li>In the <span class="moves-inline">3...Qd6</span> lines, play <span class="moves-inline">...c6</span> and get the bishop out to g4 or f5 before <span class="moves-inline">...e6</span>. Meet Ne5 with <span class="moves-inline">...Nbd7</span>, and Nc4 or Bf4 by stepping the queen back.</li>
           </ul>
         </div>
         <div class="card">
@@ -312,6 +314,18 @@ section { padding: 28px 0; }
       blurb: '8.Nd5 uncovers the d2 bishop against your queen. Step back with 8...Qd8 and recapture on f6 with the g-pawn, then castle queenside behind a compact centre.',
       moves: 'e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2 e6 Nd5 Qd8 Nxf6+ gxf6 Bb3 Nd7 Qe2 Qc7 Nh4 Bg6 O-O-O O-O-O',
       note: 'Both kings are on the queenside. Your doubled f-pawns guard e5 and g5, and the g-file is half open for your rooks. Typical moves are ...Bd6, ...Kb8 and a later ...f5 or ...c5.' },
+    { id: 'qd6-main', name: '3...Qd6: 6.Ne5 Nbd7',
+      blurb: '3.Nc3 Qd6 4.d4 Nf6 5.Nf3 c6 — the queen stays in the centre and ...c6 gives it a home on c7. 6.Ne5 is the critical test: challenge the knight at once with 6...Nbd7 and step back to c7 when 7.Nc4 hits the queen.',
+      moves: 'e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 c6 Ne5 Nbd7 Nc4 Qc7 Qf3 Nb6 Bf4 Qd7 Nxb6 axb6',
+      note: 'White has spent four moves on a knight that has now been swapped off, and your a8 rook has a half-open file. Finish developing with ...e6, ...Be7 and ...O-O; the doubled b-pawns are hard to attack and cover a5 and c5. If White plays 7.Bf4 instead of 7.Nc4, answer 7...Nd5 and swap pieces.' },
+    { id: 'qd6-g3', name: '3...Qd6: 6.g3 Bg4',
+      blurb: 'White fianchettoes, aiming Bf4 at your queen later. Get the bishop out to g4 before playing ...e6, and tuck the queen back on d8 when Bf4 comes.',
+      moves: 'e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 c6 g3 Bg4 Bg2 e6 O-O Be7 Bf4 Qd8 h3 Bh5 g4 Bg6 Ne5 Nbd7',
+      note: 'A solid Caro-Kann style position with all your minor pieces out and nothing to attack. Castle short next. White has loosened his kingside with g4, so ...Nd5 and a later ...h5 or ...f6 are ideas to keep in mind.' },
+    { id: 'qd6-h3', name: '3...Qd6: 6.h3 Bf5',
+      blurb: '6.h3 stops ...Bg4, so the bishop goes to f5 instead. When White offers the swap with 7.Bd3, take it: your remaining bishop is the good one behind the c6 and e6 pawns.',
+      moves: 'e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 c6 h3 Bf5 Bd3 Bxd3 Qxd3 e6 O-O Be7 Re1 O-O',
+      note: 'You have swapped off the light-squared bishops and castled with no weaknesses. Bring the knight to d7, put the rooks on d8 and e8 or c8, and aim for the ...c5 break against the d4 pawn.' },
     { id: 'd4nc6', name: '3.d4 Nc6: fast development',
       blurb: 'If White does not chase the queen (3.d4, or 3.Nf3 Bg4 4.Be2 Nc6 5.d4), develop at top speed with ...Nc6, ...Bg4 and ...O-O-O. Here White grabs space with 6.c4 and runs into a tactic on d4.',
       moves: 'e4 d5 exd5 Qxd5 d4 Nc6 Nf3 Bg4 Be2 O-O-O c4 Qf5 Be3 Bxf3 Bxf3 Nxd4 Bxd4 Qe6+ Be2 Qe4',
@@ -319,14 +333,18 @@ section { padding: 28px 0; }
   ];
 
   var QUIZ = [
-    { pre: 'e4 d5 exd5 Qxd5 Nc3', prompt: 'Your queen is attacked. Play the repertoire move.', accept: ['Qa5'],
-      explain: '3...Qa5 keeps the queen active and out of reach of the white knights. 3...Qd6 and 3...Qd8 are playable too, but they are different systems.' },
+    { pre: 'e4 d5 exd5 Qxd5 Nc3', prompt: 'Your queen is attacked. Play one of the two repertoire moves.', accept: ['Qa5', 'Qd6'],
+      explain: '3...Qa5 keeps the queen active and out of reach of the white knights. 3...Qd6 keeps it in the centre, heading for c7 after ...c6. Both are covered in the trainer above. 3...Qd8 is playable too, but passive.' },
     { pre: 'e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3', prompt: 'Make room for your queen before White starts chasing it.', accept: ['c6'],
       explain: '5...c6 opens the way back to c7 and d8 and takes the sting out of a later d4–d5.' },
     { pre: 'e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2 e6 Nd5', prompt: 'The knight has jumped away and the d2 bishop attacks your queen. Where does it go?', accept: ['Qd8'],
       explain: '8...Qd8 is the move. The queen is safe, it guards f6, and after 9.Nxf6+ you can recapture with the g-pawn or the queen.' },
     { pre: 'e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2 e6 Qe2', prompt: 'White is getting ready to push d4–d5. Develop a piece and make that harder.', accept: ['Bb4'],
       explain: '8...Bb4 puts pressure on the c3 knight, one of the pieces supporting d5, and gets ready to castle.' },
+    { pre: 'e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 c6 Ne5', prompt: 'You chose 3...Qd6 and White has planted a knight on e5. Challenge it.', accept: ['Nbd7'],
+      explain: '6...Nbd7 fights for e5 straight away. After 7.Nc4 the queen steps back to c7, and after 7.Bf4 you play 7...Nd5.' },
+    { pre: 'e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 c6 Ne5 Nbd7 Nc4', prompt: 'The knight attacks your queen. Where does it belong?', accept: ['Qc7'],
+      explain: '7...Qc7 is the square ...c6 prepared. The queen is safe there and still watches e5 and the b8–h2 diagonal.' },
     { pre: 'e4 d5 exd5 Qxd5 d4 Nc6 Nf3 Bg4 Be2 O-O-O c4 Qf5 Be3 Bxf3 Bxf3', prompt: 'White has just recaptured on f3. Find the tactic.', accept: ['Nxd4'],
       explain: '8...Nxd4! After 9.Bxd4 Qe6+ 10.Be2 Qe4 Black attacks the pinned bishop on d4 and the g2 pawn, and wins the piece back with an extra pawn.' }
   ];
