@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://chess.ellisknowledgestudio.com/es/middlegame/">
 <link rel="alternate" hreflang="en" href="https://chess.ellisknowledgestudio.com/middlegame/">
 <link rel="alternate" hreflang="es" href="https://chess.ellisknowledgestudio.com/es/middlegame/">
+<link rel="alternate" hreflang="fr" href="https://chess.ellisknowledgestudio.com/fr/middlegame/">
 <link rel="alternate" hreflang="x-default" href="https://chess.ellisknowledgestudio.com/middlegame/">
 <meta name="description" content="Entrenamiento de medio juego para jugadores de club: táctica, estructuras de peones, y estrategia y planes más allá de la apertura. Posiciones modelo, ejercicios de encontrar la jugada comprobados con Stockfish y cuestionarios rápidos. Gratis, en tu navegador.">
 <!-- Google tag (gtag.js) -->
@@ -125,7 +126,7 @@ section { padding: 28px 0; }
   <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
 </div></div>
 <!-- ELLIS-BAR:END -->
-<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/middlegame/" hreflang="en" lang="en">English</a><b>Español</b><span class="lm-note">Notación inglesa: K = rey, Q = dama, R = torre, B = alfil, N = caballo</span></div></div><!-- LANG-MENU:END -->
+<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/middlegame/" hreflang="en" lang="en">English</a><b>Español</b><a href="/fr/middlegame/" hreflang="fr" lang="fr">Français</a><span class="lm-note">Notación inglesa: K = rey, Q = dama, R = torre, B = alfil, N = caballo</span></div></div><!-- LANG-MENU:END -->
 
 <header class="site-header">
   <div class="wrap">
@@ -208,10 +209,10 @@ section { padding: 28px 0; }
       desc: 'Ataques dobles de caballo, peón, dama, alfil, torre y rey, además de la horquilla real y la familiar. Siete posiciones modelo y doce para resolver.' },
     { name: 'Clavadas', strand: 'tactics', live: false },
     { name: 'Enfiladas y rayos X', strand: 'tactics', live: false },
-    { name: 'El peón de dama aislado', strand: 'structures', glyph: '♙', level: 'Nivel club', url: '/middlegame/isolated-queens-pawn/', live: true, badge: 'Nuevo',
+    { name: 'El peón de dama aislado', strand: 'structures', glyph: '♙', level: 'Nivel club', url: '/es/middlegame/isolated-queens-pawn/', live: true, badge: 'Nuevo',
       desc: 'Cómo atacar con el peón de dama aislado (la ruptura en d5, la batería en el flanco de rey) y cómo jugar contra él (bloqueo, cambios, el final). Cinco posiciones modelo y once para resolver.' },
     { name: 'Atacar al rey con enroque corto', strand: 'structures', live: false },
-    { name: 'Crear un plan más allá de la apertura', strand: 'strategy', glyph: '♘', level: 'Nivel club', url: '/middlegame/making-a-plan/', live: true, badge: 'Nuevo',
+    { name: 'Crear un plan más allá de la apertura', strand: 'strategy', glyph: '♘', level: 'Nivel club', url: '/es/middlegame/making-a-plan/', live: true, badge: 'Nuevo',
       desc: 'Cuatro preguntas que convierten una posición en un plan: seguridad del rey, estructura de peones, tu peor pieza y casillas débiles. Cinco posiciones modelo y diez para resolver.' },
     { name: 'Alfiles buenos y malos, puestos avanzados del caballo', strand: 'strategy', live: false }
   ];
@@ -251,7 +252,7 @@ section { padding: 28px 0; }
         card.appendChild(el('p', 'desc', p.desc));
         var a = el('a', 'go', 'Abrir la página →');
         a.href = p.url;
-        a.setAttribute('aria-label', 'Open ' + p.name);
+        a.setAttribute('aria-label', 'Abrir ' + p.name);
         card.appendChild(a);
         grid.appendChild(card);
       }
