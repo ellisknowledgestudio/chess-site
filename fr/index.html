@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="fr; source a560c19a8cc8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Échecs — Ellis Knowledge Studio</title>
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/fr/">
+<link rel="alternate" hreflang="en" href="https://chess.ellisknowledgestudio.com/">
+<link rel="alternate" hreflang="es" href="https://chess.ellisknowledgestudio.com/es/">
+<link rel="alternate" hreflang="fr" href="https://chess.ellisknowledgestudio.com/fr/">
+<link rel="alternate" hreflang="x-default" href="https://chess.ellisknowledgestudio.com/">
+<meta name="description" content="Outils d'entraînement aux échecs d'Ellis Knowledge Studio : un échiquier d'analyse gratuit avec Stockfish, un entraîneur d'ouvertures, un entraîneur de finales et un coach d'échecs IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at top left, rgba(201,162,75,0.07), transparent 55%),
+      var(--bg);
+    color: var(--ivory);
+    font-family:'Inter', sans-serif;
+    min-height:100vh;
+  }
+
+  .hero{
+    position:relative;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 90px 28px 70px;
+    overflow: hidden;
+  }
+  .hero-watermark{
+    position:absolute;
+    top: -60px; right: -20px;
+    font-size: 420px;
+    line-height:1;
+    color: var(--gold);
+    opacity: 0.06;
+    pointer-events:none;
+    user-select:none;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 18px;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(34px, 5.4vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    margin: 0 0 22px;
+    max-width: 14ch;
+    color: var(--felt-light);
+    position:relative;
+  }
+  .hero p{
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--muted);
+    max-width: 46ch;
+    margin: 0 0 34px;
+    position:relative;
+  }
+  .cta{
+    display:inline-flex;
+    align-items:center;
+    gap: 10px;
+    background: var(--gold);
+    color: #1a1a12;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 13px 22px;
+    border-radius: 6px;
+    text-decoration:none;
+    transition: background .15s ease, transform .1s ease;
+  }
+  .cta:hover{ background:#dab35c; }
+  .cta:active{ transform: translateY(1px); }
+  .cta .arrow{ transition: transform .15s ease; }
+  .cta:hover .arrow{ transform: translateX(3px); }
+
+  .features{
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 54px 28px 80px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+  }
+  .card{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 28px 26px;
+    display:flex;
+    flex-direction:column;
+    gap: 14px;
+    text-decoration:none;
+    color: inherit;
+    transition: border-color .15s ease, transform .12s ease;
+  }
+  a.card:hover{ border-color: var(--gold-dim); transform: translateY(-2px); }
+  .card-glyph{
+    font-size: 40px;
+    color: var(--gold);
+    line-height:1;
+  }
+  .card h2{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: 21px;
+    margin: 0;
+    color: var(--ivory);
+  }
+  .card p{
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0;
+  }
+  .card-status{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: auto;
+    padding-top: 8px;
+  }
+  .card-status.live{ color: #8fbf7a; }
+  .card-status.soon{ color: var(--muted); }
+  .card.disabled{
+    opacity: 0.6;
+    cursor: default;
+  }
+  .card.disabled:hover{ transform:none; border-color: var(--line); }
+</style>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5cc90f3ffc2a4279aad9df861f599f5b"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/" hreflang="en" lang="en">English</a><a href="/es/" hreflang="es" lang="es">Español</a><b>Français</b><span class="lm-note">Notation anglaise : K = roi, Q = dame, R = tour, B = fou, N = cavalier</span></div></div><!-- LANG-MENU:END -->
+
+  <nav class="site-nav">
+    <a href="/fr/" class="brand">Ellis Knowledge Studio<span>Échecs</span></a>
+    <div class="links">
+      <a href="/fr/" class="current">Accueil</a> <a href="/analysis-board.html">Échiquier d'analyse</a> <a href="/openings-trainer.html">Entraîneur d'ouvertures</a> <a href="/fr/openings/">Guides d'ouvertures</a> <a href="/fr/checkmate-academy.html">Académie des mats</a> <a href="/fr/endgames/">Finales</a> <a href="/coach/">Coach IA</a> <a href="/junior-coaching.html">Cours pour jeunes</a>
+    </div>
+  </nav>
+
+  <div class="checker-divider">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="hero">
+    <div class="hero-watermark" aria-hidden="true">♞</div>
+    <p class="eyebrow">Outils d'entraînement</p>
+    <h1>Étudiez les échecs comme vous les jouez : un coup à la fois.</h1>
+    <p>Des outils gratuits, dans le navigateur, conçus pour l'entraînement : installez n'importe quelle position, travaillez une variante avec un élève et vérifiez vos idées avec un vrai moteur. Rien à installer, aucun compte à créer.</p>
+    <a class="cta" href="/analysis-board.html">Ouvrir l'échiquier d'analyse <span class="arrow">→</span></a>
+  </div>
+
+  <div class="features">
+    <a class="card" href="/analysis-board.html">
+      <div class="card-glyph">♜</div>
+      <h2>Échiquier d'analyse</h2>
+      <p>Jouez une variante, déplacez les pièces pour créer votre propre position, importez un PGN, obtenez une évaluation de Stockfish ou jouez la position contre l'ordinateur.</p>
+      <div class="card-status live">● En ligne</div>
+    </a>
+    <a class="card" href="/openings-trainer.html">
+      <div class="card-glyph">♝</div>
+      <h2>Entraîneur d'ouvertures</h2>
+      <p>Travaillez votre répertoire coup par coup, avec la répétition espacée pour garder en tête les variantes étudiées. On commence par la partie écossaise.</p>
+      <div class="card-status live">● En ligne</div>
+    </a>
+    <a class="card" href="/fr/openings/">
+      <div class="card-glyph">♞</div>
+      <h2>Guides d'ouvertures</h2>
+      <p>Des guides clairs sur la partie italienne, la partie espagnole et le gambit dame refusé, chacun avec un entraîneur de variantes, des pièges et un quiz, plus un outil qui nomme n'importe quelle ouverture.</p>
+      <div class="card-status live">● Nouveau</div>
+    </a>
+    <a class="card" href="/fr/middlegame/">
+      <div class="card-glyph">♜</div>
+      <h2>Milieu de jeu</h2>
+      <p>Tactique, structures de pions et plans au-delà de l'ouverture</p>
+      <div class="card-status live">● Nouveau</div>
+    </a>
+    <a class="card" href="/fr/checkmate-academy.html">
+      <div class="card-glyph">♚</div>
+      <h2>Académie des mats</h2>
+      <p>Douze tableaux de mat célèbres pour les jeunes joueurs, du mat du couloir au mat de Boden. Trouvez le mat en un coup, gagnez des étoiles et débloquez le niveau suivant.</p>
+      <div class="card-status live">● Nouveau · Jeunes</div>
+    </a>
+    <a class="card" href="/fr/endgames/">
+      <div class="card-glyph">♔</div>
+      <h2>Entraîneur de finales</h2>
+      <p>Jouez les mats élémentaires (dame, tour, deux tours, deux fous, fou et cavalier) et les finales essentielles contre un coach qui défend à la perfection et note chaque coup.</p>
+      <div class="card-status live">● Nouveau</div>
+    </a>
+    <a class="card" href="/notation-trainer.html">
+      <div class="card-glyph">✎</div>
+      <h2>Entraîneur de notation</h2>
+      <p>Apprenez à lire et à écrire les coups d'échecs. Observez un coup et choisissez comment il s'écrit, ou lisez un coup comme Nxe5+ et jouez-le sur l'échiquier. Idéal pour les jeunes qui préparent leur premier tournoi.</p>
+      <div class="card-status live">● Nouveau</div>
+    </a>
+    <a class="card" href="/capture-counter.html">
+      <div class="card-glyph">⚖</div>
+      <h2>Compteur de prises</h2>
+      <p>Faut-il prendre ? Un quiz rapide sur la valeur des pièces et le compte des attaquants et des défenseurs, avec chaque échange calculé pour vous. Pour les jeunes et tous ceux qui laissent encore une pièce en prise de temps en temps.</p>
+      <div class="card-status live">● Nouveau</div>
+    </a>
+    <a class="card" href="/knights-tour.html">
+      <div class="card-glyph">♞</div>
+      <h2>Le tour du cavalier</h2>
+      <p>Faites passer le cavalier une seule fois sur chaque case. Commencez sur un échiquier 5×5, puis attaquez-vous à l'échiquier complet, avec des indices et la possibilité d'annuler. Un bon exercice de coups de cavalier pour les jeunes et les joueurs de club.</p>
+      <div class="card-status live">● Nouveau</div>
+    </a>
+    <a class="card" href="/coordinates-trainer.html">
+      <div class="card-glyph">♟</div>
+      <h2>Entraîneur de coordonnées</h2>
+      <p>Apprenez l'échiquier par cœur avec des exercices de 30 secondes : trouvez une case par son nom, nommez la case qui s'allume, ou dites si elle est claire ou foncée, échiquier caché.</p>
+      <div class="card-status live">● Nouveau</div>
+    </a>
+    <a class="card" href="/scoresheet.html">
+      <div class="card-glyph">♗</div>
+      <h2>Feuille de partie à imprimer</h2>
+      <p>Imprimez une feuille de partie A4 bien nette pour les interclubs, les opens et les tournois de jeunes. Ajoutez le tournoi et les joueurs si vous le souhaitez, et choisissez 40, 60 ou 90 coups.</p>
+      <div class="card-status live">● Nouveau</div>
+    </a>
+    <a class="card" href="/rating-calculator.html">
+      <div class="card-glyph">♖</div>
+      <h2>Calculateur Elo</h2>
+      <p>Saisissez votre classement, vos adversaires et vos résultats pour voir votre score attendu, votre variation Elo et votre performance dans un match ou un tournoi.</p>
+      <div class="card-status live">● Nouveau</div>
+    </a>
+    <a class="card" href="/chess-clock.html">
+      <div class="card-glyph">♕</div>
+      <h2>Pendule d'échecs</h2>
+      <p>Une pendule à deux joueurs pour s'entraîner devant l'échiquier. Choisissez une cadence ou réglez vos propres minutes et votre incrément, puis touchez votre côté après chaque coup.</p>
+      <div class="card-status live">● Nouveau</div>
+    </a>
+    <a class="card" href="/coach/">
+      <div class="card-glyph">♛</div>
+      <h2>Coach d'échecs IA</h2>
+      <p>Jouez contre le coach à votre niveau, puis cliquez sur n'importe quel coup pour lire une explication claire de sa force ou de sa faiblesse, appuyée par Stockfish.</p>
+      <div class="card-status live">● Nouveau · Bêta</div>
+    </a>
+  </div>
+
+  <div class="site-footer">ELLIS KNOWLEDGE STUDIO · ÉCHECS</div>
+
+</body>
+</html>

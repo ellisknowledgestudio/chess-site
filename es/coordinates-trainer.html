@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="es; source 37e89266794c">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<title>Entrenador de coordenadas — Ellis Knowledge Studio Ajedrez</title>
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/es/coordinates-trainer.html">
+<link rel="alternate" hreflang="en" href="https://chess.ellisknowledgestudio.com/coordinates-trainer.html">
+<link rel="alternate" hreflang="es" href="https://chess.ellisknowledgestudio.com/es/coordinates-trainer.html">
+<link rel="alternate" hreflang="x-default" href="https://chess.ellisknowledgestudio.com/coordinates-trainer.html">
+<meta name="description" content="Entrenador gratuito de visión del tablero. Encuentra casillas por su nombre, nombra las casillas resaltadas y di si son claras u oscuras sin mirar, desde el lado de las blancas o el de las negras, contra un reloj de 30 segundos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<style>
+/* Uses the shared site.css tokens: --bg --panel --panel-2 --line --ivory --muted --gold --gold-dim --felt-dark --felt-light */
+:root{ --ok:#7fb069; --bad:#d9694f; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background: radial-gradient(ellipse at top left, rgba(201,162,75,0.07), transparent 55%), var(--bg);
+  color:var(--ivory); font-family:'Inter',sans-serif; min-height:100vh; font-size:15px; line-height:1.55;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:36px 28px 20px;display:flex;flex-direction:column;gap:24px}
+@media (max-width:600px){.wrap{padding:24px 16px 12px}}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.tag{margin:8px 0 0;color:var(--muted);max-width:62ch}
+
+.main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:780px){.main{grid-template-columns:minmax(0,1fr)}}
+.board-box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.board{
+  display:grid;
+  grid-template-columns:repeat(8, 1fr);
+  grid-template-rows:repeat(8, 1fr);
+  width:100%; aspect-ratio:1 / 1;
+  border-radius:4px; overflow:hidden;
+  touch-action:manipulation; user-select:none; -webkit-user-select:none;
+}
+.sq{
+  position:relative; border:0; margin:0; padding:0; border-radius:0;
+  font:inherit; cursor:pointer; min-width:0; min-height:0;
+  -webkit-tap-highlight-color:transparent;
+}
+.sq.light{background:var(--felt-light);color:var(--felt-dark)}
+.sq.dark{background:var(--felt-dark);color:var(--felt-light)}
+.sq .co{position:absolute;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:clamp(9px,1.6vw,12px);line-height:1;pointer-events:none;opacity:.85}
+.sq .co.f{right:4px;bottom:3px}
+.sq .co.r{left:4px;top:3px}
+.board.nocoords .co{display:none}
+.board.veil .sq{background:var(--panel-2);box-shadow:inset 0 0 0 1px var(--line)}
+.board.veil .co{display:none}
+.board.idle .sq{cursor:default}
+.sq.target{box-shadow:inset 0 0 0 5px var(--gold), inset 0 0 26px rgba(201,162,75,.75)}
+.sq.good{box-shadow:inset 0 0 0 5px var(--ok), inset 0 0 26px rgba(127,176,105,.7)}
+.sq.miss{box-shadow:inset 0 0 0 5px var(--bad), inset 0 0 26px rgba(217,105,79,.65)}
+.sq:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;z-index:1}
+.side{display:flex;align-items:center;gap:8px;margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.side i{width:12px;height:12px;border-radius:50%;background:var(--ivory);border:1px solid var(--muted);display:inline-block}
+.side i.b{background:#1a1a12}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+@media (max-width:600px){.card{padding:18px}}
+.prompt{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(44px,9vw,72px);line-height:1;margin:0;color:var(--felt-light);min-height:1em;font-variant-numeric:tabular-nums}
+.prompt.small{font-size:clamp(24px,4.5vw,32px);line-height:1.15}
+.task{margin:0;color:var(--muted)}
+.hud{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--ivory)}
+.pill span{color:var(--muted);font-weight:500;margin-right:6px;text-transform:uppercase;letter-spacing:.08em;font-size:10.5px}
+.pill.low{border-color:var(--bad)}
+.msg{border-radius:8px;padding:12px 14px;background:var(--panel-2);border:1px solid var(--line);min-height:48px;font-weight:500}
+.msg.ok{border-color:var(--ok);background:rgba(127,176,105,.12)}
+.msg.bad{border-color:var(--bad);background:rgba(217,105,79,.12)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button.b{font:inherit;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;border-radius:8px;padding:11px 16px;cursor:pointer;border:1px solid var(--line);background:var(--panel-2);color:var(--ivory)}
+button.b:hover:not(:disabled){border-color:var(--gold-dim)}
+button.b.primary{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+button.b[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+button.b:disabled{opacity:.4;cursor:not-allowed}
+button.b:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.answers button.b{font-size:20px;letter-spacing:.02em;text-transform:none;padding:14px 10px}
+.answers.two button.b{font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.opts{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.opt-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.opt-row .lab{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);width:58px}
+.opt-row button.b{padding:8px 12px;font-size:11px}
+
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.info h2{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin:0 0 8px}
+.info p,.info li{color:var(--muted);margin:0 0 8px}
+.info ul{margin:0;padding-left:18px}
+.info a{color:var(--gold)}
+.info strong{color:var(--ivory);font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/coordinates-trainer.html" hreflang="en" lang="en">English</a><b>Español</b><span class="lm-note">Notación inglesa: K = rey, Q = dama, R = torre, B = alfil, N = caballo</span></div></div><!-- LANG-MENU:END -->
+
+<nav class="site-nav">
+  <a href="/es/" class="brand">Ellis Knowledge Studio<span>Ajedrez</span></a>
+  <div class="links">
+    <a href="/es/">Inicio</a> <a href="/es/analysis-board.html">Tablero de análisis</a> <a href="/es/openings-trainer.html">Entrenador de aperturas</a> <a href="/es/openings/">Guías de aperturas</a> <a href="/es/checkmate-academy.html">Academia de mates</a> <a href="/es/endgames/">Finales</a> <a href="/coach/">Entrenador IA</a> <a href="/junior-coaching.html">Clases para jóvenes</a>
+  </div>
+</nav>
+
+<div class="checker-divider">
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<div class="wrap">
+  <div>
+    <p class="eyebrow">Visión del tablero · ejercicios de 30 segundos</p>
+    <h1>Entrenador de coordenadas</h1>
+    <p class="tag">Reconoce cada casilla sin contar. Encuentra casillas por su nombre, nombra la casilla que se ilumina o di si es clara u oscura con el tablero oculto, desde el lado de las blancas o el de las negras.</p>
+  </div>
+
+  <div class="main">
+    <div class="board-box">
+      <div class="board idle" id="board" role="group" aria-label="Tablero de ajedrez"></div>
+      <div class="side"><i id="sideDot"></i> <span id="sideTxt">Vista desde el lado de las blancas</span></div>
+    </div>
+
+    <section class="card">
+      <p class="eyebrow" id="modeName">Encuentra la casilla</p>
+      <p class="prompt small" id="prompt" aria-live="assertive">¿Listo?</p>
+      <p class="task" id="task">Aquí aparece el nombre de una casilla. Haz clic en esa casilla del tablero.</p>
+      <div class="answers" id="answers" hidden></div>
+      <div class="hud" aria-live="off">
+        <div class="pill" id="timePill"><span>Tiempo</span><b id="time">30</b></div>
+        <div class="pill"><span>Puntuación</span><b id="score">0</b></div>
+        <div class="pill"><span>Racha</span><b id="streak">0</b></div>
+        <div class="pill"><span>Récord</span><b id="best">0</b></div>
+      </div>
+      <div class="msg" id="msg" aria-live="polite">Elige un ejercicio abajo y pulsa Empezar.</div>
+      <div class="btns">
+        <button class="b primary" id="start">Empezar</button>
+        <button class="b" id="stop" disabled>Detener</button>
+      </div>
+
+      <div class="opts">
+        <div class="opt-row" role="group" aria-label="Ejercicio">
+          <span class="lab">Ejercicio</span>
+          <button class="b" data-mode="find" aria-pressed="true">Encontrar</button>
+          <button class="b" data-mode="name" aria-pressed="false">Nombrar</button>
+          <button class="b" data-mode="colour" aria-pressed="false">Clara u oscura</button>
+        </div>
+        <div class="opt-row" role="group" aria-label="Bando">
+          <span class="lab">Bando</span>
+          <button class="b" data-side="w" aria-pressed="true">Blancas</button>
+          <button class="b" data-side="b" aria-pressed="false">Negras</button>
+        </div>
+        <div class="opt-row" role="group" aria-label="Ronda">
+          <span class="lab">Ronda</span>
+          <button class="b" data-len="30" aria-pressed="true">30 segundos</button>
+          <button class="b" data-len="0" aria-pressed="false">Sin límite</button>
+        </div>
+        <div class="opt-row" role="group" aria-label="Coordenadas del tablero">
+          <span class="lab">Coordenadas</span>
+          <button class="b" id="coordsBtn" aria-pressed="true">Coordenadas visibles</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="info">
+    <div>
+      <h2>¿Para qué entrenar esto?</h2>
+      <p>Los jugadores fuertes no calculan dónde está g5: simplemente la ven. Reconocer las casillas al instante te ayuda a seguir un libro o a un entrenador, a anotar tus jugadas con poco tiempo y a calcular sin perder el hilo de la posición.</p>
+      <p><strong>Una buena meta:</strong> 20 o más en 30 segundos con las coordenadas ocultas, desde los dos lados del tablero.</p>
+    </div>
+    <div>
+      <h2>Cómo usarlo</h2>
+      <ul>
+        <li><strong>Encontrar:</strong> aparece un nombre y haces clic en la casilla.</li>
+        <li><strong>Nombrar:</strong> se ilumina una casilla y eliges su nombre (o lo escribes, por ejemplo <strong>e4</strong>).</li>
+        <li><strong>Clara u oscura:</strong> el tablero está oculto. Di de qué color es la casilla. Pulsa <strong>L</strong> (clara) o <strong>D</strong> (oscura).</li>
+        <li>Cambia a <strong>Negras</strong> a menudo. La mayoría de los jugadores son mucho más lentos desde ese lado.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Próximos pasos</h2>
+      <p>Ponlo en práctica en la <a href="/es/checkmate-academy.html">Academia de mates</a> o recorre una línea en el <a href="/es/analysis-board.html">Tablero de análisis</a>.</p>
+      <p>¿Enseñas a un niño o a una niña a leer y escribir la notación? Mira <a href="/junior-coaching.html">Clases para jóvenes</a>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="site-footer">ELLIS KNOWLEDGE STUDIO · AJEDREZ · ENTRENADOR DE COORDENADAS</div>
+
+<script>
+(function () {
+  'use strict';
+  var FILES = 'abcdefgh';
+  var MODES = {
+    find:   { name: 'Encuentra la casilla',  task: 'Haz clic en la casilla indicada arriba.' },
+    name:   { name: 'Nombra la casilla',  task: '¿Qué casilla está iluminada? Elige su nombre o escríbelo.' },
+    colour: { name: '¿Clara u oscura?',   task: 'El tablero está oculto. ¿Esta casilla es clara u oscura?' }
+  };
+  var state = { mode: 'find', side: 'w', len: 30, coords: true, running: false,
+                target: null, score: 0, wrong: 0, streak: 0, left: 30, locked: false, typed: '' };
+  var timer = null, nextTimer = null, last = null;
+
+  function $(id) { return document.getElementById(id); }
+  var boardEl = $('board'), promptEl = $('prompt'), taskEl = $('task'), msgEl = $('msg'),
+      answersEl = $('answers'), startBtn = $('start'), stopBtn = $('stop');
+
+  function isDark(sq) { return (FILES.indexOf(sq.charAt(0)) + 1 + parseInt(sq.charAt(1), 10)) % 2 === 0; }
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function allSquares() {
+    var out = [], f, r;
+    for (r = 1; r <= 8; r++) { for (f = 0; f < 8; f++) { out.push(FILES.charAt(f) + r); } }
+    return out;
+  }
+  function sqEl(sq) { return boardEl.querySelector('[data-sq="' + sq + '"]'); }
+
+  function bestKey() { return 'eks-coords-best-' + state.mode + '-' + state.side + '-' + (state.coords || state.mode === 'colour' ? 'c' : 'n'); }
+  function getBest() {
+    try { return parseInt(window.localStorage.getItem(bestKey()), 10) || 0; } catch (e) { return 0; }
+  }
+  function setBest(v) { try { window.localStorage.setItem(bestKey(), String(v)); } catch (e) {} }
+
+  function drawBoard() {
+    var html = '', row, col, rank, file, sq, cls, co;
+    for (row = 0; row < 8; row++) {
+      for (col = 0; col < 8; col++) {
+        rank = state.side === 'w' ? 8 - row : row + 1;
+        file = state.side === 'w' ? col : 7 - col;
+        sq = FILES.charAt(file) + rank;
+        cls = isDark(sq) ? 'dark' : 'light';
+        co = '';
+        if (col === 0) { co += '<span class="co r" aria-hidden="true">' + rank + '</span>'; }
+        if (row === 7) { co += '<span class="co f" aria-hidden="true">' + FILES.charAt(file) + '</span>'; }
+        html += '<button type="button" class="sq ' + cls + '" data-sq="' + sq + '" aria-label="Fila ' + (row + 1) +
+                ', columna ' + (col + 1) + '">' + co + '</button>';
+      }
+    }
+    boardEl.innerHTML = html;
+    boardEl.className = 'board' + (state.coords ? '' : ' nocoords') +
+      (state.mode === 'colour' ? ' veil' : '') + (state.running ? '' : ' idle');
+    $('sideDot').className = state.side === 'w' ? '' : 'b';
+    $('sideTxt').textContent = 'Vista desde el lado de las ' + (state.side === 'w' ? "blancas" : "negras");
+  }
+
+  function setMsg(text, kind) { msgEl.textContent = text; msgEl.className = 'msg' + (kind ? ' ' + kind : ''); }
+
+  function hud() {
+    $('score').textContent = state.score;
+    $('streak').textContent = state.streak;
+    $('best').textContent = getBest();
+    $('time').textContent = state.len ? state.left : '∞';
+    $('timePill').className = 'pill' + (state.running && state.len && state.left <= 5 ? ' low' : '');
+  }
+
+  function pressed(attr, val) {
+    var list = document.querySelectorAll('[' + attr + ']'), i;
+    for (i = 0; i < list.length; i++) {
+      list[i].setAttribute('aria-pressed', list[i].getAttribute(attr) === String(val) ? 'true' : 'false');
+    }
+  }
+
+  function idleView() {
+    $('modeName').textContent = MODES[state.mode].name;
+    promptEl.className = 'prompt small';
+    promptEl.textContent = '¿Listo?';
+    taskEl.textContent = state.mode === 'find' ? 'Aquí aparece el nombre de una casilla. Haz clic en esa casilla del tablero.' :
+      state.mode === 'name' ? 'Se ilumina una casilla del tablero. Elige su nombre entre cuatro opciones o escríbelo.' :
+      'El tablero está oculto y aparece el nombre de una casilla. Di si es una casilla clara u oscura.';
+    answersEl.hidden = true; answersEl.innerHTML = '';
+    drawBoard(); hud();
+  }
+
+  function choicesFor(sq) {
+    // Three near misses: same file, same rank, and a neighbour, so guessing is not enough.
+    var f = FILES.indexOf(sq.charAt(0)), r = parseInt(sq.charAt(1), 10), pool = [], out = [sq], df, dr, c, i, j, t;
+    for (df = -2; df <= 2; df++) {
+      for (dr = -2; dr <= 2; dr++) {
+        if ((df || dr) && f + df >= 0 && f + df < 8 && r + dr >= 1 && r + dr <= 8) { pool.push(FILES.charAt(f + df) + (r + dr)); }
+      }
+    }
+    while (out.length < 4) {
+      c = pool.splice(rnd(pool.length), 1)[0];
+      out.push(c);
+    }
+    for (i = out.length - 1; i > 0; i--) { j = rnd(i + 1); t = out[i]; out[i] = out[j]; out[j] = t; }
+    return out;
+  }
+
+  function ask() {
+    var all = allSquares(), sq, opts, i, html = '';
+    do { sq = all[rnd(64)]; } while (sq === last);
+    last = sq; state.target = sq; state.locked = false; state.typed = '';
+    drawBoard();
+    if (state.mode === 'find') {
+      promptEl.className = 'prompt'; promptEl.textContent = sq;
+      answersEl.hidden = true;
+    } else if (state.mode === 'name') {
+      promptEl.className = 'prompt'; promptEl.textContent = '?';
+      sqEl(sq).className += ' target';
+      opts = choicesFor(sq);
+      for (i = 0; i < opts.length; i++) { html += '<button type="button" class="b" data-ans="' + opts[i] + '">' + opts[i] + '</button>'; }
+      answersEl.className = 'answers'; answersEl.innerHTML = html; answersEl.hidden = false;
+    } else {
+      promptEl.className = 'prompt'; promptEl.textContent = sq;
+      answersEl.className = 'answers two';
+      answersEl.innerHTML = '<button type="button" class="b" data-ans="light">Clara<\/button><button type="button" class="b" data-ans="dark">Oscura<\/button>';
+      answersEl.hidden = false;
+    }
+    taskEl.textContent = MODES[state.mode].task;
+  }
+
+  function answer(given) {
+    var t = state.target, right, good, el;
+    if (!state.running || state.locked || !t) { return; }
+    right = state.mode === 'colour' ? (isDark(t) ? 'dark' : 'light') : t;
+    good = given === right;
+    state.locked = true;
+    if (good) { state.score++; state.streak++; } else { state.wrong++; state.streak = 0; }
+    if (state.mode === 'colour') { boardEl.className = boardEl.className.replace(' veil', ''); }
+    el = sqEl(t);
+    if (el) { el.className = el.className.replace(' target', '') + (good ? ' good' : ' target'); }
+    if (!good && state.mode === 'find' && sqEl(given)) { sqEl(given).className += ' miss'; }
+    if (state.mode === 'name') { promptEl.textContent = t; }
+    if (good) {
+      setMsg(state.mode === 'colour' ? 'Sí, ' + t + ' es una casilla ' + (right === 'dark' ? 'oscura' : 'clara') + '.' : 'Correcto: ' + t + '.', 'ok');
+    } else if (state.mode === 'colour') {
+      setMsg('No, ' + t + ' es una casilla ' + (right === 'dark' ? 'oscura' : 'clara') + '.', 'bad');
+    } else if (state.mode === 'find') {
+      setMsg('Esa era ' + given + '. ' + t + ' es la que está marcada en dorado.', 'bad');
+    } else {
+      setMsg('No es ' + given + '. Esa casilla es ' + t + '.', 'bad');
+    }
+    hud();
+    nextTimer = setTimeout(function () { nextTimer = null; if (state.running) { ask(); } }, good ? (state.mode === 'find' ? 180 : 350) : 900);
+  }
+
+  function start() {
+    if (state.running) { return; }
+    state.running = true; state.score = 0; state.wrong = 0; state.streak = 0; state.left = state.len;
+    startBtn.disabled = true; stopBtn.disabled = false;
+    setMsg(state.len ? '¡Ya! Todas las que puedas en 30 segundos.' : 'Práctica sin límite de tiempo. Pulsa Detener cuando quieras terminar.', '');
+    hud(); ask();
+    if (state.len) {
+      timer = setInterval(function () {
+        state.left--;
+        hud();
+        if (state.left <= 0) { finish(true); }
+      }, 1000);
+    }
+  }
+
+  function finish(completed) {
+    var total = state.score + state.wrong, acc = total ? Math.round(100 * state.score / total) : 0, best = getBest(), text;
+    if (!state.running) { return; }
+    state.running = false;
+    if (timer) { clearInterval(timer); timer = null; }
+    if (nextTimer) { clearTimeout(nextTimer); nextTimer = null; }
+    startBtn.disabled = false; stopBtn.disabled = true; startBtn.textContent = 'Otra vez';
+    text = (completed ? '¡Tiempo! ' : 'Detenido. ') + state.score + ' aciertos de ' + total + (total ? ' (' + acc + '% de precisión).' : '.');
+    if (completed && state.len && state.score > best) {
+      setBest(state.score);
+      text += ' ¡Nuevo récord en este ejercicio!';
+    } else if (completed && state.len && best) {
+      text += ' Tu récord es ' + best + '.';
+    }
+    state.target = null;
+    idleView();
+    promptEl.textContent = completed ? String(state.score) : '¿Listo?';
+    if (completed) { promptEl.className = 'prompt'; }
+    setMsg(text, completed ? 'ok' : '');
+    if (completed && typeof window.gtag === 'function') {
+      window.gtag('event', 'coords_round_complete', { drill: state.mode, side: state.side, score: state.score });
+    }
+  }
+
+  boardEl.addEventListener('click', function (e) {
+    var el = e.target;
+    while (el && el !== boardEl && !el.getAttribute('data-sq')) { el = el.parentNode; }
+    if (!el || el === boardEl) { return; }
+    if (state.running && state.mode === 'find') { answer(el.getAttribute('data-sq')); }
+  });
+
+  answersEl.addEventListener('click', function (e) {
+    var a = e.target.getAttribute && e.target.getAttribute('data-ans');
+    if (a) { answer(a); }
+  });
+
+  document.addEventListener('click', function (e) {
+    var el = e.target, m, s, l;
+    if (!el.getAttribute) { return; }
+    m = el.getAttribute('data-mode'); s = el.getAttribute('data-side'); l = el.getAttribute('data-len');
+    if (m === null && s === null && l === null && el.id !== 'coordsBtn') { return; }
+    if (state.running) { finish(false); }
+    if (m !== null) { state.mode = m; pressed('data-mode', m); }
+    if (s !== null) { state.side = s; pressed('data-side', s); }
+    if (l !== null) { state.len = parseInt(l, 10); state.left = state.len; pressed('data-len', l); }
+    if (el.id === 'coordsBtn') {
+      state.coords = !state.coords;
+      el.setAttribute('aria-pressed', state.coords ? 'true' : 'false');
+      el.textContent = state.coords ? 'Coordenadas visibles' : 'Coordenadas ocultas';
+    }
+    startBtn.textContent = 'Empezar';
+    setMsg('Pulsa Empezar cuando estés listo.', '');
+    idleView();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    if (!state.running || state.locked || e.ctrlKey || e.metaKey || e.altKey) { return; }
+    if (state.mode === 'colour') {
+      if (k === 'l') { answer('light'); } else if (k === 'd') { answer('dark'); }
+    } else if (state.mode === 'name') {
+      if (k.length === 1 && FILES.indexOf(k) !== -1) { state.typed = k; promptEl.textContent = k + '?'; }
+      else if (state.typed && k.length === 1 && k >= '1' && k <= '8') { answer(state.typed + k); }
+    }
+  });
+
+  startBtn.addEventListener('click', start);
+  stopBtn.addEventListener('click', function () { finish(false); });
+
+  idleView();
+}());
+</script>
+</body>
+</html>
