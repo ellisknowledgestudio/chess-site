@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="eks-i18n" content="fr; source 4d1459cef207">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le pion dame isolé — Ellis Knowledge Studio Échecs</title>
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/fr/middlegame/isolated-queens-pawn/">
+<link rel="alternate" hreflang="en" href="https://chess.ellisknowledgestudio.com/middlegame/isolated-queens-pawn/">
+<link rel="alternate" hreflang="es" href="https://chess.ellisknowledgestudio.com/es/middlegame/isolated-queens-pawn/">
+<link rel="alternate" hreflang="fr" href="https://chess.ellisknowledgestudio.com/fr/middlegame/isolated-queens-pawn/">
+<link rel="alternate" hreflang="x-default" href="https://chess.ellisknowledgestudio.com/middlegame/isolated-queens-pawn/">
+<meta name="description" content="Le pion dame isolé expliqué aux joueurs de club : comment attaquer avec lui grâce à la poussée d5 et à la batterie à l'aile roi, et comment jouer contre lui par le blocage et les échanges. Cinq positions modèles, onze à résoudre, toutes vérifiées avec Stockfish.">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f1e7;
+  --surface: #fffdf8;
+  --ink: #1f2328;
+  --muted: #5d6470;
+  --line: #e2d9c8;
+  --accent: #8a5a2b;
+  --accent-ink: #ffffff;
+  --accent-soft: #f1e4d2;
+  --good: #2f7d4f;
+  --good-soft: #e3f2e8;
+  --bad: #b3402e;
+  --bad-soft: #f7e3df;
+  --sq-light: #efd9b4;
+  --sq-dark: #b58863;
+  --sq-sel: #f4e46a;
+  --sq-last: rgba(214, 196, 60, 0.55);
+  --sq-hint: rgba(47, 125, 79, 0.55);
+  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+/* Header and nav */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
+.logo { text-decoration: none; color: var(--ink); line-height: 1.15; }
+.logo strong { display: block; font-family: var(--font-head); font-size: 1.1rem; }
+.logo span { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.site-nav a { text-decoration: none; color: var(--muted); font-size: .92rem; font-weight: 500; }
+.site-nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 40px 0 24px; }
+.eyebrow { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+h2 { font-size: 1.6rem; margin-top: 8px; }
+h3 { font-size: 1.15rem; }
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 720px; margin: 0 0 16px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tags li { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 600; }
+
+section { padding: 28px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.card p { margin: 0 0 8px; }
+.card ul { margin: 0; padding-left: 20px; }
+.moves-inline { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; }
+
+/* Board */
+.board-shell { width: 100%; max-width: 480px; }
+.board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; aspect-ratio: 1 / 1; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; user-select: none; }
+.sq { position: relative; border: 0; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(1.5rem, 8.2vw, 2.6rem); line-height: 1; cursor: pointer; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.sq.light { background: var(--sq-light); }
+.sq.dark { background: var(--sq-dark); }
+.sq.last::before { content: ""; position: absolute; inset: 0; background: var(--sq-last); }
+.sq.sel::before { content: ""; position: absolute; inset: 0; background: var(--sq-sel); opacity: .8; }
+.sq.hint::before { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 4px var(--sq-hint); background: rgba(47,125,79,.18); }
+.sq.target::after { content: ""; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(31,35,40,.28); }
+.sq.target.occ::after { width: 86%; height: 86%; background: transparent; border: 4px solid rgba(31,35,40,.3); }
+.sq .pc { position: relative; z-index: 1; }
+.sq .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.sq .pc.b { color: #111; }
+.sq .co { position: absolute; z-index: 1; font-family: var(--font-body); font-size: .62rem; font-weight: 600; pointer-events: none; }
+.sq .co.f { right: 3px; bottom: 1px; }
+.sq .co.r { left: 3px; top: 1px; }
+.sq.light .co { color: var(--sq-dark); }
+.sq.dark .co { color: var(--sq-light); }
+.board { touch-action: none; }
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; transform: translate(-50%, -50%); line-height: 1; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.drag-ghost .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.drag-ghost .pc.b { color: #111; }
+
+/* Trainer layout */
+.tool { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 24px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.panel h3 { margin-bottom: 6px; }
+.stage-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.stage-row[hidden] { display: none; }
+.stage-row .line-picker { margin: 0; }
+.line-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.btn { font: inherit; font-size: .92rem; font-weight: 600; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 14px; cursor: pointer; min-height: 40px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn.done::after { content: " \2713"; color: var(--good); }
+.btn:disabled { opacity: .5; cursor: default; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.feedback { border-radius: 8px; padding: 10px 14px; margin: 12px 0; background: var(--accent-soft); min-height: 48px; }
+.feedback.good { background: var(--good-soft); color: var(--good); }
+.feedback.bad { background: var(--bad-soft); color: var(--bad); }
+.movelist { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--bg); border-radius: 8px; padding: 10px 12px; min-height: 44px; word-wrap: break-word; }
+.movelist .cur { background: var(--sq-sel); border-radius: 4px; padding: 0 2px; }
+.small { font-size: .88rem; color: var(--muted); }
+.score { font-weight: 600; }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+.links a { display: inline-block; text-decoration: none; background: var(--accent); color: var(--accent-ink); padding: 10px 18px; border-radius: 8px; font-weight: 600; }
+.links a.alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+
+.site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; margin-top: 24px; font-size: .78rem; letter-spacing: .14em; color: var(--muted); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+@media (max-width: 820px) {
+  .tool { grid-template-columns: 1fr; padding: 14px; }
+  .board-shell { margin: 0 auto; }
+}
+/* Middlegame pages */
+.pos-picker .btn { min-width: 44px; padding: 8px 10px; }
+.quiz-card { max-width: 720px; }
+.opts[hidden] { display: none; }
+.opts { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.btn.opt { width: 100%; text-align: left; font-weight: 500; }
+.btn.opt:disabled { opacity: 1; }
+.btn.opt.right { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.btn.opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.card ul li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/middlegame/isolated-queens-pawn/" hreflang="en" lang="en">English</a><a href="/es/middlegame/isolated-queens-pawn/" hreflang="es" lang="es">Español</a><b>Français</b><span class="lm-note">Notation anglaise : K = roi, Q = dame, R = tour, B = fou, N = cavalier</span></div></div><!-- LANG-MENU:END -->
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/fr/" aria-label="Accueil d'Ellis Knowledge Studio Échecs"><strong>Ellis Knowledge Studio</strong><span>Échecs</span></a>
+    <nav class="site-nav" aria-label="Principal">
+      <ul>
+        <li><a href="/fr/">Accueil</a></li>
+        <li><a href="/fr/analysis-board.html">Échiquier d'analyse</a></li>
+        <li><a href="/fr/openings-trainer.html">Entraîneur d'ouvertures</a></li>
+        <li><a href="/fr/openings/">Guides d'ouvertures</a></li>
+        <li><a href="/fr/middlegame/" class="current">Milieu de jeu</a></li>
+        <li><a href="/fr/checkmate-academy.html">Académie des mats</a></li>
+        <li><a href="/fr/endgames/">Finales</a></li>
+        <li><a href="/coach/">Coach IA</a></li>
+        <li><a href="/junior-coaching.html">Cours pour jeunes</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">Milieu de jeu · Structures de pions</p>
+      <h1>Le pion dame isolé</h1>
+      <p class="lead">Un pion dame isolé est un pion d qui n'a aucun pion de sa couleur sur la colonne c ni sur la colonne e. Il peut naître d'une douzaine d'ouvertures différentes et il donne à chaque camp une mission claire. Le camp qui possède le pion a de l'espace et des pièces actives, et il doit attaquer. L'autre camp bloque le pion, échange des pièces et vise la finale. Cette page traite les deux côtés.</p>
+      <ul class="tags" aria-label="Détails de la page">
+        <li>Structure de pions</li>
+        <li>Niveau club</li>
+        <li>5 positions modèles</li>
+        <li>11 à résoudre</li>
+      </ul>
+    </div>
+
+    <section id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Présentation</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Ce que c'est</h3>
+          <p>Un pion en d4 (ou en d5 pour les Noirs) sans voisins : seules les pièces peuvent donc le défendre. En échange, son propriétaire a plus d'espace, des lignes ouvertes pour ses deux fous, la colonne e semi-ouverte et des avant-postes en e5 et c5. Dans la plupart des exemples, ce sont les Blancs qui ont le pion ; avec un pion noir en d5, les idées sont les mêmes, couleurs inversées.</p>
+        </div>
+        <div class="card">
+          <h3>Jouer avec le pion</h3>
+          <ul>
+            <li><strong>Attaquez.</strong> Cavalier en e5, fous pointés vers le roi, et la batterie dame et fou contre h7.</li>
+            <li><strong>La poussée d4–d5.</strong> Si le pion peut avancer sans risque, les lignes s'ouvrent pour vos pièces mieux placées.</li>
+            <li><strong>Gardez les pièces.</strong> Évitez les échanges, sauf s'ils rapportent quelque chose.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Jouer contre le pion</h3>
+          <ul>
+            <li><strong>Bloquez.</strong> Placez un cavalier sur la case devant le pion. Aucun pion ne peut l'en chasser.</li>
+            <li><strong>Échangez des pièces.</strong> Chaque échange réduit l'attaque et affaiblit le pion.</li>
+            <li><strong>Puis prenez-le pour cible.</strong> Une fois les attaquants partis, accumulez les attaques sur le pion ou dirigez-vous vers la finale.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Règles pratiques</h3>
+          <ul>
+            <li>Le propriétaire du pion veut un milieu de jeu. L'autre camp veut une finale.</li>
+            <li>Ne prenez pas le pion sans vérifier qu'il n'y a pas d'attaque à la découverte sur votre dame.</li>
+            <li>Contre la batterie, ...g6 ou un cavalier en f8 protège h7.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="openings" aria-labelledby="openings-h">
+      <h2 id="openings-h">Quelles ouvertures y mènent ?</h2>
+      <div class="card">
+        <p>La même structure provient de nombreuses ouvertures : l'apprendre une fois vous servira dans chacune d'elles. Ces guides du site y conduisent :</p>
+        <ul>
+          <li><a href="/fr/openings/sicilian-alapin/">Sicilienne Alapine</a> : après 2.c3 d5 3.exd5 Qxd5 4.d4 et un échange en d4, les Blancs ont le pion dame isolé.</li>
+          <li><a href="/fr/openings/nimzo-indian-defence/">Défense nimzo-indienne</a> : la variante principale du système Rubinstein avec ...cxd4 et ...dxc4 donne le pion dame isolé aux Blancs.</li>
+          <li><a href="/fr/openings/queens-gambit-declined/">Gambit dame refusé</a> : les variantes où les Noirs jouent ...c5 et où les deux pions centraux sont échangés, comme dans Botvinnik – Vidmar ci-dessous.</li>
+          <li><a href="/fr/openings/caro-kann/">Défense Caro-Kann</a> : l'attaque Panov (3.exd5 cxd5 4.c4) est la voie classique. L'entraîneur du guide traite d'autres variantes.</li>
+          <li><a href="/fr/openings/french-defence/">Défense française</a> : dans la Tarrasch avec 3...c5, ce sont les Noirs qui acceptent le pion isolé, en d5.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="learn" aria-labelledby="learn-h">
+      <h2 id="learn-h">Apprendre : les idées clés</h2>
+      <p class="small">Choisissez une idée, puis parcourez les coups avec Suivant. Les trois premiers échiquiers montrent le camp qui a le pion ; les deux derniers montrent le camp qui joue contre lui.</p>
+      <ul class="line-picker" id="learnTabs" aria-label="Idée"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="learnBoard" class="board" role="grid" aria-label="Échiquier de la position modèle"></div>
+        </div>
+        <div class="panel">
+          <h3 id="learnTitle"></h3>
+          <p class="small" id="learnFrom"></p>
+          <div class="feedback" id="learnText" role="status" aria-live="polite"></div>
+          <div class="movelist" id="learnMoves" aria-label="Coups montrés jusqu'ici"></div>
+          <div class="controls">
+            <button class="btn" id="learnPrev" type="button" aria-label="Coup précédent">← Préc.</button>
+            <button class="btn primary" id="learnNext" type="button" aria-label="Coup suivant">Suivant →</button>
+            <button class="btn" id="learnFlip" type="button" aria-label="Retourner l'échiquier">Retourner l'échiquier</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="train" aria-labelledby="train-h">
+      <h2 id="train-h">S'entraîner : trouver le coup, trouver le plan</h2>
+      <p class="small">Onze positions. Dans <strong>Trouvez le coup</strong>, jouez le coup sur l'échiquier : cliquez sur une pièce puis sur sa case d'arrivée, ou faites-la glisser ; les réponses sont jouées pour vous. Dans <strong>Quel est le plan ?</strong>, choisissez l'un des trois plans. Chaque position a été vérifiée avec Stockfish.</p>
+      <ul class="line-picker pos-picker" id="posPicker" aria-label="Choisissez une position"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="trainBoard" class="board" role="grid" aria-label="Échiquier d'entraînement"></div>
+        </div>
+        <div class="panel">
+          <h3 id="trainTitle"></h3>
+          <p class="small" id="trainFrom"></p>
+          <p id="trainPrompt"></p>
+          <ul class="opts" id="planOpts" aria-label="Plans au choix" hidden></ul>
+          <div class="feedback" id="trainFeedback" role="status" aria-live="polite"></div>
+          <div class="movelist" id="trainMoves" aria-label="Coups joués jusqu'ici"></div>
+          <div class="controls">
+            <button class="btn" id="hintBtn" type="button" aria-label="Voir un indice">Indice</button>
+            <button class="btn" id="solveBtn" type="button" aria-label="Voir la solution">Voir la solution</button>
+            <button class="btn" id="retryBtn" type="button" aria-label="Réessayer cette position">Réessayer</button>
+            <button class="btn" id="flipBtn" type="button" aria-label="Retourner l'échiquier">Retourner l'échiquier</button>
+            <button class="btn primary" id="nextPosBtn" type="button" aria-label="Aller à la position suivante">Position suivante</button>
+          </div>
+          <p class="small score" id="trainStats" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" aria-labelledby="quiz-h">
+      <h2 id="quiz-h">Petit quiz</h2>
+      <div class="card quiz-card">
+        <h3 id="quizTitle"></h3>
+        <p id="quizPrompt"></p>
+        <ul class="opts" id="quizOpts" aria-label="Réponses"></ul>
+        <div class="feedback" id="quizFeedback" role="status" aria-live="polite"></div>
+        <div class="controls">
+          <button class="btn primary" id="quizNext" type="button">Question suivante</button>
+          <button class="btn" id="quizRestart" type="button" aria-label="Recommencer le quiz">Recommencer le quiz</button>
+        </div>
+        <p class="small score" id="quizScore" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="next" aria-labelledby="next-h">
+      <h2 id="next-h">Pour continuer</h2>
+      <p>Reproduisez n'importe quelle position de cette page sur l'échiquier d'analyse et essayez vous-même les autres coups. Ces positions ouvertes regorgent de tactique : la page Fourchettes est donc un bon complément. La suite du programme de stratégie : élaborer un plan après l'ouverture.</p>
+      <div class="links">
+        <a href="/fr/analysis-board.html">Échiquier d'analyse →</a> <a class="alt" href="/fr/middlegame/">Page du milieu de jeu →</a> <a class="alt" href="/fr/middlegame/forks/">Fourchettes →</a> <a class="alt" href="/fr/openings/">Guides d'ouvertures →</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">ELLIS KNOWLEDGE STUDIO · ÉCHECS · LE PION DAME ISOLÉ</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var REPLY_DELAY = (typeof window.EKS_REPLY_DELAY === 'number') ? window.EKS_REPLY_DELAY : 450;
+  var FILES = 'abcdefgh';
+  var GLYPH = { w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' },
+                b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' } };
+  var NAME = { k: 'roi', q: 'dame', r: 'tour', b: 'fou', n: 'cavalier', p: 'pion' };
+
+  /* ---------- Positions (every FEN and move checked with chess.js; Train positions checked with Stockfish 16) ----------
+     set: 'learn' (model positions, one per tab) or 'train'.
+     type (train only): 'move' = find the move on the board; 'plan' = choose one of three plans (opts, answer).
+     pre: the moves that reach the FEN, where the position comes from a real line or game.
+     sol: the moves in SAN, starting with the side to move. In 'move' positions the user plays moves 1, 3, 5... and the replies are automatic.
+     In 'plan' positions sol holds the first move of the right plan. */
+  var POSITIONS = [
+    { id: "learn-structure",
+      set: "learn",
+      tab: "La structure",
+      title: "Comment apparaît le pion isolé",
+      from: "Caro-Kann, attaque Panov : 1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 e6 6.Nf3 Be7",
+      pre: "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7",
+      fen: "rnbqk2r/pp2bppp/4pn2/3p4/2PP4/2N2N2/PP3PPP/R1BQKB1R w KQkq - 2 7",
+      sol: ["cxd5", "Nxd5", "Bd3", "Nc6", "O-O", "O-O", "Re1"],
+      notes: ["Les Noirs viennent de développer le fou en e7. Les Blancs fixent maintenant la structure de pions.", "Les Blancs échangent le pion c contre le pion d noir.", "Les Noirs reprennent du cavalier. Regardez maintenant le pion d blanc. Il n'y a aucun pion blanc sur la colonne c ni sur la colonne e : aucun pion ne pourra donc jamais le défendre. C'est un pion dame isolé.", "Les Blancs développent le fou sur la diagonale qui vise h7. Le pion d4 donne plus d'espace aux Blancs et interdit c5 et e5 aux pièces noires.", "Les Noirs se développent et attaquent d4.", "Les Blancs roquent.", "Les Noirs roquent aussi.", "La position type. Les Blancs ont la colonne e semi-ouverte, des diagonales libres pour leurs deux fous et un avant-poste en e5. Les Noirs ont la case d5, qu'aucun pion blanc ne pourra jamais attaquer, et une cible durable en d4. Le reste de cette page découle de ce marché : les Blancs veulent un milieu de jeu, les Noirs veulent une finale."] },
+    { id: "learn-attack",
+      set: "learn",
+      tab: "Attaque à l'aile roi",
+      title: "Toutes les pièces participent à l'attaque",
+      from: "Botvinnik – Vidmar, Nottingham 1936. Position après 16...Nbxd5",
+      pre: "c4 e6 Nf3 d5 d4 Nf6 Nc3 Be7 Bg5 O-O e3 Nbd7 Bd3 c5 O-O cxd4 exd4 dxc4 Bxc4 Nb6 Bb3 Bd7 Qd3 Nbd5 Ne5 Bc6 Rad1 Nb4 Qh3 Bd5 Nxd5 Nbxd5",
+      fen: "r2q1rk1/pp2bppp/4pn2/3nN1B1/3P4/1B5Q/PP3PPP/3R1RK1 w - - 0 17",
+      sol: ["f4", "Rc8", "f5", "exf5", "Rxf5", "Qd6", "Nxf7", "Rxf7", "Bxf6", "Bxf6"],
+      notes: ["Botvinnik a le pion dame isolé et ses pièces visent l'aile roi : cavalier sur l'avant-poste e5, fou b3 qui regarde d5 et, au travers, f7, dame en h3, fou g5 qui fait pression sur f6. Vidmar tient le blocage en d5. Il manque un attaquant aux Blancs.", "Le pion f entre en jeu. Le plan est f4–f5, pour ouvrir la colonne f à la tour et éliminer le pion e6 qui soutient le cavalier d5.", "Les Noirs occupent la colonne ouverte, mais cela ne ralentit en rien l'attaque.", "Le levier. Si le pion e6 disparaît, seul le cavalier d5 sépare le fou b3 de f7.", "Les Noirs prennent.", "La tour participe maintenant elle aussi à l'attaque et renforce la pression sur d5 et f7.", "Le coup perdant, malgré son air naturel. Le coup du moteur, 19...Rc6, maintient les Noirs dans la partie. Avec la dame en d6, toutes les tactiques sur f7 et d5 fonctionnent.", "Le sacrifice. Cavalier, tour et fou sont tous pointés sur f7.", "Les Noirs reprennent de la tour. Tout le reste perd davantage.", "Les Blancs éliminent l'un des défenseurs de d5.", "Les Noirs reprennent du fou. Les Blancs ont donné un cavalier pour un pion, mais le cavalier d5 est maintenant cloué sur la tour f7 par le fou b3. À vous de trouver la conclusion : c'est la position 10 de la partie S'entraîner, ci-dessous."] },
+    { id: "learn-break",
+      set: "learn",
+      tab: "La poussée d5",
+      title: "La poussée d4–d5",
+      from: "Gambit dame accepté : 1.d4 d5 2.c4 dxc4 3.Nf3 Nf6 4.e3 c5 5.Bxc4 e6 6.O-O a6 7.Qe2 b5 8.Bb3 Nc6 9.Nc3 cxd4 10.Rd1 Bb7 11.exd4 Nb4",
+      pre: "d4 d5 c4 dxc4 Nf3 Nf6 e3 c5 Bxc4 e6 O-O a6 Qe2 b5 Bb3 Nc6 Nc3 cxd4 Rd1 Bb7 exd4 Nb4",
+      fen: "r2qkb1r/1b3ppp/p3pn2/1p6/1n1P4/1BN2N2/PP2QPPP/R1BR2K1 w kq - 1 12",
+      sol: ["d5", "Nbxd5", "Bg5", "Be7", "Bxf6", "gxf6", "Nxd5", "exd5"],
+      notes: ["Les Blancs ont le pion dame isolé et une avance de développement : le roi noir est encore en e8 et le fou f8 n'a pas bougé. Les Noirs viennent de jouer 11...Nb4, en route vers d5. Un coup de plus et le blocage serait en place. Les Blancs agissent les premiers.", "La poussée. Si le pion peut avancer, il cesse d'être une faiblesse : les lignes s'ouvrent, et les lignes ouvertes favorisent le camp le mieux développé. Ici, c'est un sacrifice de pion, et il est fort.", "Les Noirs prennent avec le cavalier b4.", "Les Blancs clouent le cavalier f6, l'un des défenseurs de d5. Le cavalier c3, le fou b3 et la tour d1 attaquent déjà cette case.", "Les Noirs se déclouent et se préparent à roquer.", "Les Blancs prennent un défenseur de d5 avant que les Noirs puissent roquer.", "Le pion doit reprendre. Après 14...Bxf6, le pion e6 serait cloué sur le roi par la dame e2 ; il ne protégerait donc plus d5, et les Blancs y gagneraient du matériel.", "Les Blancs prennent en d5.", "Les Noirs ont encore un pion de plus, mais voyez ce qu'il a coûté : les pions de l'aile roi sont disloqués, le roi n'a pas d'abri et le pion d5 est désormais le pion isolé des Noirs. Le cavalier blanc se dirige vers f5 et le moteur donne un net avantage aux Blancs. Un pion faible s'est transformé en attaque parce qu'il a été poussé au bon moment."] },
+    { id: "learn-blockade",
+      set: "learn",
+      tab: "Blocage",
+      title: "Jouer contre le pion : le blocage en d5",
+      from: "Sicilienne, variante Alapine : 1.e4 c5 2.c3 d5 3.exd5 Qxd5 4.d4 Nf6 5.Nf3 e6 6.Be2 Nc6 7.O-O cxd4 8.cxd4",
+      pre: "e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Be2 Nc6 O-O cxd4 cxd4",
+      fen: "r1b1kb1r/pp3ppp/2n1pn2/3q4/3P4/5N2/PP2BPPP/RNBQ1RK1 b kq - 0 8",
+      sol: ["Be7", "Nc3", "Qd6", "Nb5", "Qd8", "Bf4", "Nd5", "Bg3", "O-O"],
+      notes: ["Cette fois, vous avez les Noirs et vous jouez contre le pion isolé. La première tâche est de terminer votre développement sans laisser avancer le pion d.", "Les Noirs se développent et préparent le roque.", "Les Blancs se développent avec gain de temps sur la dame.", "La dame recule mais reste sur la colonne d, d'où elle surveille d4 et d5.", "Les Blancs chassent encore la dame.", "La dame rentre à la maison. Le cavalier b5 pourra être repoussé plus tard par ...a6.", "Les Blancs menacent Nc7+, avec fourchette sur le roi et la tour.", "Le blocage. Le cavalier arrête le pion, protège c7 et attaque le fou. Aucun pion blanc ne pourra jamais le chasser, car les pions c et e ont disparu.", "Le fou recule.", "Les Noirs ont achevé leur développement et ont un cavalier solidement installé en d5. Viendront ensuite ...a6, un fou en d7 ou b7, une tour en c8 et des propositions d'échange de pièces mineures. Chaque échange supprime un attaquant et affaiblit un peu plus le pion d4."] },
+    { id: "learn-ending",
+      set: "learn",
+      tab: "La finale",
+      title: "Pourquoi les Noirs veulent une finale",
+      from: "Finale modèle : cavalier contre fou",
+      fen: "5k2/pp3ppp/4p3/3n4/3P4/4B3/PP3PPP/5K2 b - - 0 1",
+      sol: ["Ke7", "Ke2", "Kd6", "Kd3", "b5"],
+      notes: ["Les dames et les tours ont disparu, et c'est le genre de finale que visaient les Noirs. Le fou blanc circule sur les cases noires, la couleur du pion d4 : il peut donc défendre le pion, mais il ne peut rien attaquer. Le cavalier d5 ne peut pas être délogé.", "Sans les dames, le roi est une pièce de combat. Il marche vers le centre.", "Le roi blanc vient défendre.", "Le roi soutient le cavalier et il est prêt à aller plus loin par les cases blanches.", "Les Blancs ne peuvent qu'attendre.", "Les Noirs gagnent de l'espace à l'aile dame et peuvent faire pression sur les deux ailes. Pour le moteur, les Noirs ne sont que légèrement mieux, et les Blancs devraient tenir en jouant avec soin. Mais seuls les Noirs peuvent gagner et, au niveau club, le défenseur perd ces finales encore et encore. Voilà pourquoi le camp qui joue contre le pion dame isolé échange volontiers les pièces."] },
+    { id: "train-bxh7",
+      set: "train",
+      type: "move",
+      kind: "Trouvez le coup",
+      from: "Caro-Kann, attaque Panov : 1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 e6 6.Nf3 Be7 7.cxd5 Nxd5 8.Bd3 Nc6 9.O-O O-O 10.Re1 Nf6 11.a3 Nxd4? 12.Nxd4 Qxd4??",
+      pre: "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6 O-O O-O Re1 Nf6 a3 Nxd4 Nxd4 Qxd4",
+      fen: "r1b2rk1/pp2bppp/4pn2/8/3q4/P1NB4/1P3PPP/R1BQR1K1 w - - 0 13",
+      sol: ["Bxh7+", "Nxh7", "Qxd4"],
+      prompt: "Trait aux Blancs. Les Noirs ont pris le pion d4. Punissez-les.",
+      hint: "La dame noire d4 et votre dame d1 sont sur la même colonne, avec seulement votre fou entre elles.",
+      explain: "13.Bxh7+! Le fou quitte la colonne d avec échec, puis la dame d1 prend la dame d4. C'est le plus vieux piège des positions à pion dame isolé : le pion d4 est souvent défendu par la tactique. Avant de le prendre, vérifiez ce que peut faire le fou d3." },
+    { id: "plan-black-build",
+      set: "train",
+      type: "plan",
+      kind: "Quel est le plan ?",
+      from: "Caro-Kann, attaque Panov : 1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 e6 6.Nf3 Be7 7.cxd5 Nxd5 8.Bd3 Nc6 9.O-O O-O 10.Re1",
+      pre: "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6 O-O O-O Re1",
+      fen: "r1bq1rk1/pp2bppp/2n1p3/3n4/3P4/2NB1N2/PP3PPP/R1BQR1K1 b - - 5 10",
+      sol: ["Bf6"],
+      answer: 0,
+      prompt: "Trait aux Noirs. Les Blancs ont le pion isolé. Quel est votre plan ?",
+      hint: "Les Noirs ont déjà le cavalier bloqueur idéal. Laissez-le là et renforcez la position.",
+      opts: [{"t": "Jouer 10...Bf6 : garder le cavalier en d5 et ajouter un attaquant contre d4", "move": "Bf6", "why": "Le cavalier reste sur la case de blocage, le fou se joint au cavalier c6 pour faire pression sur d4, et rien n'est affaibli. C'est l'une des variantes principales."}, {"t": "Jouer 10...Nxd4 et gagner le pion", "move": "Nxd4", "why": "Cela perd une pièce. Après 11.Nxd4, votre dame ne peut pas reprendre, car votre propre cavalier d5 lui barre la route."}, {"t": "Jouer 10...f5 pour priver les Blancs de e4 et lancer une attaque à l'aile roi", "move": "f5", "why": "Cela laisse le pion e6 arriéré sur une colonne semi-ouverte et donne définitivement la case e5 aux Blancs. Contre le pion dame isolé, il vous faut moins de faiblesses, pas davantage."}],
+      explain: "Le cavalier reste sur la case de blocage, le fou se joint au cavalier c6 pour faire pression sur d4, et rien n'est affaibli. C'est l'une des variantes principales." },
+    { id: "plan-white-battery",
+      set: "train",
+      type: "plan",
+      kind: "Quel est le plan ?",
+      from: "Caro-Kann, attaque Panov : 1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 e6 6.Nf3 Be7 7.cxd5 Nxd5 8.Bd3 Nc6 9.O-O O-O 10.Re1 Nf6 11.a3 b6",
+      pre: "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6 O-O O-O Re1 Nf6 a3 b6",
+      fen: "r1bq1rk1/p3bppp/1pn1pn2/8/3P4/P1NB1N2/1P3PPP/R1BQR1K1 w - - 0 12",
+      sol: ["Bc2"],
+      answer: 1,
+      prompt: "Trait aux Blancs. Vous avez le pion isolé. Quel est votre plan ?",
+      hint: "Que vise le fou d3, et quelle pièce aimeriez-vous placer devant lui ?",
+      opts: [{"t": "Jouer 12.Ne4 pour échanger les cavaliers et réduire la pression sur d4", "move": "Ne4", "why": "Chaque échange aide les Noirs. Avec moins de pièces, il n'y a plus d'attaque, et le pion d4 reste faible."}, {"t": "Jouer 12.Bc2, puis Qd3 : aligner la dame et le fou contre h7", "move": "Bc2", "why": "Le dispositif classique. La dame se place devant le fou, Bg5 suit, et les Noirs doivent en général affaiblir l'aile roi par ...g6. Le pion dame isolé vous donne l'espace pour attaquer : profitez-en."}, {"t": "Jouer 12.d5 tout de suite pour se débarrasser du pion isolé", "move": "d5", "why": "Selon le moteur, la position est à peu près égale après 12...exd5, mais rien de plus. La poussée est la plus forte quand les Noirs ne peuvent pas prendre sans danger."}],
+      explain: "Le dispositif classique. La dame se place devant le fou, Bg5 suit, et les Noirs doivent en général affaiblir l'aile roi par ...g6. Le pion dame isolé vous donne l'espace pour attaquer : profitez-en." },
+    { id: "train-bxf6",
+      set: "train",
+      type: "move",
+      kind: "Trouvez le coup",
+      from: "Caro-Kann, attaque Panov : 1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 e6 6.Nf3 Be7 7.cxd5 Nxd5 8.Bd3 Nc6 9.O-O O-O 10.Re1 Nf6 11.Bg5 b6 12.a3 Bb7 13.Bc2 Rc8 14.Qd3 Na5??",
+      pre: "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6 O-O O-O Re1 Nf6 Bg5 b6 a3 Bb7 Bc2 Rc8 Qd3 Na5",
+      fen: "2rq1rk1/pb2bppp/1p2pn2/n5B1/3P4/P1NQ1N2/1PB2PPP/R3R1K1 w - - 5 15",
+      sol: ["Bxf6"],
+      prompt: "Trait aux Blancs. La dame et le fou sont alignés contre h7. Qu'est-ce qui les gêne ?",
+      hint: "Une seule pièce noire défend h7.",
+      explain: "15.Bxf6! élimine le seul défenseur de h7. Si 15...Bxf6, 16.Qxh7 est mat. Les Noirs doivent jouer 15...g6 et perdre une pièce après 16.Bxe7. Telle est la menace que porte la batterie Bc2 et Qd3." },
+    { id: "train-g6",
+      set: "train",
+      type: "move",
+      kind: "Trouvez le coup",
+      from: "Caro-Kann, attaque Panov : 1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 e6 6.Nf3 Be7 7.cxd5 Nxd5 8.Bd3 Nc6 9.O-O O-O 10.Re1 Nf6 11.Bg5 b6 12.a3 Bb7 13.Bc2 Rc8 14.Qd3",
+      pre: "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6 O-O O-O Re1 Nf6 Bg5 b6 a3 Bb7 Bc2 Rc8 Qd3",
+      fen: "2rq1rk1/pb2bppp/1pn1pn2/6B1/3P4/P1NQ1N2/1PB2PPP/R3R1K1 b - - 4 14",
+      sol: ["g6"],
+      prompt: "Trait aux Noirs. Les Blancs menacent 15.Bxf6 et 16.Qxh7 mat. Trouvez la seule bonne défense.",
+      hint: "Fermez la diagonale de c2 à h7.",
+      explain: "14...g6! ferme la diagonale au fou c2. Ce coup affaiblit certes les cases noires f6 et h6, et c'est bien pour cela que les Blancs montent la batterie, mais tous les autres coups perdent du matériel. Connaissez cette défense si vous jouez contre le pion dame isolé." },
+    { id: "plan-black-nf8",
+      set: "train",
+      type: "plan",
+      kind: "Quel est le plan ?",
+      from: "Nimzo-indienne, Rubinstein : 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.e3 O-O 5.Bd3 d5 6.Nf3 c5 7.O-O cxd4 8.exd4 dxc4 9.Bxc4 b6 10.Bg5 Bb7 11.Re1 Nbd7 12.Rc1 Rc8 13.Bd3 Be7 14.Bb1 Re8 15.Qd3",
+      pre: "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O cxd4 exd4 dxc4 Bxc4 b6 Bg5 Bb7 Re1 Nbd7 Rc1 Rc8 Bd3 Be7 Bb1 Re8 Qd3",
+      fen: "2rqr1k1/pb1nbppp/1p2pn2/6B1/3P4/2NQ1N2/PP3PPP/1BR1R1K1 b - - 11 15",
+      sol: ["Nf8"],
+      answer: 2,
+      prompt: "Trait aux Noirs. Les Blancs ont de nouveau monté la batterie, cette fois avec le fou en b1. Comment y répondez-vous ?",
+      hint: "Pourquoi les Noirs ont-ils joué ...Re8 au coup précédent ?",
+      opts: [{"t": "Jouer 15...Nd5 pour bloquer le pion", "move": "Nd5", "why": "La bonne idée au mauvais moment. Le cavalier f6 gardait h7 : 16.Qxh7+ Kf8 17.Qh8 est mat."}, {"t": "Jouer 15...h6 pour chasser le fou de g5", "move": "h6", "why": "Jouable, et le moteur ne l'évalue qu'un peu moins bien. Mais le pion h6 offre aux Blancs une cible pour un futur sacrifice, et il ne peut pas revenir en arrière. Quand un coup de pièce suffit, préférez-le à un coup de pion."}, {"t": "Jouer 15...Nf8 : le cavalier garde h7 et aucun pion n'a besoin de bouger", "move": "Nf8", "why": "La tour a quitté f8 au coup précédent pour libérer cette case. Le cavalier protège h7, les pions de l'aile roi restent en place, et le cavalier pourra venir en g6 plus tard. C'est le premier choix du moteur."}],
+      explain: "La tour a quitté f8 au coup précédent pour libérer cette case. Le cavalier protège h7, les pions de l'aile roi restent en place, et le cavalier pourra venir en g6 plus tard. C'est le premier choix du moteur." },
+    { id: "plan-white-break",
+      set: "train",
+      type: "plan",
+      kind: "Quel est le plan ?",
+      from: "Caro-Kann, attaque Panov : 1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 e6 6.Nf3 Be7 7.cxd5 Nxd5 8.Bd3 Nc6 9.O-O O-O 10.Re1 Nf6 11.a3 b6 12.Bc2 Bb7 13.Qd3 Rc8?",
+      pre: "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6 O-O O-O Re1 Nf6 a3 b6 Bc2 Bb7 Qd3 Rc8",
+      fen: "2rq1rk1/pb2bppp/1pn1pn2/8/3P4/P1NQ1N2/1PB2PPP/R1B1R1K1 w - - 4 14",
+      sol: ["d5"],
+      answer: 0,
+      prompt: "Trait aux Blancs. Les Noirs ont joué 13...Rc8 sans s'occuper de la batterie. Et maintenant ?",
+      hint: "Les Noirs n'ont pas joué ...g6 et n'ont pas de cavalier en d5. Quelle case cela laisse-t-il libre ?",
+      opts: [{"t": "Jouer 14.d5 : percer au centre tant que les Noirs ne sont pas prêts", "move": "d5", "why": "Le premier choix du moteur. Si 14...exd5, 15.Bg5 menace Bxf6 suivi du mat en h7, et après 15...g6 16.Rxe7! Qxe7 17.Nxd5 les Blancs prennent l'avantage. Le meilleur coup noir est 14...Na5, et les Blancs gardent l'initiative."}, {"t": "Jouer 14.Bg5 et continuer à se renforcer", "move": "Bg5", "why": "Naturel, mais cela laisse aux Noirs le temps de jouer 14...g6, et l'occasion est passée. Quand la poussée fonctionne, jouez-la avant que la défense soit prête."}, {"t": "Jouer 14.Ne4 pour échanger le cavalier qui défend h7", "move": "Ne4", "why": "Après 14...Nxe4 15.Qxe4 g6, les Noirs sont en sécurité et une paire de cavaliers a disparu, ce qui convient au camp qui joue contre le pion."}],
+      explain: "Le premier choix du moteur. Si 14...exd5, 15.Bg5 menace Bxf6 suivi du mat en h7, et après 15...g6 16.Rxe7! Qxe7 17.Nxd5 les Blancs prennent l'avantage. Le meilleur coup noir est 14...Na5, et les Blancs gardent l'initiative." },
+    { id: "train-d5-qga",
+      set: "train",
+      type: "move",
+      kind: "Trouvez le coup",
+      from: "Gambit dame accepté : 1.d4 d5 2.c4 dxc4 3.Nf3 Nf6 4.e3 c5 5.Bxc4 e6 6.O-O a6 7.Qe2 b5 8.Bb3 Nc6 9.Nc3 cxd4 10.Rd1 Bb7 11.exd4 Be7?",
+      pre: "d4 d5 c4 dxc4 Nf3 Nf6 e3 c5 Bxc4 e6 O-O a6 Qe2 b5 Bb3 Nc6 Nc3 cxd4 Rd1 Bb7 exd4 Be7",
+      fen: "r2qk2r/1b2bppp/p1n1pn2/1p6/3P4/1BN2N2/PP2QPPP/R1BR2K1 w kq - 1 12",
+      sol: ["d5", "Nxd5", "Nxd5", "exd5", "Bxd5"],
+      prompt: "Trait aux Blancs. Les Noirs n'ont pas roqué et ne contrôlent pas assez d5. Jouez la poussée et poursuivez (trois coups).",
+      hint: "Comptez les pièces qui contrôlent d5. Les Blancs ont un cavalier, un fou et la tour derrière le pion.",
+      explain: "12.d5! Les Blancs ont regagné le pion et le fou d5 domine l'échiquier : derrière lui, la tour fait face à la dame noire, le roi est encore au centre et Bg5 vient ensuite. Le moteur donne aux Blancs environ deux pions d'avantage. Quand les Noirs prennent du retard de développement, d4–d5 est le coup à chercher." },
+    { id: "plan-black-nd5",
+      set: "train",
+      type: "plan",
+      kind: "Quel est le plan ?",
+      from: "Nimzo-indienne, Rubinstein : 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.e3 O-O 5.Bd3 d5 6.Nf3 c5 7.O-O cxd4 8.exd4 dxc4 9.Bxc4 b6 10.Bg5 Bb7 11.Re1 Nbd7 12.Rc1 Rc8 13.Bd3 Be7 14.Qe2 h6 15.Bf4",
+      pre: "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O cxd4 exd4 dxc4 Bxc4 b6 Bg5 Bb7 Re1 Nbd7 Rc1 Rc8 Bd3 Be7 Qe2 h6 Bf4",
+      fen: "2rq1rk1/pb1nbpp1/1p2pn1p/8/3P1B2/2NB1N2/PP2QPPP/2R1R1K1 b - - 1 15",
+      sol: ["Nd5"],
+      answer: 1,
+      prompt: "Trait aux Noirs. Les pièces blanches sont bien placées, mais il n'y a pas de menace directe. Quel est votre plan ?",
+      hint: "Quelle case aucun pion blanc ne pourra-t-il jamais attaquer ?",
+      opts: [{"t": "Jouer 15...g5 pour repousser le fou et attaquer", "move": "g5", "why": "Cela démolit l'abri de votre propre roi. Le camp qui a le pion dame isolé dispose de plus d'espace et de pièces plus actives : une aile roi ouverte aide donc les Blancs, pas vous."}, {"t": "Jouer 15...Nd5 : occuper la case de blocage et proposer un échange", "move": "Nd5", "why": "Le cavalier attaque le fou f4, et si les Blancs prennent en d5, le fou b7 reprend et maintient le blocage. Chaque échange réduit l'attaque blanche et affaiblit le pion d4."}, {"t": "Jouer 15...Bxf3 pour abîmer l'aile roi des Blancs", "move": "Bxf3", "why": "Les Blancs reprennent de la dame, 16.Qxf3, et rien n'est abîmé. Vous avez donné pour rien le fou qui contrôle d5."}],
+      explain: "Le cavalier attaque le fou f4, et si les Blancs prennent en d5, le fou b7 reprend et maintient le blocage. Chaque échange réduit l'attaque blanche et affaiblit le pion d4." },
+    { id: "train-botvinnik",
+      set: "train",
+      type: "move",
+      kind: "Trouvez le coup",
+      from: "Botvinnik – Vidmar, Nottingham 1936. Position après 21...Bxf6",
+      pre: "c4 e6 Nf3 d5 d4 Nf6 Nc3 Be7 Bg5 O-O e3 Nbd7 Bd3 c5 O-O cxd4 exd4 dxc4 Bxc4 Nb6 Bb3 Bd7 Qd3 Nbd5 Ne5 Bc6 Rad1 Nb4 Qh3 Bd5 Nxd5 Nbxd5 f4 Rc8 f5 exf5 Rxf5 Qd6 Nxf7 Rxf7 Bxf6 Bxf6",
+      fen: "2r3k1/pp3rpp/3q1b2/3n1R2/3P4/1B5Q/PP4PP/3R2K1 w - - 0 22",
+      sol: ["Rxd5"],
+      prompt: "Trait aux Blancs. Botvinnik a sacrifié un cavalier en f7. Regagnez la pièce avec intérêts.",
+      hint: "Le cavalier d5 est cloué sur la tour f7 par le fou b3.",
+      explain: "22.Rxd5! Le cavalier était cloué, et maintenant la dame d6 est attaquée. Si 22...Qxd5, 23.Bxd5 cloue la tour f7, et la dame h3 regarde aussi la tour c8. La partie s'est terminée par 22...Qc6 23.Rd6 Qe8 24.Rd7 et les Noirs ont abandonné. Toutes les pièces blanches ont participé à l'attaque : c'est exactement ce que le pion isolé est censé vous apporter." },
+    { id: "plan-black-queens",
+      set: "train",
+      type: "plan",
+      kind: "Quel est le plan ?",
+      from: "Position modèle : dames, tours et cavaliers",
+      fen: "3r2k1/p4ppp/1p2pn2/3q4/3P4/1Q3N1P/PP3PP1/3R2K1 b - - 0 1",
+      sol: ["Qxb3"],
+      answer: 2,
+      prompt: "Trait aux Noirs. La plupart des pièces mineures ont disparu. Quel est votre plan ?",
+      hint: "Quel camp les échanges aident-ils ?",
+      opts: [{"t": "Jouer 1...e5 pour ouvrir le centre", "move": "e5", "why": "Cela perd un pion : 2.Qxd5 Rxd5 3.Nxe5. Et même si cela marchait, vous échangeriez justement le pion que vous voulez attaquer."}, {"t": "Jouer 1...g5 et attaquer le roi", "move": "g5", "why": "Vous n'avez pas d'attaque avec si peu de pièces, et ce pion laisse des trous autour de votre propre roi. Selon le moteur, l'avantage des Noirs a disparu."}, {"t": "Jouer 1...Qxb3 : échanger les dames et entrer en finale", "move": "Qxb3", "why": "Sans les dames, les Blancs n'ont plus aucune attaque. Après 2.axb3 Nd5, votre cavalier occupe la case de blocage, le pion d4 est fixé et les Blancs ont en plus des pions b doublés. Une longue défense les attend. C'est le premier choix du moteur."}],
+      explain: "Sans les dames, les Blancs n'ont plus aucune attaque. Après 2.axb3 Nd5, votre cavalier occupe la case de blocage, le pion d4 est fixé et les Blancs ont en plus des pions b doublés. Une longue défense les attend. C'est le premier choix du moteur." }
+  ];
+
+  var QUIZ = [
+    { q: "Qu'est-ce qui fait d'un pion d un pion dame isolé ?",
+      opts: ["Il a dépassé la quatrième rangée", "Il n'y a aucun pion de sa couleur sur la colonne c ni sur la colonne e", "Il est bloqué par une pièce adverse"],
+      answer: 1,
+      explain: "Isolé signifie sans pion ami sur une colonne voisine : il ne peut donc être défendu que par des pièces. Une pièce placée devant lui est un bloqueur ; c'est une autre notion." },
+    { q: "Dans une position à pion dame isolé, qui profite en général de l'échange des pièces mineures ?",
+      opts: ["Le camp qui joue contre le pion", "Le camp qui a le pion", "Aucun des deux : les échanges ne changent rien"],
+      answer: 0,
+      explain: "Le propriétaire du pion a besoin de pièces pour attaquer. Chaque échange rapproche la finale, où le pion n'est plus qu'une faiblesse." },
+    { q: "Quelle pièce est le meilleur bloqueur sur la case devant le pion isolé ?",
+      opts: ["La dame", "Une tour", "Un cavalier"],
+      answer: 2,
+      explain: "En d5, un cavalier ne perd rien de sa force : il attaque de là dans toutes les directions et aucun pion ne peut le chasser. Une dame ou une tour a trop de valeur pour monter la garde, et elle est facile à attaquer." },
+    { q: "Les Blancs ont un fou en c2, la dame en d3 et un fou en g5. Le seul défenseur noir de h7 est le cavalier f6. Quelle est la menace, et quelle est la défense habituelle ?",
+      opts: ["Qxh7+ tout de suite ; les Noirs doivent jouer ...h6", "Bxf6 suivi de Qxh7 mat ; les Noirs jouent ...g6 pour fermer la diagonale", "d5 ; les Noirs doivent jouer ...Nd5"],
+      answer: 1,
+      explain: "Prendre le cavalier f6 élimine le gardien de h7. La réponse type est ...g6, qui ferme la diagonale au fou c2, même si elle affaiblit les cases noires." },
+    { q: "Quand la poussée d4–d5 est-elle la plus forte ?",
+      opts: ["Quand les dames ont été échangées", "Le plus tôt possible, quelle que soit la position", "Quand les Noirs sont en retard de développement ou ont perdu le contrôle de d5"],
+      answer: 2,
+      explain: "L'avance ouvre des lignes pour les pièces blanches mieux placées. Si les Noirs sont entièrement développés et tiennent fermement d5, pousser ne fait que perdre le pion ou l'échanger." }
+  ];
+
+  /* ---------- Board component ---------- */
+  function Board(el, opts) {
+    this.el = el;
+    this.orientation = 'w';
+    this.game = null;
+    this.selected = null;
+    this.last = null;
+    this.hint = null;
+    this.interactive = false;
+    this.onMove = opts.onMove || null;
+    this.squares = {};
+    this.build();
+    this.initDrag();
+  }
+  Board.prototype.build = function () {
+    var self = this, r, f, sq, btn;
+    this.el.innerHTML = '';
+    this.squares = {};
+    for (r = 0; r < 8; r++) {
+      for (f = 0; f < 8; f++) {
+        var file = this.orientation === 'w' ? f : 7 - f;
+        var rank = this.orientation === 'w' ? 8 - r : r + 1;
+        sq = FILES.charAt(file) + rank;
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sq ' + (((file + rank) % 2 === 0) ? 'light' : 'dark');
+        btn.setAttribute('data-sq', sq);
+        btn.setAttribute('role', 'gridcell');
+        btn.tabIndex = (r === 7 && f === 0) ? 0 : -1;
+        btn.addEventListener('click', (function (s) { return function () { self.clickSquare(s); }; })(sq));
+        btn.addEventListener('keydown', (function (s) { return function (e) { self.keyNav(e, s); }; })(sq));
+        this.el.appendChild(btn);
+        this.squares[sq] = btn;
+      }
+    }
+  };
+  Board.prototype.initDrag = function () {
+    var self = this, drag = null;
+    function sqAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      while (el && el !== self.el && !(el.getAttribute && el.getAttribute('data-sq'))) el = el.parentNode;
+      return (el && el !== self.el) ? el.getAttribute('data-sq') : null;
+    }
+    this.el.addEventListener('pointerdown', function (e) {
+      if (!self.interactive || !self.game || e.button !== 0) return;
+      var sq = sqAt(e.clientX, e.clientY);
+      if (!sq) return;
+      var p = self.game.get(sq);
+      if (!p || p.color !== self.game.turn()) return;
+      drag = { from: sq, x: e.clientX, y: e.clientY, ghost: null, moved: false };
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (!drag.moved) {
+        if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return;
+        drag.moved = true;
+        self.selected = drag.from;
+        self.render();
+        var src = self.squares[drag.from], pc = src.querySelector('.pc');
+        var g = document.createElement('div');
+        g.className = 'drag-ghost';
+        g.innerHTML = pc.outerHTML;
+        g.style.fontSize = window.getComputedStyle(src).fontSize;
+        document.body.appendChild(g);
+        drag.ghost = g;
+        pc.style.opacity = '0.25';
+      }
+      e.preventDefault();
+      drag.ghost.style.left = e.clientX + 'px';
+      drag.ghost.style.top = e.clientY + 'px';
+    }, { passive: false });
+    function end(e) {
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      if (!d.moved) return;
+      if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+      var swallow = function (ev) { ev.stopPropagation(); self.el.removeEventListener('click', swallow, true); };
+      self.el.addEventListener('click', swallow, true);
+      setTimeout(function () { self.el.removeEventListener('click', swallow, true); }, 0);
+      var to = e.type === 'pointerup' ? sqAt(e.clientX, e.clientY) : null;
+      var ok = false, legal, i;
+      if (to && to !== d.from) {
+        legal = self.game.moves({ square: d.from, verbose: true });
+        for (i = 0; i < legal.length; i++) if (legal[i].to === to) ok = true;
+      }
+      self.selected = null;
+      self.render();
+      if (ok && self.onMove) self.onMove(d.from, to);
+    }
+    document.addEventListener('pointerup', end);
+    document.addEventListener('pointercancel', end);
+  };
+  Board.prototype.keyNav = function (e, sq) {
+    var dx = 0, dy = 0;
+    if (e.key === 'ArrowLeft') dx = -1; else if (e.key === 'ArrowRight') dx = 1;
+    else if (e.key === 'ArrowUp') dy = 1; else if (e.key === 'ArrowDown') dy = -1;
+    else return;
+    e.preventDefault();
+    if (this.orientation === 'b') { dx = -dx; dy = -dy; }
+    var f = FILES.indexOf(sq.charAt(0)) + dx, r = parseInt(sq.charAt(1), 10) + dy;
+    if (f < 0 || f > 7 || r < 1 || r > 8) return;
+    var next = this.squares[FILES.charAt(f) + r];
+    var k;
+    for (k in this.squares) { if (this.squares.hasOwnProperty(k)) this.squares[k].tabIndex = -1; }
+    next.tabIndex = 0;
+    next.focus();
+  };
+  Board.prototype.flip = function () {
+    this.orientation = this.orientation === 'w' ? 'b' : 'w';
+    this.build();
+    this.render();
+  };
+  Board.prototype.set = function (game, last) {
+    this.game = game;
+    this.last = last || null;
+    this.selected = null;
+    this.hint = null;
+    this.render();
+  };
+  Board.prototype.render = function () {
+    if (!this.game) return;
+    var targets = {}, k, i, moves;
+    if (this.selected) {
+      moves = this.game.moves({ square: this.selected, verbose: true });
+      for (i = 0; i < moves.length; i++) targets[moves[i].to] = true;
+    }
+    for (k in this.squares) {
+      if (!this.squares.hasOwnProperty(k)) continue;
+      var btn = this.squares[k];
+      var p = this.game.get(k);
+      var cls = btn.className.split(' ').slice(0, 2).join(' ');
+      if (this.last && (this.last.from === k || this.last.to === k)) cls += ' last';
+      if (this.selected === k) cls += ' sel';
+      if (this.hint && this.hint.indexOf(k) !== -1) cls += ' hint';
+      if (targets[k]) cls += ' target' + (p ? ' occ' : '');
+      btn.className = cls;
+      var html = '';
+      if (p) html += '<span class="pc ' + p.color + '" aria-hidden="true">' + GLYPH[p.color][p.type] + '</span>';
+      var file = k.charAt(0), rank = k.charAt(1);
+      var bottomRank = this.orientation === 'w' ? '1' : '8';
+      var leftFile = this.orientation === 'w' ? 'a' : 'h';
+      if (rank === bottomRank) html += '<span class="co f" aria-hidden="true">' + file + '</span>';
+      if (file === leftFile) html += '<span class="co r" aria-hidden="true">' + rank + '</span>';
+      btn.innerHTML = html;
+      btn.setAttribute('aria-label', k + (p ? ', ' + (p.color === 'w' ? 'blanc : ' : 'noir : ') + NAME[p.type] : ', vide') + (targets[k] ? ', coup légal' : ''));
+    }
+  };
+  Board.prototype.clickSquare = function (sq) {
+    if (!this.interactive || !this.game) return;
+    var p = this.game.get(sq);
+    if (this.selected) {
+      if (sq === this.selected) { this.selected = null; this.render(); return; }
+      var legal = this.game.moves({ square: this.selected, verbose: true });
+      var i, found = null;
+      for (i = 0; i < legal.length; i++) if (legal[i].to === sq) { found = legal[i]; break; }
+      if (found) {
+        var from = this.selected;
+        this.selected = null;
+        if (this.onMove) this.onMove(from, sq);
+        return;
+      }
+    }
+    if (p && p.color === this.game.turn()) { this.selected = sq; } else { this.selected = null; }
+    this.render();
+  };
+
+  function sanFor(game, from, to) {
+    var t = new Chess(game.fen());
+    var m = t.move({ from: from, to: to, promotion: 'q' });
+    return m ? m.san : null;
+  }
+  function setFb(el, text, kind) {
+    el.className = 'feedback' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+  }
+
+  function byId(id) { return document.getElementById(id); }
+  function listFor(set) { var out = [], i; for (i = 0; i < POSITIONS.length; i++) if (POSITIONS[i].set === set) out.push(POSITIONS[i]); return out; }
+  var LEARN = listFor('learn'), TRAIN = listFor('train');
+  function sideOf(fen) { return fen.split(' ')[1]; }
+  function sideName(c) { return c === 'w' ? 'Blancs' : 'Noirs'; }
+  /* Numbered move text starting from any position, e.g. "5...d5 6.Bd3". */
+  function numbered(fen, list, upto, highlightIndex) {
+    var parts = fen.split(' '), black = parts[1] === 'b', n = parseInt(parts[5], 10) || 1, out = [], i;
+    for (i = 0; i < upto; i++) {
+      var txt = (black ? (i === 0 ? n + '...' : '') : n + '.') + list[i];
+      if (i === highlightIndex) txt = '<span class="cur">' + txt + '</span>';
+      out.push(txt);
+      if (black) n++;
+      black = !black;
+    }
+    return out.join(' ');
+  }
+  function orient(board, color) {
+    if (board.orientation !== color) { board.orientation = color; board.build(); }
+  }
+
+  /* ---------- Learn ---------- */
+  var L = { idx: 0, step: 0, game: null };
+  var learnBoard = new Board(byId('learnBoard'), {});
+  function buildLearnTabs() {
+    var ul = byId('learnTabs'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < LEARN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.textContent = LEARN[i].tab;
+      b.setAttribute('aria-pressed', L.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Show: ' + LEARN[i].tab);
+      b.addEventListener('click', (function (n) { return function () { showLearn(n, true); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function renderLearn() {
+    var item = LEARN[L.idx], g = new Chess(item.fen), last = null, i;
+    for (i = 0; i < L.step; i++) last = g.move(item.sol[i]);
+    L.game = g;
+    learnBoard.set(g, last);
+    byId('learnTitle').textContent = item.title;
+    byId('learnFrom').textContent = item.from;
+    setFb(byId('learnText'), item.notes[L.step], L.step === item.sol.length ? 'good' : '');
+    byId('learnMoves').innerHTML = numbered(item.fen, item.sol, L.step, L.step - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' au trait<\/span>';
+    byId('learnPrev').disabled = L.step === 0;
+    byId('learnNext').disabled = L.step >= item.sol.length;
+  }
+  function showLearn(n, focus) {
+    L.idx = n;
+    L.step = 0;
+    orient(learnBoard, sideOf(LEARN[n].fen));
+    buildLearnTabs();
+    renderLearn();
+    if (focus) { var pressed = document.querySelector('#learnTabs button[aria-pressed="true"]'); if (pressed) pressed.focus(); }
+  }
+  byId('learnPrev').addEventListener('click', function () { if (L.step > 0) { L.step--; renderLearn(); } });
+  byId('learnNext').addEventListener('click', function () { if (L.step < LEARN[L.idx].sol.length) { L.step++; renderLearn(); } });
+  byId('learnFlip').addEventListener('click', function () { learnBoard.flip(); });
+
+  /* ---------- Train: find the move ---------- */
+  var T = { idx: 0, ply: 0, game: null, mistakes: 0, hintStage: 0, busy: false, finished: false, solved: {}, shown: {}, timer: null };
+  var trainBoard = new Board(byId('trainBoard'), { onMove: trainMove });
+  var trainFb = byId('trainFeedback');
+  function buildPosPicker() {
+    var ul = byId('posPicker'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < TRAIN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn' + (T.solved[TRAIN[i].id] ? ' done' : '');
+      b.textContent = String(i + 1);
+      b.setAttribute('aria-pressed', T.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Position ' + (i + 1) + (T.solved[TRAIN[i].id] ? ' (résolue)' : ''));
+      b.addEventListener('click', (function (n) { return function () { startPos(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function updateTrainUI() {
+    var item = TRAIN[T.idx], count = 0, i;
+    byId('trainMoves').innerHTML = numbered(item.fen, item.sol, T.ply, T.ply - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' au trait<\/span>';
+    for (i = 0; i < TRAIN.length; i++) if (T.solved[TRAIN[i].id]) count++;
+    byId('trainStats').textContent = 'Résolues : ' + count + ' / ' + TRAIN.length + ' · Essais ratés ici : ' + T.mistakes;
+  }
+  function startPos(n) {
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[n];
+    T.idx = n;
+    T.ply = 0;
+    T.mistakes = 0;
+    T.hintStage = 0;
+    T.busy = false;
+    T.finished = false;
+    T.game = new Chess(item.fen);
+    orient(trainBoard, sideOf(item.fen));
+    trainBoard.interactive = item.type !== 'plan';
+    trainBoard.set(T.game, null);
+    byId('trainTitle').textContent = 'Position ' + (n + 1) + ' sur ' + TRAIN.length + ': ' + item.kind;
+    byId('trainFrom').textContent = item.from;
+    byId('trainPrompt').textContent = item.prompt;
+    setFb(trainFb, item.type === 'plan' ? 'Choisissez un plan pour les ' + sideName(sideOf(item.fen)) + '.' : 'À vous de jouer avec les ' + sideName(sideOf(item.fen)) + '.', '');
+    buildPlanOpts();
+    buildPosPicker();
+    updateTrainUI();
+  }
+  /* "What's the plan?" positions: three buttons instead of a move on the board. */
+  function buildPlanOpts() {
+    var item = TRAIN[T.idx], ul = byId('planOpts'), i;
+    ul.innerHTML = '';
+    if (item.type !== 'plan') { ul.hidden = true; return; }
+    ul.hidden = false;
+    for (i = 0; i < item.opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn opt';
+      b.textContent = item.opts[i].t;
+      b.addEventListener('click', (function (n) { return function () { choosePlan(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function markPlan() {
+    var item = TRAIN[T.idx], btns = byId('planOpts').getElementsByTagName('button'), i;
+    if (item.type !== 'plan') return;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === item.answer && btns[i].className.indexOf(' right') < 0) btns[i].className += ' right';
+    }
+  }
+  function choosePlan(n) {
+    if (T.finished) return;
+    var item = TRAIN[T.idx], btns = byId('planOpts').getElementsByTagName('button');
+    if (n === item.answer) {
+      var m = T.game.move(item.sol[0]);
+      T.ply = 1;
+      trainBoard.set(T.game, m);
+      finishPos(false);
+    } else {
+      T.mistakes++;
+      btns[n].disabled = true;
+      btns[n].className += ' wrong';
+      setFb(trainFb, 'Ce n\'est pas le meilleur plan. ' + item.opts[n].why + ' Essayez-en un autre.', 'bad');
+      updateTrainUI();
+    }
+  }
+  function finishPos(shown) {
+    var item = TRAIN[T.idx];
+    markPlan();
+    T.finished = true;
+    T.busy = false;
+    trainBoard.interactive = false;
+    if (shown) { T.shown[item.id] = true; } else if (!T.shown[item.id]) { T.solved[item.id] = true; }
+    setFb(trainFb, (shown ? 'Solution : ' : (T.mistakes ? 'Résolu. ' : 'Résolu du premier coup. ')) + (item.type === 'plan' ? numbered(item.fen, item.sol, 1, -1) + '. ' : '') + item.explain, 'good');
+    buildPosPicker();
+    updateTrainUI();
+  }
+  function trainMove(from, to) {
+    if (T.busy || T.finished || TRAIN[T.idx].type === 'plan') return;
+    var item = TRAIN[T.idx], expected = item.sol[T.ply], san = sanFor(T.game, from, to);
+    if (san === expected) {
+      var m = T.game.move(expected);
+      T.ply++;
+      T.hintStage = 0;
+      trainBoard.set(T.game, m);
+      updateTrainUI();
+      if (T.ply >= item.sol.length) { finishPos(false); return; }
+      setFb(trainFb, 'Correct. ' + sideName(T.game.turn()) + ' : réponse en cours…', 'good');
+      T.busy = true;
+      var doReply = function () {
+        T.timer = null;
+        var r = T.game.move(item.sol[T.ply]);
+        T.ply++;
+        T.busy = false;
+        trainBoard.set(T.game, r);
+        updateTrainUI();
+        if (T.ply >= item.sol.length) { finishPos(false); return; }
+        setFb(trainFb, sideName(r.color) + ' ont joué ' + r.san + '. Maintenant, concluez.', '');
+      };
+      if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
+    } else {
+      T.mistakes++;
+      trainBoard.set(T.game, trainBoard.last);
+      setFb(trainFb, (san || 'Ce coup') + ' n\'est pas le bon coup ici. Réessayez ou appuyez sur Indice.', 'bad');
+      updateTrainUI();
+    }
+  }
+  byId('hintBtn').addEventListener('click', function () {
+    if (T.busy || T.finished) return;
+    var item = TRAIN[T.idx], t = new Chess(T.game.fen()), m = t.move(item.sol[T.ply]);
+    if (item.type === 'plan') { setFb(trainFb, 'Indice : ' + item.hint, ''); return; }
+    if (T.hintStage === 0) {
+      setFb(trainFb, 'Indice : ' + (T.ply === 0 ? item.hint : 'Continuez par le coup le plus forcé.'), '');
+      T.hintStage = 1;
+    } else {
+      trainBoard.hint = [m.from];
+      trainBoard.render();
+      setFb(trainFb, 'Indice : jouez votre ' + NAME[m.piece] + ' en ' + m.from + '.', '');
+    }
+  });
+  byId('solveBtn').addEventListener('click', function () {
+    if (T.finished) return;
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[T.idx], last = trainBoard.last;
+    while (T.ply < item.sol.length) { last = T.game.move(item.sol[T.ply]); T.ply++; }
+    trainBoard.set(T.game, last);
+    finishPos(true);
+  });
+  byId('retryBtn').addEventListener('click', function () { startPos(T.idx); });
+  byId('flipBtn').addEventListener('click', function () { trainBoard.flip(); });
+  byId('nextPosBtn').addEventListener('click', function () { startPos((T.idx + 1) % TRAIN.length); });
+
+  /* ---------- Quiz (multiple choice) ---------- */
+  var Q = { i: 0, score: 0, answered: 0, locked: false };
+  var quizFb = byId('quizFeedback');
+  function updateScore() { byId('quizScore').textContent = 'Score : ' + Q.score + ' / ' + Q.answered; }
+  function loadQuestion() {
+    var item = QUIZ[Q.i], ul = byId('quizOpts'), i;
+    Q.locked = false;
+    byId('quizTitle').textContent = 'Question ' + (Q.i + 1) + ' sur ' + QUIZ.length;
+    byId('quizPrompt').textContent = item.q;
+    ul.innerHTML = '';
+    for (i = 0; i < item.opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn opt';
+      b.textContent = item.opts[i];
+      b.addEventListener('click', (function (n) { return function () { answer(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+    setFb(quizFb, 'Choisissez une réponse.', '');
+    byId('quizNext').disabled = true;
+    byId('quizNext').textContent = Q.i === QUIZ.length - 1 ? 'Voir le résultat' : 'Question suivante';
+    updateScore();
+  }
+  function answer(n) {
+    if (Q.locked) return;
+    var item = QUIZ[Q.i], btns = byId('quizOpts').getElementsByTagName('button'), ok = n === item.answer, i;
+    Q.locked = true;
+    Q.answered++;
+    if (ok) Q.score++;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === item.answer) btns[i].className += ' right';
+      else if (i === n) btns[i].className += ' wrong';
+    }
+    setFb(quizFb, (ok ? 'Correct. ' : 'Pas tout à fait. ') + item.explain, ok ? 'good' : 'bad');
+    byId('quizNext').disabled = false;
+    updateScore();
+  }
+  byId('quizNext').addEventListener('click', function () {
+    if (Q.i < QUIZ.length - 1) { Q.i++; loadQuestion(); return; }
+    var pct = Math.round(100 * Q.score / QUIZ.length);
+    byId('quizTitle').textContent = 'Quiz terminé';
+    byId('quizPrompt').textContent = '';
+    byId('quizOpts').innerHTML = '';
+    setFb(quizFb, 'Votre score : ' + Q.score + ' / ' + QUIZ.length + ' (' + pct + '%). ' + (pct === 100 ? 'Excellent. Essayez maintenant les deux côtés de la structure dans vos propres parties.' : 'Revoyez les positions modèles, puis réessayez.'), pct >= 70 ? 'good' : '');
+    byId('quizNext').disabled = true;
+  });
+  byId('quizRestart').addEventListener('click', function () { Q.i = 0; Q.score = 0; Q.answered = 0; loadQuestion(); });
+
+  /* ---------- Init ---------- */
+  showLearn(0, false);
+  startPos(0);
+  loadQuestion();
+
+  window.EKSIqp = { POSITIONS: POSITIONS, QUIZ: QUIZ, state: { L: L, T: T, Q: Q } };
+})();
+</script>
+</body>
+</html>
