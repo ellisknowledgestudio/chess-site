@@ -703,7 +703,7 @@ section { padding: 28px 0; }
       trainBoard.set(T.game, m);
       updateTrainUI();
       if (T.ply >= mv.length) { finishLine(); return; }
-      setFb(trainFb, 'Las blancas jugaron ' + m.san + '. Your move.', '');
+      setFb(trainFb, 'Las blancas jugaron ' + m.san + '. Te toca.', '');
     };
     if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
   }
@@ -712,7 +712,7 @@ section { padding: 28px 0; }
     T.done[doneKey(T.line.id)] = true;
     trainBoard.interactive = false;
     setFb(trainFb, (partial ? 'Tramo completado' : 'Línea completada') + (T.mistakes ? ' con ' + T.mistakes + ' fallo' + (T.mistakes === 1 ? '' : 's') : ' sin fallos') + '. ' +
-      (partial ? 'Ya conoces esta línea hasta la jugada ' + T.stage + '. Pick a longer stage to go deeper.' : T.line.note), 'good');
+      (partial ? 'Ya conoces esta línea hasta la jugada ' + T.stage + '. Elige un tramo más largo para profundizar.' : T.line.note), 'good');
     buildPicker();
     updateTrainUI();
   }
@@ -746,7 +746,7 @@ section { padding: 28px 0; }
       var p = document.createElement('p'); p.textContent = TRAPS[i].text;
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'btn'; b.textContent = 'Ver en el tablero';
-      b.setAttribute('aria-label', 'Show ' + TRAPS[i].title + ' en el tablero');
+      b.setAttribute('aria-label', 'Ver ' + TRAPS[i].title + ' en el tablero');
       b.addEventListener('click', (function (n) { return function () { loadTrap(n); }; })(i));
       d.appendChild(h); d.appendChild(p); d.appendChild(b);
       list.appendChild(d);
@@ -768,7 +768,7 @@ section { padding: 28px 0; }
     trapBoard.set(g, last);
     document.getElementById('trapMoves').innerHTML = movesText(mv, mv.length, ply - 1);
     var note = V.trap.notes[ply - 1];
-    setFb(document.getElementById('trapNote'), note || (ply === 0 ? 'Posición inicial.' : 'Jugada ' + Math.ceil(ply / 2) + '. Step forward to continue.'), '');
+    setFb(document.getElementById('trapNote'), note || (ply === 0 ? 'Posición inicial.' : 'Jugada ' + Math.ceil(ply / 2) + '. Avanza para continuar.'), '');
   }
   document.getElementById('trapStart').addEventListener('click', function () { gotoTrap(0); });
   document.getElementById('trapBack').addEventListener('click', function () { gotoTrap(V.ply - 1); });
@@ -805,7 +805,7 @@ section { padding: 28px 0; }
     var m = Q.game.move(ok ? san : item.accept[0]);
     quizBoard.interactive = false;
     quizBoard.set(Q.game, m);
-    setFb(quizFb, (ok ? '¡Correcto! ' : 'No es esa: jugaste ' + san + '. The answer is ' + item.accept[0] + '. ') + item.explain, ok ? 'good' : 'bad');
+    setFb(quizFb, (ok ? '¡Correcto! ' : 'No es esa: jugaste ' + san + '. La respuesta es ' + item.accept[0] + '. ') + item.explain, ok ? 'good' : 'bad');
     document.getElementById('quizNext').disabled = false;
     updateScore();
   }

@@ -636,7 +636,7 @@ section { padding: 28px 0; }
     // The pickers are rebuilt, so put keyboard focus back on the chosen stage and announce it.
     var pressed = document.querySelector('#stagePicker button[aria-pressed="true"]');
     if (pressed) pressed.focus();
-    setFb(trainFb, (st ? 'Entraînement jusqu\'au coup ' + st : 'Entraînement sur la variante complète') + '. Your move as White.', '');
+    setFb(trainFb, (st ? 'Entraînement jusqu\'au coup ' + st : 'Entraînement sur la variante complète') + '. À vous de jouer avec les Blancs.', '');
   }
   function fullLineMoves() { return splitMoves(T.line.moves); }
   function lineMoves() {

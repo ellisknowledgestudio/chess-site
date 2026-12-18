@@ -217,7 +217,7 @@ section { padding: 28px 0; }
             <li><strong>Rubinstein (4.e3)</strong> : construisez un centre classique avec <span class="moves-inline">...d5</span> et <span class="moves-inline">...c5</span>, puis prenez en c3 et en c4, et jouez <span class="moves-inline">...Qc7</span> et rapidement <span class="moves-inline">...e5</span> pour faire pression sur d4.</li>
             <li><strong>Classique (4.Qc2)</strong> : les Blancs évitent les pions doublés, mais perdent du temps avec la dame. Prenez en c3, puis <span class="moves-inline">...b6</span> et <span class="moves-inline">...Bb7</span> pour contrôler e4, suivis de <span class="moves-inline">...d6</span>, <span class="moves-inline">...Nbd7</span> et <span class="moves-inline">...c5</span>.</li>
             <li><strong>Sämisch (4.a3)</strong> : les Blancs prennent tout de suite la paire de fous et les pions doublés. Fixez le pion c4 par <span class="moves-inline">...c5</span>, puis attaquez-le avec <span class="moves-inline">...b6</span>, <span class="moves-inline">...Ba6</span> et un cavalier en a5.</li>
-            <li>Si les Blancs jouent <span class="moves-inline">3.Nf3</span> au lieu de 3.Nc3, il n'y a pas de Nimzo-indienne. La réponse la plus simple est <span class="moves-inline">3...d5</span>, qui vous mène au <a href="/openings/queens-gambit-declined/">gambit dame refusé</a>.</li>
+            <li>Si les Blancs jouent <span class="moves-inline">3.Nf3</span> au lieu de 3.Nc3, il n'y a pas de Nimzo-indienne. La réponse la plus simple est <span class="moves-inline">3...d5</span>, qui vous mène au <a href="/fr/openings/queens-gambit-declined/">gambit dame refusé</a>.</li>
           </ul>
         </div>
         <div class="card">
@@ -662,7 +662,7 @@ section { padding: 28px 0; }
       trainBoard.set(T.game, m);
       updateTrainUI();
       if (T.ply >= mv.length) { finishLine(); return; }
-      setFb(trainFb, 'Les Blancs ont joué ' + m.san + '. Your move.', '');
+      setFb(trainFb, 'Les Blancs ont joué ' + m.san + '. À vous de jouer.', '');
     };
     if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
   }
@@ -671,7 +671,7 @@ section { padding: 28px 0; }
     T.done[doneKey(T.line.id)] = true;
     trainBoard.interactive = false;
     setFb(trainFb, (partial ? 'Étape terminée' : 'Variante terminée') + (T.mistakes ? ' avec ' + T.mistakes + ' faute' + (T.mistakes === 1 ? '' : 's') : ' sans faute') + '. ' +
-      (partial ? 'Vous connaissez cette variante jusqu\'au coup ' + T.stage + '. Pick a longer stage to go deeper.' : T.line.note), 'good');
+      (partial ? 'Vous connaissez cette variante jusqu\'au coup ' + T.stage + '. Choisissez une étape plus longue pour aller plus loin.' : T.line.note), 'good');
     buildPicker();
     updateTrainUI();
   }
@@ -723,7 +723,7 @@ section { padding: 28px 0; }
     var m = Q.game.move(ok ? san : item.accept[0]);
     quizBoard.interactive = false;
     quizBoard.set(Q.game, m);
-    setFb(quizFb, (ok ? 'Correct ! ' : 'Pas tout à fait — vous avez joué ' + san + '. The answer is ' + item.accept[0] + '. ') + item.explain, ok ? 'good' : 'bad');
+    setFb(quizFb, (ok ? 'Correct ! ' : 'Pas tout à fait — vous avez joué ' + san + '. La réponse est ' + item.accept[0] + '. ') + item.explain, ok ? 'good' : 'bad');
     document.getElementById('quizNext').disabled = false;
     updateScore();
   }
