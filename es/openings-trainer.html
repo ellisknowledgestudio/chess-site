@@ -1,0 +1,2380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="es; source 05562a8d5e00">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrenador de aperturas — Ellis Knowledge Studio Ajedrez</title>
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/es/openings-trainer.html">
+<link rel="alternate" hreflang="en" href="https://chess.ellisknowledgestudio.com/openings-trainer.html">
+<link rel="alternate" hreflang="es" href="https://chess.ellisknowledgestudio.com/es/openings-trainer.html">
+<link rel="alternate" hreflang="x-default" href="https://chess.ellisknowledgestudio.com/openings-trainer.html">
+<meta name="description" content="Aprende repertorios de aperturas completos con blancas y con negras, en nivel principiante, club y avanzado, y practícalos jugada a jugada con repetición espaciada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<style>
+  :root{
+    --bg: #12140f;
+    --panel: #1c2018;
+    --panel-2: #232a1e;
+    --line: #333c2b;
+    --ivory: #efe7d2;
+    --muted: #8c9482;
+    --gold: #c9a24b;
+    --gold-dim: #8a723b;
+    --felt-dark: #5f6f4f;
+    --felt-light: #ede4cd;
+    --danger: #a85a4a;
+    --success: #8fbf7a;
+    --select: rgba(201,162,75,0.55);
+    --legal-dot: rgba(28,32,24,0.35);
+    --lastmove: rgba(201,162,75,0.22);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at top left, rgba(201,162,75,0.06), transparent 55%),
+      var(--bg);
+    color: var(--ivory);
+    font-family: 'Inter', sans-serif;
+    min-height:100vh;
+    padding: 0 0 60px;
+  }
+  .wrap{ padding: 28px 20px 0; max-width: 1180px; margin: 0 auto; }
+
+  header{
+    display:flex; align-items:baseline; justify-content:space-between;
+    flex-wrap:wrap; gap:10px 24px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 18px;
+    margin-bottom: 28px;
+  }
+  header .title-block{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;}
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: 30px;
+    letter-spacing: -0.01em;
+    margin:0;
+    color: var(--felt-light);
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .status-line{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .status-line b{color: var(--ivory); font-weight:600;}
+
+  button{
+    font-family:'Inter', sans-serif;
+    font-weight:500;
+    font-size: 13px;
+    color: var(--ivory);
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    padding: 9px 14px;
+    border-radius: 5px;
+    cursor:pointer;
+    transition: border-color .15s ease, transform .1s ease, background .15s ease;
+  }
+  button:hover{border-color: var(--gold-dim); background:#28311f;}
+  button:active{transform: translateY(1px);}
+  button:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+  button.primary{
+    background: var(--gold);
+    color: #1a1a12;
+    border-color: var(--gold);
+    font-weight:600;
+  }
+  button.primary:hover{background:#dab35c;}
+  button.ghost{background:transparent;}
+  button:disabled{opacity:0.45; cursor:default; transform:none;}
+  .controls{display:flex; flex-wrap:wrap; gap:8px;}
+
+  code{
+    background: var(--panel-2);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 0.92em;
+  }
+  .hint{ font-size: 12px; color: var(--muted); line-height:1.5; }
+
+  ::-webkit-scrollbar{width:8px;}
+  ::-webkit-scrollbar-track{background:var(--panel-2);}
+  ::-webkit-scrollbar-thumb{background:var(--line); border-radius:4px;}
+
+  /* ---------------- Dashboard ---------------- */
+  #dashboardView{display:flex; flex-direction:column; gap:22px;}
+  .warn-banner{
+    background: rgba(168,90,74,0.14);
+    border: 1px solid var(--danger);
+    color: #e6a595;
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height:1.6;
+  }
+  .rep-card{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px;
+    display:flex; flex-direction:column; gap:16px;
+  }
+  .rep-card-top{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    flex-wrap:wrap; gap:14px;
+  }
+  .rep-card h2{
+    font-family:'Fraunces', serif; font-weight:600; font-size:22px; margin:0 0 4px;
+    color: var(--ivory);
+  }
+  .rep-card .rep-side{
+    font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.08em;
+    text-transform:uppercase; color: var(--gold);
+  }
+  .stat-row{display:flex; gap:10px; flex-wrap:wrap;}
+  .stat-pill{
+    background: var(--panel-2); border:1px solid var(--line); border-radius:7px;
+    padding: 10px 16px; min-width:88px;
+    display:flex; flex-direction:column; gap:2px;
+  }
+  .stat-pill .num{font-family:'JetBrains Mono', monospace; font-size:20px; font-weight:600; color:var(--ivory);}
+  .stat-pill .lbl{font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted);}
+  .stat-pill.due .num{color:var(--gold);}
+  .stat-pill.mastered .num{color:var(--success);}
+
+  .lines-table{
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow:hidden;
+  }
+  .lines-head, .line-row{
+    display:grid;
+    grid-template-columns: 1.3fr 1.6fr 86px 110px 70px;
+    gap: 10px;
+    align-items:center;
+    padding: 10px 14px;
+  }
+  .lines-head{
+    background: var(--panel-2);
+    font-family:'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color: var(--muted);
+  }
+  .line-row{ border-top:1px solid var(--line); font-size:13px; }
+  .line-row .group{color:var(--muted); font-size:12px;}
+  .line-row .moves{
+    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--ivory);
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .badge{
+    font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:0.06em;
+    text-transform:uppercase; padding:3px 8px; border-radius:20px; text-align:center;
+    display:inline-block;
+  }
+  .badge.new{background: rgba(201,162,75,0.16); color:var(--gold);}
+  .badge.due{background: rgba(168,90,74,0.2); color:#e6a595;}
+  .badge.learning{background: rgba(140,148,130,0.18); color:var(--muted);}
+  .badge.mastered{background: rgba(143,191,122,0.16); color:var(--success);}
+  .line-row button{padding:6px 10px; font-size:12px;}
+
+  /* cards are half-width, so lines always use the compact stacked layout */
+  .rep-card .lines-head{display:none;}
+  .rep-card .line-row{grid-template-columns: 1fr auto auto auto; row-gap:6px;}
+  .rep-card .line-row .moves{grid-column:1/-1; grid-row:2; white-space:normal; color:var(--muted);}
+  @media (max-width: 700px){
+    .lines-head{display:none;}
+    .line-row{grid-template-columns: 1fr auto; grid-template-areas: "name badge" "group group" "moves moves" "action action"; row-gap:4px;}
+  }
+
+  .toolbar{display:flex; flex-wrap:wrap; gap:12px 24px; align-items:center;}
+  .tb-group{display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+  .tb-label{font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-right:4px;}
+  .chip{border-radius:20px; padding:6px 12px; font-size:12px;}
+  .chip.on{background:var(--gold); color:#1a1a12; border-color:var(--gold); font-weight:600;}
+  .tb-check{font-size:12.5px; color:var(--muted); display:flex; align-items:center; gap:6px; cursor:pointer;}
+  .tb-check input{accent-color: var(--gold);}
+  .level-note{margin:0;}
+  .level-note b{color:var(--ivory);}
+  .review-all{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+  .review-all:empty{display:none;}
+  .section-head{margin-top:14px; border-top:1px solid var(--line); padding-top:22px;}
+  .section-head h2{font-family:'Fraunces', serif; font-weight:600; font-size:26px; margin:0 0 4px; color:var(--felt-light);}
+  .section-head p{margin:0; max-width:70ch;}
+  .rep-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 480px), 1fr)); gap:18px; align-items:start;}
+  .rep-card h3{font-family:'Fraunces', serif; font-weight:600; font-size:21px; margin:0 0 4px; color:var(--ivory);}
+  .rep-card .lines-table{grid-column:1/-1;}
+  .meter{height:5px; background:var(--panel-2); border-radius:3px; overflow:hidden;}
+  .meter i{display:block; height:100%; background:var(--success);}
+  .line-row .group{display:block; margin-top:2px;}
+  .badge.lvl-beginner{background:rgba(143,191,122,0.12); color:var(--success);}
+  .badge.lvl-club{background:rgba(201,162,75,0.14); color:var(--gold);}
+  .badge.lvl-advanced{background:rgba(168,90,74,0.18); color:#e6a595;}
+
+  /* ---------------- Training ---------------- */
+  #trainingView{display:none;}
+  #trainingView.active{display:block;}
+  #dashboardView.hidden{display:none;}
+
+  .layout{
+    display:grid;
+    grid-template-columns: minmax(320px, 520px) 1fr;
+    gap: 32px;
+    align-items:start;
+  }
+  @media (max-width: 860px){ .layout{grid-template-columns: 1fr;} }
+
+  .board-col{display:flex; flex-direction:column; gap:14px;}
+  .board-frame{
+    background: linear-gradient(160deg, #6b4a2c, #4a3220);
+    padding: 14px;
+    border-radius: 4px;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.7), inset 0 0 0 1px rgba(255,255,255,0.04);
+  }
+  .board-outer{
+    display:grid;
+    grid-template-columns: 18px 1fr;
+    grid-template-rows: 1fr 18px;
+    gap: 2px;
+  }
+  #board{
+    grid-column: 2; grid-row: 1;
+    display:grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    width:100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 2px;
+    overflow:hidden;
+    user-select:none;
+    touch-action:none;
+  }
+  .rank-labels{ grid-column:1; grid-row:1; display:grid; grid-template-rows: repeat(8, 1fr); }
+  .file-labels{ grid-column:2; grid-row:2; display:grid; grid-template-columns: repeat(8, 1fr); }
+  .rank-labels span, .file-labels span{
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono', monospace; font-size: 10px; color: var(--felt-light); opacity:0.55;
+  }
+  .square{
+    position:relative; display:flex; align-items:center; justify-content:center;
+    cursor:pointer; font-size: clamp(24px, 6vw, 44px); line-height:1;
+  }
+  .square.light{ background: var(--felt-light); }
+  .square.dark{ background: var(--felt-dark); }
+  .square.selected::before{ content:''; position:absolute; inset:0; background: var(--select); }
+  .square.lastmove::before{ content:''; position:absolute; inset:0; background: var(--lastmove); }
+  .square.legal-move::after{ content:''; position:absolute; width:28%; height:28%; border-radius:50%; background: var(--legal-dot); }
+  .square.legal-capture::after{ content:''; position:absolute; inset:8%; border-radius:50%; background: transparent; box-shadow: inset 0 0 0 4px var(--legal-dot); }
+  .square.hint-square::before{ content:''; position:absolute; inset:0; box-shadow: inset 0 0 0 3px var(--success); }
+  .piece{ position:relative; z-index:2; pointer-events:none; }
+  .piece.piece-dragging{ opacity:0.22; }
+  .drag-ghost{
+    position:fixed; z-index:200; pointer-events:none;
+    font-size: clamp(24px, 6vw, 44px); line-height:1;
+    transform: translate(-50%,-50%) scale(1.08);
+    filter: drop-shadow(0 8px 14px rgba(0,0,0,0.5));
+  }
+  .piece.white-piece{
+    color:#f7f2e4; font-size:1.08em;
+    text-shadow: -1px -1px 0 #1a1a12, 1px -1px 0 #1a1a12, -1px 1px 0 #1a1a12, 1px 1px 0 #1a1a12, 0 3px 5px rgba(0,0,0,0.45);
+  }
+  .piece.black-piece{
+    color:#211c14; font-size:1.08em;
+    text-shadow: -1px -1px 0 #f7f2e4, 1px -1px 0 #f7f2e4, -1px 1px 0 #f7f2e4, 1px 1px 0 #f7f2e4, 0 2px 3px rgba(0,0,0,0.35);
+  }
+
+  .panel{
+    background: var(--panel);
+    border:1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px;
+    display:flex; flex-direction:column; gap:14px;
+    min-height: 400px;
+  }
+  .panel .rep-side{
+    font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.08em;
+    text-transform:uppercase; color: var(--gold);
+  }
+  .panel h2{ font-family:'Fraunces', serif; font-weight:600; font-size:20px; margin:2px 0 0; color:var(--ivory); }
+  .panel .line-group{ font-size:12.5px; color:var(--muted); }
+  .panel .note{ font-size: 13px; color: var(--muted); line-height:1.55; }
+  .progress-line{
+    font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--muted);
+    letter-spacing:0.04em;
+  }
+
+  .feedback{
+    border-radius: 6px; padding: 12px 14px; font-size: 14px; font-weight:500;
+    border: 1px solid var(--line); background: var(--panel-2); color: var(--ivory);
+    min-height: 22px;
+  }
+  .feedback.correct{ border-color: var(--success); color:#c3e0b3; background: rgba(143,191,122,0.12); }
+  .feedback.wrong{ border-color: var(--danger); color:#e6a595; background: rgba(168,90,74,0.14); }
+  .feedback.info{ color: var(--muted); }
+  .feedback.done{ border-color: var(--gold); color: var(--felt-light); background: rgba(201,162,75,0.14); }
+
+  .move-strip{
+    font-family:'JetBrains Mono', monospace; font-size: 13px; color: var(--muted);
+    background: var(--panel-2); border:1px solid var(--line); border-radius:6px;
+    padding: 10px 12px; line-height:1.7; min-height: 44px;
+  }
+  .move-strip b{ color: var(--ivory); font-weight:600; }
+  .move-strip .current{ color: var(--gold); }
+
+  .session-summary{ display:flex; flex-direction:column; gap:12px; }
+  .summary-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 8px 12px; background: var(--panel-2); border:1px solid var(--line); border-radius:6px; font-size:13px;
+  }
+  .summary-row .ok{color:var(--success);}
+  .summary-row .lapse{color:#e6a595;}
+
+  .site-footer-note{
+    text-align:center; color:var(--muted); font-size:11px;
+    font-family:'JetBrains Mono', monospace; margin-top:34px; letter-spacing:0.04em;
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/openings-trainer.html" hreflang="en" lang="en">English</a><b>Español</b><span class="lm-note">Notación inglesa: K = rey, Q = dama, R = torre, B = alfil, N = caballo</span></div></div><!-- LANG-MENU:END -->
+<nav class="site-nav">
+  <a href="/es/" class="brand">Ellis Knowledge Studio<span>Ajedrez</span></a>
+  <div class="links">
+    <a href="/es/">Inicio</a> <a href="/analysis-board.html">Tablero de análisis</a> <a href="/es/openings-trainer.html" class="current">Entrenador de aperturas</a> <a href="/es/openings/">Guías de aperturas</a> <a href="/es/checkmate-academy.html">Academia de mates</a> <a href="/es/endgames/">Finales</a> <a href="/coach/">Entrenador IA</a> <a href="/junior-coaching.html">Clases para jóvenes</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header>
+    <div class="title-block">
+      <h1>Entrenador de aperturas</h1>
+      <span class="eyebrow">Repertorios completos · Blancas y negras</span>
+    </div>
+    <div class="status-line" id="statusLine">Cargando el repertorio…</div>
+  </header>
+
+  <p class="guides-link" style="margin: 0 0 16px; font-size: .92rem;">¿Quieres entender las ideas detrás de las jugadas? <a href="/es/openings/">Lee las guías de aperturas →</a></p>
+
+  <div id="warnBanner" class="warn-banner" style="display:none;"></div>
+
+  <!-- ============== DASHBOARD ============== -->
+  <div id="dashboardView">
+    <div id="repCards"></div>
+  </div>
+
+  <!-- ============== TRAINING ============== -->
+  <div id="trainingView">
+    <div class="layout">
+      <div class="board-col">
+        <div class="board-frame">
+          <div class="board-outer">
+            <div class="rank-labels" id="rankLabels"></div>
+            <div id="board"></div>
+            <div class="file-labels" id="fileLabels"></div>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="flipBtn">Girar el tablero</button>
+          <button id="showAnswerBtn">Ver la respuesta</button>
+          <button id="skipLineBtn">Saltar la línea</button>
+          <button class="ghost" id="exitSessionBtn">Salir de la sesión</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div id="trainingLineInfo">
+          <span class="rep-side" id="trainRepSide">REPERTORIO DE BLANCAS</span>
+          <h2 id="trainLineName">—</h2>
+          <div class="line-group" id="trainLineGroup"></div>
+        </div>
+        <div class="progress-line" id="progressLine"></div>
+        <div class="feedback info" id="feedbackBox">Preparando el tablero…</div>
+        <div class="move-strip" id="moveStrip"></div>
+        <p class="note" id="lineNote"></p>
+        <div id="summaryBox" class="session-summary" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="site-footer-note">ELLIS KNOWLEDGE STUDIO · AJEDREZ · ENTRENADOR DE APERTURAS · haz clic en una pieza y luego en una casilla resaltada</p>
+</div>
+
+<script>
+// ===========================================================================
+// Minimal self-contained chess rules engine — identical copy of the one used
+// by analysis-board.html, so both tools share the same move-legality logic.
+// Supports: legal move generation, check/checkmate/stalemate, castling,
+// en passant, promotion, FEN load/export, and simple PGN movetext loading.
+// ===========================================================================
+function Chess(fen) {
+  const FILES = 'abcdefgh';
+  let board, turn, castling, epSquare, halfmove, fullmove, moveList;
+
+  const DIRS = {
+    b: [[1,1],[1,-1],[-1,1],[-1,-1]],
+    r: [[1,0],[-1,0],[0,1],[0,-1]],
+    q: [[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]],
+    n: [[2,1],[2,-1],[-2,1],[-2,-1],[1,2],[1,-2],[-1,2],[-1,-2]],
+    k: [[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]]
+  };
+
+  function sqToRC(sq){ return [parseInt(sq[1],10)-1, sq.charCodeAt(0)-97]; }
+  function rcToSq(r,f){ return FILES[f] + (r+1); }
+  function inBounds(r,f){ return r>=0 && r<8 && f>=0 && f<8; }
+  function cloneBoard(b){ return b.map(row=>row.map(c=>c?{type:c.type,color:c.color}:null)); }
+
+  function setStart(){
+    board = Array.from({length:8},()=>Array(8).fill(null));
+    const backRank = ['r','n','b','q','k','b','n','r'];
+    for (let f=0; f<8; f++){
+      board[0][f] = {type:backRank[f], color:'w'};
+      board[1][f] = {type:'p', color:'w'};
+      board[6][f] = {type:'p', color:'b'};
+      board[7][f] = {type:backRank[f], color:'b'};
+    }
+    turn='w';
+    castling={wK:true,wQ:true,bK:true,bQ:true};
+    epSquare=null; halfmove=0; fullmove=1; moveList=[];
+  }
+
+  function clearBoardState(){
+    board = Array.from({length:8},()=>Array(8).fill(null));
+    turn='w'; castling={wK:false,wQ:false,bK:false,bQ:false};
+    epSquare=null; halfmove=0; fullmove=1; moveList=[];
+  }
+
+  function loadFen(fenStr){
+    try{
+      const parts = fenStr.trim().split(/\s+/);
+      if (parts.length < 1) return false;
+      const rows = parts[0].split('/');
+      if (rows.length !== 8) return false;
+      const newBoard = Array.from({length:8},()=>Array(8).fill(null));
+      for (let i=0;i<8;i++){
+        const rank = 7-i;
+        let file=0;
+        for (const ch of rows[i]){
+          if (/\d/.test(ch)){ file += parseInt(ch,10); }
+          else {
+            const color = ch === ch.toUpperCase() ? 'w' : 'b';
+            const type = ch.toLowerCase();
+            if ('pnbrqk'.indexOf(type) === -1) return false;
+            if (file>7) return false;
+            newBoard[rank][file] = {type,color};
+            file++;
+          }
+        }
+        if (file !== 8) return false;
+      }
+      const turnPart = parts[1] === 'b' ? 'b' : 'w';
+      const castlePart = parts[2] || '-';
+      const newCastling = {
+        wK: castlePart.indexOf('K')!==-1, wQ: castlePart.indexOf('Q')!==-1,
+        bK: castlePart.indexOf('k')!==-1, bQ: castlePart.indexOf('q')!==-1
+      };
+      const epPart = parts[3] && parts[3] !== '-' ? parts[3] : null;
+      const half = parseInt(parts[4],10); const full = parseInt(parts[5],10);
+      board = newBoard; turn = turnPart; castling = newCastling; epSquare = epPart;
+      halfmove = isNaN(half)?0:half; fullmove = isNaN(full)?1:full; moveList=[];
+      return true;
+    } catch(e){ return false; }
+  }
+
+  function toFen(){
+    let rows=[];
+    for (let r=7;r>=0;r--){
+      let row=''; let empty=0;
+      for (let f=0; f<8; f++){
+        const c = board[r][f];
+        if (!c){ empty++; }
+        else {
+          if (empty>0){ row+=empty; empty=0; }
+          row += c.color==='w'? c.type.toUpperCase() : c.type;
+        }
+      }
+      if (empty>0) row+=empty;
+      rows.push(row);
+    }
+    const boardStr = rows.join('/');
+    let castleStr = '';
+    if (castling.wK) castleStr+='K';
+    if (castling.wQ) castleStr+='Q';
+    if (castling.bK) castleStr+='k';
+    if (castling.bQ) castleStr+='q';
+    if (!castleStr) castleStr='-';
+    const epStr = epSquare || '-';
+    return boardStr + ' ' + turn + ' ' + castleStr + ' ' + epStr + ' ' + halfmove + ' ' + fullmove;
+  }
+
+  function pieceAt(sq){ const rc=sqToRC(sq); return board[rc[0]][rc[1]]; }
+
+  function findKing(color){
+    for (let r=0;r<8;r++) for (let f=0;f<8;f++){
+      const c=board[r][f];
+      if (c && c.type==='k' && c.color===color) return rcToSq(r,f);
+    }
+    return null;
+  }
+
+  function isAttacked(sq, byColor, useBoard){
+    const b = useBoard || board;
+    const rc = sqToRC(sq); const tr=rc[0], tf=rc[1];
+    const pr = tr + (byColor==='w' ? -1 : 1);
+    for (let i=0;i<2;i++){
+      const df = i===0?-1:1;
+      const pf = tf+df;
+      if (inBounds(pr,pf)){
+        const c = b[pr][pf];
+        if (c && c.type==='p' && c.color===byColor) return true;
+      }
+    }
+    for (const d of DIRS.n){
+      const r=tr+d[0], f=tf+d[1];
+      if (inBounds(r,f)){
+        const c=b[r][f];
+        if (c && c.type==='n' && c.color===byColor) return true;
+      }
+    }
+    for (const d of DIRS.k){
+      const r=tr+d[0], f=tf+d[1];
+      if (inBounds(r,f)){
+        const c=b[r][f];
+        if (c && c.type==='k' && c.color===byColor) return true;
+      }
+    }
+    for (const d of DIRS.b){
+      let r=tr+d[0], f=tf+d[1];
+      while (inBounds(r,f)){
+        const c=b[r][f];
+        if (c){
+          if (c.color===byColor && (c.type==='b'||c.type==='q')) return true;
+          break;
+        }
+        r+=d[0]; f+=d[1];
+      }
+    }
+    for (const d of DIRS.r){
+      let r=tr+d[0], f=tf+d[1];
+      while (inBounds(r,f)){
+        const c=b[r][f];
+        if (c){
+          if (c.color===byColor && (c.type==='r'||c.type==='q')) return true;
+          break;
+        }
+        r+=d[0]; f+=d[1];
+      }
+    }
+    return false;
+  }
+
+  function addPawnMove(moves, from, to, piece, promoRank, destRank, capturedType){
+    const isPromo = destRank === promoRank;
+    if (isPromo){
+      ['q','r','b','n'].forEach(pt => {
+        moves.push({from,to,piece:'p',color:piece.color,captured:capturedType||null,promotion:pt,flags:capturedType?'cp':'p'});
+      });
+    } else {
+      moves.push({from,to,piece:'p',color:piece.color,captured:capturedType||null,promotion:null,flags:capturedType?'c':'n'});
+    }
+  }
+
+  function addCastlingMoves(moves, color, r, f){
+    const rights = color==='w' ? {K:castling.wK,Q:castling.wQ} : {K:castling.bK,Q:castling.bQ};
+    const rank = color==='w' ? 0 : 7;
+    if (r!==rank || f!==4) return;
+    const opp = color==='w'?'b':'w';
+    if (isAttacked(rcToSq(rank,4), opp)) return;
+    if (rights.K){
+      if (!board[rank][5] && !board[rank][6] && board[rank][7] && board[rank][7].type==='r' && board[rank][7].color===color){
+        if (!isAttacked(rcToSq(rank,5),opp) && !isAttacked(rcToSq(rank,6),opp)){
+          moves.push({from:rcToSq(rank,4), to:rcToSq(rank,6), piece:'k', color, captured:null, promotion:null, flags:'k'});
+        }
+      }
+    }
+    if (rights.Q){
+      if (!board[rank][3] && !board[rank][2] && !board[rank][1] && board[rank][0] && board[rank][0].type==='r' && board[rank][0].color===color){
+        if (!isAttacked(rcToSq(rank,3),opp) && !isAttacked(rcToSq(rank,2),opp)){
+          moves.push({from:rcToSq(rank,4), to:rcToSq(rank,2), piece:'k', color, captured:null, promotion:null, flags:'q'});
+        }
+      }
+    }
+  }
+
+  function generatePseudoMoves(color, onlySquare){
+    const moves = [];
+    for (let r=0;r<8;r++){
+      for (let f=0;f<8;f++){
+        const c = board[r][f];
+        if (!c || c.color!==color) continue;
+        const fromSq = rcToSq(r,f);
+        if (onlySquare && fromSq !== onlySquare) continue;
+        if (c.type==='p'){
+          const dir = color==='w'?1:-1;
+          const startRank = color==='w'?1:6;
+          const promoRank = color==='w'?7:0;
+          if (inBounds(r+dir,f) && !board[r+dir][f]){
+            addPawnMove(moves, fromSq, rcToSq(r+dir,f), c, promoRank, r+dir, false);
+            if (r===startRank && !board[r+2*dir][f]){
+              moves.push({from:fromSq,to:rcToSq(r+2*dir,f),piece:'p',color,captured:null,promotion:null,flags:'b',epTarget:rcToSq(r+dir,f)});
+            }
+          }
+          for (let i=0;i<2;i++){
+            const df = i===0?-1:1;
+            const nf=f+df, nr=r+dir;
+            if (!inBounds(nr,nf)) continue;
+            const target = board[nr][nf];
+            if (target && target.color!==color){
+              addPawnMove(moves, fromSq, rcToSq(nr,nf), c, promoRank, nr, target.type);
+            } else if (!target && epSquare === rcToSq(nr,nf)){
+              moves.push({from:fromSq,to:rcToSq(nr,nf),piece:'p',color,captured:'p',promotion:null,flags:'e'});
+            }
+          }
+        } else if (c.type==='n' || c.type==='k'){
+          for (const d of DIRS[c.type]){
+            const nr=r+d[0], nf=f+d[1];
+            if (!inBounds(nr,nf)) continue;
+            const target = board[nr][nf];
+            if (!target || target.color!==color){
+              moves.push({from:fromSq,to:rcToSq(nr,nf),piece:c.type,color,captured: target?target.type:null, promotion:null, flags: target?'c':'n'});
+            }
+          }
+          if (c.type==='k'){
+            addCastlingMoves(moves, color, r, f);
+          }
+        } else {
+          for (const d of DIRS[c.type]){
+            let nr=r+d[0], nf=f+d[1];
+            while (inBounds(nr,nf)){
+              const target = board[nr][nf];
+              if (!target){
+                moves.push({from:fromSq,to:rcToSq(nr,nf),piece:c.type,color,captured:null,promotion:null,flags:'n'});
+              } else {
+                if (target.color!==color){
+                  moves.push({from:fromSq,to:rcToSq(nr,nf),piece:c.type,color,captured:target.type,promotion:null,flags:'c'});
+                }
+                break;
+              }
+              nr+=d[0]; nf+=d[1];
+            }
+          }
+        }
+      }
+    }
+    return moves;
+  }
+
+  function applyMoveToBoard(mv, targetBoard, targetCastling){
+    const fr0 = sqToRC(mv.from), to0 = sqToRC(mv.to);
+    const fr=fr0[0], ff=fr0[1], tr=to0[0], tf=to0[1];
+    const piece = targetBoard[fr][ff];
+    targetBoard[fr][ff] = null;
+    if (mv.flags === 'e'){
+      const capRank = mv.color==='w' ? tr-1 : tr+1;
+      targetBoard[capRank][tf] = null;
+    }
+    let placed = {type: piece.type, color: piece.color};
+    if (mv.promotion) placed = {type: mv.promotion, color: piece.color};
+    targetBoard[tr][tf] = placed;
+    if (mv.flags === 'k'){
+      const rank = fr;
+      targetBoard[rank][5] = targetBoard[rank][7];
+      targetBoard[rank][7] = null;
+    } else if (mv.flags === 'q'){
+      const rank = fr;
+      targetBoard[rank][3] = targetBoard[rank][0];
+      targetBoard[rank][0] = null;
+    }
+    if (targetCastling){
+      if (piece.type==='k'){
+        if (piece.color==='w'){ targetCastling.wK=false; targetCastling.wQ=false; }
+        else { targetCastling.bK=false; targetCastling.bQ=false; }
+      }
+      if (piece.type==='r'){
+        if (mv.from==='a1') targetCastling.wQ=false;
+        if (mv.from==='h1') targetCastling.wK=false;
+        if (mv.from==='a8') targetCastling.bQ=false;
+        if (mv.from==='h8') targetCastling.bK=false;
+      }
+      if (mv.to==='a1') targetCastling.wQ=false;
+      if (mv.to==='h1') targetCastling.wK=false;
+      if (mv.to==='a8') targetCastling.bQ=false;
+      if (mv.to==='h8') targetCastling.bK=false;
+    }
+  }
+
+  function legalMovesFor(color, onlySquare){
+    const pseudo = generatePseudoMoves(color, onlySquare);
+    const legal = [];
+    for (const mv of pseudo){
+      const testBoard = cloneBoard(board);
+      applyMoveToBoard(mv, testBoard, null);
+      let kingSq = null;
+      for (let r=0;r<8 && !kingSq;r++) for (let f=0;f<8 && !kingSq;f++){
+        const c=testBoard[r][f];
+        if (c && c.type==='k' && c.color===color) kingSq = rcToSq(r,f);
+      }
+      const opp = color==='w'?'b':'w';
+      if (kingSq && !isAttacked(kingSq, opp, testBoard)){
+        legal.push(mv);
+      }
+    }
+    return legal;
+  }
+
+  function epSquareAfter(mv){
+    return mv.flags==='b' ? mv.epTarget : null;
+  }
+
+  function anyLegalMoveInPosition(testBoard, testCastling, color, testEp){
+    const savedBoard=board, savedCastling=castling, savedEp=epSquare;
+    board=testBoard; castling=testCastling; epSquare=testEp;
+    const moves = legalMovesFor(color);
+    board=savedBoard; castling=savedCastling; epSquare=savedEp;
+    return moves.length>0;
+  }
+
+  function finalizeSan(base, mv){
+    const testBoard = cloneBoard(board);
+    const testCastling = Object.assign({}, castling);
+    applyMoveToBoard(mv, testBoard, testCastling);
+    const opp = mv.color==='w'?'b':'w';
+    let oppKingSq = null;
+    for (let r=0;r<8 && !oppKingSq;r++) for (let f=0;f<8 && !oppKingSq;f++){
+      const c=testBoard[r][f];
+      if (c && c.type==='k' && c.color===opp) oppKingSq = rcToSq(r,f);
+    }
+    let suffix='';
+    if (oppKingSq && isAttacked(oppKingSq, mv.color, testBoard)){
+      const hasEscape = anyLegalMoveInPosition(testBoard, testCastling, opp, epSquareAfter(mv));
+      suffix = hasEscape ? '+' : '#';
+    }
+    return base + suffix;
+  }
+
+  function sanForMove(mv, legalSiblings){
+    if (mv.flags==='k') return finalizeSan('O-O', mv);
+    if (mv.flags==='q') return finalizeSan('O-O-O', mv);
+    const pieceLetter = mv.piece==='p' ? '' : mv.piece.toUpperCase();
+    let disambig='';
+    if (mv.piece!=='p'){
+      const siblings = legalSiblings.filter(m => m!==mv && m.piece===mv.piece && m.to===mv.to);
+      if (siblings.length){
+        const sameFile = siblings.some(m=>m.from[0]===mv.from[0]);
+        const sameRank = siblings.some(m=>m.from[1]===mv.from[1]);
+        if (!sameFile) disambig = mv.from[0];
+        else if (!sameRank) disambig = mv.from[1];
+        else disambig = mv.from;
+      }
+    }
+    const capture = mv.captured ? 'x' : '';
+    const fromFile = (mv.piece==='p' && mv.captured) ? mv.from[0] : '';
+    let san = pieceLetter + (pieceLetter ? disambig : (fromFile+disambig)) + capture + mv.to;
+    if (mv.promotion) san += '=' + mv.promotion.toUpperCase();
+    return finalizeSan(san, mv);
+  }
+
+  function doMove(mv){
+    applyMoveToBoard(mv, board, castling);
+    epSquare = epSquareAfter(mv);
+    if (mv.color==='b') fullmove++;
+    if (mv.piece==='p' || mv.captured) halfmove=0; else halfmove++;
+    turn = turn==='w'?'b':'w';
+  }
+
+  setStart();
+  if (fen) loadFen(fen);
+
+  this.reset = function(){ setStart(); };
+  this.clear = function(){ clearBoardState(); };
+  this.load = function(fenStr){ return loadFen(fenStr); };
+  this.fen = function(){ return toFen(); };
+  this.get = function(sq){ const p = pieceAt(sq); return p ? {type:p.type,color:p.color} : null; };
+  this.put = function(piece, sq){
+    const rc = sqToRC(sq);
+    if (!inBounds(rc[0],rc[1])) return false;
+    board[rc[0]][rc[1]] = {type:piece.type, color:piece.color};
+    return true;
+  };
+  this.remove = function(sq){
+    const rc = sqToRC(sq);
+    const p = board[rc[0]][rc[1]];
+    board[rc[0]][rc[1]] = null;
+    return p ? {type:p.type,color:p.color} : null;
+  };
+  this.setTurn = function(color){ turn = (color==='b') ? 'b' : 'w'; };
+  this.turn = function(){ return turn; };
+  this.board = function(){
+    const out=[];
+    for (let r=7;r>=0;r--){
+      const row=[];
+      for (let f=0;f<8;f++){
+        const c=board[r][f];
+        row.push(c?{type:c.type,color:c.color}:null);
+      }
+      out.push(row);
+    }
+    return out;
+  };
+  this.in_check = function(){
+    const ks = findKing(turn);
+    if (!ks) return false;
+    const opp = turn==='w'?'b':'w';
+    return isAttacked(ks, opp);
+  };
+  this.in_checkmate = function(){
+    return this.in_check() && legalMovesFor(turn).length===0;
+  };
+  this.in_stalemate = function(){
+    return !this.in_check() && legalMovesFor(turn).length===0;
+  };
+  this.in_draw = function(){
+    if (this.in_stalemate()) return true;
+    let pieces=[];
+    for (let r=0;r<8;r++) for (let f=0;f<8;f++){
+      const c=board[r][f];
+      if (c && c.type!=='k') pieces.push(c);
+    }
+    if (pieces.length===0) return true;
+    if (pieces.length===1 && (pieces[0].type==='b'||pieces[0].type==='n')) return true;
+    return false;
+  };
+  this.moves = function(opts){
+    opts = opts || {};
+    const legal = legalMovesFor(turn, opts.square);
+    if (!opts.verbose){
+      return legal.map(m => sanForMove(m, legal));
+    }
+    return legal.map(m => {
+      const san = sanForMove(m, legal);
+      return {from:m.from, to:m.to, piece:m.piece, color:m.color, captured:m.captured, promotion:m.promotion, flags:m.flags, san};
+    });
+  };
+  this.move = function(input){
+    const legal = legalMovesFor(turn);
+    let chosen = null;
+    if (typeof input === 'string'){
+      const clean = input.replace(/[+#!?]+$/,'');
+      for (const m of legal){
+        const san = sanForMove(m, legal).replace(/[+#]+$/,'');
+        if (san === clean){ chosen = m; break; }
+      }
+    } else if (input && input.from && input.to){
+      const candidates = legal.filter(m => m.from===input.from && m.to===input.to);
+      if (candidates.length===1){ chosen = candidates[0]; }
+      else if (candidates.length>1){
+        const promo = input.promotion || 'q';
+        chosen = candidates.find(m => m.promotion===promo) || candidates[0];
+      }
+    }
+    if (!chosen) return null;
+    const san = sanForMove(chosen, legal);
+    doMove(chosen);
+    const result = {from:chosen.from, to:chosen.to, piece:chosen.piece, color:chosen.color, captured:chosen.captured, promotion:chosen.promotion, flags:chosen.flags, san};
+    moveList.push(result);
+    return result;
+  };
+  this.history = function(opts){
+    opts = opts || {};
+    if (opts.verbose) return moveList.slice();
+    return moveList.map(m=>m.san);
+  };
+  this.load_pgn = function(pgnText){
+    let text = pgnText.replace(/\[[^\]]*\]/g,' ');
+    text = text.replace(/\{[^}]*\}/g,' ');
+    text = text.replace(/\d+\.(\.\.)?/g,' ');
+    text = text.replace(/(1-0|0-1|1\/2-1\/2|\*)\s*$/,' ');
+    const tokens = text.split(/\s+/).map(t=>t.trim()).filter(Boolean);
+    const savedBoard=cloneBoard(board), savedTurn=turn, savedCastling=Object.assign({},castling),
+          savedEp=epSquare, savedHalf=halfmove, savedFull=fullmove, savedMoveList=moveList.slice();
+    for (const tok of tokens){
+      const res = this.move(tok);
+      if (!res){
+        board=savedBoard; turn=savedTurn; castling=savedCastling; epSquare=savedEp;
+        halfmove=savedHalf; fullmove=savedFull; moveList=savedMoveList;
+        return false;
+      }
+    }
+    return true;
+  };
+}
+
+// ===========================================================================
+// REPERTOIRE DATA
+// ---------------------------------------------------------------------------
+// This is the only part of the file you should need to touch to add more
+// lines later. Each repertoire is a named opening, played from one side
+// ("w" or "b"). Each line is a full sequence of moves in plain PGN movetext
+// (move numbers optional, engine ignores them) from the very first move.
+//
+// Each repertoire also has a `section` ('white', 'black-e4' or 'black-d4')
+// and each line a `level` ('beginner', 'club' or 'advanced'). Levels are
+// cumulative: Club shows Beginner + Club lines, Advanced shows everything.
+// Line ids must never change once published: progress is stored by id.
+//
+// Rules of thumb when adding lines:
+//  - Your own moves (the side named in `side`) should be the ONE move you've
+//    chosen to play in that position — don't give yourself two different
+//    options at the same position, since you can only play one over the board.
+//  - The opponent's replies are where you branch: add a separate line for
+//    each reply you want to be ready for, repeating the shared moves that
+//    come before the branch. Lines that share a prefix are shown together
+//    in the "group" column automatically if you give them the same `group`.
+//  - Every line is validated against the rules engine when the page loads.
+//    If you make a typo (illegal move, wrong disambiguation, etc.) that line
+//    is skipped and listed in a warning banner instead of crashing the page.
+// ===========================================================================
+const REPERTOIRES = [
+  // =========================================================================
+  // WHITE · 1.e4
+  // =========================================================================
+  {
+    id: 'scotch',
+    name: 'Apertura Escocesa',
+    section: 'white',
+    side: 'w',
+    blurb: 'Tu arma principal contra 1...e5 2...Nc6: abre el centro enseguida con 3.d4 y juega con piezas libres y activas.',
+    lines: [
+      {
+        id: 'scotch-basics', level: 'beginner',
+        group: 'Variante Schmidt (4...Nf6)',
+        name: 'La idea central: 5.Nxc6 y 6.e5',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nxc6 bxc6 6.e5 Qe7 7.Qe2 Nd5 8.c4',
+        note: 'El corazón de la Escocesa: captura en c6 para dañar los peones negros, avanza e5 para perseguir al caballo de f6 y c4 lo vuelve a echar. Ganas espacio con cada jugada. El nivel club continúa esta línea.'
+      },
+      {
+        id: 'scotch-nxd4-early', level: 'beginner',
+        group: 'Cambio temprano de caballos (3...Nxd4)',
+        name: '3...Nxd4: la dama al centro',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.d4 Nxd4 4.Nxd4 exd4 5.Qxd4 Nf6 6.e5 Qe7 7.Bb5',
+        note: 'Una respuesta habitual en los clubes. Tu dama queda segura en d4, nada puede echarla rápido, y e5 junto con Bb5 mantiene atadas a las negras. Simplemente tienes mejor desarrollo.'
+      },
+      {
+        id: 'lolli', level: 'beginner',
+        group: 'Variante Lolli (4...Nxd4)',
+        name: 'Línea principal',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nxd4 5.Qxd4 Ne7 6.Bc4 Nc6 7.Qd3',
+        note: 'Cambiar caballos pronto parece modesto, pero la dama está cómoda en d4/d3 y las blancas obtienen una ventaja de desarrollo fácil, con una pequeña y segura ventaja de espacio.'
+      },
+      {
+        id: 'schmidt-mieses', level: 'club',
+        group: 'Variante Schmidt (4...Nf6)',
+        name: 'Línea Mieses: 6.e5',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nxc6 bxc6 6.e5 Qe7 7.Qe2 Nd5 8.c4 Ba6',
+        note: 'El intento más natural de las negras contra el caballo y el peón de e4. 6.e5 gana espacio y es la jugada principal en la élite; tras 8.c4 se persigue al caballo y las negras muestran la idea de ...Ba6, que ataca c4.'
+      },
+      {
+        id: 'classical-nge7', level: 'club',
+        group: 'Variante Clásica (4...Bc5)',
+        name: 'Línea principal: 6...Nge7 7.Bc4',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Bc5 5.Be3 Qf6 6.c3 Nge7 7.Bc4',
+        note: 'La línea principal tradicional: Be3 desafía al alfil, Qf6 vigila d4, y c3 con Bc4 completa el desarrollo de forma activa antes de que las negras enroquen.'
+      },
+      {
+        id: 'steinitz-main', level: 'club',
+        group: 'Variante Steinitz (4...Qh4)',
+        name: 'Refutación principal',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Qh4 5.Nc3 Bb4 6.Be2 Qxe4 7.Nb5 Bxc3+ 8.bxc3 Kd8 9.O-O',
+        note: 'Las negras se llevan el peón de e4, pero se retrasan en desarrollo y seguridad. Mantén la calma hasta la jugada 8: Nb5 y bxc3 parecen forzadas, pero son correctas, y O-O deja a las blancas con una cómoda ventaja.'
+      },
+      {
+        id: 'scotch-mieses-deep', level: 'advanced',
+        group: 'Variante Schmidt (4...Nf6)',
+        name: 'Mieses: 9.b3 y el fianchetto',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nxc6 bxc6 6.e5 Qe7 7.Qe2 Nd5 8.c4 Ba6 9.b3 O-O-O 10.g3 Re8 11.Bb2',
+        note: 'b3 defiende c4 para que la clavada en la columna e deje de molestar, y el doble fianchetto (Bb2, Bg2) apoya e5. Las negras harán el enroque largo e intentarán ...f6 para romper el centro; mantén defendido el peón de e5 antes de enrocar.'
+      },
+      {
+        id: 'scotch-classical-bb6', level: 'advanced',
+        group: 'Variante Clásica (4...Bc5)',
+        name: '5...Bb6 6.Nf5: la incursión del caballo',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Bc5 5.Be3 Bb6 6.Nf5 d6 7.Nxg7+ Kf8 8.Nh5 Qh4 9.Ng3 Nf6 10.Nc3',
+        note: 'Si las negras responden a Be3 con ...Bb6, el caballo salta a f5 y se lleva g7 con jaque. Las negras pierden el derecho a enrocar y obtienen algo de actividad por el peón; un desarrollo tranquilo con Nc3, Qd2 y O-O-O conserva tu peón de más.'
+      }
+    ]
+  },
+  {
+    id: 'italian',
+    name: 'Apertura Italiana',
+    section: 'white',
+    side: 'w',
+    blurb: 'Una alternativa más tranquila a la Escocesa contra 2...Nc6: c3 y d3, maniobras lentas y d4 en el momento justo.',
+    lines: [
+      {
+        id: 'giuoco-basic', level: 'beginner',
+        group: 'Giuoco Piano (3...Bc5)',
+        name: 'Desarrollo, enroque, Re1',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 d6 6.O-O O-O 7.Re1',
+        note: 'El esqueleto que todo jugador de la Italiana necesita: c3 prepara d4 para más adelante, d3 asegura e4, enroca y pon la torre en e1. No hay nada que memorizar más allá del buen desarrollo.'
+      },
+      {
+        id: 'two-knights-basic', level: 'beginner',
+        group: 'Defensa de los Dos Caballos (3...Nf6)',
+        name: '4.d3: tranquila y sólida',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.d3 Be7 5.O-O O-O 6.Re1 d6 7.c3',
+        note: 'Contra 3...Nf6, 4.d3 defiende e4 y evita la jungla táctica del Ataque Fegatello. El mismo plan que en el Giuoco: enroque, Re1, c3 y luego Nbd2-f1-g3.'
+      },
+      {
+        id: 'hungarian', level: 'beginner',
+        group: 'Defensa Húngara (3...Be7)',
+        name: '4.d4: ocupa el centro',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Be7 4.d4 d6 5.Nc3 Nf6 6.h3 O-O 7.O-O',
+        note: 'Cuando las negras juegan de forma pasiva con ...Be7, ocupa el centro con d4 enseguida. h3 impide que ...Bg4 clave tu caballo, y conservas una agradable ventaja de espacio.'
+      },
+      {
+        id: 'giuoco-piano-main', level: 'club',
+        group: 'Giuoco Piano (3...Bc5)',
+        name: 'Línea principal: sistema c3 y d3',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 d6 6.O-O a6 7.a4 Ba7 8.Re1 h6 9.h3',
+        note: 'El planteamiento más común hoy: c3 y d3 juntos, manteniendo el centro flexible en vez de apresurar d4. a4 desalienta ...b5, Ba7 lleva el alfil a una diagonal segura, y Re1/h3 preparan una maniobra lenta antes de decidir d4 más adelante.'
+      },
+      {
+        id: 'two-knights-d3-main', level: 'club',
+        group: 'Defensa de los Dos Caballos (3...Nf6)',
+        name: 'Línea principal: 4.d3',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.d3 Bc5 5.O-O O-O 6.c3 Bb6 7.b4 d6 8.a4 a6 9.Be3 Bxe3 10.fxe3 d5 11.exd5 Nxd5',
+        note: 'La respuesta tranquila a 3...Nf6, que esquiva las complicaciones agudas de 4.Ng5. b4-a4 gana espacio en el flanco de dama, y tras el cambio en e3 los peones doblados de las blancas en la columna e ayudan a controlar d4/f4: un equilibrio justo y bien probado.'
+      },
+      {
+        id: 'giuoco-nbd2', level: 'advanced',
+        group: 'Giuoco Piano (3...Bc5)',
+        name: 'La ruta del caballo: Nbd2-f1-g3',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 d6 6.O-O a6 7.a4 Ba7 8.Re1 O-O 9.h3 h6 10.Nbd2 Re8 11.Nf1',
+        note: 'El plan lento clásico: el caballo de b1 viaja por d2-f1-g3 para mirar a f5 y h5, mientras Be3 puede cambiar el fuerte alfil negro de a7. Solo entonces piensa en d4.'
+      }
+    ]
+  },
+  {
+    id: 'w-vs-petroff',
+    name: 'contra la Defensa Petrov',
+    section: 'white',
+    side: 'w',
+    blurb: 'Contra 2...Nf6: captura en e5, evita la trampa famosa y luego haz el enroque largo con 5.Nc3 para una partida fácil y activa.',
+    lines: [
+      {
+        id: 'petroff-trap', level: 'beginner',
+        group: 'El error de imitar (3...Nxe4?)',
+        name: '4.Qe2! y la trampa de la dama',
+        pgn: '1.e4 e5 2.Nf3 Nf6 3.Nxe5 Nxe4 4.Qe2 Nf6 5.Nc6+',
+        note: 'Imitar a las blancas con 3...Nxe4 es un error. Tras 4.Qe2 la columna e está abierta, y si las negras se retiran con 4...Nf6?? el jaque a la descubierta 5.Nc6+ gana la dama de d8.'
+      },
+      {
+        id: 'petroff-trap-qe7', level: 'beginner',
+        group: 'El error de imitar (3...Nxe4?)',
+        name: '4...Qe7: las blancas ganan un peón',
+        pgn: '1.e4 e5 2.Nf3 Nf6 3.Nxe5 Nxe4 4.Qe2 Qe7 5.Qxe4 d6 6.d4 dxe5 7.dxe5',
+        note: 'Lo mejor para las negras tras la imitación es 4...Qe7, pero después de los cambios las blancas tienen simplemente un peón limpio de más. Recuerda: en la Petrov, las negras deben jugar primero 3...d6.'
+      },
+      {
+        id: 'petroff-nc3', level: 'club',
+        group: 'Línea principal (3...d6)',
+        name: '5.Nc3: enroques opuestos',
+        pgn: '1.e4 e5 2.Nf3 Nf6 3.Nxe5 d6 4.Nf3 Nxe4 5.Nc3 Nxc3 6.dxc3 Be7 7.Be3 Nc6 8.Qd2 Be6 9.O-O-O',
+        note: 'El arma moderna contra el aburrimiento. 5.Nc3 fuerza el cambio de caballos, tus piezas salen rápido y tras O-O-O puedes avanzar los peones del flanco de rey. Planes simples, opciones reales de ganar.'
+      },
+      {
+        id: 'petroff-nc3-qd2', level: 'advanced',
+        group: 'Línea principal (3...d6)',
+        name: '5.Nc3 con ...Bf5',
+        pgn: '1.e4 e5 2.Nf3 Nf6 3.Nxe5 d6 4.Nf3 Nxe4 5.Nc3 Nxc3 6.dxc3 Nc6 7.Bf4 Be7 8.Qd2 Bf5 9.O-O-O Qd7',
+        note: 'La misma idea con Bf4 en vez de Be3. Aquí ambos bandos hacen el enroque largo, así que la partida depende de quién abra columnas más rápido: h4-h5 y Nd4 son típicas de las blancas.'
+      }
+    ]
+  },
+  {
+    id: 'w-vs-philidor',
+    name: 'contra la Defensa Philidor',
+    section: 'white',
+    side: 'w',
+    blurb: 'Contra 2...d6: golpea el centro con 3.d4 y castiga los errores comunes.',
+    lines: [
+      {
+        id: 'philidor-bg4', level: 'beginner',
+        group: '...Bg4 temprano',
+        name: '3...Bg4? 4.dxe5: la dama llega a b3',
+        pgn: '1.e4 e5 2.Nf3 d6 3.d4 Bg4 4.dxe5 Bxf3 5.Qxf3 dxe5 6.Bc4 Nf6 7.Qb3',
+        note: 'Las negras ceden la pareja de alfiles para mantener la igualdad de peones, pero ahora tu dama y tu alfil atacan f7 y b7 a la vez. Las negras perderán un peón.'
+      },
+      {
+        id: 'philidor-exd4', level: 'club',
+        group: 'Línea del cambio (3...exd4)',
+        name: '4.Nxd4: espacio y desarrollo fácil',
+        pgn: '1.e4 e5 2.Nf3 d6 3.d4 exd4 4.Nxd4 Nf6 5.Nc3 Be7 6.Bf4 O-O 7.Qd2',
+        note: 'Las negras ceden el centro. Obtienes más espacio, casillas naturales para cada pieza y la opción de hacer el enroque largo y avanzar g4.'
+      },
+      {
+        id: 'philidor-nd7', level: 'club',
+        group: 'Esquema Hanham (3...Nd7)',
+        name: '4.Bc4: presión sobre f7',
+        pgn: '1.e4 e5 2.Nf3 d6 3.d4 Nd7 4.Bc4 c6 5.O-O Be7 6.a4',
+        note: 'El alfil de c4 apunta a f7 y obliga a las negras a ir con cuidado. a4 evita que ...b5 eche al alfil. Plan: Nc3, Re1 y mantener la tensión en el centro.'
+      }
+    ]
+  },
+  {
+    id: 'w-vs-sicilian',
+    name: 'contra la Siciliana: Alapin (2.c3)',
+    section: 'white',
+    side: 'w',
+    blurb: 'Un sistema con poca teoría y mucha lógica contra 1...c5: prepara d4 con c3 y consigue un gran centro de peones.',
+    lines: [
+      {
+        id: 'alapin-d5', level: 'beginner',
+        group: '2...d5',
+        name: '2...d5 3.exd5 Qxd5 4.d4',
+        pgn: '1.e4 c5 2.c3 d5 3.exd5 Qxd5 4.d4 Nf6 5.Nf3 Bg4 6.Be2 e6 7.O-O Nc6 8.Be3 cxd4 9.cxd4 Be7 10.Nc3',
+        note: 'La dama negra sale pronto. Te desarrollas ganando tiempos, Nc3 ataca la dama y a menudo acabas con un peón de dama aislado que da mucha actividad a tus piezas.'
+      },
+      {
+        id: 'alapin-e6', level: 'beginner',
+        group: '2...e6',
+        name: '2...e6: al estilo de la Francesa',
+        pgn: '1.e4 c5 2.c3 e6 3.d4 d5 4.exd5 exd5 5.Nf3 Nc6 6.Bb5 Bd6 7.dxc5 Bxc5 8.O-O Ne7 9.Nbd2 O-O 10.Nb3',
+        note: 'Tras el cambio, las negras tienen un peón aislado en d5. Nb3 y Nbd4 lo bloquean: pon una pieza delante del peón aislado y atácalo más tarde.'
+      },
+      {
+        id: 'alapin-nf6', level: 'club',
+        group: '2...Nf6',
+        name: '2...Nf6 3.e5 Nd5 4.d4',
+        pgn: '1.e4 c5 2.c3 Nf6 3.e5 Nd5 4.d4 cxd4 5.Nf3 e6 6.cxd4 d6 7.Bc4 Nc6 8.O-O Be7 9.Qe2 O-O 10.Nc3',
+        note: 'El principal campo de batalla. Tu peón de e5 gana espacio, el caballo de d5 es un blanco, y con Bc4, Qe2 y Rd1 conservas una ventaja cómoda.'
+      },
+      {
+        id: 'alapin-d6', level: 'club',
+        group: '2...d6',
+        name: '2...d6: construye el gran centro',
+        pgn: '1.e4 c5 2.c3 d6 3.d4 Nf6 4.Bd3 cxd4 5.cxd4 g6 6.Nc3 Bg7 7.h3 O-O 8.Nf3',
+        note: 'Las negras te dejan tener e4 y d4. Mantenlos defendidos, enroca y busca más tarde d5 o e5 para ganar espacio.'
+      },
+      {
+        id: 'alapin-nf6-bb5', level: 'advanced',
+        group: '2...Nf6',
+        name: '2...Nf6 con ...Nc6: 8.Bb5',
+        pgn: '1.e4 c5 2.c3 Nf6 3.e5 Nd5 4.d4 cxd4 5.Nf3 Nc6 6.cxd4 d6 7.Bc4 Nb6 8.Bb5 dxe5 9.Nxe5 Bd7 10.Nxd7 Qxd7 11.Nc3',
+        note: 'Cuando las negras atacan c4 con ...Nb6, el alfil salta a b5 para clavar el caballo de c6. Tras los cambios tienes un peón de dama aislado, pero piezas muy activas y un plan fácil: O-O, Be3, Rc1.'
+      }
+    ]
+  },
+  {
+    id: 'w-vs-french',
+    name: 'contra la Francesa: Avance (3.e5)',
+    section: 'white',
+    side: 'w',
+    blurb: 'Gana espacio con 3.e5, apóyalo con c3 y Nf3, y juega en el flanco de rey.',
+    lines: [
+      {
+        id: 'french-adv-basic', level: 'beginner',
+        group: '3...c5 4.c3',
+        name: 'La cadena de peones: 5...Bd7',
+        pgn: '1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Nc6 5.Nf3 Bd7 6.Be2 Nge7 7.Na3 cxd4 8.cxd4 Nf5 9.Nc2',
+        note: 'Tu cadena d4-e5 restringe a las negras. c3 y Nf3 mantienen seguro d4; Na3-c2 es una ruta elegante que vuelve a defender d4. Las negras siempre atacan la base de la cadena (d4): tu trabajo es conservarla.'
+      },
+      {
+        id: 'french-adv-qb6', level: 'club',
+        group: '3...c5 4.c3',
+        name: '5...Qb6 6.Be2: la línea principal',
+        pgn: '1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Nc6 5.Nf3 Qb6 6.Be2 cxd4 7.cxd4 Nh6 8.Nc3 Nf5 9.Na4',
+        note: 'Las negras acumulan presión sobre d4 con la dama y los caballos. Na4 echa a la dama y controla b6/c5. No captures material con el peón de d4: limítate a mantenerlo defendido y juega b4 o Bf4 más adelante.'
+      },
+      {
+        id: 'french-adv-b6', level: 'club',
+        group: '3...b6',
+        name: '3...b6: cambiar el alfil malo',
+        pgn: '1.e4 e6 2.d4 d5 3.e5 b6 4.c3 Qd7 5.Nf3 Ba6 6.Bxa6 Nxa6 7.O-O',
+        note: 'Las negras quieren cambiar el alfil “malo” de casillas claras. Permítelo, enroca, y el caballo de a6 queda torpe. Tu ventaja de espacio permanece.'
+      },
+      {
+        id: 'french-adv-na4', level: 'advanced',
+        group: '3...c5 4.c3',
+        name: '9.Na4 Qa5+: cambio del alfil bueno',
+        pgn: '1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Nc6 5.Nf3 Qb6 6.Be2 cxd4 7.cxd4 Nh6 8.Nc3 Nf5 9.Na4 Qa5+ 10.Bd2 Bb4 11.Bc3',
+        note: 'Tras Na4 la dama da jaque desde a5 y las negras ofrecen un cambio de alfiles en b4. Bc3 mantiene defendido d4; conservas una ventaja de espacio segura y el alfil negro de casillas claras sigue siendo la pieza problemática.'
+      }
+    ]
+  },
+  {
+    id: 'w-vs-caro',
+    name: 'contra la Caro-Kann: Avance (3.e5)',
+    section: 'white',
+    side: 'w',
+    blurb: 'El mismo enfoque de ganar espacio que contra la Francesa: 3.e5, desarrollo rápido y c4 para abrir el flanco de dama.',
+    lines: [
+      {
+        id: 'caro-adv-basic', level: 'beginner',
+        group: '3...Bf5',
+        name: 'Sistema Short: 4.Nf3 y 5.Be2',
+        pgn: '1.e4 c6 2.d4 d5 3.e5 Bf5 4.Nf3 e6 5.Be2 c5 6.Be3 cxd4 7.Nxd4 Ne7 8.O-O',
+        note: 'Simple y sólido: desarrolla, defiende d4 con Be3 y enroca. Si las negras cambian en d4, tu caballo llega a una magnífica casilla central. El peón de e5 da más espacio a tus piezas que a las negras.'
+      },
+      {
+        id: 'caro-adv-c5', level: 'club',
+        group: '3...c5',
+        name: '3...c5 4.dxc5',
+        pgn: '1.e4 c6 2.d4 d5 3.e5 c5 4.dxc5 e6 5.Nf3 Bxc5 6.Bd3 Nc6 7.O-O',
+        note: 'Las negras juegan ...c5 de una vez. Captúralo, desarrolla rápido y usa el peón de e5 como punta de lanza para un ataque en el flanco de rey con Bd3 y Qe2.'
+      },
+      {
+        id: 'caro-adv-short', level: 'club',
+        group: '3...Bf5',
+        name: '5...c5 6.Be3 y luego c4',
+        pgn: '1.e4 c6 2.d4 d5 3.e5 Bf5 4.Nf3 e6 5.Be2 c5 6.Be3 Nd7 7.O-O Ne7 8.c4',
+        note: 'Be3 apoya d4 contra ...c5, y una vez enrocado, c4 abre el flanco de dama, donde tus piezas están mejor colocadas. Un plan usado por muchos jugadores de élite.'
+      },
+      {
+        id: 'caro-adv-nd7', level: 'advanced',
+        group: '3...Bf5',
+        name: '5...Nd7: la ruta del caballo Nbd2-b3',
+        pgn: '1.e4 c6 2.d4 d5 3.e5 Bf5 4.Nf3 e6 5.Be2 Nd7 6.O-O Ne7 7.Nbd2 h6 8.Nb3',
+        note: 'Si las negras retrasan ...c5, pon un caballo en b3 para controlar c5 y frenar la ruptura liberadora. Luego Bd2, c3 y expansión en el flanco de dama.'
+      }
+    ]
+  },
+  {
+    id: 'w-vs-scandi',
+    name: 'contra la Escandinava',
+    section: 'white',
+    side: 'w',
+    blurb: 'Contra 1...d5: captura, desarrolla ganando tiempos sobre la dama y aprovecha tu ventaja de desarrollo.',
+    lines: [
+      {
+        id: 'scandi-qa5', level: 'beginner',
+        group: '2...Qxd5 3.Nc3',
+        name: '3...Qa5: línea principal',
+        pgn: '1.e4 d5 2.exd5 Qxd5 3.Nc3 Qa5 4.d4 Nf6 5.Nf3 c6 6.Bc4 Bf5 7.Bd2 e6 8.Qe2 Bb4 9.O-O-O',
+        note: 'Cada jugada blanca desarrolla una pieza. Bd2 libera de la clavada al caballo de c3, Qe2 y O-O-O ponen todo en juego, y los golpes con Nd5 flotan en el aire.'
+      },
+      {
+        id: 'scandi-qd6', level: 'club',
+        group: '2...Qxd5 3.Nc3',
+        name: '3...Qd6: esquema con fianchetto',
+        pgn: '1.e4 d5 2.exd5 Qxd5 3.Nc3 Qd6 4.d4 Nf6 5.Nf3 a6 6.g3 Bg4 7.Bg2 Nc6 8.O-O',
+        note: 'La retirada moderna de la dama. El fianchetto con Bg2 domina la gran diagonal y mantiene seguro a tu rey; Bf4 o Nb5 pueden molestar más tarde a la dama de d6.'
+      },
+      {
+        id: 'scandi-qd8', level: 'club',
+        group: '2...Qxd5 3.Nc3',
+        name: '3...Qd8: la retirada',
+        pgn: '1.e4 d5 2.exd5 Qxd5 3.Nc3 Qd8 4.d4 Nf6 5.Nf3 Bg4 6.h3 Bxf3 7.Qxf3 c6 8.Be3 e6 9.Bd3',
+        note: 'Las negras te dan la pareja de alfiles para terminar su desarrollo. Haz el enroque largo y usa los alfiles; las negras están sólidas pero pasivas.'
+      },
+      {
+        id: 'scandi-nf6', level: 'club',
+        group: '2...Nf6',
+        name: '2...Nf6 3.d4 Nxd5 4.c4',
+        pgn: '1.e4 d5 2.exd5 Nf6 3.d4 Nxd5 4.c4 Nb6 5.Nf3 g6 6.Nc3 Bg7 7.h3',
+        note: 'Persigue al caballo con c4 y conserva un gran centro de peones. h3 impide ...Bg4. Las negras presionarán d4, así que mantenlo bien defendido.'
+      }
+    ]
+  },
+  {
+    id: 'w-vs-pirc',
+    name: 'contra Pirc, Moderna y Alekhine',
+    section: 'white',
+    side: 'w',
+    blurb: 'Contra las defensas hipermodernas: construye el centro, y contra la Pirc/Moderna usa el sencillo ataque Be3-Qd2.',
+    lines: [
+      {
+        id: 'pirc-150', level: 'beginner',
+        group: 'Pirc (1...d6 2...Nf6 3...g6)',
+        name: 'Be3, Qd2, enroque largo',
+        pgn: '1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.Be3 Bg7 5.Qd2 O-O 6.O-O-O c6 7.f3',
+        note: 'El plan de ataque más fácil del ajedrez: Be3 y Qd2 apuntan a h6 para cambiar el alfil de g7, f3 sostiene e4, y luego h4-h5 abre la columna h contra el rey enrocado.'
+      },
+      {
+        id: 'pirc-c6', level: 'club',
+        group: 'Pirc (1...d6 2...Nf6 3...g6)',
+        name: '4...c6 5.Qd2 b5: las negras esperan',
+        pgn: '1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.Be3 c6 5.Qd2 b5 6.Bd3 Nbd7 7.Nf3',
+        note: 'Las negras retrasan el enroque y se expanden en el flanco de dama. No hagas el enroque largo hacia ...b4; desarrolla con normalidad con Bd3 y Nf3, y luego decide.'
+      },
+      {
+        id: 'modern-g6', level: 'club',
+        group: 'Moderna (1...g6)',
+        name: '1...g6: el mismo plan',
+        pgn: '1.e4 g6 2.d4 Bg7 3.Nc3 d6 4.Be3 a6 5.Qd2 Nd7 6.f4',
+        note: 'Sin ...Nf6 las negras son más flexibles, pero el plan Be3-Qd2 sigue funcionando. f4 gana espacio adicional; puede seguir e5 para restringir a las negras.'
+      },
+      {
+        id: 'alekhine-modern', level: 'club',
+        group: 'Alekhine (1...Nf6)',
+        name: 'Variante Moderna: 4.Nf3',
+        pgn: '1.e4 Nf6 2.e5 Nd5 3.d4 d6 4.Nf3 Bg4 5.Be2 e6 6.O-O Be7 7.c4 Nb6 8.h3 Bh5 9.exd6 cxd6 10.Nc3',
+        note: 'Persigue al caballo una vez con c4, luego cambia en d6 y desarrolla. Conservas más espacio y un buen centro sin riesgo.'
+      },
+      {
+        id: 'alekhine-g6', level: 'advanced',
+        group: 'Alekhine (1...Nf6)',
+        name: 'Ideas con 4...dxe5 y 4...g6',
+        pgn: '1.e4 Nf6 2.e5 Nd5 3.d4 d6 4.Nf3 dxe5 5.Nxe5 g6 6.Bc4 c6 7.O-O Bg7 8.Re1',
+        note: 'Si las negras capturan pronto en e5, tu caballo llega a una magnífica casilla central y Bc4 apunta a d5 y f7. Re1 añade presión por la columna e.'
+      }
+    ]
+  },
+
+  // =========================================================================
+  // BLACK vs 1.e4 — 1...e5
+  // =========================================================================
+  {
+    id: 'b-vs-ruy',
+    name: 'contra la Española: Cerrada (3...a6)',
+    section: 'black-e4',
+    side: 'b',
+    blurb: 'Responde a 3.Bb5 con la Defensa Morphy y la sólida Española Cerrada, además de las líneas del Cambio y de 5.d3.',
+    lines: [
+      {
+        id: 'ruy-closed-basic', level: 'beginner',
+        group: 'Española Cerrada',
+        name: 'El esquema Morphy',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O',
+        note: 'Pregúntale al alfil con ...a6, desarrolla con ...Nf6 y ...Be7, y luego ...b5 para alejarlo del caballo de c6. Enroca y la posición es sólida como una roca.'
+      },
+      {
+        id: 'ruy-exchange', level: 'beginner',
+        group: 'Variante del Cambio (4.Bxc6)',
+        name: '4.Bxc6 dxc6 5.O-O f6',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Bxc6 dxc6 5.O-O f6 6.d4 exd4 7.Nxd4 c5 8.Nb3 Qxd1 9.Rxd1 Bg4 10.f3 Be6',
+        note: 'No temas la Variante del Cambio. Tienes la pareja de alfiles, ...f6 defiende e5 con calma, y tras el cambio de damas tus alfiles hacen cómodo el final.'
+      },
+      {
+        id: 'ruy-zaitsev', level: 'club',
+        group: 'Española Cerrada',
+        name: 'Zaitsev: 9...Bb7 10...Re8',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3 Bb7 10.d4 Re8',
+        note: 'Bb7 y Re8 presionan e4 y preparan ...Bf8 y ...exd4. Una línea principal clásica y de principios; toda la lucha gira en torno a las casillas e4 y d4.'
+      },
+      {
+        id: 'ruy-d3', level: 'club',
+        group: '5.d3 (estilo Antiberlinesa)',
+        name: '5.d3 d6: sin complicaciones',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.d3 d6 6.c3 Be7 7.O-O O-O 8.Re1 b5 9.Bc2',
+        note: 'Una Española moderna y tranquila. Imita a las blancas: ...d6, ...Be7, enroque, ...b5. Después ...Re8, ...Bf8 y ...h6 son las jugadas habituales de reagrupamiento.'
+      },
+      {
+        id: 'ruy-nc3', level: 'club',
+        group: '5.Nc3',
+        name: '5.Nc3 b5: el alfil se retira',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.Nc3 b5 6.Bb3 Be7 7.d3 d6',
+        note: 'Contra un Nc3 temprano, simplemente echa al alfil con ...b5 y desarrolla. Cuidado con Ng5 atacando f7 antes de enrocar.'
+      },
+      {
+        id: 'ruy-zaitsev-deep', level: 'advanced',
+        group: 'Española Cerrada',
+        name: 'Zaitsev: 11.Nbd2 Bf8',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3 Bb7 10.d4 Re8 11.Nbd2 Bf8 12.a4 h6 13.Bc2 exd4 14.cxd4 Nb4 15.Bb1 c5',
+        note: 'El auténtico medio juego de la Zaitsev: ...exd4 y ...Nb4 golpean el centro y el alfil de c2, y luego ...c5 ataca d4. Agudo y rico; aprende estas jugadas antes de usarlo en una partida seria.'
+      }
+    ]
+  },
+  {
+    id: 'b-vs-italian',
+    name: 'contra la Italiana y el Evans (3...Bc5)',
+    section: 'black-e4',
+    side: 'b',
+    blurb: 'Responde a 3.Bc4 con 3...Bc5: el Giuoco Piano, las líneas abiertas con 5.d4 y el Gambito Evans.',
+    lines: [
+      {
+        id: 'bi-giuoco-basic', level: 'beginner',
+        group: 'Giuoco Pianissimo (4.c3 5.d3)',
+        name: 'Desarrollo y enroque',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 d6 6.O-O O-O',
+        note: 'Simétrico y seguro. Vigila las clavadas con Bg5 y los ataques a f7 con Ng5; ...h6 y ...a6 (con ...Ba7) son las formas habituales de tenerlo todo seguro.'
+      },
+      {
+        id: 'bi-o-o', level: 'beginner',
+        group: '4.O-O',
+        name: '4.O-O Nf6 5.d3 d6',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.O-O Nf6 5.d3 d6 6.c3 O-O',
+        note: 'La misma estructura que el Pianissimo, solo que con otro orden de jugadas. Desarrolla con normalidad y enroca.'
+      },
+      {
+        id: 'bi-pianissimo', level: 'club',
+        group: 'Giuoco Pianissimo (4.c3 5.d3)',
+        name: '...a6, ...Ba7, ...h6',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 d6 6.O-O O-O 7.Re1 a6 8.Bb3 Ba7 9.h3 h6 10.Nbd2 Re8',
+        note: 'La línea principal moderna. ...a6 y ...Ba7 ponen el alfil a salvo de los avances a d4 y b4, ...h6 impide Bg5 y Ng5. Planea ...Be6 para cambiar el fuerte alfil blanco.'
+      },
+      {
+        id: 'bi-d4-bb4', level: 'club',
+        group: 'Líneas abiertas (4.c3 Nf6 5.d4)',
+        name: '5.d4 exd4 6.cxd4 Bb4+',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d4 exd4 6.cxd4 Bb4+ 7.Bd2 Bxd2+ 8.Nbxd2 d5 9.exd5 Nxd5 10.Qb3 Nce7 11.O-O O-O',
+        note: 'La respuesta clásica al gran centro: jaque, cambio de alfiles y golpe con ...d5. Las blancas quedan con un peón de dama aislado; tú obtienes un bloqueo seguro en d5.'
+      },
+      {
+        id: 'bi-d4-e5', level: 'club',
+        group: 'Líneas abiertas (4.c3 Nf6 5.d4)',
+        name: '6.e5 d5! 7.Bb5 Ne4',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d4 exd4 6.e5 d5 7.Bb5 Ne4 8.cxd4 Bb4+',
+        note: 'Cuando te ataquen el caballo, contraataca: ...d5 ataca el alfil, ...Ne4 llega a una casilla fuerte y ...Bb4+ completa el desarrollo ganando un tiempo.'
+      },
+      {
+        id: 'bi-evans', level: 'advanced',
+        group: 'Gambito Evans (4.b4)',
+        name: 'Defensa Lasker: devuelve el peón',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4 Bxb4 5.c3 Ba5 6.d4 d6 7.O-O Bb6 8.dxe5 dxe5 9.Qxd8+ Nxd8 10.Nxe5 Be6',
+        note: 'Acepta el peón del gambito y luego devuélvelo para apagar el ataque blanco. Tras el cambio de damas tienes un final sano y algo mejor, con la pareja de alfiles.'
+      }
+    ]
+  },
+  {
+    id: 'b-vs-scotch',
+    name: 'contra la Escocesa (3.d4)',
+    section: 'black-e4',
+    side: 'b',
+    blurb: 'Captura en d4 y ataca e4 con ...Nf6: la Variante Schmidt, los Cuatro Caballos Escocesa y los dos gambitos escoceses.',
+    lines: [
+      {
+        id: 'bs-bd3', level: 'beginner',
+        group: 'Schmidt (4...Nf6)',
+        name: '5.Nxc6 bxc6 6.Bd3 d5',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nxc6 bxc6 6.Bd3 d5 7.exd5 cxd5 8.O-O Be7 9.Re1 O-O',
+        note: 'Tras el cambio en c6, ...d5 inmediato libera tu juego. Obtienes el peón central y una columna b abierta para tu torre.'
+      },
+      {
+        id: 'bs-mieses', level: 'club',
+        group: 'Schmidt (4...Nf6)',
+        name: 'Mieses: 6.e5 Qe7',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nxc6 bxc6 6.e5 Qe7 7.Qe2 Nd5 8.c4 Ba6 9.b3 O-O-O',
+        note: 'El caballo tiene que moverse, así que ...Qe7 clava primero el peón de e5. Tras ...Ba6 el peón de c4 queda clavado contra la dama, y tú haces el enroque largo y rompes con ...f6 o ...d6.'
+      },
+      {
+        id: 'bs-four-knights', level: 'club',
+        group: 'Cuatro Caballos Escocesa (4...Nf6 5.Nc3)',
+        name: '5.Nc3 Bb4: la línea principal',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nc3 Bb4 6.Nxc6 bxc6 7.Bd3 d5 8.exd5 cxd5 9.O-O O-O 10.Bg5 c6',
+        note: 'Clava el caballo de c3 y ataca e4. ...d5 y ...c6 te dan un centro sólido; la clavada con Bg5 es incómoda, pero ...h6 o ...Be7 la resuelven.'
+      },
+      {
+        id: 'bs-scotch-gambit', level: 'club',
+        group: 'Gambito Escocés (4.Bc4)',
+        name: '4.Bc4 Bc5: a la Italiana',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4 Bc5 5.c3 Nf6 6.e5 d5 7.Bb5 Ne4 8.cxd4 Bb4+',
+        note: 'Esto transpone a tus líneas de la Italiana: el mismo contraataque con ...d5, ...Ne4 y ...Bb4+ funciona perfectamente.'
+      },
+      {
+        id: 'bs-goring', level: 'advanced',
+        group: 'Gambito Göring (4.c3)',
+        name: '4.c3 d5: rehusar con estilo',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.c3 d5 5.exd5 Qxd5 6.cxd4 Bg4 7.Be2 Bb4+ 8.Nc3',
+        note: 'No captures un segundo peón. ...d5 contragolpea en el centro, ...Bg4 presiona d4 y ...Bb4+ desarrolla con jaque. Las negras igualan con facilidad.'
+      }
+    ]
+  },
+  {
+    id: 'b-vs-e4-others',
+    name: 'contra otras líneas de 1.e4 e5',
+    section: 'black-e4',
+    side: 'b',
+    blurb: 'Ataques tempranos de dama, Cuatro Caballos, Ponziani, Vienesa, Gambito de Rey, Apertura de Alfil y Apertura del Centro.',
+    lines: [
+      {
+        id: 'bo-scholars', level: 'beginner',
+        group: 'Ataque temprano de dama (2.Qh5)',
+        name: 'Detener el mate del pastor',
+        pgn: '1.e4 e5 2.Qh5 Nc6 3.Bc4 g6 4.Qf3 Nf6 5.Ne2 Bg7 6.Nbc3 d6',
+        note: 'Defiende e5 con ...Nc6, bloquea a la dama con ...g6 y luego vuelve a cubrir f7 con ...Nf6. La dama prematura será perseguida por el tablero y tú irás por delante en desarrollo.'
+      },
+      {
+        id: 'bo-four-knights', level: 'beginner',
+        group: 'Cuatro Caballos (3.Nc3)',
+        name: 'Rubinstein: 4.Bb5 Nd4',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Nd4 5.Nxd4 exd4 6.e5 dxc3 7.exf6 Qxf6 8.dxc3 Qe5+ 9.Qe2 Qxe2+ 10.Bxe2',
+        note: 'La activa Defensa Rubinstein: ...Nd4 esquiva la clavada y fuerza cambios hacia un final igualado. Fácil de aprender y muy sólida.'
+      },
+      {
+        id: 'bo-four-knights-d4', level: 'club',
+        group: 'Cuatro Caballos (3.Nc3)',
+        name: '4.d4: Cuatro Caballos Escocesa',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d4 exd4 5.Nxd4 Bb4 6.Nxc6 bxc6 7.Bd3 d5',
+        note: 'Esto transpone a tu línea de los Cuatro Caballos Escocesa. El mismo plan: clavada, ...d5, enroque.'
+      },
+      {
+        id: 'bo-ponziani', level: 'club',
+        group: 'Ponziani (3.c3)',
+        name: '3.c3 Nf6 4.d4 Nxe4',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.c3 Nf6 4.d4 Nxe4 5.d5 Ne7 6.Nxe5 Ng6 7.Nxg6 hxg6',
+        note: 'Contraataca e4 en vez de defender. Tras los cambios tu torre ya está en la columna h semiabierta y la posición está totalmente igualada.'
+      },
+      {
+        id: 'bo-centre-game', level: 'club',
+        group: 'Apertura del Centro (2.d4)',
+        name: '2.d4 exd4 3.Qxd4 Nc6',
+        pgn: '1.e4 e5 2.d4 exd4 3.Qxd4 Nc6 4.Qe3 Nf6 5.Nc3 Bb4 6.Bd2 O-O 7.O-O-O Re8',
+        note: 'Desarrolla ganando tiempos sobre la dama. ...Re8 ataca e4 enseguida; la dama prematura de las blancas les ha costado tiempo y estás cómodo.'
+      },
+      {
+        id: 'bo-vienna-f4', level: 'club',
+        group: 'Vienesa (2.Nc3)',
+        name: '2...Nf6 3.f4 d5',
+        pgn: '1.e4 e5 2.Nc3 Nf6 3.f4 d5 4.fxe5 Nxe4 5.Nf3 Be7 6.d4 O-O 7.Bd3 f5',
+        note: 'La respuesta a una ruptura de peón es un contragolpe central: ...d5, y luego ...Nxe4 y ...f5 sostienen un caballo fuerte en e4.'
+      },
+      {
+        id: 'bo-vienna-bc4', level: 'club',
+        group: 'Vienesa (2.Nc3)',
+        name: '3.Bc4 Nc6 4.d3 Na5',
+        pgn: '1.e4 e5 2.Nc3 Nf6 3.Bc4 Nc6 4.d3 Na5 5.Nge2 Nxc4 6.dxc4 Bc5',
+        note: 'Consigue la pareja de alfiles cambiando la mejor pieza de las blancas. ...Bc5 desarrolla de forma activa y la partida está equilibrada.'
+      },
+      {
+        id: 'bo-bishops', level: 'club',
+        group: 'Apertura de Alfil (2.Bc4)',
+        name: '2.Bc4 Nf6 3.d3 c6',
+        pgn: '1.e4 e5 2.Bc4 Nf6 3.d3 c6 4.Nf3 d5 5.Bb3 Bd6 6.Nc3 Be6',
+        note: '...c6 and ...d5 build a broad centre and blunt the c4-bishop. ...Be6 develops and challenges the bishop on b3.'
+      },
+      {
+        id: 'bo-kings-gambit', level: 'advanced',
+        group: 'Gambito de Rey (2.f4)',
+        name: '2...exf4 3.Nf3 d5',
+        pgn: '1.e4 e5 2.f4 exf4 3.Nf3 d5 4.exd5 Nf6 5.Bc4 Nxd5 6.O-O Be7',
+        note: 'Acepta el peón y luego contragolpea con ...d5. El caballo llega a d5 para defender f4, y ...Be7 y ...O-O dejan a las negras sólidas y con un peón de más por ahora.'
+      }
+    ]
+  },
+
+  // =========================================================================
+  // BLACK vs 1.d4 and others — Queen's Gambit Declined set-up
+  // =========================================================================
+  {
+    id: 'b-qgd',
+    name: 'Gambito de Dama Rehusado',
+    section: 'black-d4',
+    side: 'b',
+    blurb: '1...d5 y 2...e6: la respuesta clásica y sólida al Gambito de Dama, con la Tartakower y la Variante del Cambio.',
+    lines: [
+      {
+        id: 'qgd-basic', level: 'beginner',
+        group: 'Ortodoxa (4.Bg5)',
+        name: 'El esquema clásico',
+        pgn: '1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 h6 7.Bh4 b6',
+        note: 'Defiende d5 con ...e6 y ...Nf6, sal de la clavada con ...Be7, enroca, y ...b6 prepara ...Bb7 para el alfil de casillas claras, la pieza más difícil de desarrollar en el Gambito de Dama Rehusado.'
+      },
+      {
+        id: 'qgd-nf3', level: 'beginner',
+        group: '3.Nf3 / 4.Nf3',
+        name: '4.Nf3 Be7 5.Bf4: el moderno Bf4',
+        pgn: '1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Nf3 Be7 5.Bf4 O-O 6.e3 c5 7.dxc5 Bxc5 8.Qc2 Nc6 9.a3 Qa5',
+        note: 'Contra Bf4, contragolpea con ...c5. Tras el cambio tu alfil está activo en c5 y ...Qa5 clava el caballo de c3.'
+      },
+      {
+        id: 'qgd-tartakower', level: 'club',
+        group: 'Ortodoxa (4.Bg5)',
+        name: 'Tartakower: 8.cxd5',
+        pgn: '1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 h6 7.Bh4 b6 8.cxd5 Nxd5 9.Bxe7 Qxe7 10.Nxd5 exd5 11.Rc1 Be6',
+        note: 'Los cambios liberan tu posición. Más tarde tendrás “peones colgantes” o un peón aislado, pero tus piezas están activas y ...c5 es la ruptura clave.'
+      },
+      {
+        id: 'qgd-exchange', level: 'club',
+        group: 'Variante del Cambio (4.cxd5)',
+        name: '4.cxd5 exd5 5.Bg5: estructura Carlsbad',
+        pgn: '1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.cxd5 exd5 5.Bg5 Be7 6.e3 O-O 7.Bd3 Nbd7 8.Qc2 Re8 9.Nge2 Nf8 10.O-O c6',
+        note: 'La estructura Carlsbad: las blancas buscan un ataque de minorías con b4-b5, y tú juegas en el flanco de rey con ...Nf8-g6 y ...Ne4. Aprende esta estructura: aparece en muchas aperturas.'
+      },
+      {
+        id: 'qgd-catalan', level: 'club',
+        group: '3.Nf3 / 4.Nf3',
+        name: 'Catalana: 4.g3 dxc4',
+        pgn: '1.d4 d5 2.c4 e6 3.Nf3 Nf6 4.g3 Be7 5.Bg2 O-O 6.O-O dxc4 7.Qc2 a6 8.Qxc4 b5 9.Qc2 Bb7',
+        note: 'Captura el peón de c4 y luego aprovecha el tiempo que las blancas gastan en recuperarlo para jugar ...a6, ...b5 y ...Bb7, neutralizando el fuerte alfil de g2.'
+      },
+      {
+        id: 'qgd-tartakower-deep', level: 'advanced',
+        group: 'Ortodoxa (4.Bg5)',
+        name: 'Tartakower: 12.Qa4 c5',
+        pgn: '1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 h6 7.Bh4 b6 8.cxd5 Nxd5 9.Bxe7 Qxe7 10.Nxd5 exd5 11.Rc1 Be6 12.Qa4 c5 13.Qa3 Rc8',
+        note: 'Las blancas presionan c5 con Qa4-a3; tú lo defiendes con ...Rc8 y aceptas peones colgantes en c5 y d5. Las piezas activas lo compensan: una línea principal sólida y bien conocida.'
+      }
+    ]
+  },
+  {
+    id: 'b-vs-d4-systems',
+    name: 'contra Londres, Colle y 1.Nf3/1.c4',
+    section: 'black-d4',
+    side: 'b',
+    blurb: 'El mismo esquema con ...d5, ...e6, ...Nf6 contra sistemas y aperturas de flanco, con ...c5 como ruptura clave.',
+    lines: [
+      {
+        id: 'sys-london', level: 'beginner',
+        group: 'Sistema Londres',
+        name: 'Londres: ...c5 y ...Bd6',
+        pgn: '1.d4 d5 2.Nf3 Nf6 3.Bf4 c5 4.e3 Nc6 5.Nbd2 e6 6.c3 Bd6 7.Bg3 O-O 8.Bd3 b6',
+        note: 'Contra el Londres, ...c5 y ...Bd6 desafían al alfil favorito de las blancas. Enroca, ...b6 y ...Bb7, y no tienes ningún problema.'
+      },
+      {
+        id: 'sys-colle', level: 'club',
+        group: 'Colle-Zukertort',
+        name: 'Colle: 4.Bd3 c5 5.b3',
+        pgn: '1.d4 d5 2.Nf3 Nf6 3.e3 e6 4.Bd3 c5 5.b3 Nc6 6.O-O Bd6 7.Bb2 O-O',
+        note: 'Las blancas buscan Ne5 y un ataque en el flanco de rey. Imita el desarrollo, enroca y vigila la diagonal b1-h7; ...b6 y ...Bb7 disputan la gran diagonal.'
+      },
+      {
+        id: 'sys-english', level: 'club',
+        group: 'Inglesa (1.c4)',
+        name: '1.c4 e6: un esquema de Gambito de Dama Rehusado',
+        pgn: '1.c4 e6 2.Nf3 d5 3.g3 Nf6 4.Bg2 Be7 5.O-O O-O 6.b3 c5 7.Bb2 Nc6 8.e3 b6',
+        note: 'Si las blancas evitan d4, construye un gran centro con ...d5 y ...c5. ...b6 y ...Bb7 responden al doble fianchetto.'
+      },
+      {
+        id: 'sys-kia', level: 'club',
+        group: 'Réti / Ataque Indio de Rey (1.Nf3)',
+        name: '1.Nf3 d5 2.g3: Ataque Indio de Rey',
+        pgn: '1.Nf3 d5 2.g3 Nf6 3.Bg2 e6 4.O-O Be7 5.d3 O-O 6.Nbd2 c5 7.e4 Nc6 8.Re1 b5',
+        note: 'En el Ataque Indio de Rey, las blancas atacan en el flanco de rey tras e5. Tú corres en el flanco de dama con ...b5, ...a5 y ...b4: la velocidad importa.'
+      },
+      {
+        id: 'sys-nf3-c4', level: 'advanced',
+        group: 'Réti / Ataque Indio de Rey (1.Nf3)',
+        name: '1.Nf3 d5 2.c4 e6: transposición al Gambito de Dama Rehusado',
+        pgn: '1.Nf3 d5 2.c4 e6 3.d4 Nf6 4.Nc3 Be7 5.Bg5 h6 6.Bh4 O-O 7.e3 b6',
+        note: 'Otro orden de jugadas, la misma posición: estás de vuelta en tu Tartakower del Gambito de Dama Rehusado. Conocer las transposiciones te ahorra mucho estudio.'
+      }
+    ]
+  }
+];
+
+// ===========================================================================
+// Repertoire loading / validation
+// ===========================================================================
+function parseRepertoires(source){
+  const parsed = [];
+  const invalid = [];
+  for (const rep of source){
+    const lines = [];
+    for (const lineDef of rep.lines){
+      const g = new Chess();
+      const tokens = lineDef.pgn.replace(/\d+\.(\.\.)?/g,' ').trim().split(/\s+/).filter(Boolean);
+      const moves = [];
+      let ok = true;
+      let failToken = null;
+      for (const tok of tokens){
+        const res = g.move(tok);
+        if (!res){ ok = false; failToken = tok; break; }
+        moves.push(res);
+      }
+      if (ok && moves.length){
+        lines.push(Object.assign({}, lineDef, { repId: rep.id, repName: rep.name, side: rep.side, level: lineDef.level || 'club', moves, startFen: new Chess().fen() }));
+      } else {
+        invalid.push(rep.name + ' → "' + lineDef.name + '"' + (failToken ? (' (falló en "' + failToken + '")') : ' (no se leyó ninguna jugada)'));
+      }
+    }
+    parsed.push({ id: rep.id, name: rep.name, side: rep.side, section: rep.section || (rep.side === 'w' ? 'white' : 'black-e4'), blurb: rep.blurb, lines });
+  }
+  return { repertoires: parsed, invalid };
+}
+
+const { repertoires: REPS, invalid: INVALID_LINES } = parseRepertoires(REPERTOIRES);
+
+// ===========================================================================
+// Spaced-repetition storage (localStorage, per browser)
+// ===========================================================================
+const STORAGE_KEY = 'eks_openings_progress_v1';
+const BOX_INTERVAL_DAYS = [0, 1, 3, 7, 16, 35]; // index = box number 0..5
+
+function loadProgress(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch(e){ return {}; }
+}
+function saveProgress(data){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch(e){ /* storage unavailable */ }
+}
+let PROGRESS = loadProgress();
+
+// ---- Dashboard preferences (level, section, preview) ----
+const PREFS_KEY = 'eks_openings_prefs_v1';
+const LEVELS = ['beginner', 'club', 'advanced'];
+const LEVEL_LABEL = { beginner: 'Principiante', club: 'Club', advanced: 'Avanzado' };
+const SECTIONS = [
+  { id: 'white',    label: 'Blancas · 1.e4',          blurb: 'Tu repertorio de blancas tras 1.e4: a elegir entre la Escocesa y la Italiana contra 1...e5, más un sistema contra cada una de las demás defensas.' },
+  { id: 'black-e4', label: 'Negras contra 1.e4',         blurb: '1...e5 contra todo: la Española Cerrada, la Italiana con 3...Bc5, la Escocesa y todas las líneas secundarias.' },
+  { id: 'black-d4', label: 'Negras contra 1.d4 y otras', blurb: 'Un solo esquema para todo lo demás: ...d5, ...e6, ...Nf6, es decir, el Gambito de Dama Rehusado, con ...c5 contra sistemas y aperturas de flanco.' }
+];
+let PREFS = { level: 'beginner', section: 'all', preview: true };
+try { PREFS = Object.assign(PREFS, JSON.parse(localStorage.getItem(PREFS_KEY) || '{}')); } catch(e){}
+function savePrefs(){ try { localStorage.setItem(PREFS_KEY, JSON.stringify(PREFS)); } catch(e){} }
+function levelAllowed(line){ return LEVELS.indexOf(line.level) <= LEVELS.indexOf(PREFS.level); }
+function visibleLines(rep){ return rep.lines.filter(levelAllowed); }
+
+function entryFor(repId, lineId){
+  return (PROGRESS[repId] && PROGRESS[repId][lineId]) || null;
+}
+function statusFor(entry){
+  if (!entry) return 'new';
+  if (new Date(entry.due) <= new Date()) return 'due';
+  return entry.box >= 4 ? 'mastered' : 'learning';
+}
+function gradeLine(repId, lineId, mistakes){
+  if (!PROGRESS[repId]) PROGRESS[repId] = {};
+  const prev = PROGRESS[repId][lineId] || { box: 0, reps: 0, lapses: 0 };
+  const box = mistakes === 0 ? Math.min(prev.box + 1, 5) : 0;
+  const due = new Date(Date.now() + BOX_INTERVAL_DAYS[box] * 86400000).toISOString();
+  const entry = { box, due, reps: prev.reps + 1, lapses: prev.lapses + (mistakes > 0 ? 1 : 0) };
+  PROGRESS[repId][lineId] = entry;
+  saveProgress(PROGRESS);
+  return entry;
+}
+
+// ===========================================================================
+// Dashboard rendering
+// ===========================================================================
+const dashboardView = document.getElementById('dashboardView');
+const trainingView = document.getElementById('trainingView');
+const repCardsEl = document.getElementById('repCards');
+const statusLine = document.getElementById('statusLine');
+const warnBanner = document.getElementById('warnBanner');
+
+if (INVALID_LINES.length){
+  warnBanner.style.display = 'block';
+  warnBanner.innerHTML = '⚠ ' + INVALID_LINES.length + ' línea(s) no se pudieron cargar y se omitieron:<br>' +
+    INVALID_LINES.map(s => '&middot; ' + s).join('<br>');
+}
+
+function fmtDue(entry){
+  if (!entry) return 'Nuevas';
+  const d = new Date(entry.due);
+  const now = new Date();
+  if (d <= now) return 'toca ahora';
+  const days = Math.ceil((d - now) / 86400000);
+  return 'en ' + days + 'd';
+}
+
+function renderDashboard(){
+  repCardsEl.innerHTML = '';
+  let totalDue = 0, totalNew = 0, totalLines = 0, totalMastered = 0;
+  const allDueQueue = [];
+
+  // ---- toolbar: level, section, preview, review-all ----
+  const bar = document.createElement('div');
+  bar.className = 'toolbar';
+  bar.innerHTML =
+    '<div class="tb-group"><span class="tb-label">Nivel<\/span>' +
+      LEVELS.map(l => '<button class="chip' + (PREFS.level === l ? ' on' : '') + '" data-level="' + l + '">' + LEVEL_LABEL[l] + '</button>').join('') +
+    '</div>' +
+    '<div class="tb-group"><span class="tb-label">Mostrar<\/span>' +
+      '<button class="chip' + (PREFS.section === 'all' ? ' on' : '') + '" data-section="all">Todo<\/button>' +
+      SECTIONS.map(sec => '<button class="chip' + (PREFS.section === sec.id ? ' on' : '') + '" data-section="' + sec.id + '">' + sec.label + '</button>').join('') +
+    '</div>' +
+    '<label class="tb-check"><input type="checkbox" id="previewToggle"' + (PREFS.preview ? ' checked' : '') + '> Mostrarme primero las líneas nuevas<\/label>';
+  repCardsEl.appendChild(bar);
+  bar.querySelectorAll('[data-level]').forEach(b => b.addEventListener('click', () => { PREFS.level = b.dataset.level; savePrefs(); renderDashboard(); }));
+  bar.querySelectorAll('[data-section]').forEach(b => b.addEventListener('click', () => { PREFS.section = b.dataset.section; savePrefs(); renderDashboard(); }));
+  bar.querySelector('#previewToggle').addEventListener('change', e => { PREFS.preview = e.target.checked; savePrefs(); });
+
+  const levelNote = document.createElement('p');
+  levelNote.className = 'hint level-note';
+  levelNote.innerHTML = {
+    beginner: '<b>Principiante<\/b>: las ideas clave y las trampas que hay que conocer, en líneas cortas. Empieza aquí.',
+    club: '<b>Club<\/b>: añade las líneas principales que un jugador de 1200–1900 encuentra en el tablero.',
+    advanced: '<b>Avanzado<\/b>: todo, incluidas líneas principales más profundas e intentos agudos.'
+  }[PREFS.level];
+  repCardsEl.appendChild(levelNote);
+
+  const reviewWrap = document.createElement('div');
+  reviewWrap.className = 'review-all';
+  repCardsEl.appendChild(reviewWrap);
+
+  SECTIONS.forEach(sec => {
+    if (PREFS.section !== 'all' && PREFS.section !== sec.id) return;
+    const reps = REPS.filter(r => r.section === sec.id);
+    if (!reps.length) return;
+    const head = document.createElement('div');
+    head.className = 'section-head';
+    head.innerHTML = '<h2>' + sec.label + '</h2><p class="hint">' + sec.blurb + '</p>';
+    repCardsEl.appendChild(head);
+
+    const grid = document.createElement('div');
+    grid.className = 'rep-grid';
+    repCardsEl.appendChild(grid);
+
+    reps.forEach(rep => {
+      const lines = visibleLines(rep);
+      const counts = { new: 0, due: 0, learning: 0, mastered: 0 };
+      lines.forEach(line => {
+        const entry = entryFor(rep.id, line.id);
+        const st = statusFor(entry);
+        counts[st]++;
+        if (st === 'due') allDueQueue.push({ line, due: entry.due });
+      });
+      totalDue += counts.due; totalNew += counts.new; totalLines += lines.length; totalMastered += counts.mastered;
+
+      const card = document.createElement('div');
+      card.className = 'rep-card';
+      const pct = lines.length ? Math.round(100 * counts.mastered / lines.length) : 0;
+
+      const top = document.createElement('div');
+      top.className = 'rep-card-top';
+      top.innerHTML =
+        '<div><span class="rep-side">' + (rep.side === 'w' ? 'Repertorio de blancas' : 'Repertorio de negras') + '</span>' +
+        '<h3>' + rep.name + '</h3>' +
+        '<p class="hint" style="margin:0;">' + (rep.blurb || '') + '</p></div>';
+      card.appendChild(top);
+
+      const stats = document.createElement('div');
+      stats.className = 'stat-row';
+      stats.innerHTML =
+        statPill(counts.due, 'Pendientes', 'due') +
+        statPill(counts.new, 'Nuevas', '') +
+        statPill(counts.learning, 'En aprendizaje', '') +
+        statPill(counts.mastered, 'Dominadas', 'mastered');
+      card.appendChild(stats);
+
+      const meter = document.createElement('div');
+      meter.className = 'meter';
+      meter.innerHTML = '<i style="width:' + pct + '%"></i>';
+      meter.title = pct + '% dominado';
+      card.appendChild(meter);
+
+      const actions = document.createElement('div');
+      actions.className = 'controls';
+      const startBtn = document.createElement('button');
+      startBtn.className = 'primary';
+      startBtn.textContent = counts.due ? 'Repasar ' + counts.due + ' due' + (counts.new ? ' + nuevas' : '') : (counts.new ? 'Aprender líneas nuevas' : 'Practicar de nuevo');
+      startBtn.disabled = lines.length === 0;
+      startBtn.addEventListener('click', () => {
+        let q = buildQueue(rep);
+        if (!q.length) q = lines.slice().sort(() => Math.random() - 0.5).slice(0, 6); // nothing due: free practice
+        startSession(rep, q);
+      });
+      actions.appendChild(startBtn);
+      const toggle = document.createElement('button');
+      toggle.className = 'ghost';
+      toggle.textContent = 'Show ' + lines.length + ' line' + (lines.length === 1 ? '' : 's');
+      actions.appendChild(toggle);
+      card.appendChild(actions);
+
+      const table = document.createElement('div');
+      table.className = 'lines-table';
+      table.style.display = 'none';
+      table.innerHTML = '<div class="lines-head"><span>Línea<\/span><span>Jugadas<\/span><span>Nivel<\/span><span>Estado<\/span><span><\/span><\/div>';
+      lines.forEach(line => {
+        const entry = entryFor(rep.id, line.id);
+        const st = statusFor(entry);
+        const row = document.createElement('div');
+        row.className = 'line-row';
+        row.innerHTML =
+          '<span>' + line.name + '<span class="group">' + line.group + '</span></span>' +
+          '<span class="moves">' + line.pgn + '</span>' +
+          '<span><span class="badge lvl-' + line.level + '">' + LEVEL_LABEL[line.level] + '</span></span>' +
+          '<span class="badge ' + st + '">' + st + (st !== 'new' ? ' · ' + fmtDue(entry) : '') + '</span>';
+        const btn = document.createElement('button');
+        btn.textContent = 'Estudiar';
+        btn.addEventListener('click', () => startSession(rep, [line]));
+        row.appendChild(btn);
+        table.appendChild(row);
+      });
+      toggle.addEventListener('click', () => {
+        const open = table.style.display === 'none';
+        table.style.display = open ? '' : 'none';
+        toggle.textContent = (open ? 'Hide ' : 'Show ') + lines.length + ' line' + (lines.length === 1 ? '' : 's');
+      });
+      card.appendChild(table);
+      grid.appendChild(card);
+    });
+  });
+
+  if (allDueQueue.length){
+    allDueQueue.sort((a,b) => new Date(a.due) - new Date(b.due));
+    const btn = document.createElement('button');
+    btn.className = 'primary';
+    btn.textContent = 'Repasar lo pendiente: ' + allDueQueue.length + ' línea' + (allDueQueue.length === 1 ? '' : 's');
+    btn.addEventListener('click', () => startSession(null, allDueQueue.map(d => d.line).slice(0, 30)));
+    reviewWrap.appendChild(btn);
+    const p = document.createElement('span');
+    p.className = 'hint';
+    p.textContent = 'Mezcla todos los repertorios que ves, empezando por lo más antiguo.';
+    reviewWrap.appendChild(p);
+  }
+
+  statusLine.innerHTML = '<b>' + totalDue + '<\/b> pendientes · <b>' + totalNew + '<\/b> nuevas · <b>' + totalMastered + '</b>/' + totalLines + ' mastered';
+}
+
+function statPill(n, label, extraClass){
+  return '<div class="stat-pill ' + extraClass + '"><span class="num">' + n + '</span><span class="lbl">' + label + '</span></div>';
+}
+
+function buildQueue(rep){
+  const due = [];
+  const fresh = [];
+  visibleLines(rep).forEach(line => {
+    const entry = entryFor(rep.id, line.id);
+    const st = statusFor(entry);
+    if (st === 'due') due.push({ line, due: entry.due });
+    else if (st === 'new') fresh.push(line);
+  });
+  due.sort((a,b) => new Date(a.due) - new Date(b.due));
+  // beginner lines first, and only a few new lines per session so they stick
+  fresh.sort((a,b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level));
+  return due.map(d => d.line).concat(fresh.slice(0, 4));
+}
+
+// ===========================================================================
+// Training runner
+// ===========================================================================
+const FILES = ['a','b','c','d','e','f','g','h'];
+const pieceUnicode = { p:'♟', n:'♞', b:'♝', r:'♜', q:'♛', k:'♚' };
+
+let session = null; // { rep, queue, index, stats:[] }
+let train = null;   // per-line state: { line, game, ply, mistakes, selected, legalTargets, hintSquares, locked, flipped }
+let dragState = null;        // {sourceSquare, color, type, moved, startX, startY, ghostEl}
+let suppressNextClick = false;
+
+const boardEl = document.getElementById('board');
+const feedbackBox = document.getElementById('feedbackBox');
+const moveStrip = document.getElementById('moveStrip');
+const progressLine = document.getElementById('progressLine');
+const trainLineName = document.getElementById('trainLineName');
+const trainLineGroup = document.getElementById('trainLineGroup');
+const trainRepSide = document.getElementById('trainRepSide');
+const lineNote = document.getElementById('lineNote');
+const summaryBox = document.getElementById('summaryBox');
+const trainingLineInfo = document.getElementById('trainingLineInfo');
+
+function startSession(rep, queue){
+  if (!queue.length){
+    feedbackFlash('info', 'Ahora mismo no hay nada que estudiar aquí. ¡Buen trabajo por mantenerte al día!');
+    return;
+  }
+  session = { rep, queue, index: 0, stats: [] };
+  dashboardView.classList.add('hidden');
+  trainingView.classList.add('active');
+  summaryBox.style.display = 'none';
+  trainingLineInfo.style.display = '';
+  document.querySelectorAll('#trainingView .controls button').forEach(b => b.disabled = false);
+  loadLine(session.queue[session.index]);
+}
+
+function endSession(){
+  session = null;
+  train = null;
+  trainingView.classList.remove('active');
+  dashboardView.classList.remove('hidden');
+  renderDashboard();
+}
+
+function loadLine(line){
+  train = {
+    line,
+    game: new Chess(),
+    ply: 0,
+    mistakes: 0,
+    selected: null,
+    legalTargets: [],
+    hintSquares: null,
+    locked: false,
+    flipped: line.side === 'b',
+    side: line.side
+  };
+  trainRepSide.textContent = (line.side === 'w' ? 'BLANCAS' : 'NEGRAS') + ' · REPERTORIO · ' + line.repName.toUpperCase() + ' · ' + LEVEL_LABEL[line.level].toUpperCase();
+  trainLineName.textContent = line.name;
+  trainLineGroup.textContent = line.group;
+  lineNote.textContent = line.note || '';
+  buildLabels();
+  renderBoard();
+  updateProgressLine();
+  updateMoveStrip();
+  if (PREFS.preview && !entryFor(line.repId, line.id)) { previewLine(); return; }
+  feedbackFlash('info', 'Te toca jugar con ' + (line.side === 'w' ? 'blancas' : 'negras') + '.');
+  maybeAutoAdvance();
+}
+
+// New lines: play the whole line through once, then reset and test.
+function previewLine(){
+  train.locked = true;
+  train.previewing = true;
+  const thisTrain = train;
+  feedbackFlash('info', 'Línea nueva: mírala una vez. Justo después la jugarás de memoria.');
+  const step = () => {
+    if (train !== thisTrain || !train.previewing) return;
+    if (train.ply >= train.line.moves.length){
+      setTimeout(() => {
+        if (train !== thisTrain || !train.previewing) return;
+        train.previewing = false;
+        train.game = new Chess();
+        train.ply = 0;
+        renderBoard(); updateProgressLine(); updateMoveStrip();
+        feedbackFlash('info', 'Tu turno: juega la línea con ' + (train.side === 'w' ? 'blancas' : 'negras') + '.');
+        maybeAutoAdvance();
+      }, 1200);
+      return;
+    }
+    const mv = train.line.moves[train.ply];
+    train.game.move({ from: mv.from, to: mv.to, promotion: mv.promotion || undefined });
+    train.ply++;
+    renderBoard(); updateProgressLine(); updateMoveStrip(true);
+    setTimeout(step, 750);
+  };
+  setTimeout(step, 700);
+}
+
+function updateProgressLine(){
+  progressLine.textContent = 'Line ' + (session.index + 1) + ' de ' + session.queue.length +
+    ' · ' + train.ply + '/' + train.line.moves.length + ' semijugadas';
+}
+
+function updateMoveStrip(showAll){
+  const parts = [];
+  for (let i=0; i<train.line.moves.length; i++){
+    const mv = train.line.moves[i];
+    const num = Math.floor(i/2) + 1;
+    const prefix = (i % 2 === 0) ? (num + '.') : '';
+    const played = i < train.ply || showAll;
+    const cls = i === train.ply ? 'current' : '';
+    parts.push('<span class="' + cls + '">' + prefix + (played ? '<b>' + mv.san + '</b>' : (i===train.ply ? '?' : mv.san)) + '</span>');
+  }
+  moveStrip.innerHTML = parts.join(' ');
+}
+
+function feedbackFlash(kind, text){
+  feedbackBox.className = 'feedback ' + kind;
+  feedbackBox.textContent = text;
+}
+
+function currentMoveColor(){
+  return train.ply < train.line.moves.length ? train.line.moves[train.ply].color : null;
+}
+
+function maybeAutoAdvance(){
+  if (train.ply >= train.line.moves.length){
+    finishLine();
+    return;
+  }
+  const color = currentMoveColor();
+  if (color !== train.side){
+    // opponent's move — auto-play it after a short pause
+    train.locked = true;
+    const thisTrain = train;
+    setTimeout(() => {
+      if (train !== thisTrain) return;
+      const mv = train.line.moves[train.ply];
+      train.game.move({ from: mv.from, to: mv.to, promotion: mv.promotion || undefined });
+      train.ply++;
+      train.selected = null;
+      train.legalTargets = [];
+      train.hintSquares = null;
+      renderBoard();
+      updateProgressLine();
+      updateMoveStrip();
+      train.locked = false;
+      if (train.ply >= train.line.moves.length){ finishLine(); }
+      else { feedbackFlash('info', 'Te toca.'); maybeAutoAdvance(); }
+    }, 550);
+  } else {
+    train.locked = false;
+  }
+}
+
+function finishLine(){
+  train.locked = true;
+  const entry = gradeLine(train.line.repId, train.line.id, train.mistakes);
+  session.stats.push({ line: train.line, mistakes: train.mistakes, entry });
+  feedbackFlash('done', train.mistakes === 0 ? 'Línea completada, ¡sin fallos! Próximo repaso ' + fmtDue(entry) + '.' : 'Línea completada, con ' + train.mistakes + ' fallo(s). Vuelve a la caja para mañana.');
+  const thisSession = session;
+  setTimeout(() => {
+    if (session !== thisSession) return; // user left or started another session
+    session.index++;
+    if (session.index < session.queue.length){
+      loadLine(session.queue[session.index]);
+    } else {
+      showSessionSummary();
+    }
+  }, 1500);
+}
+
+function showSessionSummary(){
+  trainingLineInfo.style.display = 'none';
+  progressLine.textContent = '';
+  moveStrip.innerHTML = '';
+  lineNote.textContent = '';
+  feedbackFlash('done', '¡Sesión completada!');
+  summaryBox.style.display = 'flex';
+  summaryBox.innerHTML = '';
+  session.stats.forEach(s => {
+    const row = document.createElement('div');
+    row.className = 'summary-row';
+    row.innerHTML = '<span>' + s.line.name + '</span><span class="' + (s.mistakes===0?'ok':'lapse') + '">' +
+      (s.mistakes === 0 ? 'Sin fallos' : s.mistakes + ' fallo(s)') + '</span>';
+    summaryBox.appendChild(row);
+  });
+  const btn = document.createElement('button');
+  btn.className = 'primary';
+  btn.textContent = 'Volver al panel';
+  btn.style.marginTop = '6px';
+  btn.addEventListener('click', endSession);
+  summaryBox.appendChild(btn);
+}
+
+// ---- Board rendering & interaction ----
+function buildLabels(){
+  const rankLabels = document.getElementById('rankLabels');
+  const fileLabels = document.getElementById('fileLabels');
+  rankLabels.innerHTML = '';
+  fileLabels.innerHTML = '';
+  const ranks = train.flipped ? [1,2,3,4,5,6,7,8] : [8,7,6,5,4,3,2,1];
+  const files = train.flipped ? [...FILES].reverse() : FILES;
+  ranks.forEach(r => { const s = document.createElement('span'); s.textContent = r; rankLabels.appendChild(s); });
+  files.forEach(f => { const s = document.createElement('span'); s.textContent = f; fileLabels.appendChild(s); });
+}
+
+function lastMoveSquares(){
+  if (train.ply === 0) return null;
+  const mv = train.game.history({ verbose: true }).slice(-1)[0];
+  return mv ? { from: mv.from, to: mv.to } : null;
+}
+
+function renderBoard(){
+  boardEl.innerHTML = '';
+  const ranks = train.flipped ? [1,2,3,4,5,6,7,8] : [8,7,6,5,4,3,2,1];
+  const files = train.flipped ? [...FILES].reverse() : FILES;
+  const lastMove = lastMoveSquares();
+
+  ranks.forEach(rank => {
+    files.forEach(file => {
+      const sq = file + rank;
+      const fileIdx = FILES.indexOf(file);
+      const isLight = (fileIdx + rank) % 2 === 0;
+      const div = document.createElement('div');
+      div.className = 'square ' + (isLight ? 'light' : 'dark');
+      div.dataset.square = sq;
+
+      if (train.selected === sq) div.classList.add('selected');
+      if (lastMove && (lastMove.from === sq || lastMove.to === sq)) div.classList.add('lastmove');
+      if (train.hintSquares && (train.hintSquares.from === sq || train.hintSquares.to === sq)) div.classList.add('hint-square');
+
+      const targetInfo = train.legalTargets.find(t => t.to === sq);
+      if (targetInfo) div.classList.add(targetInfo.captured ? 'legal-capture' : 'legal-move');
+
+      const piece = train.game.get(sq);
+      if (piece){
+        const span = document.createElement('span');
+        span.className = 'piece ' + (piece.color === 'w' ? 'white-piece' : 'black-piece');
+        span.textContent = pieceUnicode[piece.type];
+        if (dragState && dragState.moved && dragState.sourceSquare === sq){
+          span.classList.add('piece-dragging');
+        }
+        div.appendChild(span);
+      }
+
+      div.addEventListener('click', () => {
+        if (suppressNextClick){ suppressNextClick = false; return; }
+        onSquareClick(sq);
+      });
+      div.addEventListener('pointerdown', (e) => onSquarePointerDown(e, sq));
+      boardEl.appendChild(div);
+    });
+  });
+}
+
+function onSquareClick(sq){
+  if (!train || train.locked) return;
+  if (train.ply >= train.line.moves.length) return;
+  if (currentMoveColor() !== train.side) return;
+
+  if (train.selected){
+    const target = train.legalTargets.find(t => t.to === sq);
+    if (target){ attemptMove(train.selected, sq); return; }
+    const piece = train.game.get(sq);
+    if (piece && piece.color === train.game.turn()){ selectSquare(sq); }
+    else { train.selected = null; train.legalTargets = []; renderBoard(); }
+    return;
+  }
+  const piece = train.game.get(sq);
+  if (piece && piece.color === train.game.turn()){ selectSquare(sq); }
+}
+
+function selectSquare(sq){
+  train.selected = sq;
+  const moves = train.game.moves({ square: sq, verbose: true });
+  train.legalTargets = moves.map(m => ({ to: m.to, captured: !!m.captured || m.flags.indexOf('e') !== -1 }));
+  renderBoard();
+}
+
+function attemptMove(from, to){
+  const candidates = train.game.moves({ square: from, verbose: true });
+  const candidate = candidates.find(m => m.to === to) || null;
+  const expected = train.line.moves[train.ply];
+  const expectedSan = expected.san.replace(/[+#]+$/,'');
+  const candidateSan = candidate ? candidate.san.replace(/[+#]+$/,'') : null;
+
+  if (candidate && candidateSan === expectedSan){
+    train.game.move({ from, to, promotion: candidate.promotion || undefined });
+    train.ply++;
+    train.selected = null;
+    train.legalTargets = [];
+    train.hintSquares = null;
+    renderBoard();
+    updateProgressLine();
+    updateMoveStrip();
+    feedbackFlash('correct', 'Correcto: ' + expectedSan + '.');
+    maybeAutoAdvance();
+  } else {
+    train.mistakes++;
+    train.selected = null;
+    train.legalTargets = [];
+    renderBoard();
+    if (train.mistakes >= 2){
+      revealHint();
+      feedbackFlash('wrong', 'No exactamente. La jugada está resaltada: hazla para continuar.');
+    } else {
+      feedbackFlash('wrong', 'No exactamente. Inténtalo de nuevo.');
+    }
+  }
+}
+
+function revealHint(){
+  const expected = train.line.moves[train.ply];
+  train.hintSquares = { from: expected.from, to: expected.to };
+  renderBoard();
+}
+
+// ---- Drag & drop (mirrors the Analysis Board's pointer-drag interaction) ----
+function onSquarePointerDown(e, sq){
+  if (!train || train.locked) return;
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  const piece = train.game.get(sq);
+  if (!piece) return;
+  if (piece.color !== train.game.turn()) return;
+  if (currentMoveColor() !== train.side) return;
+  dragState = { sourceSquare: sq, color: piece.color, type: piece.type, moved: false, startX: e.clientX, startY: e.clientY, ghostEl: null };
+}
+
+function createGhost(state){
+  const el = document.createElement('div');
+  el.className = 'drag-ghost piece ' + (state.color === 'w' ? 'white-piece' : 'black-piece');
+  el.textContent = pieceUnicode[state.type];
+  document.body.appendChild(el);
+  state.ghostEl = el;
+}
+
+function positionGhost(state, x, y){
+  if (state.ghostEl){ state.ghostEl.style.left = x + 'px'; state.ghostEl.style.top = y + 'px'; }
+}
+
+function destroyGhost(state){
+  if (state && state.ghostEl && state.ghostEl.parentNode){
+    state.ghostEl.parentNode.removeChild(state.ghostEl);
+  }
+}
+
+function onGlobalPointerMove(e){
+  if (!dragState) return;
+  const dx = e.clientX - dragState.startX, dy = e.clientY - dragState.startY;
+  if (!dragState.moved){
+    if (Math.hypot(dx,dy) < 4) return;
+    dragState.moved = true;
+    createGhost(dragState);
+    selectSquare(dragState.sourceSquare);
+  }
+  positionGhost(dragState, e.clientX, e.clientY);
+}
+
+function onGlobalPointerUp(e){
+  if (!dragState) return;
+  const state = dragState;
+  const wasMoved = state.moved;
+  destroyGhost(state);
+  dragState = null;
+  if (!wasMoved) return;
+  suppressNextClick = true;
+  const targetEl = document.elementFromPoint(e.clientX, e.clientY);
+  const squareEl = targetEl ? targetEl.closest('.square') : null;
+  const targetSq = squareEl ? squareEl.dataset.square : null;
+  handleDrop(state, targetSq);
+}
+
+function handleDrop(state, targetSq){
+  if (targetSq && targetSq !== state.sourceSquare){
+    attemptMove(state.sourceSquare, targetSq);
+  } else {
+    train.selected = null;
+    train.legalTargets = [];
+    renderBoard();
+  }
+}
+
+document.addEventListener('pointermove', onGlobalPointerMove);
+document.addEventListener('pointerup', onGlobalPointerUp);
+document.addEventListener('pointercancel', onGlobalPointerUp);
+
+document.getElementById('showAnswerBtn').addEventListener('click', () => {
+  if (!train || train.locked) return;
+  if (train.ply >= train.line.moves.length) return;
+  if (currentMoveColor() !== train.side) return;
+  train.mistakes++;
+  const mv = train.line.moves[train.ply];
+  train.game.move({ from: mv.from, to: mv.to, promotion: mv.promotion || undefined });
+  train.ply++;
+  train.selected = null;
+  train.legalTargets = [];
+  train.hintSquares = null;
+  renderBoard();
+  updateProgressLine();
+  updateMoveStrip();
+  feedbackFlash('wrong', 'Respuesta: ' + mv.san.replace(/[+#]+$/,'') + '.');
+  maybeAutoAdvance();
+});
+
+document.getElementById('flipBtn').addEventListener('click', () => {
+  if (!train) return;
+  train.flipped = !train.flipped;
+  buildLabels();
+  renderBoard();
+});
+
+document.getElementById('skipLineBtn').addEventListener('click', () => {
+  if (!session || !train) return;
+  train.previewing = false;
+  train.mistakes = Math.max(train.mistakes, 1);
+  train.ply = train.line.moves.length;
+  finishLine();
+});
+
+document.getElementById('exitSessionBtn').addEventListener('click', () => {
+  if (confirm('¿Salir de esta sesión? El progreso de las líneas completadas ya está guardado.')) { if (train) train.previewing = false; endSession(); }
+});
+
+// ===========================================================================
+renderDashboard();
+</script>
+</body>
+</html>
