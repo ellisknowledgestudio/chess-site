@@ -1880,7 +1880,7 @@ function renderDashboard(){
       actions.appendChild(startBtn);
       const toggle = document.createElement('button');
       toggle.className = 'ghost';
-      toggle.textContent = 'Show ' + lines.length + ' line' + (lines.length === 1 ? '' : 's');
+      toggle.textContent = 'Mostrar ' + lines.length + ' variante' + (lines.length === 1 ? '' : 's');
       actions.appendChild(toggle);
       card.appendChild(actions);
 
@@ -1907,7 +1907,7 @@ function renderDashboard(){
       toggle.addEventListener('click', () => {
         const open = table.style.display === 'none';
         table.style.display = open ? '' : 'none';
-        toggle.textContent = (open ? 'Hide ' : 'Show ') + lines.length + ' line' + (lines.length === 1 ? '' : 's');
+        toggle.textContent = (open ? 'Ocultar ' : 'Mostrar ') + lines.length + ' variante' + (lines.length === 1 ? '' : 's');
       });
       card.appendChild(table);
       grid.appendChild(card);

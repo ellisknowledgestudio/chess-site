@@ -908,7 +908,7 @@ section { padding: 28px 0; }
         trainBoard.set(T.game, r);
         updateTrainUI();
         if (T.ply >= item.sol.length) { finishPos(false); return; }
-        setFb(trainFb, sideName(r.color) + ' jugaron ' + r.san + '. Now finish it off.', '');
+        setFb(trainFb, sideName(r.color) + ' jugaron ' + r.san + '. Ahora remátalo.', '');
       };
       if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
     } else {
@@ -928,7 +928,7 @@ section { padding: 28px 0; }
     } else {
       trainBoard.hint = [m.from];
       trainBoard.render();
-      setFb(trainFb, 'Pista: mueve tu ' + NAME[m.piece] + ' on ' + m.from + '.', '');
+      setFb(trainFb, 'Pista: mueve tu ' + NAME[m.piece] + ' en ' + m.from + '.', '');
     }
   });
   byId('solveBtn').addEventListener('click', function () {

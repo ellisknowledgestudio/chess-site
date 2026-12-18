@@ -715,7 +715,7 @@ section { padding: 28px 0; }
     var m = t.move(lineMoves()[T.ply]);
     if (T.hintStage === 0) {
       trainBoard.hint = [m.from];
-      setFb(trainFb, 'Indice : jouez votre ' + NAME[m.piece] + ' on ' + m.from + '.', '');
+      setFb(trainFb, 'Indice : jouez votre ' + NAME[m.piece] + ' en ' + m.from + '.', '');
       T.hintStage = 1;
     } else {
       trainBoard.hint = [m.from, m.to];
