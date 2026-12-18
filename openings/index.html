@@ -650,8 +650,8 @@ section { padding: 28px 0; }
         if (!g.move(mv[j])) { ok = false; break; }
       }
       if (!ok) continue;
-      var name = parts[1], c = name.indexOf(': ');
-      var e = { eco: parts[0], full: name, family: c === -1 ? name : name.substring(0, c), moves: parts[2], fen: g.fen() };
+      var name = parts[1], key = parts[3] || name, c = key.indexOf(': '); /* 4th part: the English name, on translated pages */
+      var e = { eco: parts[0], full: name, family: c === -1 ? key : key.substring(0, c), key: key, moves: parts[2], fen: g.fen() };
       ENTRIES.push(e);
       var k = posKey(e.fen);
       if (!INDEX[k]) INDEX[k] = e;
@@ -889,7 +889,7 @@ section { padding: 28px 0; }
         if (GUIDES[i].families[j] === entry.family) return GUIDES[i];
       }
       for (j = 0; GUIDES[i].names && j < GUIDES[i].names.length; j++) {
-        if (entry.full.indexOf(GUIDES[i].names[j]) === 0) return GUIDES[i];
+        if (entry.key.indexOf(GUIDES[i].names[j]) === 0) return GUIDES[i];
       }
     }
     return null;

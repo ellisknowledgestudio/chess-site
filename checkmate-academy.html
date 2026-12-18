@@ -254,7 +254,7 @@ function renderMap(){
     const b = document.createElement('button');
     b.className = 'lvl' + (i===idx?' cur':'') + (unlocked(i)?'':' locked');
     b.id = 'lvl-'+i;
-    b.innerHTML = `<span class="n">Level ${i+1}</span><span class="t">${unlocked(i)?L.name:'Locked'}</span><span class="s">${'★'.repeat(s)}${'☆'.repeat(3-s)}</span>`;
+    b.innerHTML = '<span class="n">' + 'Level ' + (i+1) + '</span><span class="t">' + (unlocked(i)?L.name:'Locked') + '</span><span class="s">' + '★'.repeat(s) + '☆'.repeat(3-s) + '</span>';
     b.onclick = ()=>{ if(unlocked(i)) load(i); };
     el.appendChild(b);
   });
@@ -267,7 +267,7 @@ function load(i){
   idx = i; const L = LEVELS[i];
   game = new Chess(L.fen); mistakes = 0; hintUsed = false; solved = false;
   board.position(L.fen, false); clearHL();
-  document.getElementById('lvlno').textContent = `Level ${i+1} of ${LEVELS.length}`;
+  document.getElementById('lvlno').textContent = 'Level ' + (i+1) + ' of ' + LEVELS.length;
   document.getElementById('pname').textContent = L.name;
   document.getElementById('ptask').textContent = L.task;
   document.getElementById('lesson').hidden = true;
@@ -305,7 +305,7 @@ function tryMove(from, to){
     const ksq = findKing('b');
     clearHL(); $('#board .square-'+to).addClass('hl-move'); $('#board .square-'+ksq).addClass('hl-mate');
     $msg.className = 'msg ok';
-    $msg.textContent = `Checkmate! ${mv.san} · ${s} star${s>1?'s':''} earned.`;
+    $msg.textContent = 'Checkmate! ' + mv.san + ' · ' + s + (s>1 ? ' stars earned.' : ' star earned.');
     const les = document.getElementById('lesson'); les.textContent = LEVELS[idx].lesson; les.hidden = false;
     document.getElementById('hint').disabled = true;
     document.getElementById('next').disabled = idx === LEVELS.length-1;
@@ -313,7 +313,7 @@ function tryMove(from, to){
     renderStars(s); renderMap(); confetti();
     return;
   }
-  const why = game.in_check() ? `${mv.san} is check, but the king can escape or the checker can be taken.` : `${mv.san} isn't check. Black gets a free move.`;
+  const why = game.in_check() ? mv.san + ' is check, but the king can escape or the checker can be taken.' : mv.san + ' isn\'t check. Black gets a free move.';
   game.undo(); mistakes++;
   $msg.className = 'msg bad'; $msg.textContent = 'Not mate. ' + why + ' Try again.';
   renderStars(earned());
