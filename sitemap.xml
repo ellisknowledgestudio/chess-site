@@ -47,27 +47,42 @@
   <url><loc>https://chess.ellisknowledgestudio.com/es/analysis-board.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/analysis-board.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/capture-counter.html</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/capture-counter.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/checkmate-academy.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/checkmate-academy.html</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/el/checkmate-academy.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/chess-clock.html</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/chess-clock.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/coordinates-trainer.html</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/coordinates-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/el/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/knights-tour.html</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/knights-tour.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/notation-trainer.html</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/notation-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/openings-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/rating-calculator.html</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/rating-calculator.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/scoresheet.html</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/scoresheet.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/endgames/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/endgames/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/el/endgames/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/middlegame/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/middlegame/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/el/middlegame/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/middlegame/forks/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/middlegame/forks/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/middlegame/isolated-queens-pawn/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/middlegame/isolated-queens-pawn/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/middlegame/making-a-plan/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/middlegame/making-a-plan/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/el/openings/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/caro-kann/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/caro-kann/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/catalan-opening/</loc></url>
@@ -93,19 +108,35 @@
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/petroff-defence/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/petroff-defence/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/pirc-defence/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/pirc-defence/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/queens-gambit-declined/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/queens-gambit-declined/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/ruy-lopez/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/ruy-lopez/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/scandinavian-defence/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/scandinavian-defence/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/scotch-game/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/scotch-game/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/sicilian-accelerated-dragon/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/sicilian-accelerated-dragon/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/sicilian-alapin/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/sicilian-alapin/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/sicilian-classical/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/sicilian-classical/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/sicilian-dragon/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/sicilian-dragon/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/sicilian-najdorf/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/sicilian-najdorf/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/sicilian-scheveningen/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/sicilian-scheveningen/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/sicilian-smith-morra/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/sicilian-smith-morra/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/sicilian-sveshnikov/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/sicilian-sveshnikov/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/sicilian-taimanov/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/sicilian-taimanov/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/slav-defence/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/slav-defence/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/vienna-game/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/vienna-game/</loc></url>
 </urlset>

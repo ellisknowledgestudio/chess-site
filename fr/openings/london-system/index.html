@@ -583,7 +583,7 @@ section { padding: 28px 0; }
     // The pickers are rebuilt, so put keyboard focus back on the chosen stage and announce it.
     var pressed = document.querySelector('#stagePicker button[aria-pressed="true"]');
     if (pressed) pressed.focus();
-    setFb(trainFb, (st ? 'Entraînement jusqu\'au coup ' + st : 'Entraînement sur la variante complète') + '. Your move as White.', '');
+    setFb(trainFb, (st ? 'Entraînement jusqu\'au coup ' + st : 'Entraînement sur la variante complète') + '. À vous de jouer avec les Blancs.', '');
   }
   function fullLineMoves() { return splitMoves(T.line.moves); }
   function lineMoves() {
@@ -648,7 +648,7 @@ section { padding: 28px 0; }
       trainBoard.set(T.game, m);
       updateTrainUI();
       if (T.ply >= mv.length) { finishLine(); return; }
-      setFb(trainFb, 'Les Noirs ont joué ' + m.san + '. Your move.', '');
+      setFb(trainFb, 'Les Noirs ont joué ' + m.san + '. À vous de jouer.', '');
     };
     if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
   }
@@ -657,7 +657,7 @@ section { padding: 28px 0; }
     T.done[doneKey(T.line.id)] = true;
     trainBoard.interactive = false;
     setFb(trainFb, (partial ? 'Étape terminée' : 'Variante terminée') + (T.mistakes ? ' avec ' + T.mistakes + ' faute' + (T.mistakes === 1 ? '' : 's') : ' sans faute') + '. ' +
-      (partial ? 'Vous connaissez cette variante jusqu\'au coup ' + T.stage + '. Pick a longer stage to go deeper.' : T.line.note), 'good');
+      (partial ? 'Vous connaissez cette variante jusqu\'au coup ' + T.stage + '. Choisissez une étape plus longue pour aller plus loin.' : T.line.note), 'good');
     buildPicker();
     updateTrainUI();
   }
@@ -667,7 +667,7 @@ section { padding: 28px 0; }
     var m = t.move(lineMoves()[T.ply]);
     if (T.hintStage === 0) {
       trainBoard.hint = [m.from];
-      setFb(trainFb, 'Indice : jouez votre ' + NAME[m.piece] + ' on ' + m.from + '.', '');
+      setFb(trainFb, 'Indice : jouez votre ' + NAME[m.piece] + ' en ' + m.from + '.', '');
       T.hintStage = 1;
     } else {
       trainBoard.hint = [m.from, m.to];
@@ -709,7 +709,7 @@ section { padding: 28px 0; }
     var m = Q.game.move(ok ? san : item.accept[0]);
     quizBoard.interactive = false;
     quizBoard.set(Q.game, m);
-    setFb(quizFb, (ok ? 'Correct ! ' : 'Pas tout à fait — vous avez joué ' + san + '. The answer is ' + item.accept[0] + '. ') + item.explain, ok ? 'good' : 'bad');
+    setFb(quizFb, (ok ? 'Correct ! ' : 'Pas tout à fait — vous avez joué ' + san + '. La réponse est ' + item.accept[0] + '. ') + item.explain, ok ? 'good' : 'bad');
     document.getElementById('quizNext').disabled = false;
     updateScore();
   }

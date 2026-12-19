@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://chess.ellisknowledgestudio.com/es/openings/sicilian-smith-morra/">
 <link rel="alternate" hreflang="en" href="https://chess.ellisknowledgestudio.com/openings/sicilian-smith-morra/">
 <link rel="alternate" hreflang="es" href="https://chess.ellisknowledgestudio.com/es/openings/sicilian-smith-morra/">
+<link rel="alternate" hreflang="fr" href="https://chess.ellisknowledgestudio.com/fr/openings/sicilian-smith-morra/">
 <link rel="alternate" hreflang="x-default" href="https://chess.ellisknowledgestudio.com/openings/sicilian-smith-morra/">
 <meta name="description" content="Aprende el Gambito Smith-Morra contra la Siciliana con blancas: ideas clave y planes, un entrenador de líneas jugada a jugada contra las líneas aceptadas y las tres formas de rehusarlo, la Trampa Siberiana que hay que evitar y un cuestionario rápido. Gratis, en tu navegador.">
 <!-- Google tag (gtag.js) -->
@@ -163,7 +164,7 @@ section { padding: 28px 0; }
   <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
 </div></div>
 <!-- ELLIS-BAR:END -->
-<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/openings/sicilian-smith-morra/" hreflang="en" lang="en">English</a><b>Español</b><span class="lm-note">Notación inglesa: K = rey, Q = dama, R = torre, B = alfil, N = caballo</span></div></div><!-- LANG-MENU:END -->
+<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/openings/sicilian-smith-morra/" hreflang="en" lang="en">English</a><b>Español</b><a href="/fr/openings/sicilian-smith-morra/" hreflang="fr" lang="fr">Français</a><span class="lm-note">Notación inglesa: K = rey, Q = dama, R = torre, B = alfil, N = caballo</span></div></div><!-- LANG-MENU:END -->
 
 <header class="site-header">
   <div class="wrap">
@@ -639,7 +640,7 @@ section { padding: 28px 0; }
     // The pickers are rebuilt, so put keyboard focus back on the chosen stage and announce it.
     var pressed = document.querySelector('#stagePicker button[aria-pressed="true"]');
     if (pressed) pressed.focus();
-    setFb(trainFb, (st ? 'Entrenando hasta la jugada ' + st : 'Entrenando la línea completa') + '. Your move as White.', '');
+    setFb(trainFb, (st ? 'Entrenando hasta la jugada ' + st : 'Entrenando la línea completa') + '. Te toca jugar con blancas.', '');
   }
   function fullLineMoves() { return splitMoves(T.line.moves); }
   function lineMoves() {
@@ -704,7 +705,7 @@ section { padding: 28px 0; }
       trainBoard.set(T.game, m);
       updateTrainUI();
       if (T.ply >= mv.length) { finishLine(); return; }
-      setFb(trainFb, 'Las negras jugaron ' + m.san + '. Your move.', '');
+      setFb(trainFb, 'Las negras jugaron ' + m.san + '. Te toca.', '');
     };
     if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
   }
@@ -713,7 +714,7 @@ section { padding: 28px 0; }
     T.done[doneKey(T.line.id)] = true;
     trainBoard.interactive = false;
     setFb(trainFb, (partial ? 'Tramo completado' : 'Línea completada') + (T.mistakes ? ' con ' + T.mistakes + ' fallo' + (T.mistakes === 1 ? '' : 's') : ' sin fallos') + '. ' +
-      (partial ? 'Ya conoces esta línea hasta la jugada ' + T.stage + '. Pick a longer stage to go deeper.' : T.line.note), 'good');
+      (partial ? 'Ya conoces esta línea hasta la jugada ' + T.stage + '. Elige un tramo más largo para profundizar.' : T.line.note), 'good');
     buildPicker();
     updateTrainUI();
   }
@@ -723,7 +724,7 @@ section { padding: 28px 0; }
     var m = t.move(lineMoves()[T.ply]);
     if (T.hintStage === 0) {
       trainBoard.hint = [m.from];
-      setFb(trainFb, 'Pista: mueve tu ' + NAME[m.piece] + ' on ' + m.from + '.', '');
+      setFb(trainFb, 'Pista: mueve tu ' + NAME[m.piece] + ' en ' + m.from + '.', '');
       T.hintStage = 1;
     } else {
       trainBoard.hint = [m.from, m.to];
@@ -747,7 +748,7 @@ section { padding: 28px 0; }
       var p = document.createElement('p'); p.textContent = TRAPS[i].text;
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'btn'; b.textContent = 'Ver en el tablero';
-      b.setAttribute('aria-label', 'Show ' + TRAPS[i].title + ' en el tablero');
+      b.setAttribute('aria-label', 'Ver ' + TRAPS[i].title + ' en el tablero');
       b.addEventListener('click', (function (n) { return function () { loadTrap(n); }; })(i));
       d.appendChild(h); d.appendChild(p); d.appendChild(b);
       list.appendChild(d);
@@ -769,7 +770,7 @@ section { padding: 28px 0; }
     trapBoard.set(g, last);
     document.getElementById('trapMoves').innerHTML = movesText(mv, mv.length, ply - 1);
     var note = V.trap.notes[ply - 1];
-    setFb(document.getElementById('trapNote'), note || (ply === 0 ? 'Posición inicial.' : 'Jugada ' + Math.ceil(ply / 2) + '. Step forward to continue.'), '');
+    setFb(document.getElementById('trapNote'), note || (ply === 0 ? 'Posición inicial.' : 'Jugada ' + Math.ceil(ply / 2) + '. Avanza para continuar.'), '');
   }
   document.getElementById('trapStart').addEventListener('click', function () { gotoTrap(0); });
   document.getElementById('trapBack').addEventListener('click', function () { gotoTrap(V.ply - 1); });
@@ -806,7 +807,7 @@ section { padding: 28px 0; }
     var m = Q.game.move(ok ? san : item.accept[0]);
     quizBoard.interactive = false;
     quizBoard.set(Q.game, m);
-    setFb(quizFb, (ok ? '¡Correcto! ' : 'No es esa: jugaste ' + san + '. The answer is ' + item.accept[0] + '. ') + item.explain, ok ? 'good' : 'bad');
+    setFb(quizFb, (ok ? '¡Correcto! ' : 'No es esa: jugaste ' + san + '. La respuesta es ' + item.accept[0] + '. ') + item.explain, ok ? 'good' : 'bad');
     document.getElementById('quizNext').disabled = false;
     updateScore();
   }

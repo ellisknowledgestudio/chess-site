@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="eks-i18n" content="el; source e814ab85dea4">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Μέσο παιχνίδι — Ellis Knowledge Studio Σκάκι</title>
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/el/middlegame/">
+<link rel="alternate" hreflang="en" href="https://chess.ellisknowledgestudio.com/middlegame/">
+<link rel="alternate" hreflang="es" href="https://chess.ellisknowledgestudio.com/es/middlegame/">
+<link rel="alternate" hreflang="fr" href="https://chess.ellisknowledgestudio.com/fr/middlegame/">
+<link rel="alternate" hreflang="el" href="https://chess.ellisknowledgestudio.com/el/middlegame/">
+<link rel="alternate" hreflang="x-default" href="https://chess.ellisknowledgestudio.com/middlegame/">
+<meta name="description" content="Προπόνηση μέσου παιχνιδιού για παίκτες συλλόγων: τακτική, δομές πιονιών, στρατηγική και σχέδια μετά το άνοιγμα. Πρότυπες θέσεις, ασκήσεις «βρείτε την κίνηση» ελεγμένες με Stockfish και σύντομα κουίζ. Δωρεάν, στον browser σας.">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f1e7;
+  --surface: #fffdf8;
+  --ink: #1f2328;
+  --muted: #5d6470;
+  --line: #e2d9c8;
+  --accent: #8a5a2b;
+  --accent-ink: #ffffff;
+  --accent-soft: #f1e4d2;
+  --good: #2f7d4f;
+  --good-soft: #e3f2e8;
+  --bad: #b3402e;
+  --bad-soft: #f7e3df;
+  --sq-light: #efd9b4;
+  --sq-dark: #b58863;
+  --sq-sel: #f4e46a;
+  --sq-last: rgba(214, 196, 60, 0.55);
+  --sq-hint: rgba(47, 125, 79, 0.55);
+  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+/* Header and nav */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
+.logo { text-decoration: none; color: var(--ink); line-height: 1.15; }
+.logo strong { display: block; font-family: var(--font-head); font-size: 1.1rem; }
+.logo span { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.site-nav a { text-decoration: none; color: var(--muted); font-size: .92rem; font-weight: 500; }
+.site-nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 40px 0 24px; }
+.eyebrow { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+h2 { font-size: 1.6rem; margin-top: 8px; }
+h3 { font-size: 1.15rem; }
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 720px; margin: 0 0 16px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tags li { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 600; }
+
+section { padding: 28px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.card p { margin: 0 0 8px; }
+.card ul { margin: 0; padding-left: 20px; }
+.moves-inline { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; }
+
+/* Hub cards (same as the openings hub) */
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.jump a { display: inline-block; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 4px 14px; font-size: .88rem; font-weight: 600; text-decoration: none; }
+.guide { display: flex; flex-direction: column; }
+.guide .top { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.guide .glyph { font-size: 2.2rem; line-height: 1; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.guide h3 { margin: 0; }
+.guide .meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; padding: 0; list-style: none; }
+.guide .meta li { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 1px 10px; font-size: .78rem; font-weight: 600; }
+.guide .desc { flex: 1; color: var(--muted); }
+.guide .go { font-weight: 600; text-decoration: none; }
+.badge { display: inline-block; background: var(--good-soft); color: var(--good); border-radius: 999px; padding: 1px 10px; font-size: .74rem; font-weight: 700; margin-left: auto; white-space: nowrap; }
+.badge.soon { background: var(--line); color: var(--muted); }
+.small { font-size: .88rem; color: var(--muted); }
+.soon-list { margin: 14px 0 0; }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+.links a { display: inline-block; text-decoration: none; background: var(--accent); color: var(--accent-ink); padding: 10px 18px; border-radius: 8px; font-weight: 600; }
+.links a.alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+
+.site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; margin-top: 24px; font-size: .78rem; letter-spacing: .14em; color: var(--muted); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+</style>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/middlegame/" hreflang="en" lang="en">English</a><a href="/es/middlegame/" hreflang="es" lang="es">Español</a><a href="/fr/middlegame/" hreflang="fr" lang="fr">Français</a><b>Ελληνικά</b><span class="lm-note">Αγγλική σημειογραφία: K = βασιλιάς, Q = βασίλισσα, R = πύργος, B = αξιωματικός, N = ίππος</span></div></div><!-- LANG-MENU:END -->
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/el/" aria-label="Ellis Knowledge Studio Σκάκι, αρχική"><strong>Ellis Knowledge Studio</strong><span>Σκάκι</span></a>
+    <nav class="site-nav" aria-label="Κύριο μενού">
+      <ul>
+        <li><a href="/el/">Αρχική</a></li>
+        <li><a href="/analysis-board.html">Σκακιέρα ανάλυσης</a></li>
+        <li><a href="/openings-trainer.html">Εξάσκηση ανοιγμάτων</a></li>
+        <li><a href="/el/openings/">Οδηγοί ανοιγμάτων</a></li>
+        <li><a href="/el/middlegame/" class="current">Μέσο παιχνίδι</a></li>
+        <li><a href="/el/checkmate-academy.html">Ακαδημία ματ</a></li>
+        <li><a href="/el/endgames/">Φινάλε</a></li>
+        <li><a href="/coach/">Προπονητής AI</a></li>
+        <li><a href="/junior-coaching.html">Μαθήματα για παιδιά</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">Μέσο παιχνίδι</p>
+      <h1>Το μέσο παιχνίδι για παίκτες συλλόγων</h1>
+      <p class="lead">Οι κινήσεις του ανοίγματος τελειώνουν και αρχίζει η πραγματική παρτίδα. Αυτές οι σελίδες καλύπτουν τα τρία πράγματα που κρίνουν από εκεί και πέρα τις περισσότερες παρτίδες σε επίπεδο συλλόγου: την τακτική, τις δομές πιονιών και την εύρεση σχεδίου. Καθεμία έχει πρότυπες θέσεις για μελέτη κίνηση προς κίνηση, θέσεις για λύση στη σκακιέρα και ένα σύντομο κουίζ.</p>
+      <ul class="jump" aria-label="Σε αυτή τη σελίδα">
+        <li><a href="#tactics">Τακτική</a></li>
+        <li><a href="#structures">Δομές πιονιών</a></li>
+        <li><a href="#strategy">Στρατηγική και σχέδια</a></li>
+      </ul>
+    </div>
+
+    <section id="tactics" aria-labelledby="tactics-h">
+      <h2 id="tactics-h">Τακτική</h2>
+      <p class="small">Σύντομες εξαναγκαστικές σειρές κινήσεων που κερδίζουν υλικό ή δίνουν ματ. Μάθετε τα μοτίβα ένα ένα και θα αρχίσετε να τα βλέπετε να έρχονται.</p>
+      <div class="cards" id="grid-tactics"></div>
+      <p class="small soon-list" id="soon-tactics"></p>
+    </section>
+
+    <section id="structures" aria-labelledby="structures-h">
+      <h2 id="structures-h">Δομές πιονιών</h2>
+      <p class="small">Τα πιόνια σας λένε πού να παίξετε. Κάθε δομή έχει τα δικά της σχέδια και για τις δύο πλευρές, από όποιο άνοιγμα κι αν προέκυψε.</p>
+      <div class="cards" id="grid-structures"></div>
+      <p class="small soon-list" id="soon-structures"></p>
+    </section>
+
+    <section id="strategy" aria-labelledby="strategy-h">
+      <h2 id="strategy-h">Στρατηγική και σχέδια</h2>
+      <p class="small">Τι κάνετε όταν δεν υπάρχει τακτική: διαβάστε τη θέση, βελτιώστε τα κομμάτια σας και διαλέξτε σχέδιο.</p>
+      <div class="cards" id="grid-strategy"></div>
+      <p class="small soon-list" id="soon-strategy"></p>
+    </section>
+
+    <section id="next" aria-labelledby="next-h">
+      <h2 id="next-h">Συνεχίστε</h2>
+      <p>Το μέσο παιχνίδι γεννιέται από το άνοιγμα και καταλήγει στο φινάλε. Φρεσκάρετε τις βαριάντες που παίζετε, εξασκηθείτε στα βασικά ματ και φινάλε ή ελέγξτε μια δική σας θέση με το Stockfish.</p>
+      <div class="links">
+        <a href="/el/openings/">Οδηγοί ανοιγμάτων →</a> <a class="alt" href="/el/endgames/">Εξάσκηση φινάλε →</a> <a class="alt" href="/analysis-board.html">Σκακιέρα ανάλυσης →</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">ELLIS KNOWLEDGE STUDIO · ΣΚΑΚΙ · ΜΕΣΟ ΠΑΙΧΝΙΔΙ</div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  /* ---------- Middlegame pages: add one entry per new page ----------
+     strand: 'tactics', 'structures' or 'strategy'. live: true needs url (the
+     folder name with a trailing slash). live: false is shown as plain text
+     under "Coming soon" with no link. */
+  var PAGES = [
+    { name: 'Πιρούνια', strand: 'tactics', glyph: '♞', level: 'Επίπεδο συλλόγου', url: '/middlegame/forks/', live: true, badge: 'Νέο',
+      desc: 'Πιρούνια με ίππο, πιόνι, βασίλισσα, αξιωματικό, πύργο και βασιλιά, μαζί με τα βασιλικά και τα οικογενειακά πιρούνια. Επτά πρότυπες θέσεις και δώδεκα για λύση.' },
+    { name: 'Καρφώματα', strand: 'tactics', live: false },
+    { name: 'Σουβλίσματα και ακτίνες Χ', strand: 'tactics', live: false },
+    { name: 'Το απομονωμένο πιόνι της βασίλισσας', strand: 'structures', glyph: '♙', level: 'Επίπεδο συλλόγου', url: '/middlegame/isolated-queens-pawn/', live: true, badge: 'Νέο',
+      desc: 'Πώς επιτίθεστε με το απομονωμένο πιόνι (το σπάσιμο στο d5, η μπαταρία προς την πτέρυγα του βασιλιά) και πώς παίζετε εναντίον του (αποκλεισμός, αλλαγές, το φινάλε). Πέντε πρότυπες θέσεις και έντεκα για λύση.' },
+    { name: 'Επίθεση στον βασιλιά μετά το μικρό ροκέ', strand: 'structures', live: false },
+    { name: 'Καταστρώνοντας σχέδιο μετά το άνοιγμα', strand: 'strategy', glyph: '♘', level: 'Επίπεδο συλλόγου', url: '/middlegame/making-a-plan/', live: true, badge: 'Νέο',
+      desc: 'Τέσσερις ερωτήσεις που μετατρέπουν μια θέση σε σχέδιο: ασφάλεια του βασιλιά, δομή πιονιών, το χειρότερο κομμάτι σας και αδύναμα τετράγωνα. Πέντε πρότυπες θέσεις και δέκα για λύση.' },
+    { name: 'Καλοί και κακοί αξιωματικοί, προφυλακές ίππων', strand: 'strategy', live: false }
+  ];
+  var STRANDS = ['tactics', 'structures', 'strategy'];
+  var STRAND_LABEL = { tactics: 'Τακτική', structures: 'Δομή πιονιών', strategy: 'Στρατηγική' };
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+  function build() {
+    var s, i;
+    for (s = 0; s < STRANDS.length; s++) {
+      var grid = document.getElementById('grid-' + STRANDS[s]);
+      var soonEl = document.getElementById('soon-' + STRANDS[s]);
+      var soon = [], live = 0;
+      grid.innerHTML = '';
+      for (i = 0; i < PAGES.length; i++) {
+        var p = PAGES[i];
+        if (p.strand !== STRANDS[s]) continue;
+        if (!p.live) { soon.push(p.name); continue; }
+        live++;
+        var card = el('article', 'card guide');
+        var top = el('div', 'top');
+        var gl = el('span', 'glyph', p.glyph); gl.setAttribute('aria-hidden', 'true');
+        top.appendChild(gl);
+        top.appendChild(el('h3', '', p.name));
+        if (p.badge) top.appendChild(el('span', 'badge', p.badge));
+        card.appendChild(top);
+        var meta = el('ul', 'meta');
+        meta.setAttribute('aria-label', 'Λεπτομέρειες');
+        meta.appendChild(el('li', '', STRAND_LABEL[p.strand]));
+        meta.appendChild(el('li', '', p.level === 'All' ? 'Όλα τα επίπεδα' : p.level + ' '));
+        card.appendChild(meta);
+        card.appendChild(el('p', 'desc', p.desc));
+        var a = el('a', 'go', 'Ανοίξτε τη σελίδα →');
+        a.href = p.url;
+        a.setAttribute('aria-label', 'Ανοίξτε: ' + p.name);
+        card.appendChild(a);
+        grid.appendChild(card);
+      }
+      if (!live) grid.appendChild(el('p', 'small', 'Η πρώτη σελίδα αυτής της ενότητας έρχεται σύντομα.'));
+      soonEl.textContent = soon.length ? 'Έρχονται σύντομα: ' + soon.join(' · ') : '';
+    }
+  }
+  build();
+  window.EKSMiddlegame = { PAGES: PAGES };
+})();
+</script>
+</body>
+</html>
