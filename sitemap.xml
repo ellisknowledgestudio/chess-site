@@ -46,6 +46,7 @@
   <url><loc>https://chess.ellisknowledgestudio.com/middlegame/making-a-plan/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/analysis-board.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/analysis-board.html</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/el/analysis-board.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/capture-counter.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/capture-counter.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/checkmate-academy.html</loc></url>
@@ -64,6 +65,7 @@
   <url><loc>https://chess.ellisknowledgestudio.com/fr/notation-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/openings-trainer.html</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/el/openings-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/rating-calculator.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/rating-calculator.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/scoresheet.html</loc></url>
@@ -85,12 +87,16 @@
   <url><loc>https://chess.ellisknowledgestudio.com/el/openings/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/caro-kann/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/caro-kann/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/el/openings/caro-kann/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/catalan-opening/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/catalan-opening/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/el/openings/catalan-opening/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/dutch-defence/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/dutch-defence/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/el/openings/dutch-defence/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/english-opening/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/english-opening/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/el/openings/english-opening/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/french-defence/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/french-defence/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/grunfeld-defence/</loc></url>
