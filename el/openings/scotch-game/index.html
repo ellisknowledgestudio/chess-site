@@ -741,7 +741,7 @@ section { padding: 28px 0; }
       var p = document.createElement('p'); p.textContent = TRAPS[i].text;
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'btn'; b.textContent = 'Δείτε στη σκακιέρα';
-      b.setAttribute('aria-label', 'Show ' + TRAPS[i].title + ' στη σκακιέρα');
+      b.setAttribute('aria-label', 'Εμφάνιση: ' + TRAPS[i].title + ' στη σκακιέρα');
       b.addEventListener('click', (function (n) { return function () { loadTrap(n); }; })(i));
       d.appendChild(h); d.appendChild(p); d.appendChild(b);
       list.appendChild(d);
