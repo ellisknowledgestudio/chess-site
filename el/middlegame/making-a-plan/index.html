@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="eks-i18n" content="el; source 98cc7d50ef60">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Καταστρώνοντας σχέδιο μετά το άνοιγμα — Ellis Knowledge Studio Σκάκι</title>
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/el/middlegame/making-a-plan/">
+<link rel="alternate" hreflang="en" href="https://chess.ellisknowledgestudio.com/middlegame/making-a-plan/">
+<link rel="alternate" hreflang="es" href="https://chess.ellisknowledgestudio.com/es/middlegame/making-a-plan/">
+<link rel="alternate" hreflang="fr" href="https://chess.ellisknowledgestudio.com/fr/middlegame/making-a-plan/">
+<link rel="alternate" hreflang="el" href="https://chess.ellisknowledgestudio.com/el/middlegame/making-a-plan/">
+<link rel="alternate" hreflang="x-default" href="https://chess.ellisknowledgestudio.com/middlegame/making-a-plan/">
+<meta name="description" content="Πώς καταστρώνετε σχέδιο στο μέσο παιχνίδι, για παίκτες συλλόγων: τέσσερις ερωτήσεις για την ασφάλεια του βασιλιά, τη δομή πιονιών, το χειρότερο κομμάτι σας και τα αδύναμα τετράγωνα, και πώς οι απαντήσεις γίνονται σχέδιο. Πέντε πρότυπες θέσεις και δέκα για λύση, όλες ελεγμένες με το Stockfish.">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f1e7;
+  --surface: #fffdf8;
+  --ink: #1f2328;
+  --muted: #5d6470;
+  --line: #e2d9c8;
+  --accent: #8a5a2b;
+  --accent-ink: #ffffff;
+  --accent-soft: #f1e4d2;
+  --good: #2f7d4f;
+  --good-soft: #e3f2e8;
+  --bad: #b3402e;
+  --bad-soft: #f7e3df;
+  --sq-light: #efd9b4;
+  --sq-dark: #b58863;
+  --sq-sel: #f4e46a;
+  --sq-last: rgba(214, 196, 60, 0.55);
+  --sq-hint: rgba(47, 125, 79, 0.55);
+  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+/* Header and nav */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
+.logo { text-decoration: none; color: var(--ink); line-height: 1.15; }
+.logo strong { display: block; font-family: var(--font-head); font-size: 1.1rem; }
+.logo span { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.site-nav a { text-decoration: none; color: var(--muted); font-size: .92rem; font-weight: 500; }
+.site-nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 40px 0 24px; }
+.eyebrow { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+h2 { font-size: 1.6rem; margin-top: 8px; }
+h3 { font-size: 1.15rem; }
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 720px; margin: 0 0 16px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tags li { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 600; }
+
+section { padding: 28px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.card p { margin: 0 0 8px; }
+.card ul { margin: 0; padding-left: 20px; }
+.moves-inline { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; }
+
+/* Board */
+.board-shell { width: 100%; max-width: 480px; }
+.board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; aspect-ratio: 1 / 1; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; user-select: none; }
+.sq { position: relative; border: 0; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(1.5rem, 8.2vw, 2.6rem); line-height: 1; cursor: pointer; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.sq.light { background: var(--sq-light); }
+.sq.dark { background: var(--sq-dark); }
+.sq.last::before { content: ""; position: absolute; inset: 0; background: var(--sq-last); }
+.sq.sel::before { content: ""; position: absolute; inset: 0; background: var(--sq-sel); opacity: .8; }
+.sq.hint::before { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 4px var(--sq-hint); background: rgba(47,125,79,.18); }
+.sq.target::after { content: ""; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(31,35,40,.28); }
+.sq.target.occ::after { width: 86%; height: 86%; background: transparent; border: 4px solid rgba(31,35,40,.3); }
+.sq .pc { position: relative; z-index: 1; }
+.sq .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.sq .pc.b { color: #111; }
+.sq .co { position: absolute; z-index: 1; font-family: var(--font-body); font-size: .62rem; font-weight: 600; pointer-events: none; }
+.sq .co.f { right: 3px; bottom: 1px; }
+.sq .co.r { left: 3px; top: 1px; }
+.sq.light .co { color: var(--sq-dark); }
+.sq.dark .co { color: var(--sq-light); }
+.board { touch-action: none; }
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; transform: translate(-50%, -50%); line-height: 1; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.drag-ghost .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.drag-ghost .pc.b { color: #111; }
+
+/* Trainer layout */
+.tool { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 24px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.panel h3 { margin-bottom: 6px; }
+.stage-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.stage-row[hidden] { display: none; }
+.stage-row .line-picker { margin: 0; }
+.line-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.btn { font: inherit; font-size: .92rem; font-weight: 600; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 14px; cursor: pointer; min-height: 40px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn.done::after { content: " \2713"; color: var(--good); }
+.btn:disabled { opacity: .5; cursor: default; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.feedback { border-radius: 8px; padding: 10px 14px; margin: 12px 0; background: var(--accent-soft); min-height: 48px; }
+.feedback.good { background: var(--good-soft); color: var(--good); }
+.feedback.bad { background: var(--bad-soft); color: var(--bad); }
+.movelist { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--bg); border-radius: 8px; padding: 10px 12px; min-height: 44px; word-wrap: break-word; }
+.movelist .cur { background: var(--sq-sel); border-radius: 4px; padding: 0 2px; }
+.small { font-size: .88rem; color: var(--muted); }
+.score { font-weight: 600; }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+.links a { display: inline-block; text-decoration: none; background: var(--accent); color: var(--accent-ink); padding: 10px 18px; border-radius: 8px; font-weight: 600; }
+.links a.alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+
+.site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; margin-top: 24px; font-size: .78rem; letter-spacing: .14em; color: var(--muted); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+@media (max-width: 820px) {
+  .tool { grid-template-columns: 1fr; padding: 14px; }
+  .board-shell { margin: 0 auto; }
+}
+/* Middlegame pages */
+.pos-picker .btn { min-width: 44px; padding: 8px 10px; }
+.quiz-card { max-width: 720px; }
+.opts[hidden] { display: none; }
+.opts { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.btn.opt { width: 100%; text-align: left; font-weight: 500; }
+.btn.opt:disabled { opacity: 1; }
+.btn.opt.right { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.btn.opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.card ul li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/middlegame/making-a-plan/" hreflang="en" lang="en">English</a><a href="/es/middlegame/making-a-plan/" hreflang="es" lang="es">Español</a><a href="/fr/middlegame/making-a-plan/" hreflang="fr" lang="fr">Français</a><b>Ελληνικά</b><span class="lm-note">Αγγλική σημειογραφία: K = βασιλιάς, Q = βασίλισσα, R = πύργος, B = αξιωματικός, N = ίππος</span></div></div><!-- LANG-MENU:END -->
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/el/" aria-label="Ellis Knowledge Studio Σκάκι, αρχική"><strong>Ellis Knowledge Studio</strong><span>Σκάκι</span></a>
+    <nav class="site-nav" aria-label="Κύριο μενού">
+      <ul>
+        <li><a href="/el/">Αρχική</a></li>
+        <li><a href="/el/analysis-board.html">Σκακιέρα ανάλυσης</a></li>
+        <li><a href="/el/openings-trainer.html">Εξάσκηση ανοιγμάτων</a></li>
+        <li><a href="/el/openings/">Οδηγοί ανοιγμάτων</a></li>
+        <li><a href="/el/middlegame/" class="current">Μέσο παιχνίδι</a></li>
+        <li><a href="/el/checkmate-academy.html">Ακαδημία ματ</a></li>
+        <li><a href="/el/endgames/">Φινάλε</a></li>
+        <li><a href="/coach/">Προπονητής AI</a></li>
+        <li><a href="/junior-coaching.html">Μαθήματα για παιδιά</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">Μέσο παιχνίδι · Στρατηγική και σχέδια</p>
+      <h1>Καταστρώνοντας σχέδιο μετά το άνοιγμα</h1>
+      <p class="lead">Τα κομμάτια σας έχουν βγει, ο βασιλιάς σας έχει κάνει ροκέ και οι γνώσεις σας για το άνοιγμα τελείωσαν. Και τώρα; Ένα σχέδιο δεν χρειάζεται να είναι βαθύ. Κάντε τέσσερις ερωτήσεις για τη θέση που έχετε μπροστά σας: ποιος βασιλιάς είναι λιγότερο ασφαλής, τι λέει η δομή των πιονιών, ποιο κομμάτι σας κάνει τα λιγότερα και πού είναι τα αδύναμα τετράγωνα. Οι απαντήσεις σάς λένε σε ποια πλευρά της σκακιέρας να παίξετε και τι σκοπό έχουν οι επόμενες κινήσεις σας.</p>
+      <ul class="tags" aria-label="Στοιχεία σελίδας">
+        <li>Στρατηγική</li>
+        <li>Επίπεδο συλλόγου</li>
+        <li>5 πρότυπες θέσεις</li>
+        <li>10 για λύση</li>
+      </ul>
+    </div>
+
+    <section id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Επισκόπηση</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>1. Ασφάλεια του βασιλιά</h3>
+          <ul>
+            <li><strong>Βασιλιάς κολλημένος στο κέντρο;</strong> Ανοίξτε γραμμές εναντίον του πριν προλάβει να κάνει ροκέ.</li>
+            <li><strong>Βασιλιάδες σε αντίθετες πτέρυγες;</strong> Είναι αγώνας δρόμου. Προχωρήστε τα πιόνια μπροστά στον αντίπαλο βασιλιά.</li>
+            <li><strong>Ασφαλείς και οι δύο βασιλιάδες;</strong> Δεν υπάρχει βιασύνη. Περάστε στις άλλες τρεις ερωτήσεις.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2. Δομή πιονιών</h3>
+          <ul>
+            <li><strong>Οι αλυσίδες πιονιών</strong> δείχνουν προς την πλευρά όπου έχετε χώρο. Παίξτε εκεί.</li>
+            <li><strong>Χτυπήστε τη βάση.</strong> Μια αλυσίδα είναι τόσο γερή όσο το πιόνι στο πίσω άκρο της.</li>
+            <li><strong>Τα αδύναμα πιόνια</strong> που κανένα άλλο πιόνι δεν μπορεί να υπερασπιστεί είναι στόχοι που μπορείτε να χτυπάτε ξανά και ξανά.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>3. Το χειρότερο κομμάτι σας</h3>
+          <ul>
+            <li><strong>Βρείτε το.</strong> Ποιο κομμάτι έχει τα λιγότερα χρήσιμα τετράγωνα ή εμποδίζει τα άλλα;</li>
+            <li><strong>Μετακινήστε το.</strong> Δύο ή τρεις ήσυχες κινήσεις για να φτάσει σε καλό τετράγωνο σπάνια πάνε χαμένες.</li>
+            <li><strong>Στριμωγμένοι;</strong> Αλλάξτε κομμάτια, ώστε όσα μένουν να έχουν χώρο.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>4. Αδύναμα τετράγωνα</h3>
+          <ul>
+            <li><strong>Τρύπα</strong> είναι ένα τετράγωνο που κανένα αντίπαλο πιόνι δεν μπορεί ποτέ να φυλάξει. Είναι το σπίτι ενός ίππου.</li>
+            <li><strong>Πρώτα διώξτε τους υπερασπιστές</strong> του τετραγώνου και μετά καταλάβετέ το.</li>
+            <li><strong>Λείπει ένας αξιωματικός;</strong> Τα τετράγωνα του χρώματός του είναι αδύναμα, κυρίως κοντά στον βασιλιά.</li>
+          </ul>
+        </div>
+      </div>
+
+
+    <section id="openings" aria-labelledby="openings-h">
+      <h2 id="openings-h">Ποια ανοίγματα οδηγούν εδώ;</h2>
+      <div class="card">
+        <p>Κάθε άνοιγμα οδηγεί σε ένα μέσο παιχνίδι που χρειάζεται σχέδιο. Αυτοί οι οδηγοί του ιστότοπου φτάνουν στις θέσεις που χρησιμοποιούμε εδώ:</p>
+        <ul>
+          <li><a href="/el/openings/french-defence/">Γαλλική άμυνα</a> και <a href="/el/openings/kings-indian-defence/">Ινδική άμυνα του βασιλιά</a>: κλειστά κέντρα, όπου οι αλυσίδες πιονιών δείχνουν σε κάθε πλευρά πού να παίξει.</li>
+          <li><a href="/el/openings/ruy-lopez/">Ισπανική παρτίδα</a> και <a href="/el/openings/italian-game/">Ιταλική παρτίδα</a>: αργοί ελιγμοί, με το ταξίδι του ίππου από το d2 στο f1 και στο g3.</li>
+          <li><a href="/el/openings/sicilian-sveshnikov/">Σικελική Σβέσνικοφ</a>: η μάχη για την τρύπα στο d5.</li>
+          <li><a href="/el/openings/sicilian-najdorf/">Σικελική Νάιντορφ</a>: βασιλιάδες σε αντίθετες πτέρυγες και από μία έφοδος πιονιών για τον καθένα.</li>
+          <li><a href="/el/openings/nimzo-indian-defence/">Νιμζοϊνδική άμυνα</a>: τα μαύρα παίζουν εναντίον των διπλωμένων πιονιών c.</li>
+          <li><a href="/el/openings/queens-gambit-declined/">Μη αποδεκτό γκαμπί της βασίλισσας</a>: η επίθεση μειονότητας για τα λευκά, και η απελευθέρωση μιας στριμωγμένης θέσης για τα μαύρα.</li>
+        </ul>
+      </div>
+
+
+    <section id="learn" aria-labelledby="learn-h">
+      <h2 id="learn-h">Μάθετε: οι βασικές ιδέες</h2>
+      <p class="small">Διαλέξτε μια ιδέα και προχωρήστε τις κινήσεις με το «Επόμενη». Η πρώτη σκακιέρα θέτει και τις τέσσερις ερωτήσεις για μία θέση. Οι άλλες τέσσερις παίρνουν από μία ερώτηση η καθεμία.</p>
+      <ul class="line-picker" id="learnTabs" aria-label="Ιδέα"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="learnBoard" class="board" role="grid" aria-label="Σκακιέρα πρότυπης θέσης"></div>
+        </div>
+        <div class="panel">
+          <h3 id="learnTitle"></h3>
+          <p class="small" id="learnFrom"></p>
+          <div class="feedback" id="learnText" role="status" aria-live="polite"></div>
+          <div class="movelist" id="learnMoves" aria-label="Κινήσεις που έχουν εμφανιστεί"></div>
+          <div class="controls">
+            <button class="btn" id="learnPrev" type="button" aria-label="Προηγούμενη κίνηση">← Προηγούμενη</button>
+            <button class="btn primary" id="learnNext" type="button" aria-label="Επόμενη κίνηση">Επόμενη →</button>
+            <button class="btn" id="learnFlip" type="button" aria-label="Περιστροφή σκακιέρας">Περιστροφή</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="train" aria-labelledby="train-h">
+      <h2 id="train-h">Εξάσκηση: βρείτε το σχέδιο, βρείτε την κίνηση</h2>
+      <p class="small">Δέκα θέσεις. Στο <strong>Βρείτε την κίνηση</strong> παίξτε την κίνηση στη σκακιέρα: κάντε κλικ σε ένα κομμάτι και μετά στο τετράγωνό του, ή σύρετέ το· οι απαντήσεις παίζονται αυτόματα. Στο <strong>Ποιο είναι το σχέδιο;</strong> διαλέξτε ένα από τρία σχέδια. Όλες οι θέσεις ελέγχθηκαν με το Stockfish.</p>
+      <ul class="line-picker pos-picker" id="posPicker" aria-label="Επιλέξτε θέση"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="trainBoard" class="board" role="grid" aria-label="Σκακιέρα εξάσκησης"></div>
+        </div>
+        <div class="panel">
+          <h3 id="trainTitle"></h3>
+          <p class="small" id="trainFrom"></p>
+          <p id="trainPrompt"></p>
+          <ul class="opts" id="planOpts" aria-label="Σχέδια για να διαλέξετε" hidden></ul>
+          <div class="feedback" id="trainFeedback" role="status" aria-live="polite"></div>
+          <div class="movelist" id="trainMoves" aria-label="Κινήσεις που έχουν παιχτεί"></div>
+          <div class="controls">
+            <button class="btn" id="hintBtn" type="button" aria-label="Εμφάνιση υπόδειξης">Υπόδειξη</button>
+            <button class="btn" id="solveBtn" type="button" aria-label="Εμφάνιση της λύσης">Λύση</button>
+            <button class="btn" id="retryBtn" type="button" aria-label="Δοκιμάστε ξανά αυτή τη θέση">Ξανά</button>
+            <button class="btn" id="flipBtn" type="button" aria-label="Περιστροφή σκακιέρας">Περιστροφή</button>
+            <button class="btn primary" id="nextPosBtn" type="button" aria-label="Στην επόμενη θέση">Επόμενη θέση</button>
+          </div>
+          <p class="small score" id="trainStats" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" aria-labelledby="quiz-h">
+      <h2 id="quiz-h">Σύντομο κουίζ</h2>
+      <div class="card quiz-card">
+        <h3 id="quizTitle"></h3>
+        <p id="quizPrompt"></p>
+        <ul class="opts" id="quizOpts" aria-label="Απαντήσεις"></ul>
+        <div class="feedback" id="quizFeedback" role="status" aria-live="polite"></div>
+        <div class="controls">
+          <button class="btn primary" id="quizNext" type="button">Επόμενη ερώτηση</button>
+          <button class="btn" id="quizRestart" type="button" aria-label="Αρχίστε ξανά το κουίζ">Κουίζ από την αρχή</button>
+        </div>
+        <p class="small score" id="quizScore" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="next" aria-labelledby="next-h">
+      <h2 id="next-h">Συνεχίστε</h2>
+      <p>Πάρτε μια θέση από δική σας παρτίδα, αμέσως μετά το άνοιγμα, και κάντε τις τέσσερις ερωτήσεις πριν κοιτάξετε οποιαδήποτε κίνηση. Μετά ελέγξτε το σχέδιό σας στη σκακιέρα ανάλυσης. Η σελίδα για το απομονωμένο πιόνι της βασίλισσας δείχνει την ίδια μέθοδο σε βάθος πάνω σε μία δομή, και επειδή τα σχέδια τελειώνουν συχνά με τακτικό χτύπημα, έχετε πρόχειρη και τη σελίδα με τα πιρούνια.</p>
+      <div class="links">
+        <a href="/el/analysis-board.html">Σκακιέρα ανάλυσης →</a> <a class="alt" href="/el/middlegame/">Μέσο παιχνίδι →</a> <a class="alt" href="/el/middlegame/isolated-queens-pawn/">Το απομονωμένο πιόνι της βασίλισσας →</a> <a class="alt" href="/el/middlegame/forks/">Πιρούνια →</a> <a class="alt" href="/el/openings/">Οδηγοί ανοιγμάτων →</a>
+      </div>
+
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">ELLIS KNOWLEDGE STUDIO · ΣΚΑΚΙ · ΚΑΤΑΣΤΡΩΝΟΝΤΑΣ ΣΧΕΔΙΟ</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var REPLY_DELAY = (typeof window.EKS_REPLY_DELAY === 'number') ? window.EKS_REPLY_DELAY : 450;
+  var FILES = 'abcdefgh';
+  var GLYPH = { w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' },
+                b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' } };
+  var NAME = { k: 'βασιλιάς', q: 'βασίλισσα', r: 'πύργος', b: 'αξιωματικός', n: 'ίππος', p: 'πιόνι' };
+
+  /* ---------- Positions (every FEN and move checked with chess.js; Train positions checked with Stockfish 16) ----------
+     set: 'learn' (model positions, one per tab) or 'train'.
+     type (train only): 'move' = find the move on the board; 'plan' = choose one of three plans (opts, answer).
+     pre: the moves that reach the FEN, where the position comes from a real line or game.
+     sol: the moves in SAN, starting with the side to move. In 'move' positions the user plays moves 1, 3, 5... and the replies are automatic.
+     In 'plan' positions sol holds the first move of the right plan. */
+  var POSITIONS = [
+    {id: "learn-questions",
+      set: "learn",
+      tab: "Οι τέσσερις ερωτήσεις",
+      title: "Τέσσερις ερωτήσεις, ένα σχέδιο",
+      from: "Μη αποδεκτό γκαμπί της βασίλισσας, Βαριάντα της αλλαγής: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.cxd5 exd5 5.Bg5 c6 6.e3 Be7 7.Bd3 O-O 8.Qc2 Nbd7 9.Nf3 Re8 10.O-O Nf8",
+      pre: "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 e3 Be7 Bd3 O-O Qc2 Nbd7 Nf3 Re8 O-O Nf8",
+      fen: "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 w - - 9 11",
+      sol: ["Rab1", "a5", "a3", "Ne4", "Bxe7", "Qxe7", "b4"],
+      notes: ["Η ανάπτυξη ολοκληρώθηκε. Πριν διαλέξετε κίνηση, κάντε τέσσερις ερωτήσεις. 1. Δομή πιονιών: τα λευκά έχουν δύο πιόνια στην πτέρυγα της βασίλισσας απέναντι σε τρία μαύρα, και μια ημιάνοιχτη στήλη c. 2. Χειρότερο κομμάτι: ο πύργος στο a1 δεν κάνει τίποτα. 3. Αδύναμα τετράγωνα: προς το παρόν κανένα, αλλά το πιόνι στο c6 θα γινόταν στόχος αν έφευγε το πιόνι b7. 4. Ασφάλεια του βασιλιά: και οι δύο βασιλιάδες είναι ασφαλείς, άρα δεν υπάρχει βιασύνη. Όλες οι απαντήσεις δείχνουν προς το ίδιο μέρος: παίξτε στην πτέρυγα της βασίλισσας.", "Ο πύργος αφήνει τη γωνία του και στέκεται πίσω από το πιόνι b. Μία κίνηση βελτιώνει το χειρότερο κομμάτι και προετοιμάζει το b4–b5. Αυτή η προώθηση δύο πιονιών απέναντι σε τρία λέγεται επίθεση μειονότητας.", "Τα μαύρα δυσκολεύουν το b4.", "Έτσι τα λευκά το στηρίζουν πρώτα. Ένα σχέδιο είναι συχνά ακριβώς αυτό: αποφασίζετε τι θέλετε και το προετοιμάζετε κίνηση προς κίνηση.", "Έχουν σχέδιο και τα μαύρα. Ο ίππος πηγαίνει στο κεντρικό τετράγωνο e4 και προτείνει αλλαγή αξιωματικών για να ελευθερωθεί η θέση τους.", "Τα λευκά αλλάζουν τους αξιωματικούς.", "Ξαναπαίρνει η βασίλισσα.", "Η προώθηση έφτασε. Ακολουθεί το b5, και αν αλλαχτούν τα πιόνια στο c6, τα μαύρα μένουν με ένα αδύναμο πιόνι στην ημιάνοιχτη στήλη c ή με ένα απομονωμένο πιόνι στο d5. Τίποτα εδώ δεν υπολογίστηκε σε βάθος. Η δομή των πιονιών είπε στα λευκά πού να παίξουν, και στην πορεία βελτιώθηκε το χειρότερο κομμάτι."] },
+    {id: "learn-structure",
+      set: "learn",
+      tab: "Δομή πιονιών",
+      title: "Οι αλυσίδες πιονιών σάς λένε πού να παίξετε",
+      from: "Γαλλική άμυνα, Βαριάντα της προώθησης: 1.e4 e6 2.d4 d5 3.e5 c5",
+      pre: "e4 e6 d4 d5 e5 c5",
+      fen: "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq c6 0 4",
+      sol: ["c3", "Nc6", "Nf3", "Qb6", "Be2", "cxd4", "cxd4", "Nh6", "Nc3", "Nf5"],
+      notes: ["Το κέντρο είναι κλειστό. Τα λευκά πιόνια στα d4 και e5 σχηματίζουν μια αλυσίδα που δείχνει προς την πτέρυγα του βασιλιά, και τα μαύρα πιόνια στα e6 και d5 δείχνουν προς την πτέρυγα της βασίλισσας. Κάθε πλευρά έχει περισσότερο χώρο εκεί όπου δείχνει η αλυσίδα της, άρα εκεί παίζει. Τα μαύρα άρχισαν ήδη με το ...c5, που χτυπά το d4, τη βάση της λευκής αλυσίδας.", "Τα λευκά στηρίζουν τη βάση. Αν πέσει το πιόνι d4, αδυνατίζει και το πιόνι e5.", "Δεύτερος επιτιθέμενος στο d4.", "Δεύτερος υπερασπιστής.", "Τρίτος επιτιθέμενος. Η βασίλισσα κοιτάζει και το b2, κι έτσι δένει τον αξιωματικό στο c1 με την υπεράσπισή του.", "Τα λευκά αναπτύσσονται και ετοιμάζονται για ροκέ.", "Τα μαύρα αλλάζουν τώρα, ώστε το πιόνι c3 να μην μπορεί πια να συγκρατεί την αλυσίδα.", "Τα λευκά ξαναπαίρνουν. Τη βάση στο d4 την υπερασπίζονται πλέον μόνο κομμάτια.", "Ο ίππος πηγαίνει για το f5, απ' όπου θα χτυπήσει άλλη μια φορά το d4. Αν 8.Bxh6, τα μαύρα παίζουν 8...Qxb2 πριν ξαναπάρουν.", "Τα λευκά αναπτύσσονται.", "Η βασίλισσα, ο ίππος στο c6 και ο ίππος στο f5 χτυπούν όλοι το d4. Ολόκληρο το άνοιγμα των μαύρων ήταν ένα σχέδιο: χτύπημα στη βάση της αλυσίδας. Τα λευκά για την ώρα πρέπει να την υπερασπιστούν. Όταν το κέντρο είναι κλειστό, κοιτάξτε πρώτα τις αλυσίδες πιονιών. Σας δείχνουν ποια πλευρά της σκακιέρας είναι δική σας και ποιο πιόνι να χτυπήσετε."] },
+    {id: "learn-worst",
+      set: "learn",
+      tab: "Χειρότερο κομμάτι",
+      title: "Βελτιώστε το χειρότερο κομμάτι σας",
+      from: "Ισπανική παρτίδα, Βαριάντα Μπρέγερ: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3",
+      pre: "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3",
+      fen: "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1 b - - 0 9",
+      sol: ["Nb8", "d4", "Nbd7", "Nbd2", "Bb7", "Bc2", "Re8", "Nf1", "Bf8", "Ng3", "g6"],
+      notes: ["Τίποτα δεν απειλείται και τίποτα δεν κερδίζεται. Σε τέτοιες ήσυχες θέσεις, βρείτε το κομμάτι που κάνει τα λιγότερα και δώστε του καλύτερη δουλειά. Για τα μαύρα αυτό είναι ο ίππος στο c6: φράζει το πιόνι c και στέκεται στον δρόμο του αξιωματικού που θέλει να πάει στο b7.", "Ο ίππος πηγαίνει προς τα πίσω για να φτάσει σε καλύτερο τετράγωνο. Προορισμός του είναι το d7.", "Τα λευκά παίρνουν το κέντρο.", "Στο d7 ο ίππος στηρίζει το e5, αφήνει ελεύθερο το πιόνι c και δεν φράζει πια τη μεγάλη διαγώνιο.", "Τώρα το χειρότερο κομμάτι των λευκών. Αυτός ο ίππος δεν έχει καλό τετράγωνο κοντά του, οπότε ξεκινά για μακρινό ταξίδι.", "Ο αξιωματικός παίρνει τη διαγώνιο που έφραζε ο ίππος και χτυπά το e4.", "Ο λευκός αξιωματικός κάνει πίσω για να υπερασπιστεί το e4. Θα ζωντανέψει πάλι αργότερα, όταν ανοίξει το κέντρο.", "Ο πύργος αυξάνει την πίεση στο e4.", "Το δεύτερο βήμα του ταξιδιού. Από το f1 ο ίππος μπορεί να φτάσει στο g3 ή στο e3.", "Ο μαύρος αξιωματικός γυρίζει στο f8, για να μην εμποδίζει τον πύργο και έτοιμος να πάει στο g7.", "Ο ίππος έφτασε. Από το g3 φυλάει το e4 και κοιτάζει τα f5 και h5, τα τετράγωνα μπροστά στον μαύρο βασιλιά.", "Τα μαύρα κρατούν τον ίππο έξω από το f5. Κάθε πλευρά ξόδεψε αρκετές κινήσεις για να μεταφέρει ένα ή δύο κομμάτια χωρίς ούτε μία απειλή ή πάρσιμο, και οι δύο θέσεις έγιναν καλύτερες. Αυτό εννοούν οι δυνατοί παίκτες όταν λένε «βελτιώνω το χειρότερο κομμάτι»."] },
+    {id: "learn-squares",
+      set: "learn",
+      tab: "Αδύναμα τετράγωνα",
+      title: "Ένα αδύναμο τετράγωνο είναι σπίτι για ένα κομμάτι",
+      from: "Σικελική άμυνα, Βαριάντα Σβέσνικοφ: 1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 e5 6.Ndb5 d6",
+      pre: "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6",
+      fen: "r1bqkb1r/pp3ppp/2np1n2/1N2p3/4P3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 7",
+      sol: ["Bg5", "a6", "Na3", "b5", "Nd5", "Be7", "Bxf6", "Bxf6", "c3", "O-O", "Nc2"],
+      notes: ["Τα μαύρα έπαιξαν ...e5, και το πιόνι c έχει αλλαχτεί. Έτσι το d5 μένει ένα τετράγωνο που κανένα μαύρο πιόνι δεν μπορεί ποτέ να φυλάξει. Ένα τέτοιο τετράγωνο λέγεται τρύπα, και μια τρύπα στο κέντρο είναι το ιδανικό σπίτι για έναν ίππο. Τα μαύρα παίρνουν ως αντάλλαγμα ενεργά κομμάτια. Το σχέδιο των λευκών είναι να κερδίσουν τη μάχη για το d5.", "Ο αξιωματικός καρφώνει τον ίππο στο f6, ένα από τα κομμάτια που φυλάνε το d5.", "Τα μαύρα διώχνουν τον ίππο από το b5.", "Προς το παρόν πρέπει να πάει στην άκρη.", "Τα μαύρα κερδίζουν χώρο και στερούν το c4 από τον ίππο στο a3.", "Ο ίππος προσγειώνεται στην τρύπα. Κανένα πιόνι δεν μπορεί να τον διώξει.", "Τα μαύρα λύνουν το κάρφωμα.", "Τα λευκά δίνουν τον αξιωματικό για να αφαιρέσουν έναν υπερασπιστή του d5. Το αν ένα τετράγωνο είναι αδύναμο εξαρτάται από το ποια κομμάτια έχουν μείνει για να το διεκδικήσουν.", "Τα μαύρα ξαναπαίρνουν και κρατούν τους δύο αξιωματικούς.", "Το πιόνι στερεί τα d4 και b4 από τον μαύρο ίππο και ανοίγει δρόμο για τον ίππο στο a3.", "Τα μαύρα κάνουν ροκέ.", "Το χειρότερο κομμάτι των λευκών, ο ίππος στην άκρη, πηγαίνει προς το e3. Από εκεί στηρίζει τον σύντροφό του στο d5, ώστε αν αλλαχτεί ο ένας ίππος να πάρει τη θέση του ο άλλος. Τα μαύρα έχουν σε αντάλλαγμα το ζευγάρι των αξιωματικών και παιχνίδι με ...f5 ή ...a5, γι' αυτό και είναι κύρια βαριάντα και για τις δύο πλευρές. Προσέξτε πώς χτίστηκε το σχέδιο: βρείτε το τετράγωνο, διώξτε τους υπερασπιστές του, φέρτε τα κομμάτια σε αυτό."] },
+    {id: "learn-king",
+      set: "learn",
+      tab: "Ασφάλεια του βασιλιά",
+      title: "Βασιλιάς στο κέντρο: ανοίξτε γραμμές",
+      from: "Μόρφι – Δούκας του Μπρούνσβικ και Κόμης Ιζουάρ, Παρίσι 1858. Θέση μετά το 9.Bg5",
+      pre: "e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5",
+      fen: "rn2kb1r/pp2qppp/2p2n2/4p1B1/2B1P3/1QN5/PPP2PPP/R3K2R b KQkq - 1 9",
+      sol: ["b5", "Nxb5", "cxb5", "Bxb5+", "Nbd7", "O-O-O", "Rd8", "Rxd7", "Rxd7", "Rd1", "Qe6", "Bxd7+", "Nxd7", "Qb8+", "Nxb8", "Rd8#"],
+      notes: ["Η ασφάλεια του βασιλιά προηγείται από τις άλλες τρεις ερωτήσεις. Τα λευκά έχουν βγάλει τέσσερα κομμάτια και μπορούν να κάνουν ροκέ σε όποια πλευρά θέλουν. Ο μαύρος βασιλιάς είναι ακόμη στο e8, η βασίλισσα φράζει τον αξιωματικό στο f8 και οι πύργοι κοιμούνται. Όταν προηγείστε στην ανάπτυξη και ο αντίπαλος βασιλιάς έχει κολλήσει στο κέντρο, το σχέδιο είναι πάντα το ίδιο: ανοίξτε γραμμές πριν προλάβει να ξεφύγει.", "Τα μαύρα προσπαθούν να διώξουν τον αξιωματικό. Κίνηση πιονιού, ενώ τα μαύρα χρειάζονταν ανάπτυξη.", "Ο Μόρφι δίνει έναν ίππο για δύο πιόνια, για να ανοίξει διάπλατα τις γραμμές προς τον βασιλιά. Η μηχανή συμφωνεί: είναι η καλύτερη κίνηση με διαφορά μεγαλύτερη από δύο πιόνια.", "Τα μαύρα παίρνουν. Η μηχανή προτιμά 10...Qb4+ για αλλαγή βασιλισσών, αν και έτσι τα μαύρα μένουν με δύο πιόνια λιγότερα.", "Ο αξιωματικός μπαίνει με σαχ.", "Ο μόνος τρόπος να καλυφθεί το σαχ χωρίς άμεση απώλεια υλικού, αλλά τώρα αυτός ο ίππος είναι καρφωμένος στον βασιλιά.", "Το ροκέ φέρνει τον πύργο στη στήλη d κερδίζοντας χρόνο: το d7 χτυπιέται τρεις φορές.", "Τα μαύρα το υπερασπίζονται ξανά.", "Ο Μόρφι παίρνει έτσι κι αλλιώς. Δίνει πύργο για ίππο, αλλά ο άλλος του πύργος είναι έτοιμος να πάρει τη θέση του. Η επίθεση χρειάζεται ταχύτητα, όχι υλικό.", "Τα μαύρα ξαναπαίρνουν, και τώρα είναι καρφωμένος και αυτός ο πύργος.", "Μπαίνει και το τελευταίο λευκό κομμάτι. Όλα τα λευκά κομμάτια είναι στην επίθεση, ενώ ο μαύρος αξιωματικός στο f8 και ο πύργος στο h8 δεν έχουν κινηθεί ακόμη.", "Τα μαύρα ξεκαρφώνουν τον ίππο στο f6 και προτείνουν αλλαγή βασιλισσών.", "Σαχ. Ο αξιωματικός παίρνει τον καρφωμένο πύργο.", "Ο ίππος είναι υποχρεωμένος να ξαναπάρει.", "Θυσία βασίλισσας, για να τραβηχτεί ο ίππος μακριά από τη στήλη d.", "Αναγκαστικό.", "Ματ, με τα δύο τελευταία κομμάτια των λευκών. Μετρήστε τα τέμπο: τα μαύρα έκαναν κινήσεις πιονιών και βασίλισσας ενώ τα λευκά αναπτύσσονταν, και η παρτίδα κράτησε 17 κινήσεις. Αν ο βασιλιάς στο κέντρο είναι ο δικός σας, το σχέδιο είναι το αντίστροφο: κρατήστε τη θέση κλειστή και κάντε ροκέ."] },
+    {id: "plan-kid",
+      set: "train",
+      type: "plan",
+      kind: "Ποιο είναι το σχέδιο;",
+      from: "Ινδική άμυνα του βασιλιά, Κλασική βαριάντα: 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5 7.O-O Nc6 8.d5 Ne7 9.Ne1 Nd7 10.Nd3 f5 11.Bd2 Nf6 12.f3 f4",
+      pre: "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Ne1 Nd7 Nd3 f5 Bd2 Nf6 f3 f4",
+      fen: "r1bq1rk1/ppp1n1bp/3p1np1/3Pp3/2P1Pp2/2NN1P2/PP1BB1PP/R2Q1RK1 w - - 0 13",
+      sol: ["c5"],
+      answer: 0,
+      prompt: "Παίζουν τα λευκά. Το κέντρο είναι τελείως κλειστό και τα μαύρα ετοιμάζονται να προχωρήσουν στην πτέρυγα του βασιλιά με ...g5. Ποιο είναι το σχέδιο των λευκών;",
+      hint: "Τα πιόνια σας στα e4 και d5 σχηματίζουν αλυσίδα. Προς ποια πλευρά της σκακιέρας δείχνει, και ποιο μαύρο πιόνι στηρίζει την αλυσίδα των μαύρων;",
+      opts: [{"t": "13.c5: ανοίξτε την πτέρυγα της βασίλισσας", "move": "c5", "why": "Η αλυσίδα σας e4–d5 δείχνει προς την πτέρυγα της βασίλισσας, άρα εκεί έχετε χώρο. Το 13.c5 χτυπά το d6, τη βάση της μαύρης αλυσίδας, και μετά από αλλαγή στο d6 η στήλη c ανοίγει για τους πύργους σας με στόχο το c7. Τα μαύρα θα κάνουν ταυτόχρονα έφοδο στην πτέρυγα του βασιλιά με ...g5 και ...g4, οπότε είναι αγώνας δρόμου και δεν πρέπει να χάνετε κινήσεις. Η προετοιμασία με 13.b4, ή με το 13.Be1 της μηχανής και μετά c5, είναι εξίσου καλή."}, {"t": "13.h4: σταματήστε τα μαύρα πιόνια στην πτέρυγα του βασιλιά", "move": "h4", "why": "Σταματά για λίγο το ...g5, αλλά αδυνατίζει τα τετράγωνα γύρω από τον δικό σας βασιλιά. Μετά το 13...Nh5 ο ίππος πηγαίνει για το g3 και η επίθεση των μαύρων είναι πιο γρήγορη από πριν. Η μηχανή το βάζει πάνω από δύο πιόνια κάτω από τις καλύτερες κινήσεις. Μην κινείτε πιόνια στην πλευρά όπου δέχεστε επίθεση, εκτός αν είναι ανάγκη."}, {"t": "13.Nxf4: δώστε έναν ίππο για δύο πιόνια, για να διαλύσετε τα μαύρα πιόνια", "move": "Nxf4", "why": "Μετά από 13...exf4 14.Bxf4 έχετε δύο πιόνια για το κομμάτι και εξαφανίσατε το πιόνι f4, αλλά αυτό δεν αρκεί: ο αξιωματικός στο g7 έχει τώρα ανοιχτή διαγώνιο και οι μαύροι ίπποι πηδούν μέσα με ...Nh5. Η μηχανή το βάζει σχεδόν τρία πιόνια κάτω από τα σχέδια στην πτέρυγα της βασίλισσας. Η έφοδος των μαύρων πιονιών αντιμετωπίζεται με ταχύτητα στην άλλη πτέρυγα, όχι με θυσίες."}],
+      explain: "Η αλυσίδα σας e4–d5 δείχνει προς την πτέρυγα της βασίλισσας, άρα εκεί έχετε χώρο. Το 13.c5 χτυπά το d6, τη βάση της μαύρης αλυσίδας, και μετά από αλλαγή στο d6 η στήλη c ανοίγει για τους πύργους σας με στόχο το c7. Τα μαύρα θα κάνουν ταυτόχρονα έφοδο στην πτέρυγα του βασιλιά με ...g5 και ...g4, οπότε είναι αγώνας δρόμου και δεν πρέπει να χάνετε κινήσεις. Η προετοιμασία με 13.b4, ή με το 13.Be1 της μηχανής και μετά c5, είναι εξίσου καλή." },
+    {id: "plan-qga",
+      set: "train",
+      type: "plan",
+      kind: "Ποιο είναι το σχέδιο;",
+      from: "Αποδεκτό γκαμπί της βασίλισσας: 1.d4 d5 2.c4 dxc4 3.e3 b5",
+      pre: "d4 d5 c4 dxc4 e3 b5",
+      fen: "rnbqkbnr/p1p1pppp/8/1p6/2pP4/4P3/PP3PPP/RNBQKBNR w KQkq b6 0 4",
+      sol: ["a4"],
+      answer: 1,
+      prompt: "Παίζουν τα λευκά. Τα μαύρα προσπαθούν να κρατήσουν το επιπλέον πιόνι με μια αλυσίδα στα b5 και c4. Ποιο είναι το σχέδιο;",
+      hint: "Το πιόνι στο c4 το κρατά το πιόνι στο b5. Τι κρατά το πιόνι στο b5;",
+      opts: [{"t": "4.Qf3: χτυπήστε τον πύργο στο a8 από τη μεγάλη διαγώνιο", "move": "Qf3", "why": "Η σωστή ιδέα με λάθος σειρά. Μετά το 4...c6 η διαγώνιος κλείνει και η βασίλισσα εμποδίζει τον ίππο σας. Πρώτα πρέπει να χαλαρώσει η αλυσίδα."}, {"t": "4.a4: χτυπήστε το πιόνι που κρατά ενωμένη την αλυσίδα", "move": "a4", "why": "Μια αλυσίδα πιονιών είναι τόσο γερή όσο το πίσω πιόνι της. Το 4.a4 χτυπά το b5, και τα μαύρα δεν μπορούν να το κρατήσουν: το 4...a6 χάνει τον πύργο από 5.axb5 axb5 6.Rxa8, και μετά από 4...c6 5.axb5 cxb5 η μεγάλη διαγώνιος είναι ανοιχτή (δείτε την επόμενη θέση). Μετά το 4...b4 τα λευκά απλώς ξαναπαίρνουν στο c4 με ωραίο παιχνίδι."}, {"t": "4.Nf3: πρώτα ανάπτυξη, και το πιόνι το ξαναπαίρνετε αργότερα", "move": "Nf3", "why": "Δεν είναι κακή κίνηση, αλλά είναι πιο αργή. Τα μαύρα προλαβαίνουν το ...c6 και το ...e6, και η αλυσίδα σπάει πιο δύσκολα. Η μηχανή το βαθμολογεί περίπου μισό πιόνι κάτω από το 4.a4."}],
+      explain: "Μια αλυσίδα πιονιών είναι τόσο γερή όσο το πίσω πιόνι της. Το 4.a4 χτυπά το b5, και τα μαύρα δεν μπορούν να το κρατήσουν: το 4...a6 χάνει τον πύργο από 5.axb5 axb5 6.Rxa8, και μετά από 4...c6 5.axb5 cxb5 η μεγάλη διαγώνιος είναι ανοιχτή (δείτε την επόμενη θέση). Μετά το 4...b4 τα λευκά απλώς ξαναπαίρνουν στο c4 με ωραίο παιχνίδι." },
+    {id: "move-qga",
+      set: "train",
+      type: "move",
+      kind: "Βρείτε την κίνηση",
+      from: "Αποδεκτό γκαμπί της βασίλισσας: 1.d4 d5 2.c4 dxc4 3.e3 b5 4.a4 c6 5.axb5 cxb5",
+      pre: "d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5",
+      fen: "rnbqkbnr/p3pppp/8/1p6/2pP4/4P3/1P3PPP/RNBQKBNR w KQkq - 0 6",
+      sol: ["Qf3"],
+      prompt: "Παίζουν τα λευκά. Η μαύρη αλυσίδα πιονιών διαλύθηκε. Τι άνοιξε έτσι;",
+      hint: "Κοιτάξτε τη μεγάλη λευκή διαγώνιο από το f3 στο a8.",
+      explain: "6.Qf3! Το πιόνι c6 έφυγε, οπότε η βασίλισσα χτυπά τον πύργο στο a8 και τίποτα δεν μπορεί να παρεμβληθεί με ασφάλεια: τα 6...Nc6 7.Qxc6+ και 6...Bb7 7.Qxb7 χάνουν και τα δύο κομμάτι. Είναι μία από τις παλιότερες παγίδες στα ανοίγματα, και προκύπτει κατευθείαν από το σχέδιο να χτυπάμε τη βάση της αλυσίδας." },
+    {id: "plan-italian",
+      set: "train",
+      type: "plan",
+      kind: "Ποιο είναι το σχέδιο;",
+      from: "Ιταλική παρτίδα, Τζουόκο Πιανίσιμο: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 d6 6.O-O O-O 7.Re1 a6 8.Bb3 Ba7 9.h3 h6 10.Nbd2 Re8",
+      pre: "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7 h3 h6 Nbd2 Re8",
+      fen: "r1bqr1k1/bpp2pp1/p1np1n1p/4p3/4P3/1BPP1N1P/PP1N1PP1/R1BQR1K1 w - - 2 11",
+      sol: ["Nf1"],
+      answer: 2,
+      prompt: "Παίζουν τα λευκά. Ήσυχη θέση, χωρίς τίποτα να χτυπήσετε. Τι πρέπει να κάνουν τα λευκά;",
+      hint: "Ποιο λευκό κομμάτι έχει τη λιγότερη δουλειά, και πού θα ήθελε να βρίσκεται;",
+      opts: [{"t": "11.d4: ανοίξτε αμέσως το κέντρο", "move": "d4", "why": "Πολύ νωρίς. Μετά από 11...exd4 12.cxd4 Nxd4! 13.Nxd4 Bxd4 τα μαύρα κέρδισαν ένα πιόνι, γιατί ο αξιωματικός στο a7 στόχευε από την αρχή το d4. Το σπάσιμο στο κέντρο χρειάζεται περισσότερη προετοιμασία."}, {"t": "11.g4: αρχίστε έφοδο πιονιών στον βασιλιά", "move": "g4", "why": "Πίσω από αυτά τα πιόνια μένει ο δικός σας βασιλιάς. Τα μαύρα απαντούν 11...Na5, αφαιρώντας τον καλύτερο αξιωματικό σας, και μετά το ...h5 ανοίγει τη δική σας πτέρυγα βασιλιά, όχι των μαύρων. Οι έφοδοι πιονιών ταιριάζουν σε θέσεις όπου τα ροκέ έγιναν σε αντίθετες πτέρυγες."}, {"t": "11.Nf1: μεταφέρετε τον ίππο στο g3", "move": "Nf1", "why": "Ο ίππος στο d2 είναι το χειρότερο κομμάτι των λευκών: δεν έχει τετράγωνα προς τα εμπρός και φράζει τον αξιωματικό στο c1. Μέσω f1 φτάνει στο g3, όπου φυλάει το e4 και κοιτάζει το f5, και ο αξιωματικός ελευθερώνεται πάλι. Είναι το ίδιο ταξίδι που κάνει ο ίππος στην Ισπανική, και εδώ είναι η πρώτη επιλογή της μηχανής."}],
+      explain: "Ο ίππος στο d2 είναι το χειρότερο κομμάτι των λευκών: δεν έχει τετράγωνα προς τα εμπρός και φράζει τον αξιωματικό στο c1. Μέσω f1 φτάνει στο g3, όπου φυλάει το e4 και κοιτάζει το f5, και ο αξιωματικός ελευθερώνεται πάλι. Είναι το ίδιο ταξίδι που κάνει ο ίππος στην Ισπανική, και εδώ είναι η πρώτη επιλογή της μηχανής." },
+    {id: "plan-qgd",
+      set: "train",
+      type: "plan",
+      kind: "Ποιο είναι το σχέδιο;",
+      from: "Μη αποδεκτό γκαμπί της βασίλισσας, Ορθόδοξη άμυνα: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 Nbd7 7.Rc1 c6 8.Bd3",
+      pre: "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3",
+      fen: "r1bq1rk1/pp1nbppp/2p1pn2/3p2B1/2PP4/2NBPN2/PP3PPP/2RQK2R b K - 1 8",
+      sol: ["dxc4"],
+      answer: 0,
+      prompt: "Παίζουν τα μαύρα. Τα μαύρα είναι στέρεα αλλά στριμωγμένα, και ο αξιωματικός στο c8 δεν έχει κινήσεις. Ποιο είναι το σχέδιο;",
+      hint: "Όταν σας λείπει χώρος, κάθε αλλαγή δίνει περισσότερο αέρα στα κομμάτια που μένουν.",
+      opts: [{"t": "8...dxc4 και μετά ...Nd5: αλλάξτε κομμάτια για να ελευθερώσετε τη θέση", "move": "dxc4", "why": "Μετά από 8...dxc4 9.Bxc4 Nd5 τα μαύρα προτείνουν αλλαγή αξιωματικών, και συνήθως και ενός ζευγαριού ίππων στο c3. Με λιγότερα κομμάτια η στριμωγμένη θέση παίζεται εύκολα, και θα ακολουθήσει το ...e5 για να βγει ο αξιωματικός στο c8. Είναι γνωστό ως απελευθερωτικός ελιγμός του Καπαμπλάνκα. Το πάρσιμο στο c4 περιμένει μέχρι να κινηθεί ο λευκός αξιωματικός, ώστε να αναγκαστεί να παίξει δύο φορές."}, {"t": "8...Ne4: βάλτε αμέσως τον ίππο στο κεντρικό τετράγωνο", "move": "Ne4", "why": "Εδώ απλώς χάνει ένα πιόνι: 9.Nxe4 dxe4 10.Bxe7 Qxe7 11.Bxe4. Η ιδέα της αλλαγής κομματιών είναι σωστή, αλλά ο ίππος δεν έχει στήριξη στο e4."}, {"t": "8...b6: αναπτύξτε τον αξιωματικό στο b7", "move": "b6", "why": "Παίζεται, αλλά δεν λύνει το πρόβλημα. Μετά από 9.cxd5 exd5 ο αξιωματικός στο b7 είναι κλεισμένος πίσω από το δικό του πιόνι στο c6, και αυτό το πιόνι είναι στόχος στην ημιάνοιχτη στήλη c. Η μηχανή προτιμά το 8...dxc4 κατά περίπου ένα τέταρτο του πιονιού."}],
+      explain: "Μετά από 8...dxc4 9.Bxc4 Nd5 τα μαύρα προτείνουν αλλαγή αξιωματικών, και συνήθως και ενός ζευγαριού ίππων στο c3. Με λιγότερα κομμάτια η στριμωγμένη θέση παίζεται εύκολα, και θα ακολουθήσει το ...e5 για να βγει ο αξιωματικός στο c8. Είναι γνωστό ως απελευθερωτικός ελιγμός του Καπαμπλάνκα. Το πάρσιμο στο c4 περιμένει μέχρι να κινηθεί ο λευκός αξιωματικός, ώστε να αναγκαστεί να παίξει δύο φορές." },
+    {id: "plan-smyslov",
+      set: "train",
+      type: "plan",
+      kind: "Ποιο είναι το σχέδιο;",
+      from: "Σμισλόφ – Ρουντακόφσκι, Πρωτάθλημα ΕΣΣΔ, Μόσχα 1945. Θέση μετά το 14...Qxc4",
+      pre: "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 d6 Be2 Be7 O-O O-O Be3 Nc6 f4 Qc7 Qe1 Nxd4 Bxd4 e5 Be3 Be6 f5 Bc4 Bxc4 Qxc4",
+      fen: "r4rk1/pp2bppp/3p1n2/4pP2/2q1P3/2N1B3/PPP3PP/R3QRK1 w - - 0 15",
+      sol: ["Bg5"],
+      answer: 1,
+      prompt: "Παίζουν τα λευκά. Τα μαύρα έχουν παίξει ...e5 και οι λευκοτετράγωνοι αξιωματικοί έχουν αλλαχτεί. Ποιο είναι το σχέδιο των λευκών;",
+      hint: "Βρείτε το τετράγωνο στο μισό των μαύρων που κανένα μαύρο πιόνι δεν μπορεί να φυλάξει. Ποιο μαύρο κομμάτι το προστατεύει ακόμη;",
+      opts: [{"t": "15.Nd5: καταλάβετε αμέσως την τρύπα", "move": "Nd5", "why": "Σωστό τετράγωνο, λάθος στιγμή. Μετά από 15...Nxd5 16.exd5 στο d5 στέκεται ένα λευκό πιόνι, η τρύπα χάθηκε και το πιόνι c2 είναι αδύναμο. Αφαιρέστε πρώτα το κομμάτι που φυλάει το τετράγωνο."}, {"t": "15.Bg5 και Bxf6, μετά Nd5: αφαιρέστε τον υπερασπιστή του d5", "move": "Bg5", "why": "Το τετράγωνο d5 είναι τρύπα, και ο ίππος στο f6 είναι ο μόνος υπερασπιστής του, τώρα που έφυγε ο λευκοτετράγωνος αξιωματικός των μαύρων. Ο Σμισλόφ έπαιξε 15.Bg5 Rfe8 16.Bxf6 Bxf6 17.Nd5. Ο ίππος δεν μπορούσε ποτέ να διωχθεί ή να αλλαχτεί, ο αξιωματικός που έμεινε στα μαύρα ήταν φραγμένος από τα δικά του πιόνια, και τα λευκά κέρδισαν στην πτέρυγα του βασιλιά σε 29 κινήσεις."}, {"t": "15.g4: έφοδος με τα πιόνια στην πτέρυγα του βασιλιά", "move": "g4", "why": "Χάνει ένα πιόνι από το 15...Nxe4, και αδυνατίζει τον δικό σας βασιλιά, που είναι στην ίδια πλευρά. Η επίθεση θα έρθει αργότερα, αφού εδραιωθεί ο ίππος στο d5."}],
+      explain: "Το τετράγωνο d5 είναι τρύπα, και ο ίππος στο f6 είναι ο μόνος υπερασπιστής του, τώρα που έφυγε ο λευκοτετράγωνος αξιωματικός των μαύρων. Ο Σμισλόφ έπαιξε 15.Bg5 Rfe8 16.Bxf6 Bxf6 17.Nd5. Ο ίππος δεν μπορούσε ποτέ να διωχθεί ή να αλλαχτεί, ο αξιωματικός που έμεινε στα μαύρα ήταν φραγμένος από τα δικά του πιόνια, και τα λευκά κέρδισαν στην πτέρυγα του βασιλιά σε 29 κινήσεις." },
+    {id: "plan-nimzo",
+      set: "train",
+      type: "plan",
+      kind: "Ποιο είναι το σχέδιο;",
+      from: "Νιμζοϊνδική άμυνα, Βαριάντα Ζέμις: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.a3 Bxc3+ 5.bxc3 c5 6.e3 Nc6 7.Bd3 O-O 8.Ne2 b6 9.e4 Ne8 10.O-O",
+      pre: "d4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3 c5 e3 Nc6 Bd3 O-O Ne2 b6 e4 Ne8 O-O",
+      fen: "r1bqnrk1/p2p1ppp/1pn1p3/2p5/2PPP3/P1PB4/4NPPP/R1BQ1RK1 b - - 2 10",
+      sol: ["Ba6"],
+      answer: 2,
+      prompt: "Παίζουν τα μαύρα. Τα λευκά έχουν τους δύο αξιωματικούς και μεγάλο κέντρο. Τι έχουν τα μαύρα, και πώς πρέπει να το αξιοποιήσουν;",
+      hint: "Κοιτάξτε τα διπλωμένα πιόνια των λευκών. Ποιο από αυτά δεν μπορεί πια να το υπερασπιστεί άλλο πιόνι;",
+      opts: [{"t": "10...f5: αμφισβητήστε αμέσως το κέντρο", "move": "f5", "why": "Ανοίγει τη θέση για τους δύο λευκούς αξιωματικούς: 11.exf5 exf5 και ζωντανεύουν και οι δύο. Το ...f5 είναι χρήσιμη κίνηση σε αυτή τη βαριάντα, αλλά ως φραγμός αφού τα λευκά παίξουν f4, όχι ως τρόπος να ανοίξει το παιχνίδι."}, {"t": "10...Bb7: βάλτε τον αξιωματικό στη μεγάλη διαγώνιο", "move": "Bb7", "why": "Φυσική κίνηση, αλλά στοχεύει το e4, που προστατεύεται καλά. Ο στόχος είναι αλλού. Η μηχανή τη βάζει σχεδόν μισό πιόνι κάτω από την καλύτερη κίνηση."}, {"t": "10...Ba6, μετά ...Na5 και ...Rc8: πέστε όλοι πάνω στο πιόνι c4", "move": "Ba6", "why": "Το πιόνι στο c4 είναι καθηλωμένο, δεν μπορεί να το υπερασπιστεί άλλο πιόνι και στέκεται στο χρώμα του αξιωματικού σας. Αξιωματικός στο a6, ίππος στο a5, πύργος στο c8 και, αν χρειαστεί, ο άλλος ίππος στο d6: τέσσερις επιτιθέμενοι. Τα λευκά πρέπει να βιαστούν με f4–f5 στην πτέρυγα του βασιλιά πριν πέσει το πιόνι. Ένα αδύναμο πιόνι σάς δίνει σχέδιο με τον ίδιο τρόπο όπως ένα αδύναμο τετράγωνο."}],
+      explain: "Το πιόνι στο c4 είναι καθηλωμένο, δεν μπορεί να το υπερασπιστεί άλλο πιόνι και στέκεται στο χρώμα του αξιωματικού σας. Αξιωματικός στο a6, ίππος στο a5, πύργος στο c8 και, αν χρειαστεί, ο άλλος ίππος στο d6: τέσσερις επιτιθέμενοι. Τα λευκά πρέπει να βιαστούν με f4–f5 στην πτέρυγα του βασιλιά πριν πέσει το πιόνι. Ένα αδύναμο πιόνι σάς δίνει σχέδιο με τον ίδιο τρόπο όπως ένα αδύναμο τετράγωνο." },
+    {id: "move-dark",
+      set: "train",
+      type: "move",
+      kind: "Βρείτε την κίνηση",
+      from: "Κατασκευασμένη θέση. Τα μαύρα έχουν παίξει ...g6 και ο μαυροτετράγωνος αξιωματικός τους έχει αλλαχτεί.",
+      fen: "2r2rk1/ppqb1p1p/2n1p1p1/3pP1B1/8/5N2/PPPQ1PPP/1K1R3R w - - 0 1",
+      sol: ["Bf6"],
+      prompt: "Παίζουν τα λευκά. Τα μαύρα τετράγωνα γύρω από τον μαύρο βασιλιά δεν έχουν υπερασπιστή. Εκμεταλλευτείτε τα.",
+      hint: "Η βασίλισσά σας θέλει να φτάσει στο h6, και την εμποδίζει ένα δικό σας κομμάτι. Πού μπορεί να πάει αυτό το κομμάτι ώστε να βοηθήσει την επίθεση;",
+      explain: "1.Bf6! Ο αξιωματικός κάθεται στην τρύπα στο f6 και ανοίγει τον δρόμο για Qh6 και μετά Qg7 ματ. Τα μαύρα μπορούν να το σταματήσουν μόνο δίνοντας πολύ υλικό: μετά από 1...Qd8 2.Qh6 Qxf6 3.exf6 το ματ στο g7 και πάλι δεν αποτρέπεται. Τα πιόνια στα f7, g6 και h7 φαίνονται στέρεα, αλλά χωρίς αξιωματικό στο g7 τα τετράγωνα ανάμεσά τους ανήκουν στα λευκά." },
+    {id: "plan-najdorf",
+      set: "train",
+      type: "plan",
+      kind: "Ποιο είναι το σχέδιο;",
+      from: "Σικελική Νάιντορφ, Αγγλική επίθεση: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be3 e6 7.f3 b5 8.Qd2 Nbd7 9.O-O-O Bb7",
+      pre: "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e6 f3 b5 Qd2 Nbd7 O-O-O Bb7",
+      fen: "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3NP3/2N1BP2/PPPQ2PP/2KR1B1R w kq - 4 10",
+      sol: ["g4"],
+      answer: 1,
+      prompt: "Παίζουν τα λευκά. Τα λευκά έκαναν μεγάλο ροκέ και ο μαύρος βασιλιάς θα πάει στην πτέρυγα του βασιλιά. Ποιο είναι το σχέδιο;",
+      hint: "Ο βασιλιάς σας δεν είναι πια πίσω από τα πιόνια g και h.",
+      opts: [{"t": "10.Be2: ολοκληρώστε ήσυχα την ανάπτυξη", "move": "Be2", "why": "Η ανάπτυξη σπάνια είναι λάθος, αλλά αυτή η θέση είναι αγώνας δρόμου. Μετά από 10...b4 11.Na4 d5 τα μαύρα πήραν την πρωτοβουλία, και ο αξιωματικός στο e2 δεν βοήθησε σε τίποτα την επίθεσή σας. Η μηχανή προτιμά το 10.g4 κατά σχεδόν ένα πιόνι."}, {"t": "10.g4: αρχίστε την έφοδο πιονιών με g4–g5 και h4", "move": "g4", "why": "Με τους βασιλιάδες σε αντίθετες πτέρυγες, τα πιόνια μπροστά στον αντίπαλο βασιλιά είναι στόχοι και τα δικά σας πιόνια σε εκείνη την πτέρυγα είναι ελεύθερα να προχωρήσουν. Το 10.g4 απειλεί g5, που διώχνει τον ίππο που φυλάει την πτέρυγα του βασιλιά των μαύρων και το τετράγωνο d5. Τα μαύρα θα κάνουν το ίδιο στην πτέρυγα της βασίλισσας με ...b4, οπότε κάθε κίνηση μετράει. Είναι η πρώτη επιλογή της μηχανής."}, {"t": "10.f4: προετοιμάστε το e5 στο κέντρο", "move": "f4", "why": "Ξοδέψατε ήδη μια κίνηση στο f3, οπότε αυτό χάνει χρόνο και αφήνει το πιόνι e4 χωρίς αρκετή προστασία: ο αξιωματικός στο b7 και οι ίπποι μπορούν να πέσουν πάνω του με ...Nc5 και ...b4. Η μηχανή το βάζει περίπου δύο πιόνια κάτω από το 10.g4."}],
+      explain: "Με τους βασιλιάδες σε αντίθετες πτέρυγες, τα πιόνια μπροστά στον αντίπαλο βασιλιά είναι στόχοι και τα δικά σας πιόνια σε εκείνη την πτέρυγα είναι ελεύθερα να προχωρήσουν. Το 10.g4 απειλεί g5, που διώχνει τον ίππο που φυλάει την πτέρυγα του βασιλιά των μαύρων και το τετράγωνο d5. Τα μαύρα θα κάνουν το ίδιο στην πτέρυγα της βασίλισσας με ...b4, οπότε κάθε κίνηση μετράει. Είναι η πρώτη επιλογή της μηχανής." },
+    {id: "move-reti",
+      set: "train",
+      type: "move",
+      kind: "Βρείτε την κίνηση",
+      from: "Ρέτι – Ταρτακόβερ, Βιέννη 1910. Θέση μετά το 8...Nxe4",
+      pre: "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Qd3 e5 dxe5 Qa5+ Bd2 Qxe5 O-O-O Nxe4",
+      fen: "rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9",
+      sol: ["Qd8+", "Kxd8", "Bg5+", "Kc7", "Bd8#"],
+      prompt: "Παίζουν τα λευκά. Τα μαύρα μόλις κέρδισαν έναν ίππο, αλλά ο βασιλιάς είναι ακόμη στο e8 και ο λευκός πύργος είναι στην ανοιχτή στήλη d. Τελειώστε την παρτίδα.",
+      hint: "Αναγκάστε τον βασιλιά να έρθει στη στήλη d. Μετά, μια κίνηση του αξιωματικού αποκαλύπτει τον πύργο.",
+      explain: "9.Qd8+! Kxd8 10.Bg5+ είναι διπλό σαχ από τον αξιωματικό και τον πύργο, οπότε ο βασιλιάς πρέπει να κινηθεί: 10...Kc7 11.Bd8 ματ, ή 10...Ke8 11.Rd8 ματ. Τα μαύρα πέρασαν το άνοιγμα κινώντας τη βασίλισσα και αρπάζοντας υλικό, ενώ τα λευκά έκαναν ροκέ. Ανοιχτή στήλη, βασιλιάς χωρίς ροκέ, προβάδισμα στην ανάπτυξη: τα ίδια τρία σημάδια όπως στην παρτίδα του Μόρφι." }
+  ];
+
+  var QUIZ = [
+    {q: "Το άνοιγμα τελείωσε και δεν υπάρχει τίποτα να χτυπήσετε. Τι από αυτά πρέπει να κοιτάξετε πρώτα;",
+      opts: ["Την τελευταία κίνηση του αντιπάλου, για να δείτε αν μπορείτε να χτυπήσετε το κομμάτι που κινήθηκε", "Την ασφάλεια του βασιλιά, τη δομή πιονιών, το χειρότερα τοποθετημένο κομμάτι και τα αδύναμα τετράγωνα", "Το χρονόμετρο"],
+      answer: 1,
+      explain: "Αυτά τα τέσσερα χαρακτηριστικά αλλάζουν αργά, οπότε ένα σχέδιο που στηρίζεται σε αυτά κρατάει. Πρώτη έρχεται η ασφάλεια του βασιλιά: αν ένας βασιλιάς κινδυνεύει, τίποτα άλλο δεν έχει μεγάλη σημασία." },
+    {q: "Το κέντρο είναι κλειστό από αλυσίδες πιονιών. Σε ποια πλευρά της σκακιέρας πρέπει συνήθως να παίζετε;",
+      opts: ["Στην πλευρά προς την οποία δείχνει η δική σας αλυσίδα πιονιών", "Στην πλευρά προς την οποία δείχνει η αλυσίδα πιονιών του αντιπάλου", "Πάντα στην πτέρυγα του βασιλιά"],
+      answer: 0,
+      explain: "Η αλυσίδα σας σάς δίνει επιπλέον χώρο στην πλευρά όπου δείχνει. Ο συνηθισμένος τρόπος να προχωρήσετε εκεί είναι μια προώθηση πιονιού εναντίον της βάσης της αντίπαλης αλυσίδας, όπως το ...c5 στη Γαλλική ή το ...f5 στην Ινδική του βασιλιά." },
+    {q: "Βρήκατε μια τρύπα στο d5 και έχετε έναν ίππο έτοιμο να πάει εκεί. Τι πρέπει να ελέγξετε πριν πηδήξει μέσα;",
+      opts: ["Ότι η βασίλισσά σας προστατεύεται", "Ότι δίνει σαχ", "Ποια αντίπαλα κομμάτια μπορούν ακόμη να διεκδικήσουν το τετράγωνο, και αν μπορείτε να τα αλλάξετε πρώτα"],
+      answer: 2,
+      explain: "Αν ο ίππος μπορεί απλώς να αλλαχτεί και πρέπει να ξαναπάρετε με πιόνι, η τρύπα χάθηκε. Ο Σμισλόφ πρώτα άλλαξε τον ίππο στο f6 και μόνο μετά έβαλε τον δικό του ίππο στο d5." },
+    {q: "Και οι δύο πλευρές έκαναν μικρό ροκέ. Πότε είναι καλό σχέδιο μια έφοδος με τα πιόνια μπροστά από τον δικό σας βασιλιά;",
+      opts: ["Κάθε φορά που ο αντίπαλος έχει παίξει ...h6", "Σπάνια: συνήθως μόνο όταν το κέντρο είναι κλειστό ή το ελέγχετε γερά", "Κάθε φορά που βαριέστε"],
+      answer: 1,
+      explain: "Αυτά τα πιόνια είναι η κάλυψη του βασιλιά σας. Με τους βασιλιάδες σε αντίθετες πτέρυγες είναι ελεύθερα να προχωρήσουν. Στην ίδια πτέρυγα χρειάζεστε πρώτα κλειστό ή ασφαλές κέντρο, γιατί η τυπική απάντηση σε μια πλευρική επίθεση είναι το αντιχτύπημα στο κέντρο." },
+    {q: "Η θέση σας είναι στέρεη αλλά στριμωγμένη. Ποιες αλλαγές σάς βοηθούν;",
+      opts: ["Καμία: κρατήστε όλα τα κομμάτια", "Μόνο η αλλαγή βασιλισσών", "Σχεδόν κάθε αλλαγή κομματιών, γιατί όσα μένουν έχουν περισσότερο χώρο"],
+      answer: 2,
+      explain: "Η στριμωγμένη πλευρά υποφέρει επειδή τα κομμάτια της εμποδίζουν το ένα το άλλο. Για τον ίδιο λόγο, η πλευρά με τον περισσότερο χώρο πρέπει να αποφεύγει τις αλλαγές." }
+  ];
+
+  /* ---------- Board component ---------- */
+  function Board(el, opts) {
+    this.el = el;
+    this.orientation = 'w';
+    this.game = null;
+    this.selected = null;
+    this.last = null;
+    this.hint = null;
+    this.interactive = false;
+    this.onMove = opts.onMove || null;
+    this.squares = {};
+    this.build();
+    this.initDrag();
+  }
+  Board.prototype.build = function () {
+    var self = this, r, f, sq, btn;
+    this.el.innerHTML = '';
+    this.squares = {};
+    for (r = 0; r < 8; r++) {
+      for (f = 0; f < 8; f++) {
+        var file = this.orientation === 'w' ? f : 7 - f;
+        var rank = this.orientation === 'w' ? 8 - r : r + 1;
+        sq = FILES.charAt(file) + rank;
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sq ' + (((file + rank) % 2 === 0) ? 'light' : 'dark');
+        btn.setAttribute('data-sq', sq);
+        btn.setAttribute('role', 'gridcell');
+        btn.tabIndex = (r === 7 && f === 0) ? 0 : -1;
+        btn.addEventListener('click', (function (s) { return function () { self.clickSquare(s); }; })(sq));
+        btn.addEventListener('keydown', (function (s) { return function (e) { self.keyNav(e, s); }; })(sq));
+        this.el.appendChild(btn);
+        this.squares[sq] = btn;
+      }
+    }
+  };
+  Board.prototype.initDrag = function () {
+    var self = this, drag = null;
+    function sqAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      while (el && el !== self.el && !(el.getAttribute && el.getAttribute('data-sq'))) el = el.parentNode;
+      return (el && el !== self.el) ? el.getAttribute('data-sq') : null;
+    }
+    this.el.addEventListener('pointerdown', function (e) {
+      if (!self.interactive || !self.game || e.button !== 0) return;
+      var sq = sqAt(e.clientX, e.clientY);
+      if (!sq) return;
+      var p = self.game.get(sq);
+      if (!p || p.color !== self.game.turn()) return;
+      drag = { from: sq, x: e.clientX, y: e.clientY, ghost: null, moved: false };
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (!drag.moved) {
+        if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return;
+        drag.moved = true;
+        self.selected = drag.from;
+        self.render();
+        var src = self.squares[drag.from], pc = src.querySelector('.pc');
+        var g = document.createElement('div');
+        g.className = 'drag-ghost';
+        g.innerHTML = pc.outerHTML;
+        g.style.fontSize = window.getComputedStyle(src).fontSize;
+        document.body.appendChild(g);
+        drag.ghost = g;
+        pc.style.opacity = '0.25';
+      }
+      e.preventDefault();
+      drag.ghost.style.left = e.clientX + 'px';
+      drag.ghost.style.top = e.clientY + 'px';
+    }, { passive: false });
+    function end(e) {
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      if (!d.moved) return;
+      if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+      var swallow = function (ev) { ev.stopPropagation(); self.el.removeEventListener('click', swallow, true); };
+      self.el.addEventListener('click', swallow, true);
+      setTimeout(function () { self.el.removeEventListener('click', swallow, true); }, 0);
+      var to = e.type === 'pointerup' ? sqAt(e.clientX, e.clientY) : null;
+      var ok = false, legal, i;
+      if (to && to !== d.from) {
+        legal = self.game.moves({ square: d.from, verbose: true });
+        for (i = 0; i < legal.length; i++) if (legal[i].to === to) ok = true;
+      }
+      self.selected = null;
+      self.render();
+      if (ok && self.onMove) self.onMove(d.from, to);
+    }
+    document.addEventListener('pointerup', end);
+    document.addEventListener('pointercancel', end);
+  };
+  Board.prototype.keyNav = function (e, sq) {
+    var dx = 0, dy = 0;
+    if (e.key === 'ArrowLeft') dx = -1; else if (e.key === 'ArrowRight') dx = 1;
+    else if (e.key === 'ArrowUp') dy = 1; else if (e.key === 'ArrowDown') dy = -1;
+    else return;
+    e.preventDefault();
+    if (this.orientation === 'b') { dx = -dx; dy = -dy; }
+    var f = FILES.indexOf(sq.charAt(0)) + dx, r = parseInt(sq.charAt(1), 10) + dy;
+    if (f < 0 || f > 7 || r < 1 || r > 8) return;
+    var next = this.squares[FILES.charAt(f) + r];
+    var k;
+    for (k in this.squares) { if (this.squares.hasOwnProperty(k)) this.squares[k].tabIndex = -1; }
+    next.tabIndex = 0;
+    next.focus();
+  };
+  Board.prototype.flip = function () {
+    this.orientation = this.orientation === 'w' ? 'b' : 'w';
+    this.build();
+    this.render();
+  };
+  Board.prototype.set = function (game, last) {
+    this.game = game;
+    this.last = last || null;
+    this.selected = null;
+    this.hint = null;
+    this.render();
+  };
+  Board.prototype.render = function () {
+    if (!this.game) return;
+    var targets = {}, k, i, moves;
+    if (this.selected) {
+      moves = this.game.moves({ square: this.selected, verbose: true });
+      for (i = 0; i < moves.length; i++) targets[moves[i].to] = true;
+    }
+    for (k in this.squares) {
+      if (!this.squares.hasOwnProperty(k)) continue;
+      var btn = this.squares[k];
+      var p = this.game.get(k);
+      var cls = btn.className.split(' ').slice(0, 2).join(' ');
+      if (this.last && (this.last.from === k || this.last.to === k)) cls += ' last';
+      if (this.selected === k) cls += ' sel';
+      if (this.hint && this.hint.indexOf(k) !== -1) cls += ' hint';
+      if (targets[k]) cls += ' target' + (p ? ' occ' : '');
+      btn.className = cls;
+      var html = '';
+      if (p) html += '<span class="pc ' + p.color + '" aria-hidden="true">' + GLYPH[p.color][p.type] + '</span>';
+      var file = k.charAt(0), rank = k.charAt(1);
+      var bottomRank = this.orientation === 'w' ? '1' : '8';
+      var leftFile = this.orientation === 'w' ? 'a' : 'h';
+      if (rank === bottomRank) html += '<span class="co f" aria-hidden="true">' + file + '</span>';
+      if (file === leftFile) html += '<span class="co r" aria-hidden="true">' + rank + '</span>';
+      btn.innerHTML = html;
+      btn.setAttribute('aria-label', k + (p ? ', ' + (p.color === 'w' ? 'λευκά: ' : 'μαύρα: ') + NAME[p.type] : ', κενό') + (targets[k] ? ', νόμιμη κίνηση' : ''));
+    }
+  };
+  Board.prototype.clickSquare = function (sq) {
+    if (!this.interactive || !this.game) return;
+    var p = this.game.get(sq);
+    if (this.selected) {
+      if (sq === this.selected) { this.selected = null; this.render(); return; }
+      var legal = this.game.moves({ square: this.selected, verbose: true });
+      var i, found = null;
+      for (i = 0; i < legal.length; i++) if (legal[i].to === sq) { found = legal[i]; break; }
+      if (found) {
+        var from = this.selected;
+        this.selected = null;
+        if (this.onMove) this.onMove(from, sq);
+        return;
+      }
+    }
+    if (p && p.color === this.game.turn()) { this.selected = sq; } else { this.selected = null; }
+    this.render();
+  };
+
+  function sanFor(game, from, to) {
+    var t = new Chess(game.fen());
+    var m = t.move({ from: from, to: to, promotion: 'q' });
+    return m ? m.san : null;
+  }
+  function setFb(el, text, kind) {
+    el.className = 'feedback' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+  }
+
+  function byId(id) { return document.getElementById(id); }
+  function listFor(set) { var out = [], i; for (i = 0; i < POSITIONS.length; i++) if (POSITIONS[i].set === set) out.push(POSITIONS[i]); return out; }
+  var LEARN = listFor('learn'), TRAIN = listFor('train');
+  function sideOf(fen) { return fen.split(' ')[1]; }
+  function sideName(c) { return c === 'w' ? 'Λευκά' : 'Μαύρα'; }
+  /* Numbered move text starting from any position, e.g. "5...d5 6.Bd3". */
+  function numbered(fen, list, upto, highlightIndex) {
+    var parts = fen.split(' '), black = parts[1] === 'b', n = parseInt(parts[5], 10) || 1, out = [], i;
+    for (i = 0; i < upto; i++) {
+      var txt = (black ? (i === 0 ? n + '...' : '') : n + '.') + list[i];
+      if (i === highlightIndex) txt = '<span class="cur">' + txt + '</span>';
+      out.push(txt);
+      if (black) n++;
+      black = !black;
+    }
+    return out.join(' ');
+  }
+  function orient(board, color) {
+    if (board.orientation !== color) { board.orientation = color; board.build(); }
+  }
+
+  /* ---------- Learn ---------- */
+  var L = { idx: 0, step: 0, game: null };
+  var learnBoard = new Board(byId('learnBoard'), {});
+  function buildLearnTabs() {
+    var ul = byId('learnTabs'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < LEARN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.textContent = LEARN[i].tab;
+      b.setAttribute('aria-pressed', L.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Show: ' + LEARN[i].tab);
+      b.addEventListener('click', (function (n) { return function () { showLearn(n, true); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function renderLearn() {
+    var item = LEARN[L.idx], g = new Chess(item.fen), last = null, i;
+    for (i = 0; i < L.step; i++) last = g.move(item.sol[i]);
+    L.game = g;
+    learnBoard.set(g, last);
+    byId('learnTitle').textContent = item.title;
+    byId('learnFrom').textContent = item.from;
+    setFb(byId('learnText'), item.notes[L.step], L.step === item.sol.length ? 'good' : '');
+    byId('learnMoves').innerHTML = numbered(item.fen, item.sol, L.step, L.step - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' παίζουν<\/span>';
+    byId('learnPrev').disabled = L.step === 0;
+    byId('learnNext').disabled = L.step >= item.sol.length;
+  }
+  function showLearn(n, focus) {
+    L.idx = n;
+    L.step = 0;
+    orient(learnBoard, sideOf(LEARN[n].fen));
+    buildLearnTabs();
+    renderLearn();
+    if (focus) { var pressed = document.querySelector('#learnTabs button[aria-pressed="true"]'); if (pressed) pressed.focus(); }
+  }
+  byId('learnPrev').addEventListener('click', function () { if (L.step > 0) { L.step--; renderLearn(); } });
+  byId('learnNext').addEventListener('click', function () { if (L.step < LEARN[L.idx].sol.length) { L.step++; renderLearn(); } });
+  byId('learnFlip').addEventListener('click', function () { learnBoard.flip(); });
+
+  /* ---------- Train: find the move ---------- */
+  var T = { idx: 0, ply: 0, game: null, mistakes: 0, hintStage: 0, busy: false, finished: false, solved: {}, shown: {}, timer: null };
+  var trainBoard = new Board(byId('trainBoard'), { onMove: trainMove });
+  var trainFb = byId('trainFeedback');
+  function buildPosPicker() {
+    var ul = byId('posPicker'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < TRAIN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn' + (T.solved[TRAIN[i].id] ? ' done' : '');
+      b.textContent = String(i + 1);
+      b.setAttribute('aria-pressed', T.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Position ' + (i + 1) + (T.solved[TRAIN[i].id] ? ' (λύθηκε)' : ''));
+      b.addEventListener('click', (function (n) { return function () { startPos(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function updateTrainUI() {
+    var item = TRAIN[T.idx], count = 0, i;
+    byId('trainMoves').innerHTML = numbered(item.fen, item.sol, T.ply, T.ply - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' παίζουν<\/span>';
+    for (i = 0; i < TRAIN.length; i++) if (T.solved[TRAIN[i].id]) count++;
+    byId('trainStats').textContent = 'Λυμένες: ' + count + ' / ' + TRAIN.length + ' · Λανθασμένες προσπάθειες εδώ: ' + T.mistakes;
+  }
+  function startPos(n) {
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[n];
+    T.idx = n;
+    T.ply = 0;
+    T.mistakes = 0;
+    T.hintStage = 0;
+    T.busy = false;
+    T.finished = false;
+    T.game = new Chess(item.fen);
+    orient(trainBoard, sideOf(item.fen));
+    trainBoard.interactive = item.type !== 'plan';
+    trainBoard.set(T.game, null);
+    byId('trainTitle').textContent = 'Θέση ' + (n + 1) + ' από ' + TRAIN.length + ': ' + item.kind;
+    byId('trainFrom').textContent = item.from;
+    byId('trainPrompt').textContent = item.prompt;
+    setFb(trainFb, item.type === 'plan' ? 'Διαλέξτε σχέδιο. Παίζετε με: ' + sideName(sideOf(item.fen)) + '.' : 'Σειρά σας. Παίζετε με: ' + sideName(sideOf(item.fen)) + '.', '');
+    buildPlanOpts();
+    buildPosPicker();
+    updateTrainUI();
+  }
+  /* "What's the plan?" positions: three buttons instead of a move on the board. */
+  function buildPlanOpts() {
+    var item = TRAIN[T.idx], ul = byId('planOpts'), i;
+    ul.innerHTML = '';
+    if (item.type !== 'plan') { ul.hidden = true; return; }
+    ul.hidden = false;
+    for (i = 0; i < item.opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn opt';
+      b.textContent = item.opts[i].t;
+      b.addEventListener('click', (function (n) { return function () { choosePlan(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function markPlan() {
+    var item = TRAIN[T.idx], btns = byId('planOpts').getElementsByTagName('button'), i;
+    if (item.type !== 'plan') return;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === item.answer && btns[i].className.indexOf(' right') < 0) btns[i].className += ' right';
+    }
+  }
+  function choosePlan(n) {
+    if (T.finished) return;
+    var item = TRAIN[T.idx], btns = byId('planOpts').getElementsByTagName('button');
+    if (n === item.answer) {
+      var m = T.game.move(item.sol[0]);
+      T.ply = 1;
+      trainBoard.set(T.game, m);
+      finishPos(false);
+    } else {
+      T.mistakes++;
+      btns[n].disabled = true;
+      btns[n].className += ' wrong';
+      setFb(trainFb, 'Δεν είναι το καλύτερο σχέδιο. ' + item.opts[n].why + ' Δοκιμάστε άλλο.', 'bad');
+      updateTrainUI();
+    }
+  }
+  function finishPos(shown) {
+    var item = TRAIN[T.idx];
+    markPlan();
+    T.finished = true;
+    T.busy = false;
+    trainBoard.interactive = false;
+    if (shown) { T.shown[item.id] = true; } else if (!T.shown[item.id]) { T.solved[item.id] = true; }
+    setFb(trainFb, (shown ? 'Λύση: ' : (T.mistakes ? 'Λύθηκε. ' : 'Λύθηκε με την πρώτη. ')) + (item.type === 'plan' ? numbered(item.fen, item.sol, 1, -1) + '. ' : '') + item.explain, 'good');
+    buildPosPicker();
+    updateTrainUI();
+  }
+  function trainMove(from, to) {
+    if (T.busy || T.finished || TRAIN[T.idx].type === 'plan') return;
+    var item = TRAIN[T.idx], expected = item.sol[T.ply], san = sanFor(T.game, from, to);
+    if (san === expected) {
+      var m = T.game.move(expected);
+      T.ply++;
+      T.hintStage = 0;
+      trainBoard.set(T.game, m);
+      updateTrainUI();
+      if (T.ply >= item.sol.length) { finishPos(false); return; }
+      setFb(trainFb, 'Σωστό. ' + sideName(T.game.turn()) + ' απαντούν…', 'good');
+      T.busy = true;
+      var doReply = function () {
+        T.timer = null;
+        var r = T.game.move(item.sol[T.ply]);
+        T.ply++;
+        T.busy = false;
+        trainBoard.set(T.game, r);
+        updateTrainUI();
+        if (T.ply >= item.sol.length) { finishPos(false); return; }
+        setFb(trainFb, sideName(r.color) + ' έπαιξαν ' + r.san + '. Τώρα τελειώστε το.', '');
+      };
+      if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
+    } else {
+      T.mistakes++;
+      trainBoard.set(T.game, trainBoard.last);
+      setFb(trainFb, (san || 'Αυτή η κίνηση') + ' δεν είναι η κίνηση εδώ. Δοκιμάστε ξανά ή πατήστε «Υπόδειξη».', 'bad');
+      updateTrainUI();
+    }
+  }
+  byId('hintBtn').addEventListener('click', function () {
+    if (T.busy || T.finished) return;
+    var item = TRAIN[T.idx], t = new Chess(T.game.fen()), m = t.move(item.sol[T.ply]);
+    if (item.type === 'plan') { setFb(trainFb, 'Υπόδειξη: ' + item.hint, ''); return; }
+    if (T.hintStage === 0) {
+      setFb(trainFb, 'Υπόδειξη: ' + (T.ply === 0 ? item.hint : 'Συνεχίστε με την πιο αναγκαστική κίνηση.'), '');
+      T.hintStage = 1;
+    } else {
+      trainBoard.hint = [m.from];
+      trainBoard.render();
+      setFb(trainFb, 'Υπόδειξη — κομμάτι που παίζει: ' + NAME[m.piece] + ' στο ' + m.from + '.', '');
+    }
+  });
+  byId('solveBtn').addEventListener('click', function () {
+    if (T.finished) return;
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[T.idx], last = trainBoard.last;
+    while (T.ply < item.sol.length) { last = T.game.move(item.sol[T.ply]); T.ply++; }
+    trainBoard.set(T.game, last);
+    finishPos(true);
+  });
+  byId('retryBtn').addEventListener('click', function () { startPos(T.idx); });
+  byId('flipBtn').addEventListener('click', function () { trainBoard.flip(); });
+  byId('nextPosBtn').addEventListener('click', function () { startPos((T.idx + 1) % TRAIN.length); });
+
+  /* ---------- Quiz (multiple choice) ---------- */
+  var Q = { i: 0, score: 0, answered: 0, locked: false };
+  var quizFb = byId('quizFeedback');
+  function updateScore() { byId('quizScore').textContent = 'Σκορ: ' + Q.score + ' / ' + Q.answered; }
+  function loadQuestion() {
+    var item = QUIZ[Q.i], ul = byId('quizOpts'), i;
+    Q.locked = false;
+    byId('quizTitle').textContent = 'Ερώτηση ' + (Q.i + 1) + ' από ' + QUIZ.length;
+    byId('quizPrompt').textContent = item.q;
+    ul.innerHTML = '';
+    for (i = 0; i < item.opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn opt';
+      b.textContent = item.opts[i];
+      b.addEventListener('click', (function (n) { return function () { answer(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+    setFb(quizFb, 'Διαλέξτε μια απάντηση.', '');
+    byId('quizNext').disabled = true;
+    byId('quizNext').textContent = Q.i === QUIZ.length - 1 ? 'Δείτε το αποτέλεσμα' : 'Επόμενη ερώτηση';
+    updateScore();
+  }
+  function answer(n) {
+    if (Q.locked) return;
+    var item = QUIZ[Q.i], btns = byId('quizOpts').getElementsByTagName('button'), ok = n === item.answer, i;
+    Q.locked = true;
+    Q.answered++;
+    if (ok) Q.score++;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === item.answer) btns[i].className += ' right';
+      else if (i === n) btns[i].className += ' wrong';
+    }
+    setFb(quizFb, (ok ? 'Σωστό. ' : 'Όχι ακριβώς. ') + item.explain, ok ? 'good' : 'bad');
+    byId('quizNext').disabled = false;
+    updateScore();
+  }
+  byId('quizNext').addEventListener('click', function () {
+    if (Q.i < QUIZ.length - 1) { Q.i++; loadQuestion(); return; }
+    var pct = Math.round(100 * Q.score / QUIZ.length);
+    byId('quizTitle').textContent = 'Το κουίζ ολοκληρώθηκε';
+    byId('quizPrompt').textContent = '';
+    byId('quizOpts').innerHTML = '';
+    setFb(quizFb, 'Το σκορ σας: ' + Q.score + ' / ' + QUIZ.length + ' (' + pct + '%). ' + (pct === 100 ? 'Άριστα. Δοκιμάστε τώρα και τις δύο πλευρές της δομής στις δικές σας παρτίδες.' : 'Ρίξτε άλλη μια ματιά στις πρότυπες θέσεις και δοκιμάστε πάλι.'), pct >= 70 ? 'good' : '');
+    byId('quizNext').disabled = true;
+  });
+  byId('quizRestart').addEventListener('click', function () { Q.i = 0; Q.score = 0; Q.answered = 0; loadQuestion(); });
+
+  /* ---------- Init ---------- */
+  showLearn(0, false);
+  startPos(0);
+  loadQuestion();
+
+  window.EKSPlan = { POSITIONS: POSITIONS, QUIZ: QUIZ, state: { L: L, T: T, Q: Q } };
+})();
+</script>
+</body>
+</html>

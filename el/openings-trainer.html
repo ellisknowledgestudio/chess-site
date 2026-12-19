@@ -1,0 +1,2382 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="el; source 05562a8d5e00">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Εξάσκηση ανοιγμάτων — Ellis Knowledge Studio Σκάκι</title>
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/el/openings-trainer.html">
+<link rel="alternate" hreflang="en" href="https://chess.ellisknowledgestudio.com/openings-trainer.html">
+<link rel="alternate" hreflang="es" href="https://chess.ellisknowledgestudio.com/es/openings-trainer.html">
+<link rel="alternate" hreflang="fr" href="https://chess.ellisknowledgestudio.com/fr/openings-trainer.html">
+<link rel="alternate" hreflang="el" href="https://chess.ellisknowledgestudio.com/el/openings-trainer.html">
+<link rel="alternate" hreflang="x-default" href="https://chess.ellisknowledgestudio.com/openings-trainer.html">
+<meta name="description" content="Μάθετε ολοκληρωμένα ρεπερτόρια ανοιγμάτων για τα λευκά και τα μαύρα, σε επίπεδο αρχαρίων, συλλόγου και προχωρημένων, και εξασκηθείτε σε αυτά κίνηση προς κίνηση με επανάληψη κατά διαστήματα.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<style>
+  :root{
+    --bg: #12140f;
+    --panel: #1c2018;
+    --panel-2: #232a1e;
+    --line: #333c2b;
+    --ivory: #efe7d2;
+    --muted: #8c9482;
+    --gold: #c9a24b;
+    --gold-dim: #8a723b;
+    --felt-dark: #5f6f4f;
+    --felt-light: #ede4cd;
+    --danger: #a85a4a;
+    --success: #8fbf7a;
+    --select: rgba(201,162,75,0.55);
+    --legal-dot: rgba(28,32,24,0.35);
+    --lastmove: rgba(201,162,75,0.22);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at top left, rgba(201,162,75,0.06), transparent 55%),
+      var(--bg);
+    color: var(--ivory);
+    font-family: 'Inter', sans-serif;
+    min-height:100vh;
+    padding: 0 0 60px;
+  }
+  .wrap{ padding: 28px 20px 0; max-width: 1180px; margin: 0 auto; }
+
+  header{
+    display:flex; align-items:baseline; justify-content:space-between;
+    flex-wrap:wrap; gap:10px 24px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 18px;
+    margin-bottom: 28px;
+  }
+  header .title-block{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;}
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: 30px;
+    letter-spacing: -0.01em;
+    margin:0;
+    color: var(--felt-light);
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .status-line{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .status-line b{color: var(--ivory); font-weight:600;}
+
+  button{
+    font-family:'Inter', sans-serif;
+    font-weight:500;
+    font-size: 13px;
+    color: var(--ivory);
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    padding: 9px 14px;
+    border-radius: 5px;
+    cursor:pointer;
+    transition: border-color .15s ease, transform .1s ease, background .15s ease;
+  }
+  button:hover{border-color: var(--gold-dim); background:#28311f;}
+  button:active{transform: translateY(1px);}
+  button:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+  button.primary{
+    background: var(--gold);
+    color: #1a1a12;
+    border-color: var(--gold);
+    font-weight:600;
+  }
+  button.primary:hover{background:#dab35c;}
+  button.ghost{background:transparent;}
+  button:disabled{opacity:0.45; cursor:default; transform:none;}
+  .controls{display:flex; flex-wrap:wrap; gap:8px;}
+
+  code{
+    background: var(--panel-2);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 0.92em;
+  }
+  .hint{ font-size: 12px; color: var(--muted); line-height:1.5; }
+
+  ::-webkit-scrollbar{width:8px;}
+  ::-webkit-scrollbar-track{background:var(--panel-2);}
+  ::-webkit-scrollbar-thumb{background:var(--line); border-radius:4px;}
+
+  /* ---------------- Dashboard ---------------- */
+  #dashboardView{display:flex; flex-direction:column; gap:22px;}
+  .warn-banner{
+    background: rgba(168,90,74,0.14);
+    border: 1px solid var(--danger);
+    color: #e6a595;
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height:1.6;
+  }
+  .rep-card{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px;
+    display:flex; flex-direction:column; gap:16px;
+  }
+  .rep-card-top{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    flex-wrap:wrap; gap:14px;
+  }
+  .rep-card h2{
+    font-family:'Fraunces', serif; font-weight:600; font-size:22px; margin:0 0 4px;
+    color: var(--ivory);
+  }
+  .rep-card .rep-side{
+    font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.08em;
+    text-transform:uppercase; color: var(--gold);
+  }
+  .stat-row{display:flex; gap:10px; flex-wrap:wrap;}
+  .stat-pill{
+    background: var(--panel-2); border:1px solid var(--line); border-radius:7px;
+    padding: 10px 16px; min-width:88px;
+    display:flex; flex-direction:column; gap:2px;
+  }
+  .stat-pill .num{font-family:'JetBrains Mono', monospace; font-size:20px; font-weight:600; color:var(--ivory);}
+  .stat-pill .lbl{font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted);}
+  .stat-pill.due .num{color:var(--gold);}
+  .stat-pill.mastered .num{color:var(--success);}
+
+  .lines-table{
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow:hidden;
+  }
+  .lines-head, .line-row{
+    display:grid;
+    grid-template-columns: 1.3fr 1.6fr 86px 110px 70px;
+    gap: 10px;
+    align-items:center;
+    padding: 10px 14px;
+  }
+  .lines-head{
+    background: var(--panel-2);
+    font-family:'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color: var(--muted);
+  }
+  .line-row{ border-top:1px solid var(--line); font-size:13px; }
+  .line-row .group{color:var(--muted); font-size:12px;}
+  .line-row .moves{
+    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--ivory);
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .badge{
+    font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:0.06em;
+    text-transform:uppercase; padding:3px 8px; border-radius:20px; text-align:center;
+    display:inline-block;
+  }
+  .badge.new{background: rgba(201,162,75,0.16); color:var(--gold);}
+  .badge.due{background: rgba(168,90,74,0.2); color:#e6a595;}
+  .badge.learning{background: rgba(140,148,130,0.18); color:var(--muted);}
+  .badge.mastered{background: rgba(143,191,122,0.16); color:var(--success);}
+  .line-row button{padding:6px 10px; font-size:12px;}
+
+  /* cards are half-width, so lines always use the compact stacked layout */
+  .rep-card .lines-head{display:none;}
+  .rep-card .line-row{grid-template-columns: 1fr auto auto auto; row-gap:6px;}
+  .rep-card .line-row .moves{grid-column:1/-1; grid-row:2; white-space:normal; color:var(--muted);}
+  @media (max-width: 700px){
+    .lines-head{display:none;}
+    .line-row{grid-template-columns: 1fr auto; grid-template-areas: "name badge" "group group" "moves moves" "action action"; row-gap:4px;}
+  }
+
+  .toolbar{display:flex; flex-wrap:wrap; gap:12px 24px; align-items:center;}
+  .tb-group{display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+  .tb-label{font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); margin-right:4px;}
+  .chip{border-radius:20px; padding:6px 12px; font-size:12px;}
+  .chip.on{background:var(--gold); color:#1a1a12; border-color:var(--gold); font-weight:600;}
+  .tb-check{font-size:12.5px; color:var(--muted); display:flex; align-items:center; gap:6px; cursor:pointer;}
+  .tb-check input{accent-color: var(--gold);}
+  .level-note{margin:0;}
+  .level-note b{color:var(--ivory);}
+  .review-all{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+  .review-all:empty{display:none;}
+  .section-head{margin-top:14px; border-top:1px solid var(--line); padding-top:22px;}
+  .section-head h2{font-family:'Fraunces', serif; font-weight:600; font-size:26px; margin:0 0 4px; color:var(--felt-light);}
+  .section-head p{margin:0; max-width:70ch;}
+  .rep-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 480px), 1fr)); gap:18px; align-items:start;}
+  .rep-card h3{font-family:'Fraunces', serif; font-weight:600; font-size:21px; margin:0 0 4px; color:var(--ivory);}
+  .rep-card .lines-table{grid-column:1/-1;}
+  .meter{height:5px; background:var(--panel-2); border-radius:3px; overflow:hidden;}
+  .meter i{display:block; height:100%; background:var(--success);}
+  .line-row .group{display:block; margin-top:2px;}
+  .badge.lvl-beginner{background:rgba(143,191,122,0.12); color:var(--success);}
+  .badge.lvl-club{background:rgba(201,162,75,0.14); color:var(--gold);}
+  .badge.lvl-advanced{background:rgba(168,90,74,0.18); color:#e6a595;}
+
+  /* ---------------- Training ---------------- */
+  #trainingView{display:none;}
+  #trainingView.active{display:block;}
+  #dashboardView.hidden{display:none;}
+
+  .layout{
+    display:grid;
+    grid-template-columns: minmax(320px, 520px) 1fr;
+    gap: 32px;
+    align-items:start;
+  }
+  @media (max-width: 860px){ .layout{grid-template-columns: 1fr;} }
+
+  .board-col{display:flex; flex-direction:column; gap:14px;}
+  .board-frame{
+    background: linear-gradient(160deg, #6b4a2c, #4a3220);
+    padding: 14px;
+    border-radius: 4px;
+    box-shadow: 0 20px 50px -20px rgba(0,0,0,0.7), inset 0 0 0 1px rgba(255,255,255,0.04);
+  }
+  .board-outer{
+    display:grid;
+    grid-template-columns: 18px 1fr;
+    grid-template-rows: 1fr 18px;
+    gap: 2px;
+  }
+  #board{
+    grid-column: 2; grid-row: 1;
+    display:grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    width:100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 2px;
+    overflow:hidden;
+    user-select:none;
+    touch-action:none;
+  }
+  .rank-labels{ grid-column:1; grid-row:1; display:grid; grid-template-rows: repeat(8, 1fr); }
+  .file-labels{ grid-column:2; grid-row:2; display:grid; grid-template-columns: repeat(8, 1fr); }
+  .rank-labels span, .file-labels span{
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono', monospace; font-size: 10px; color: var(--felt-light); opacity:0.55;
+  }
+  .square{
+    position:relative; display:flex; align-items:center; justify-content:center;
+    cursor:pointer; font-size: clamp(24px, 6vw, 44px); line-height:1;
+  }
+  .square.light{ background: var(--felt-light); }
+  .square.dark{ background: var(--felt-dark); }
+  .square.selected::before{ content:''; position:absolute; inset:0; background: var(--select); }
+  .square.lastmove::before{ content:''; position:absolute; inset:0; background: var(--lastmove); }
+  .square.legal-move::after{ content:''; position:absolute; width:28%; height:28%; border-radius:50%; background: var(--legal-dot); }
+  .square.legal-capture::after{ content:''; position:absolute; inset:8%; border-radius:50%; background: transparent; box-shadow: inset 0 0 0 4px var(--legal-dot); }
+  .square.hint-square::before{ content:''; position:absolute; inset:0; box-shadow: inset 0 0 0 3px var(--success); }
+  .piece{ position:relative; z-index:2; pointer-events:none; }
+  .piece.piece-dragging{ opacity:0.22; }
+  .drag-ghost{
+    position:fixed; z-index:200; pointer-events:none;
+    font-size: clamp(24px, 6vw, 44px); line-height:1;
+    transform: translate(-50%,-50%) scale(1.08);
+    filter: drop-shadow(0 8px 14px rgba(0,0,0,0.5));
+  }
+  .piece.white-piece{
+    color:#f7f2e4; font-size:1.08em;
+    text-shadow: -1px -1px 0 #1a1a12, 1px -1px 0 #1a1a12, -1px 1px 0 #1a1a12, 1px 1px 0 #1a1a12, 0 3px 5px rgba(0,0,0,0.45);
+  }
+  .piece.black-piece{
+    color:#211c14; font-size:1.08em;
+    text-shadow: -1px -1px 0 #f7f2e4, 1px -1px 0 #f7f2e4, -1px 1px 0 #f7f2e4, 1px 1px 0 #f7f2e4, 0 2px 3px rgba(0,0,0,0.35);
+  }
+
+  .panel{
+    background: var(--panel);
+    border:1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px;
+    display:flex; flex-direction:column; gap:14px;
+    min-height: 400px;
+  }
+  .panel .rep-side{
+    font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.08em;
+    text-transform:uppercase; color: var(--gold);
+  }
+  .panel h2{ font-family:'Fraunces', serif; font-weight:600; font-size:20px; margin:2px 0 0; color:var(--ivory); }
+  .panel .line-group{ font-size:12.5px; color:var(--muted); }
+  .panel .note{ font-size: 13px; color: var(--muted); line-height:1.55; }
+  .progress-line{
+    font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--muted);
+    letter-spacing:0.04em;
+  }
+
+  .feedback{
+    border-radius: 6px; padding: 12px 14px; font-size: 14px; font-weight:500;
+    border: 1px solid var(--line); background: var(--panel-2); color: var(--ivory);
+    min-height: 22px;
+  }
+  .feedback.correct{ border-color: var(--success); color:#c3e0b3; background: rgba(143,191,122,0.12); }
+  .feedback.wrong{ border-color: var(--danger); color:#e6a595; background: rgba(168,90,74,0.14); }
+  .feedback.info{ color: var(--muted); }
+  .feedback.done{ border-color: var(--gold); color: var(--felt-light); background: rgba(201,162,75,0.14); }
+
+  .move-strip{
+    font-family:'JetBrains Mono', monospace; font-size: 13px; color: var(--muted);
+    background: var(--panel-2); border:1px solid var(--line); border-radius:6px;
+    padding: 10px 12px; line-height:1.7; min-height: 44px;
+  }
+  .move-strip b{ color: var(--ivory); font-weight:600; }
+  .move-strip .current{ color: var(--gold); }
+
+  .session-summary{ display:flex; flex-direction:column; gap:12px; }
+  .summary-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 8px 12px; background: var(--panel-2); border:1px solid var(--line); border-radius:6px; font-size:13px;
+  }
+  .summary-row .ok{color:var(--success);}
+  .summary-row .lapse{color:#e6a595;}
+
+  .site-footer-note{
+    text-align:center; color:var(--muted); font-size:11px;
+    font-family:'JetBrains Mono', monospace; margin-top:34px; letter-spacing:0.04em;
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/openings-trainer.html" hreflang="en" lang="en">English</a><a href="/es/openings-trainer.html" hreflang="es" lang="es">Español</a><a href="/fr/openings-trainer.html" hreflang="fr" lang="fr">Français</a><b>Ελληνικά</b><span class="lm-note">Αγγλική σημειογραφία: K = βασιλιάς, Q = βασίλισσα, R = πύργος, B = αξιωματικός, N = ίππος</span></div></div><!-- LANG-MENU:END -->
+<nav class="site-nav">
+  <a href="/el/" class="brand">Ellis Knowledge Studio<span>Σκάκι</span></a>
+  <div class="links">
+    <a href="/el/">Αρχική</a> <a href="/el/analysis-board.html">Σκακιέρα ανάλυσης</a> <a href="/el/openings-trainer.html" class="current">Εξάσκηση ανοιγμάτων</a> <a href="/el/openings/">Οδηγοί ανοιγμάτων</a> <a href="/el/checkmate-academy.html">Ακαδημία ματ</a> <a href="/el/endgames/">Φινάλε</a> <a href="/coach/">Προπονητής AI</a> <a href="/junior-coaching.html">Μαθήματα για παιδιά</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header>
+    <div class="title-block">
+      <h1>Εξάσκηση ανοιγμάτων</h1>
+      <span class="eyebrow">Πλήρη ρεπερτόρια · Λευκά και μαύρα</span>
+    </div>
+    <div class="status-line" id="statusLine">Φόρτωση ρεπερτορίου…</div>
+  </header>
+
+  <p class="guides-link" style="margin: 0 0 16px; font-size: .92rem;">Θέλετε τις ιδέες πίσω από τις κινήσεις; <a href="/el/openings/">Διαβάστε τους οδηγούς ανοιγμάτων →</a></p>
+
+  <div id="warnBanner" class="warn-banner" style="display:none;"></div>
+
+  <!-- ============== DASHBOARD ============== -->
+  <div id="dashboardView">
+    <div id="repCards"></div>
+  </div>
+
+  <!-- ============== TRAINING ============== -->
+  <div id="trainingView">
+    <div class="layout">
+      <div class="board-col">
+        <div class="board-frame">
+          <div class="board-outer">
+            <div class="rank-labels" id="rankLabels"></div>
+            <div id="board"></div>
+            <div class="file-labels" id="fileLabels"></div>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="flipBtn">Περιστροφή</button>
+          <button id="showAnswerBtn">Δείξε την απάντηση</button>
+          <button id="skipLineBtn">Παράλειψη βαριάντας</button>
+          <button class="ghost" id="exitSessionBtn">Έξοδος</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div id="trainingLineInfo">
+          <span class="rep-side" id="trainRepSide">ΡΕΠΕΡΤΟΡΙΟ ΛΕΥΚΩΝ</span>
+          <h2 id="trainLineName">—</h2>
+          <div class="line-group" id="trainLineGroup"></div>
+        </div>
+        <div class="progress-line" id="progressLine"></div>
+        <div class="feedback info" id="feedbackBox">Στήνεται η σκακιέρα…</div>
+        <div class="move-strip" id="moveStrip"></div>
+        <p class="note" id="lineNote"></p>
+        <div id="summaryBox" class="session-summary" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="site-footer-note">ELLIS KNOWLEDGE STUDIO · ΣΚΑΚΙ · ΕΞΑΣΚΗΣΗ ΑΝΟΙΓΜΑΤΩΝ · κάντε κλικ σε ένα κομμάτι και μετά σε ένα φωτισμένο τετράγωνο</p>
+</div>
+
+<script>
+// ===========================================================================
+// Minimal self-contained chess rules engine — identical copy of the one used
+// by analysis-board.html, so both tools share the same move-legality logic.
+// Supports: legal move generation, check/checkmate/stalemate, castling,
+// en passant, promotion, FEN load/export, and simple PGN movetext loading.
+// ===========================================================================
+function Chess(fen) {
+  const FILES = 'abcdefgh';
+  let board, turn, castling, epSquare, halfmove, fullmove, moveList;
+
+  const DIRS = {
+    b: [[1,1],[1,-1],[-1,1],[-1,-1]],
+    r: [[1,0],[-1,0],[0,1],[0,-1]],
+    q: [[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]],
+    n: [[2,1],[2,-1],[-2,1],[-2,-1],[1,2],[1,-2],[-1,2],[-1,-2]],
+    k: [[1,1],[1,-1],[-1,1],[-1,-1],[1,0],[-1,0],[0,1],[0,-1]]
+  };
+
+  function sqToRC(sq){ return [parseInt(sq[1],10)-1, sq.charCodeAt(0)-97]; }
+  function rcToSq(r,f){ return FILES[f] + (r+1); }
+  function inBounds(r,f){ return r>=0 && r<8 && f>=0 && f<8; }
+  function cloneBoard(b){ return b.map(row=>row.map(c=>c?{type:c.type,color:c.color}:null)); }
+
+  function setStart(){
+    board = Array.from({length:8},()=>Array(8).fill(null));
+    const backRank = ['r','n','b','q','k','b','n','r'];
+    for (let f=0; f<8; f++){
+      board[0][f] = {type:backRank[f], color:'w'};
+      board[1][f] = {type:'p', color:'w'};
+      board[6][f] = {type:'p', color:'b'};
+      board[7][f] = {type:backRank[f], color:'b'};
+    }
+    turn='w';
+    castling={wK:true,wQ:true,bK:true,bQ:true};
+    epSquare=null; halfmove=0; fullmove=1; moveList=[];
+  }
+
+  function clearBoardState(){
+    board = Array.from({length:8},()=>Array(8).fill(null));
+    turn='w'; castling={wK:false,wQ:false,bK:false,bQ:false};
+    epSquare=null; halfmove=0; fullmove=1; moveList=[];
+  }
+
+  function loadFen(fenStr){
+    try{
+      const parts = fenStr.trim().split(/\s+/);
+      if (parts.length < 1) return false;
+      const rows = parts[0].split('/');
+      if (rows.length !== 8) return false;
+      const newBoard = Array.from({length:8},()=>Array(8).fill(null));
+      for (let i=0;i<8;i++){
+        const rank = 7-i;
+        let file=0;
+        for (const ch of rows[i]){
+          if (/\d/.test(ch)){ file += parseInt(ch,10); }
+          else {
+            const color = ch === ch.toUpperCase() ? 'w' : 'b';
+            const type = ch.toLowerCase();
+            if ('pnbrqk'.indexOf(type) === -1) return false;
+            if (file>7) return false;
+            newBoard[rank][file] = {type,color};
+            file++;
+          }
+        }
+        if (file !== 8) return false;
+      }
+      const turnPart = parts[1] === 'b' ? 'b' : 'w';
+      const castlePart = parts[2] || '-';
+      const newCastling = {
+        wK: castlePart.indexOf('K')!==-1, wQ: castlePart.indexOf('Q')!==-1,
+        bK: castlePart.indexOf('k')!==-1, bQ: castlePart.indexOf('q')!==-1
+      };
+      const epPart = parts[3] && parts[3] !== '-' ? parts[3] : null;
+      const half = parseInt(parts[4],10); const full = parseInt(parts[5],10);
+      board = newBoard; turn = turnPart; castling = newCastling; epSquare = epPart;
+      halfmove = isNaN(half)?0:half; fullmove = isNaN(full)?1:full; moveList=[];
+      return true;
+    } catch(e){ return false; }
+  }
+
+  function toFen(){
+    let rows=[];
+    for (let r=7;r>=0;r--){
+      let row=''; let empty=0;
+      for (let f=0; f<8; f++){
+        const c = board[r][f];
+        if (!c){ empty++; }
+        else {
+          if (empty>0){ row+=empty; empty=0; }
+          row += c.color==='w'? c.type.toUpperCase() : c.type;
+        }
+      }
+      if (empty>0) row+=empty;
+      rows.push(row);
+    }
+    const boardStr = rows.join('/');
+    let castleStr = '';
+    if (castling.wK) castleStr+='K';
+    if (castling.wQ) castleStr+='Q';
+    if (castling.bK) castleStr+='k';
+    if (castling.bQ) castleStr+='q';
+    if (!castleStr) castleStr='-';
+    const epStr = epSquare || '-';
+    return boardStr + ' ' + turn + ' ' + castleStr + ' ' + epStr + ' ' + halfmove + ' ' + fullmove;
+  }
+
+  function pieceAt(sq){ const rc=sqToRC(sq); return board[rc[0]][rc[1]]; }
+
+  function findKing(color){
+    for (let r=0;r<8;r++) for (let f=0;f<8;f++){
+      const c=board[r][f];
+      if (c && c.type==='k' && c.color===color) return rcToSq(r,f);
+    }
+    return null;
+  }
+
+  function isAttacked(sq, byColor, useBoard){
+    const b = useBoard || board;
+    const rc = sqToRC(sq); const tr=rc[0], tf=rc[1];
+    const pr = tr + (byColor==='w' ? -1 : 1);
+    for (let i=0;i<2;i++){
+      const df = i===0?-1:1;
+      const pf = tf+df;
+      if (inBounds(pr,pf)){
+        const c = b[pr][pf];
+        if (c && c.type==='p' && c.color===byColor) return true;
+      }
+    }
+    for (const d of DIRS.n){
+      const r=tr+d[0], f=tf+d[1];
+      if (inBounds(r,f)){
+        const c=b[r][f];
+        if (c && c.type==='n' && c.color===byColor) return true;
+      }
+    }
+    for (const d of DIRS.k){
+      const r=tr+d[0], f=tf+d[1];
+      if (inBounds(r,f)){
+        const c=b[r][f];
+        if (c && c.type==='k' && c.color===byColor) return true;
+      }
+    }
+    for (const d of DIRS.b){
+      let r=tr+d[0], f=tf+d[1];
+      while (inBounds(r,f)){
+        const c=b[r][f];
+        if (c){
+          if (c.color===byColor && (c.type==='b'||c.type==='q')) return true;
+          break;
+        }
+        r+=d[0]; f+=d[1];
+      }
+    }
+    for (const d of DIRS.r){
+      let r=tr+d[0], f=tf+d[1];
+      while (inBounds(r,f)){
+        const c=b[r][f];
+        if (c){
+          if (c.color===byColor && (c.type==='r'||c.type==='q')) return true;
+          break;
+        }
+        r+=d[0]; f+=d[1];
+      }
+    }
+    return false;
+  }
+
+  function addPawnMove(moves, from, to, piece, promoRank, destRank, capturedType){
+    const isPromo = destRank === promoRank;
+    if (isPromo){
+      ['q','r','b','n'].forEach(pt => {
+        moves.push({from,to,piece:'p',color:piece.color,captured:capturedType||null,promotion:pt,flags:capturedType?'cp':'p'});
+      });
+    } else {
+      moves.push({from,to,piece:'p',color:piece.color,captured:capturedType||null,promotion:null,flags:capturedType?'c':'n'});
+    }
+  }
+
+  function addCastlingMoves(moves, color, r, f){
+    const rights = color==='w' ? {K:castling.wK,Q:castling.wQ} : {K:castling.bK,Q:castling.bQ};
+    const rank = color==='w' ? 0 : 7;
+    if (r!==rank || f!==4) return;
+    const opp = color==='w'?'b':'w';
+    if (isAttacked(rcToSq(rank,4), opp)) return;
+    if (rights.K){
+      if (!board[rank][5] && !board[rank][6] && board[rank][7] && board[rank][7].type==='r' && board[rank][7].color===color){
+        if (!isAttacked(rcToSq(rank,5),opp) && !isAttacked(rcToSq(rank,6),opp)){
+          moves.push({from:rcToSq(rank,4), to:rcToSq(rank,6), piece:'k', color, captured:null, promotion:null, flags:'k'});
+        }
+      }
+    }
+    if (rights.Q){
+      if (!board[rank][3] && !board[rank][2] && !board[rank][1] && board[rank][0] && board[rank][0].type==='r' && board[rank][0].color===color){
+        if (!isAttacked(rcToSq(rank,3),opp) && !isAttacked(rcToSq(rank,2),opp)){
+          moves.push({from:rcToSq(rank,4), to:rcToSq(rank,2), piece:'k', color, captured:null, promotion:null, flags:'q'});
+        }
+      }
+    }
+  }
+
+  function generatePseudoMoves(color, onlySquare){
+    const moves = [];
+    for (let r=0;r<8;r++){
+      for (let f=0;f<8;f++){
+        const c = board[r][f];
+        if (!c || c.color!==color) continue;
+        const fromSq = rcToSq(r,f);
+        if (onlySquare && fromSq !== onlySquare) continue;
+        if (c.type==='p'){
+          const dir = color==='w'?1:-1;
+          const startRank = color==='w'?1:6;
+          const promoRank = color==='w'?7:0;
+          if (inBounds(r+dir,f) && !board[r+dir][f]){
+            addPawnMove(moves, fromSq, rcToSq(r+dir,f), c, promoRank, r+dir, false);
+            if (r===startRank && !board[r+2*dir][f]){
+              moves.push({from:fromSq,to:rcToSq(r+2*dir,f),piece:'p',color,captured:null,promotion:null,flags:'b',epTarget:rcToSq(r+dir,f)});
+            }
+          }
+          for (let i=0;i<2;i++){
+            const df = i===0?-1:1;
+            const nf=f+df, nr=r+dir;
+            if (!inBounds(nr,nf)) continue;
+            const target = board[nr][nf];
+            if (target && target.color!==color){
+              addPawnMove(moves, fromSq, rcToSq(nr,nf), c, promoRank, nr, target.type);
+            } else if (!target && epSquare === rcToSq(nr,nf)){
+              moves.push({from:fromSq,to:rcToSq(nr,nf),piece:'p',color,captured:'p',promotion:null,flags:'e'});
+            }
+          }
+        } else if (c.type==='n' || c.type==='k'){
+          for (const d of DIRS[c.type]){
+            const nr=r+d[0], nf=f+d[1];
+            if (!inBounds(nr,nf)) continue;
+            const target = board[nr][nf];
+            if (!target || target.color!==color){
+              moves.push({from:fromSq,to:rcToSq(nr,nf),piece:c.type,color,captured: target?target.type:null, promotion:null, flags: target?'c':'n'});
+            }
+          }
+          if (c.type==='k'){
+            addCastlingMoves(moves, color, r, f);
+          }
+        } else {
+          for (const d of DIRS[c.type]){
+            let nr=r+d[0], nf=f+d[1];
+            while (inBounds(nr,nf)){
+              const target = board[nr][nf];
+              if (!target){
+                moves.push({from:fromSq,to:rcToSq(nr,nf),piece:c.type,color,captured:null,promotion:null,flags:'n'});
+              } else {
+                if (target.color!==color){
+                  moves.push({from:fromSq,to:rcToSq(nr,nf),piece:c.type,color,captured:target.type,promotion:null,flags:'c'});
+                }
+                break;
+              }
+              nr+=d[0]; nf+=d[1];
+            }
+          }
+        }
+      }
+    }
+    return moves;
+  }
+
+  function applyMoveToBoard(mv, targetBoard, targetCastling){
+    const fr0 = sqToRC(mv.from), to0 = sqToRC(mv.to);
+    const fr=fr0[0], ff=fr0[1], tr=to0[0], tf=to0[1];
+    const piece = targetBoard[fr][ff];
+    targetBoard[fr][ff] = null;
+    if (mv.flags === 'e'){
+      const capRank = mv.color==='w' ? tr-1 : tr+1;
+      targetBoard[capRank][tf] = null;
+    }
+    let placed = {type: piece.type, color: piece.color};
+    if (mv.promotion) placed = {type: mv.promotion, color: piece.color};
+    targetBoard[tr][tf] = placed;
+    if (mv.flags === 'k'){
+      const rank = fr;
+      targetBoard[rank][5] = targetBoard[rank][7];
+      targetBoard[rank][7] = null;
+    } else if (mv.flags === 'q'){
+      const rank = fr;
+      targetBoard[rank][3] = targetBoard[rank][0];
+      targetBoard[rank][0] = null;
+    }
+    if (targetCastling){
+      if (piece.type==='k'){
+        if (piece.color==='w'){ targetCastling.wK=false; targetCastling.wQ=false; }
+        else { targetCastling.bK=false; targetCastling.bQ=false; }
+      }
+      if (piece.type==='r'){
+        if (mv.from==='a1') targetCastling.wQ=false;
+        if (mv.from==='h1') targetCastling.wK=false;
+        if (mv.from==='a8') targetCastling.bQ=false;
+        if (mv.from==='h8') targetCastling.bK=false;
+      }
+      if (mv.to==='a1') targetCastling.wQ=false;
+      if (mv.to==='h1') targetCastling.wK=false;
+      if (mv.to==='a8') targetCastling.bQ=false;
+      if (mv.to==='h8') targetCastling.bK=false;
+    }
+  }
+
+  function legalMovesFor(color, onlySquare){
+    const pseudo = generatePseudoMoves(color, onlySquare);
+    const legal = [];
+    for (const mv of pseudo){
+      const testBoard = cloneBoard(board);
+      applyMoveToBoard(mv, testBoard, null);
+      let kingSq = null;
+      for (let r=0;r<8 && !kingSq;r++) for (let f=0;f<8 && !kingSq;f++){
+        const c=testBoard[r][f];
+        if (c && c.type==='k' && c.color===color) kingSq = rcToSq(r,f);
+      }
+      const opp = color==='w'?'b':'w';
+      if (kingSq && !isAttacked(kingSq, opp, testBoard)){
+        legal.push(mv);
+      }
+    }
+    return legal;
+  }
+
+  function epSquareAfter(mv){
+    return mv.flags==='b' ? mv.epTarget : null;
+  }
+
+  function anyLegalMoveInPosition(testBoard, testCastling, color, testEp){
+    const savedBoard=board, savedCastling=castling, savedEp=epSquare;
+    board=testBoard; castling=testCastling; epSquare=testEp;
+    const moves = legalMovesFor(color);
+    board=savedBoard; castling=savedCastling; epSquare=savedEp;
+    return moves.length>0;
+  }
+
+  function finalizeSan(base, mv){
+    const testBoard = cloneBoard(board);
+    const testCastling = Object.assign({}, castling);
+    applyMoveToBoard(mv, testBoard, testCastling);
+    const opp = mv.color==='w'?'b':'w';
+    let oppKingSq = null;
+    for (let r=0;r<8 && !oppKingSq;r++) for (let f=0;f<8 && !oppKingSq;f++){
+      const c=testBoard[r][f];
+      if (c && c.type==='k' && c.color===opp) oppKingSq = rcToSq(r,f);
+    }
+    let suffix='';
+    if (oppKingSq && isAttacked(oppKingSq, mv.color, testBoard)){
+      const hasEscape = anyLegalMoveInPosition(testBoard, testCastling, opp, epSquareAfter(mv));
+      suffix = hasEscape ? '+' : '#';
+    }
+    return base + suffix;
+  }
+
+  function sanForMove(mv, legalSiblings){
+    if (mv.flags==='k') return finalizeSan('O-O', mv);
+    if (mv.flags==='q') return finalizeSan('O-O-O', mv);
+    const pieceLetter = mv.piece==='p' ? '' : mv.piece.toUpperCase();
+    let disambig='';
+    if (mv.piece!=='p'){
+      const siblings = legalSiblings.filter(m => m!==mv && m.piece===mv.piece && m.to===mv.to);
+      if (siblings.length){
+        const sameFile = siblings.some(m=>m.from[0]===mv.from[0]);
+        const sameRank = siblings.some(m=>m.from[1]===mv.from[1]);
+        if (!sameFile) disambig = mv.from[0];
+        else if (!sameRank) disambig = mv.from[1];
+        else disambig = mv.from;
+      }
+    }
+    const capture = mv.captured ? 'x' : '';
+    const fromFile = (mv.piece==='p' && mv.captured) ? mv.from[0] : '';
+    let san = pieceLetter + (pieceLetter ? disambig : (fromFile+disambig)) + capture + mv.to;
+    if (mv.promotion) san += '=' + mv.promotion.toUpperCase();
+    return finalizeSan(san, mv);
+  }
+
+  function doMove(mv){
+    applyMoveToBoard(mv, board, castling);
+    epSquare = epSquareAfter(mv);
+    if (mv.color==='b') fullmove++;
+    if (mv.piece==='p' || mv.captured) halfmove=0; else halfmove++;
+    turn = turn==='w'?'b':'w';
+  }
+
+  setStart();
+  if (fen) loadFen(fen);
+
+  this.reset = function(){ setStart(); };
+  this.clear = function(){ clearBoardState(); };
+  this.load = function(fenStr){ return loadFen(fenStr); };
+  this.fen = function(){ return toFen(); };
+  this.get = function(sq){ const p = pieceAt(sq); return p ? {type:p.type,color:p.color} : null; };
+  this.put = function(piece, sq){
+    const rc = sqToRC(sq);
+    if (!inBounds(rc[0],rc[1])) return false;
+    board[rc[0]][rc[1]] = {type:piece.type, color:piece.color};
+    return true;
+  };
+  this.remove = function(sq){
+    const rc = sqToRC(sq);
+    const p = board[rc[0]][rc[1]];
+    board[rc[0]][rc[1]] = null;
+    return p ? {type:p.type,color:p.color} : null;
+  };
+  this.setTurn = function(color){ turn = (color==='b') ? 'b' : 'w'; };
+  this.turn = function(){ return turn; };
+  this.board = function(){
+    const out=[];
+    for (let r=7;r>=0;r--){
+      const row=[];
+      for (let f=0;f<8;f++){
+        const c=board[r][f];
+        row.push(c?{type:c.type,color:c.color}:null);
+      }
+      out.push(row);
+    }
+    return out;
+  };
+  this.in_check = function(){
+    const ks = findKing(turn);
+    if (!ks) return false;
+    const opp = turn==='w'?'b':'w';
+    return isAttacked(ks, opp);
+  };
+  this.in_checkmate = function(){
+    return this.in_check() && legalMovesFor(turn).length===0;
+  };
+  this.in_stalemate = function(){
+    return !this.in_check() && legalMovesFor(turn).length===0;
+  };
+  this.in_draw = function(){
+    if (this.in_stalemate()) return true;
+    let pieces=[];
+    for (let r=0;r<8;r++) for (let f=0;f<8;f++){
+      const c=board[r][f];
+      if (c && c.type!=='k') pieces.push(c);
+    }
+    if (pieces.length===0) return true;
+    if (pieces.length===1 && (pieces[0].type==='b'||pieces[0].type==='n')) return true;
+    return false;
+  };
+  this.moves = function(opts){
+    opts = opts || {};
+    const legal = legalMovesFor(turn, opts.square);
+    if (!opts.verbose){
+      return legal.map(m => sanForMove(m, legal));
+    }
+    return legal.map(m => {
+      const san = sanForMove(m, legal);
+      return {from:m.from, to:m.to, piece:m.piece, color:m.color, captured:m.captured, promotion:m.promotion, flags:m.flags, san};
+    });
+  };
+  this.move = function(input){
+    const legal = legalMovesFor(turn);
+    let chosen = null;
+    if (typeof input === 'string'){
+      const clean = input.replace(/[+#!?]+$/,'');
+      for (const m of legal){
+        const san = sanForMove(m, legal).replace(/[+#]+$/,'');
+        if (san === clean){ chosen = m; break; }
+      }
+    } else if (input && input.from && input.to){
+      const candidates = legal.filter(m => m.from===input.from && m.to===input.to);
+      if (candidates.length===1){ chosen = candidates[0]; }
+      else if (candidates.length>1){
+        const promo = input.promotion || 'q';
+        chosen = candidates.find(m => m.promotion===promo) || candidates[0];
+      }
+    }
+    if (!chosen) return null;
+    const san = sanForMove(chosen, legal);
+    doMove(chosen);
+    const result = {from:chosen.from, to:chosen.to, piece:chosen.piece, color:chosen.color, captured:chosen.captured, promotion:chosen.promotion, flags:chosen.flags, san};
+    moveList.push(result);
+    return result;
+  };
+  this.history = function(opts){
+    opts = opts || {};
+    if (opts.verbose) return moveList.slice();
+    return moveList.map(m=>m.san);
+  };
+  this.load_pgn = function(pgnText){
+    let text = pgnText.replace(/\[[^\]]*\]/g,' ');
+    text = text.replace(/\{[^}]*\}/g,' ');
+    text = text.replace(/\d+\.(\.\.)?/g,' ');
+    text = text.replace(/(1-0|0-1|1\/2-1\/2|\*)\s*$/,' ');
+    const tokens = text.split(/\s+/).map(t=>t.trim()).filter(Boolean);
+    const savedBoard=cloneBoard(board), savedTurn=turn, savedCastling=Object.assign({},castling),
+          savedEp=epSquare, savedHalf=halfmove, savedFull=fullmove, savedMoveList=moveList.slice();
+    for (const tok of tokens){
+      const res = this.move(tok);
+      if (!res){
+        board=savedBoard; turn=savedTurn; castling=savedCastling; epSquare=savedEp;
+        halfmove=savedHalf; fullmove=savedFull; moveList=savedMoveList;
+        return false;
+      }
+    }
+    return true;
+  };
+}
+
+// ===========================================================================
+// REPERTOIRE DATA
+// ---------------------------------------------------------------------------
+// This is the only part of the file you should need to touch to add more
+// lines later. Each repertoire is a named opening, played from one side
+// ("w" or "b"). Each line is a full sequence of moves in plain PGN movetext
+// (move numbers optional, engine ignores them) from the very first move.
+//
+// Each repertoire also has a `section` ('white', 'black-e4' or 'black-d4')
+// and each line a `level` ('beginner', 'club' or 'advanced'). Levels are
+// cumulative: Club shows Beginner + Club lines, Advanced shows everything.
+// Line ids must never change once published: progress is stored by id.
+//
+// Rules of thumb when adding lines:
+//  - Your own moves (the side named in `side`) should be the ONE move you've
+//    chosen to play in that position — don't give yourself two different
+//    options at the same position, since you can only play one over the board.
+//  - The opponent's replies are where you branch: add a separate line for
+//    each reply you want to be ready for, repeating the shared moves that
+//    come before the branch. Lines that share a prefix are shown together
+//    in the "group" column automatically if you give them the same `group`.
+//  - Every line is validated against the rules engine when the page loads.
+//    If you make a typo (illegal move, wrong disambiguation, etc.) that line
+//    is skipped and listed in a warning banner instead of crashing the page.
+// ===========================================================================
+const REPERTOIRES = [
+  // =========================================================================
+  // WHITE · 1.e4
+  // =========================================================================
+  {
+    id: 'scotch',
+    name: 'Σκωτσέζικη παρτίδα',
+    section: 'white',
+    side: 'w',
+    blurb: 'Το βασικό σας όπλο εναντίον των 1...e5 2...Nc6: ανοίξτε αμέσως το κέντρο με 3.d4 και παίξτε με ελεύθερα, ενεργά κομμάτια.',
+    lines: [
+      {
+        id: 'scotch-basics', level: 'beginner',
+        group: 'Βαριάντα Σμιτ (4...Nf6)',
+        name: 'Η βασική ιδέα — 5.Nxc6 και 6.e5',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nxc6 bxc6 6.e5 Qe7 7.Qe2 Nd5 8.c4',
+        note: 'Η καρδιά της Σκωτσέζικης: παίρνετε στο c6 για να χαλάσετε τα πιόνια των μαύρων, προωθείτε e5 για να διώξετε τον ίππο f6 και το c4 τον διώχνει ξανά. Κερδίζετε χώρο με κάθε κίνηση. Το επίπεδο συλλόγου συνεχίζει αυτή τη βαριάντα.'
+      },
+      {
+        id: 'scotch-nxd4-early', level: 'beginner',
+        group: 'Πρόωρη αλλαγή ίππων (3...Nxd4)',
+        name: '3...Nxd4 — η βασίλισσα στο κέντρο',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.d4 Nxd4 4.Nxd4 exd4 5.Qxd4 Nf6 6.e5 Qe7 7.Bb5',
+        note: 'Συνηθισμένη απάντηση σε επίπεδο συλλόγου. Η βασίλισσά σας στέκεται με ασφάλεια στο d4, τίποτα δεν μπορεί να τη διώξει γρήγορα, και τα e5 και Bb5 κρατούν τα μαύρα δεμένα. Έχετε απλώς καλύτερη ανάπτυξη.'
+      },
+      {
+        id: 'lolli', level: 'beginner',
+        group: 'Βαριάντα Λόλι (4...Nxd4)',
+        name: 'Κύρια βαριάντα',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nxd4 5.Qxd4 Ne7 6.Bc4 Nc6 7.Qd3',
+        note: 'Η πρόωρη αλλαγή ίππων μοιάζει μετριοπαθής, αλλά η βασίλισσα στέκεται άνετα στο d4/d3 και τα λευκά παίρνουν εύκολο προβάδισμα στην ανάπτυξη, με ένα μικρό, σίγουρο πλεονέκτημα χώρου.'
+      },
+      {
+        id: 'schmidt-mieses', level: 'club',
+        group: 'Βαριάντα Σμιτ (4...Nf6)',
+        name: 'Βαριάντα Μίζες — 6.e5',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nxc6 bxc6 6.e5 Qe7 7.Qe2 Nd5 8.c4 Ba6',
+        note: 'Η πιο φυσική προσπάθεια των μαύρων εναντίον του ίππου και του πιονιού e4. Το 6.e5 κερδίζει χώρο και είναι η κύρια επιλογή στο κορυφαίο επίπεδο· μετά το 8.c4 ο ίππος διώχνεται και τα μαύρα δείχνουν το νόημα του ...Ba6, που χτυπά το c4.'
+      },
+      {
+        id: 'classical-nge7', level: 'club',
+        group: 'Κλασική βαριάντα (4...Bc5)',
+        name: 'Κύρια βαριάντα — 6...Nge7 7.Bc4',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Bc5 5.Be3 Qf6 6.c3 Nge7 7.Bc4',
+        note: 'Η παραδοσιακή κύρια βαριάντα: το Be3 προκαλεί τον αξιωματικό, το Qf6 έχει τον νου του στο d4, και τα c3 και Bc4 ολοκληρώνουν ενεργητικά την ανάπτυξη πριν κάνουν ροκέ τα μαύρα.'
+      },
+      {
+        id: 'steinitz-main', level: 'club',
+        group: 'Βαριάντα Στάινιτς (4...Qh4)',
+        name: 'Κύρια βαριάντα αναίρεσης',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Qh4 5.Nc3 Bb4 6.Be2 Qxe4 7.Nb5 Bxc3+ 8.bxc3 Kd8 9.O-O',
+        note: 'Τα μαύρα αρπάζουν το πιόνι e4, αλλά μένουν πίσω στην ανάπτυξη και στην ασφάλεια. Μείνετε ψύχραιμοι έως την κίνηση 8 — τα Nb5 και bxc3 μοιάζουν αναγκαστικά, αλλά είναι σωστά, και το O-O αφήνει τα λευκά άνετα μπροστά.'
+      },
+      {
+        id: 'scotch-mieses-deep', level: 'advanced',
+        group: 'Βαριάντα Σμιτ (4...Nf6)',
+        name: 'Μίζες — 9.b3 και το φιανκέτο',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nxc6 bxc6 6.e5 Qe7 7.Qe2 Nd5 8.c4 Ba6 9.b3 O-O-O 10.g3 Re8 11.Bb2',
+        note: 'Το b3 κρατά το c4, ώστε το κάρφωμα στη στήλη e να μην πονάει πια, και το διπλό φιανκέτο (Bb2, Bg2) στηρίζει το e5. Τα μαύρα κάνουν μεγάλο ροκέ και θα δοκιμάσουν ...f6 για να σπάσουν το κέντρο· κρατήστε το πιόνι e5 υποστηριγμένο πριν κάνετε ροκέ.'
+      },
+      {
+        id: 'scotch-classical-bb6', level: 'advanced',
+        group: 'Κλασική βαριάντα (4...Bc5)',
+        name: '5...Bb6 6.Nf5 — η επιδρομή του ίππου',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Bc5 5.Be3 Bb6 6.Nf5 d6 7.Nxg7+ Kf8 8.Nh5 Qh4 9.Ng3 Nf6 10.Nc3',
+        note: 'Αν τα μαύρα απαντήσουν στο Be3 με ...Bb6, ο ίππος πηδά στο f5 και παίρνει το g7 με σαχ. Τα μαύρα χάνουν το δικαίωμα του ροκέ και έχουν κάποια ενεργητικότητα για το πιόνι· η ήρεμη ανάπτυξη με Nc3, Qd2 και O-O-O κρατά το επιπλέον πιόνι σας.'
+      }
+    ]
+  },
+  {
+    id: 'italian',
+    name: 'Ιταλική παρτίδα',
+    section: 'white',
+    side: 'w',
+    blurb: 'Μια πιο ήσυχη εναλλακτική της Σκωτσέζικης εναντίον του 2...Nc6: c3 και d3, αργοί ελιγμοί και το d4 την κατάλληλη στιγμή.',
+    lines: [
+      {
+        id: 'giuoco-basic', level: 'beginner',
+        group: 'Τζουόκο Πιάνο (3...Bc5)',
+        name: 'Ανάπτυξη, ροκέ, Re1',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 d6 6.O-O O-O 7.Re1',
+        note: 'Ο σκελετός που χρειάζεται κάθε παίκτης της Ιταλικής: το c3 προετοιμάζει το d4 για αργότερα, το d3 κρατά ασφαλές το e4, κάντε ροκέ και βάλτε τον πύργο στο e1. Δεν χρειάζεται να απομνημονεύσετε τίποτα πέρα από την καλή ανάπτυξη.'
+      },
+      {
+        id: 'two-knights-basic', level: 'beginner',
+        group: 'Άμυνα των δύο ίππων (3...Nf6)',
+        name: '4.d3 — ήρεμο και στέρεο',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.d3 Be7 5.O-O O-O 6.Re1 d6 7.c3',
+        note: 'Εναντίον του 3...Nf6, το 4.d3 προστατεύει το e4 και αποφεύγει την τακτική ζούγκλα της επίθεσης Φριντ Λίβερ. Ίδιο σχέδιο με το Τζουόκο: ροκέ, Re1, c3 και μετά Nbd2-f1-g3.'
+      },
+      {
+        id: 'hungarian', level: 'beginner',
+        group: 'Ουγγρική άμυνα (3...Be7)',
+        name: '4.d4 — πάρτε το κέντρο',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Be7 4.d4 d6 5.Nc3 Nf6 6.h3 O-O 7.O-O',
+        note: 'Όταν τα μαύρα παίζουν παθητικά με ...Be7, πιάστε αμέσως το κέντρο με d4. Το h3 εμποδίζει το κάρφωμα του ίππου σας με ...Bg4 και κρατάτε ένα ευχάριστο πλεονέκτημα χώρου.'
+      },
+      {
+        id: 'giuoco-piano-main', level: 'club',
+        group: 'Τζουόκο Πιάνο (3...Bc5)',
+        name: 'Κύρια βαριάντα — σύστημα c3 και d3',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 d6 6.O-O a6 7.a4 Ba7 8.Re1 h6 9.h3',
+        note: 'Η πιο συνηθισμένη προσέγγιση σήμερα: c3 και d3 μαζί, με ευέλικτο κέντρο αντί για βιαστικό d4. Το a4 αποθαρρύνει το ...b5, το Ba7 βάζει τον αξιωματικό σε ασφαλή διαγώνιο και τα Re1/h3 προετοιμάζουν αργή συγκέντρωση δυνάμεων, πριν αποφασίσετε αργότερα για το d4.'
+      },
+      {
+        id: 'two-knights-d3-main', level: 'club',
+        group: 'Άμυνα των δύο ίππων (3...Nf6)',
+        name: 'Κύρια βαριάντα — 4.d3',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.d3 Bc5 5.O-O O-O 6.c3 Bb6 7.b4 d6 8.a4 a6 9.Be3 Bxe3 10.fxe3 d5 11.exd5 Nxd5',
+        note: 'Η ήρεμη απάντηση στο 3...Nf6, που παρακάμπτει τις οξείες περιπλοκές του 4.Ng5. Τα b4-a4 κερδίζουν χώρο στην πτέρυγα της βασίλισσας, και μετά την αλλαγή στο e3 τα διπλωμένα λευκά πιόνια της στήλης e βοηθούν στον έλεγχο των d4/f4 — μια δίκαιη, δοκιμασμένη ισορροπία.'
+      },
+      {
+        id: 'giuoco-nbd2', level: 'advanced',
+        group: 'Τζουόκο Πιάνο (3...Bc5)',
+        name: 'Η βόλτα του ίππου — Nbd2-f1-g3',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 d6 6.O-O a6 7.a4 Ba7 8.Re1 O-O 9.h3 h6 10.Nbd2 Re8 11.Nf1',
+        note: 'Το κλασικό αργό σχέδιο: ο ίππος b1 ταξιδεύει d2-f1-g3 και βάζει στο μάτι τα f5 και h5, ενώ με Be3 μπορείτε να αλλάξετε τον δυνατό αξιωματικό a7 των μαύρων. Μόνο τότε σκεφτείτε το d4.'
+      }
+    ]
+  },
+  {
+    id: 'w-vs-petroff',
+    name: 'Εναντίον της Άμυνας Πετρόφ',
+    section: 'white',
+    side: 'w',
+    blurb: 'Εναντίον του 2...Nf6: πάρτε στο e5, αποφύγετε τη διάσημη παγίδα και μετά κάντε μεγάλο ροκέ με 5.Nc3, για εύκολο, ενεργητικό παιχνίδι.',
+    lines: [
+      {
+        id: 'petroff-trap', level: 'beginner',
+        group: 'Το λάθος της αντιγραφής (3...Nxe4?)',
+        name: '4.Qe2! και η παγίδα της βασίλισσας',
+        pgn: '1.e4 e5 2.Nf3 Nf6 3.Nxe5 Nxe4 4.Qe2 Nf6 5.Nc6+',
+        note: 'Η αντιγραφή των λευκών με 3...Nxe4 είναι λάθος. Μετά το 4.Qe2 η στήλη e είναι ανοιχτή, και αν τα μαύρα υποχωρήσουν 4...Nf6?? το σαχ από αποκάλυψη 5.Nc6+ κερδίζει τη βασίλισσα στο d8.'
+      },
+      {
+        id: 'petroff-trap-qe7', level: 'beginner',
+        group: 'Το λάθος της αντιγραφής (3...Nxe4?)',
+        name: '4...Qe7 — τα λευκά κερδίζουν πιόνι',
+        pgn: '1.e4 e5 2.Nf3 Nf6 3.Nxe5 Nxe4 4.Qe2 Qe7 5.Qxe4 d6 6.d4 dxe5 7.dxe5',
+        note: 'Το καλύτερο για τα μαύρα μετά την αντιγραφή είναι 4...Qe7, αλλά μετά τις αλλαγές τα λευκά έχουν απλώς ένα καθαρό πιόνι παραπάνω. Θυμηθείτε: στην Πετρόφ τα μαύρα πρέπει να παίξουν πρώτα 3...d6.'
+      },
+      {
+        id: 'petroff-nc3', level: 'club',
+        group: 'Κύρια βαριάντα (3...d6)',
+        name: '5.Nc3 — ροκέ σε αντίθετες πλευρές',
+        pgn: '1.e4 e5 2.Nf3 Nf6 3.Nxe5 d6 4.Nf3 Nxe4 5.Nc3 Nxc3 6.dxc3 Be7 7.Be3 Nc6 8.Qd2 Be6 9.O-O-O',
+        note: 'Το σύγχρονο όπλο κατά της πλήξης. Το 5.Nc3 επιβάλλει την αλλαγή ίππων, τα κομμάτια σας βγαίνουν γρήγορα και μετά το O-O-O μπορείτε να προωθήσετε τα πιόνια στην πτέρυγα του βασιλιά. Απλά σχέδια, πραγματικές ευκαιρίες για νίκη.'
+      },
+      {
+        id: 'petroff-nc3-qd2', level: 'advanced',
+        group: 'Κύρια βαριάντα (3...d6)',
+        name: '5.Nc3 με ...Bf5',
+        pgn: '1.e4 e5 2.Nf3 Nf6 3.Nxe5 d6 4.Nf3 Nxe4 5.Nc3 Nxc3 6.dxc3 Nc6 7.Bf4 Be7 8.Qd2 Bf5 9.O-O-O Qd7',
+        note: 'Ίδια ιδέα, με Bf4 αντί για Be3. Εδώ και οι δύο πλευρές κάνουν μεγάλο ροκέ, οπότε κρίνεται από το ποιος ανοίγει γρηγορότερα στήλες — τα h4-h5 και Nd4 είναι τυπικά για τα λευκά.'
+      }
+    ]
+  },
+  {
+    id: 'w-vs-philidor',
+    name: 'Εναντίον της Άμυνας Φιλιντόρ',
+    section: 'white',
+    side: 'w',
+    blurb: 'Εναντίον του 2...d6: χτυπήστε το κέντρο με 3.d4 και τιμωρήστε τα συνηθισμένα λάθη.',
+    lines: [
+      {
+        id: 'philidor-bg4', level: 'beginner',
+        group: 'Πρόωρο ...Bg4',
+        name: '3...Bg4? 4.dxe5 — η βασίλισσα έρχεται στο b3',
+        pgn: '1.e4 e5 2.Nf3 d6 3.d4 Bg4 4.dxe5 Bxf3 5.Qxf3 dxe5 6.Bc4 Nf6 7.Qb3',
+        note: 'Τα μαύρα δίνουν το ζεύγος των αξιωματικών για να μείνουν ίσα στα πιόνια, αλλά η βασίλισσα και ο αξιωματικός σας χτυπούν τώρα ταυτόχρονα τα f7 και b7. Τα μαύρα θα χάσουν πιόνι.'
+      },
+      {
+        id: 'philidor-exd4', level: 'club',
+        group: 'Βαριάντα της αλλαγής (3...exd4)',
+        name: '4.Nxd4 — χώρος και εύκολη ανάπτυξη',
+        pgn: '1.e4 e5 2.Nf3 d6 3.d4 exd4 4.Nxd4 Nf6 5.Nc3 Be7 6.Bf4 O-O 7.Qd2',
+        note: 'Τα μαύρα παραχωρούν το κέντρο. Έχετε περισσότερο χώρο, φυσικά τετράγωνα για κάθε κομμάτι και την επιλογή να κάνετε μεγάλο ροκέ και να προωθήσετε g4.'
+      },
+      {
+        id: 'philidor-nd7', level: 'club',
+        group: 'Στήσιμο Χάναμ (3...Nd7)',
+        name: '4.Bc4 — πίεση στο f7',
+        pgn: '1.e4 e5 2.Nf3 d6 3.d4 Nd7 4.Bc4 c6 5.O-O Be7 6.a4',
+        note: 'Ο αξιωματικός στο c4 στοχεύει το f7 και κάνει τα μαύρα προσεκτικά. Το a4 εμποδίζει το ...b5 να διώξει τον αξιωματικό. Σχέδιο: Nc3, Re1 και διατήρηση της έντασης στο κέντρο.'
+      }
+    ]
+  },
+  {
+    id: 'w-vs-sicilian',
+    name: 'Εναντίον της Σικελικής — Αλάπιν (2.c3)',
+    section: 'white',
+    side: 'w',
+    blurb: 'Ένα σύστημα με λίγη θεωρία και πολλή λογική εναντίον του 1...c5: προετοιμάστε το d4 με c3 και αποκτήστε μεγάλο κέντρο πιονιών.',
+    lines: [
+      {
+        id: 'alapin-d5', level: 'beginner',
+        group: '2...d5',
+        name: '2...d5 3.exd5 Qxd5 4.d4',
+        pgn: '1.e4 c5 2.c3 d5 3.exd5 Qxd5 4.d4 Nf6 5.Nf3 Bg4 6.Be2 e6 7.O-O Nc6 8.Be3 cxd4 9.cxd4 Be7 10.Nc3',
+        note: 'Η μαύρη βασίλισσα βγαίνει νωρίς. Αναπτύσσεστε κερδίζοντας τέμπο, το Nc3 χτυπά τη βασίλισσα, και συχνά καταλήγετε με απομονωμένο πιόνι d που δίνει στα κομμάτια σας μεγάλη ενεργητικότητα.'
+      },
+      {
+        id: 'alapin-e6', level: 'beginner',
+        group: '2...e6',
+        name: '2...e6 — σε στιλ Γαλλικής',
+        pgn: '1.e4 c5 2.c3 e6 3.d4 d5 4.exd5 exd5 5.Nf3 Nc6 6.Bb5 Bd6 7.dxc5 Bxc5 8.O-O Ne7 9.Nbd2 O-O 10.Nb3',
+        note: 'Μετά την αλλαγή τα μαύρα έχουν απομονωμένο πιόνι στο d5. Τα Nb3 και Nbd4 το μπλοκάρουν — βάλτε ένα κομμάτι μπροστά από το απομονωμένο πιόνι και χτυπήστε το αργότερα.'
+      },
+      {
+        id: 'alapin-nf6', level: 'club',
+        group: '2...Nf6',
+        name: '2...Nf6 3.e5 Nd5 4.d4',
+        pgn: '1.e4 c5 2.c3 Nf6 3.e5 Nd5 4.d4 cxd4 5.Nf3 e6 6.cxd4 d6 7.Bc4 Nc6 8.O-O Be7 9.Qe2 O-O 10.Nc3',
+        note: 'Το κύριο πεδίο μάχης. Το πιόνι σας στο e5 κερδίζει χώρο, ο ίππος στο d5 είναι στόχος, και με Bc4, Qe2 και Rd1 κρατάτε ένα άνετο πλεονέκτημα.'
+      },
+      {
+        id: 'alapin-d6', level: 'club',
+        group: '2...d6',
+        name: '2...d6 — χτίστε το μεγάλο κέντρο',
+        pgn: '1.e4 c5 2.c3 d6 3.d4 Nf6 4.Bd3 cxd4 5.cxd4 g6 6.Nc3 Bg7 7.h3 O-O 8.Nf3',
+        note: 'Τα μαύρα σας αφήνουν να έχετε και το e4 και το d4. Κρατήστε τα προστατευμένα, κάντε ροκέ και αργότερα ψάξτε το d5 ή το e5 για να κερδίσετε χώρο.'
+      },
+      {
+        id: 'alapin-nf6-bb5', level: 'advanced',
+        group: '2...Nf6',
+        name: '2...Nf6 με ...Nc6 — 8.Bb5',
+        pgn: '1.e4 c5 2.c3 Nf6 3.e5 Nd5 4.d4 cxd4 5.Nf3 Nc6 6.cxd4 d6 7.Bc4 Nb6 8.Bb5 dxe5 9.Nxe5 Bd7 10.Nxd7 Qxd7 11.Nc3',
+        note: 'Όταν τα μαύρα χτυπούν το c4 με ...Nb6, ο αξιωματικός πηδά στο b5 και καρφώνει τον ίππο c6. Μετά τις αλλαγές έχετε απομονωμένο πιόνι d, αλλά πολύ ενεργά κομμάτια και εύκολο σχέδιο: O-O, Be3, Rc1.'
+      }
+    ]
+  },
+  {
+    id: 'w-vs-french',
+    name: 'Εναντίον της Γαλλικής — Προώθηση (3.e5)',
+    section: 'white',
+    side: 'w',
+    blurb: 'Κερδίστε χώρο με 3.e5, στηρίξτε το με c3 και Nf3 και παίξτε στην πτέρυγα του βασιλιά.',
+    lines: [
+      {
+        id: 'french-adv-basic', level: 'beginner',
+        group: '3...c5 4.c3',
+        name: 'Η αλυσίδα πιονιών — 5...Bd7',
+        pgn: '1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Nc6 5.Nf3 Bd7 6.Be2 Nge7 7.Na3 cxd4 8.cxd4 Nf5 9.Nc2',
+        note: 'Η αλυσίδα σας d4-e5 στριμώχνει τα μαύρα. Τα c3 και Nf3 κρατούν ασφαλές το d4· το Na3-c2 είναι μια έξυπνη διαδρομή που προστατεύει ξανά το d4. Τα μαύρα χτυπούν πάντα τη βάση της αλυσίδας (d4) — δουλειά σας είναι να την κρατήσετε.'
+      },
+      {
+        id: 'french-adv-qb6', level: 'club',
+        group: '3...c5 4.c3',
+        name: '5...Qb6 6.Be2 — η κύρια βαριάντα',
+        pgn: '1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Nc6 5.Nf3 Qb6 6.Be2 cxd4 7.cxd4 Nh6 8.Nc3 Nf5 9.Na4',
+        note: 'Τα μαύρα συγκεντρώνουν πίεση στο d4 με τη βασίλισσα και τους ίππους. Το Na4 διώχνει τη βασίλισσα και ελέγχει τα b6/c5. Μην αρπάζετε υλικό με το πιόνι d4 — απλώς κρατήστε το προστατευμένο και παίξτε αργότερα b4 ή Bf4.'
+      },
+      {
+        id: 'french-adv-b6', level: 'club',
+        group: '3...b6',
+        name: '3...b6 — αλλαγή του κακού αξιωματικού',
+        pgn: '1.e4 e6 2.d4 d5 3.e5 b6 4.c3 Qd7 5.Nf3 Ba6 6.Bxa6 Nxa6 7.O-O',
+        note: 'Τα μαύρα θέλουν να αλλάξουν τον «κακό» λευκοτετράγωνο αξιωματικό τους. Αφήστε τα, κάντε ροκέ, και ο ίππος στο a6 στέκεται αδέξια. Το πλεονέκτημά σας στον χώρο παραμένει.'
+      },
+      {
+        id: 'french-adv-na4', level: 'advanced',
+        group: '3...c5 4.c3',
+        name: '9.Na4 Qa5+ — αλλαγή του καλού αξιωματικού',
+        pgn: '1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Nc6 5.Nf3 Qb6 6.Be2 cxd4 7.cxd4 Nh6 8.Nc3 Nf5 9.Na4 Qa5+ 10.Bd2 Bb4 11.Bc3',
+        note: 'Μετά το Na4 η βασίλισσα δίνει σαχ από το a5 και τα μαύρα προτείνουν αλλαγή αξιωματικών στο b4. Το Bc3 κρατά το d4 καλυμμένο· μένετε με σίγουρο πλεονέκτημα χώρου και ο λευκοτετράγωνος αξιωματικός των μαύρων είναι ακόμη το προβληματικό κομμάτι.'
+      }
+    ]
+  },
+  {
+    id: 'w-vs-caro',
+    name: 'Εναντίον της Κάρο-Καν — Προώθηση (3.e5)',
+    section: 'white',
+    side: 'w',
+    blurb: 'Η ίδια προσέγγιση με κέρδος χώρου όπως και στη Γαλλική: 3.e5, γρήγορη ανάπτυξη και c4 για να ανοίξει η πτέρυγα της βασίλισσας.',
+    lines: [
+      {
+        id: 'caro-adv-basic', level: 'beginner',
+        group: '3...Bf5',
+        name: 'Σύστημα Σορτ — 4.Nf3 και 5.Be2',
+        pgn: '1.e4 c6 2.d4 d5 3.e5 Bf5 4.Nf3 e6 5.Be2 c5 6.Be3 cxd4 7.Nxd4 Ne7 8.O-O',
+        note: 'Απλό και υγιές: αναπτύξτε, προστατέψτε το d4 με Be3 και κάντε ροκέ. Αν τα μαύρα αλλάξουν στο d4, ο ίππος σας φτάνει σε θαυμάσιο κεντρικό τετράγωνο. Το πιόνι στο e5 δίνει στα κομμάτια σας περισσότερο χώρο από ό,τι έχουν τα μαύρα.'
+      },
+      {
+        id: 'caro-adv-c5', level: 'club',
+        group: '3...c5',
+        name: '3...c5 4.dxc5',
+        pgn: '1.e4 c6 2.d4 d5 3.e5 c5 4.dxc5 e6 5.Nf3 Bxc5 6.Bd3 Nc6 7.O-O',
+        note: 'Τα μαύρα παίζουν ...c5 με μία κίνηση. Πάρτε το, αναπτυχθείτε γρήγορα και χρησιμοποιήστε το πιόνι e5 ως αιχμή του δόρατος για επίθεση στον βασιλιά με Bd3 και Qe2.'
+      },
+      {
+        id: 'caro-adv-short', level: 'club',
+        group: '3...Bf5',
+        name: '5...c5 6.Be3 — και μετά c4',
+        pgn: '1.e4 c6 2.d4 d5 3.e5 Bf5 4.Nf3 e6 5.Be2 c5 6.Be3 Nd7 7.O-O Ne7 8.c4',
+        note: 'Το Be3 στηρίζει το d4 απέναντι στο ...c5, και αφού κάνετε ροκέ το c4 ανοίγει την πτέρυγα της βασίλισσας, όπου τα κομμάτια σας είναι καλύτερα τοποθετημένα. Σχέδιο που χρησιμοποιούν πολλοί κορυφαίοι παίκτες.'
+      },
+      {
+        id: 'caro-adv-nd7', level: 'advanced',
+        group: '3...Bf5',
+        name: '5...Nd7 — η διαδρομή του ίππου Nbd2-b3',
+        pgn: '1.e4 c6 2.d4 d5 3.e5 Bf5 4.Nf3 e6 5.Be2 Nd7 6.O-O Ne7 7.Nbd2 h6 8.Nb3',
+        note: 'Αν τα μαύρα καθυστερήσουν το ...c5, βάλτε έναν ίππο στο b3 για να ελέγχει το c5 και να εμποδίζει το απελευθερωτικό σπάσιμο. Μετά Bd2, c3 και επέκταση στην πτέρυγα της βασίλισσας.'
+      }
+    ]
+  },
+  {
+    id: 'w-vs-scandi',
+    name: 'Εναντίον της Σκανδιναβικής',
+    section: 'white',
+    side: 'w',
+    blurb: 'Εναντίον του 1...d5: πάρτε, αναπτυχθείτε με τέμπο πάνω στη βασίλισσα και αξιοποιήστε το προβάδισμα στην ανάπτυξη.',
+    lines: [
+      {
+        id: 'scandi-qa5', level: 'beginner',
+        group: '2...Qxd5 3.Nc3',
+        name: '3...Qa5 — κύρια βαριάντα',
+        pgn: '1.e4 d5 2.exd5 Qxd5 3.Nc3 Qa5 4.d4 Nf6 5.Nf3 c6 6.Bc4 Bf5 7.Bd2 e6 8.Qe2 Bb4 9.O-O-O',
+        note: 'Κάθε κίνηση των λευκών αναπτύσσει ένα κομμάτι. Το Bd2 ξεκαρφώνει τον ίππο c3, τα Qe2 και O-O-O φέρνουν τα πάντα στο παιχνίδι, και τα κόλπα με Nd5 αιωρούνται.'
+      },
+      {
+        id: 'scandi-qd6', level: 'club',
+        group: '2...Qxd5 3.Nc3',
+        name: '3...Qd6 — στήσιμο με φιανκέτο',
+        pgn: '1.e4 d5 2.exd5 Qxd5 3.Nc3 Qd6 4.d4 Nf6 5.Nf3 a6 6.g3 Bg4 7.Bg2 Nc6 8.O-O',
+        note: 'Η σύγχρονη υποχώρηση της βασίλισσας. Το φιανκέτο με Bg2 χτυπά στη μεγάλη διαγώνιο και κρατά ασφαλή τον βασιλιά σας· με Bf4 ή Nb5 μπορείτε αργότερα να ενοχλήσετε τη βασίλισσα d6.'
+      },
+      {
+        id: 'scandi-qd8', level: 'club',
+        group: '2...Qxd5 3.Nc3',
+        name: '3...Qd8 — η υποχώρηση',
+        pgn: '1.e4 d5 2.exd5 Qxd5 3.Nc3 Qd8 4.d4 Nf6 5.Nf3 Bg4 6.h3 Bxf3 7.Qxf3 c6 8.Be3 e6 9.Bd3',
+        note: 'Τα μαύρα σας δίνουν το ζεύγος των αξιωματικών για να ολοκληρώσουν την ανάπτυξη. Κάντε μεγάλο ροκέ και χρησιμοποιήστε τους αξιωματικούς· τα μαύρα είναι στέρεα αλλά παθητικά.'
+      },
+      {
+        id: 'scandi-nf6', level: 'club',
+        group: '2...Nf6',
+        name: '2...Nf6 3.d4 Nxd5 4.c4',
+        pgn: '1.e4 d5 2.exd5 Nf6 3.d4 Nxd5 4.c4 Nb6 5.Nf3 g6 6.Nc3 Bg7 7.h3',
+        note: 'Διώξτε τον ίππο με c4 και κρατήστε μεγάλο κέντρο πιονιών. Το h3 σταματά το ...Bg4. Τα μαύρα θα πιέσουν το d4, οπότε κρατήστε το καλά προστατευμένο.'
+      }
+    ]
+  },
+  {
+    id: 'w-vs-pirc',
+    name: 'Εναντίον Πιρτς, Μοντέρνας και Αλιέχιν',
+    section: 'white',
+    side: 'w',
+    blurb: 'Εναντίον των υπερμοντέρνων αμυνών: χτίστε το κέντρο, και απέναντι στην Πιρτς και τη Μοντέρνα χρησιμοποιήστε την απλή επίθεση Be3-Qd2.',
+    lines: [
+      {
+        id: 'pirc-150', level: 'beginner',
+        group: 'Πιρτς (1...d6 2...Nf6 3...g6)',
+        name: 'Be3, Qd2, μεγάλο ροκέ',
+        pgn: '1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.Be3 Bg7 5.Qd2 O-O 6.O-O-O c6 7.f3',
+        note: 'Το πιο εύκολο επιθετικό σχέδιο στο σκάκι: τα Be3 και Qd2 στοχεύουν το h6 για να αλλάξουν τον αξιωματικό g7, το f3 κρατά το e4, και μετά τα h4-h5 ανοίγουν τη στήλη h εναντίον του βασιλιά που έκανε ροκέ.'
+      },
+      {
+        id: 'pirc-c6', level: 'club',
+        group: 'Πιρτς (1...d6 2...Nf6 3...g6)',
+        name: '4...c6 5.Qd2 b5 — τα μαύρα περιμένουν',
+        pgn: '1.e4 d6 2.d4 Nf6 3.Nc3 g6 4.Be3 c6 5.Qd2 b5 6.Bd3 Nbd7 7.Nf3',
+        note: 'Τα μαύρα καθυστερούν το ροκέ και επεκτείνονται στην πτέρυγα της βασίλισσας. Μην κάνετε μεγάλο ροκέ πάνω στο ...b4· αναπτυχθείτε κανονικά με Bd3 και Nf3 και μετά αποφασίστε.'
+      },
+      {
+        id: 'modern-g6', level: 'club',
+        group: 'Μοντέρνα (1...g6)',
+        name: '1...g6 — ίδιο σχέδιο',
+        pgn: '1.e4 g6 2.d4 Bg7 3.Nc3 d6 4.Be3 a6 5.Qd2 Nd7 6.f4',
+        note: 'Χωρίς ...Nf6 τα μαύρα είναι πιο ευέλικτα, αλλά το σχέδιο Be3-Qd2 εξακολουθεί να δουλεύει. Το f4 κερδίζει επιπλέον χώρο· μπορεί να ακολουθήσει e5 για να στριμώξει τα μαύρα.'
+      },
+      {
+        id: 'alekhine-modern', level: 'club',
+        group: 'Αλιέχιν (1...Nf6)',
+        name: 'Μοντέρνα βαριάντα — 4.Nf3',
+        pgn: '1.e4 Nf6 2.e5 Nd5 3.d4 d6 4.Nf3 Bg4 5.Be2 e6 6.O-O Be7 7.c4 Nb6 8.h3 Bh5 9.exd6 cxd6 10.Nc3',
+        note: 'Διώξτε τον ίππο μία φορά με c4, μετά αλλάξτε στο d6 και αναπτυχθείτε. Κρατάτε περισσότερο χώρο και ωραίο κέντρο χωρίς κανένα ρίσκο.'
+      },
+      {
+        id: 'alekhine-g6', level: 'advanced',
+        group: 'Αλιέχιν (1...Nf6)',
+        name: 'Ιδέες με 4...dxe5 και 4...g6',
+        pgn: '1.e4 Nf6 2.e5 Nd5 3.d4 d6 4.Nf3 dxe5 5.Nxe5 g6 6.Bc4 c6 7.O-O Bg7 8.Re1',
+        note: 'Αν τα μαύρα πάρουν νωρίς στο e5, ο ίππος σας φτάνει σε θαυμάσιο κεντρικό τετράγωνο και το Bc4 χτυπά τα d5 και f7. Το Re1 προσθέτει πίεση στη στήλη e.'
+      }
+    ]
+  },
+
+  // =========================================================================
+  // BLACK vs 1.e4 — 1...e5
+  // =========================================================================
+  {
+    id: 'b-vs-ruy',
+    name: 'Εναντίον της Ισπανικής — Κλειστή (3...a6)',
+    section: 'black-e4',
+    side: 'b',
+    blurb: 'Απαντήστε στο 3.Bb5 με την Άμυνα Μόρφι και τη στέρεη κλειστή Ισπανική, καθώς και με τις βαριάντες της αλλαγής και του 5.d3.',
+    lines: [
+      {
+        id: 'ruy-closed-basic', level: 'beginner',
+        group: 'Κλειστή Ισπανική',
+        name: 'Το στήσιμο Μόρφι',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O',
+        note: 'Ρωτήστε τον αξιωματικό με ...a6, αναπτυχθείτε με ...Nf6 και ...Be7 και μετά ...b5 για να τον απομακρύνετε από τον ίππο c6. Κάντε ροκέ και η θέση είναι στέρεη σαν βράχος.'
+      },
+      {
+        id: 'ruy-exchange', level: 'beginner',
+        group: 'Βαριάντα της αλλαγής (4.Bxc6)',
+        name: '4.Bxc6 dxc6 5.O-O f6',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Bxc6 dxc6 5.O-O f6 6.d4 exd4 7.Nxd4 c5 8.Nb3 Qxd1 9.Rxd1 Bg4 10.f3 Be6',
+        note: 'Μη φοβάστε την αλλαγή. Έχετε το ζεύγος των αξιωματικών, το ...f6 κρατά ήρεμα το e5, και μετά την αλλαγή των βασιλισσών οι αξιωματικοί σας κάνουν το φινάλε άνετο.'
+      },
+      {
+        id: 'ruy-zaitsev', level: 'club',
+        group: 'Κλειστή Ισπανική',
+        name: 'Ζάιτσεφ — 9...Bb7 10...Re8',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3 Bb7 10.d4 Re8',
+        note: 'Τα Bb7 και Re8 πιέζουν το e4 και προετοιμάζουν τα ...Bf8 και ...exd4. Μια κλασική κύρια βαριάντα με αρχές· όλη η μάχη γίνεται για τα τετράγωνα e4 και d4.'
+      },
+      {
+        id: 'ruy-d3', level: 'club',
+        group: '5.d3 (σε στιλ αντι-Βερολίνου)',
+        name: '5.d3 d6 — κρατήστε το απλό',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.d3 d6 6.c3 Be7 7.O-O O-O 8.Re1 b5 9.Bc2',
+        note: 'Ήσυχη σύγχρονη Ισπανική. Κάντε ό,τι και τα λευκά: ...d6, ...Be7, ροκέ, ...b5. Μετά, τα ...Re8, ...Bf8 και ...h6 είναι οι τυπικές κινήσεις ανασύνταξης.'
+      },
+      {
+        id: 'ruy-nc3', level: 'club',
+        group: '5.Nc3',
+        name: '5.Nc3 b5 — ο αξιωματικός υποχωρεί',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.Nc3 b5 6.Bb3 Be7 7.d3 d6',
+        note: 'Απέναντι στο πρόωρο Nc3 απλώς διώξτε τον αξιωματικό με ...b5 και αναπτυχθείτε. Προσέξτε το Ng5 που χτυπά το f7 πριν κάνετε ροκέ.'
+      },
+      {
+        id: 'ruy-zaitsev-deep', level: 'advanced',
+        group: 'Κλειστή Ισπανική',
+        name: 'Ζάιτσεφ — 11.Nbd2 Bf8',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3 Bb7 10.d4 Re8 11.Nbd2 Bf8 12.a4 h6 13.Bc2 exd4 14.cxd4 Nb4 15.Bb1 c5',
+        note: 'Το πραγματικό μέσο παιχνίδι της Ζάιτσεφ: τα ...exd4 και ...Nb4 χτυπούν το κέντρο και τον αξιωματικό c2, και μετά το ...c5 χτυπά το d4. Οξύ και πλούσιο· μάθετε αυτές τις κινήσεις πριν το παίξετε σε σοβαρή παρτίδα.'
+      }
+    ]
+  },
+  {
+    id: 'b-vs-italian',
+    name: 'Εναντίον Ιταλικής και Έβανς (3...Bc5)',
+    section: 'black-e4',
+    side: 'b',
+    blurb: 'Απαντήστε στο 3.Bc4 με 3...Bc5: το Τζουόκο Πιάνο, οι ανοιχτές βαριάντες με 5.d4 και το γκαμπί Έβανς.',
+    lines: [
+      {
+        id: 'bi-giuoco-basic', level: 'beginner',
+        group: 'Τζουόκο Πιανίσιμο (4.c3 5.d3)',
+        name: 'Ανάπτυξη και ροκέ',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 d6 6.O-O O-O',
+        note: 'Συμμετρικό και ασφαλές. Προσέξτε τα καρφώματα με Bg5 και τις επιθέσεις Ng5 στο f7· τα ...h6 και ...a6 (με ...Ba7) είναι οι τυπικοί τρόποι για να τα κρατήσετε όλα ασφαλή.'
+      },
+      {
+        id: 'bi-o-o', level: 'beginner',
+        group: '4.O-O',
+        name: '4.O-O Nf6 5.d3 d6',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.O-O Nf6 5.d3 d6 6.c3 O-O',
+        note: 'Ίδια δομή με το Πιανίσιμο, απλώς με άλλη σειρά κινήσεων. Αναπτυχθείτε κανονικά και κάντε ροκέ.'
+      },
+      {
+        id: 'bi-pianissimo', level: 'club',
+        group: 'Τζουόκο Πιανίσιμο (4.c3 5.d3)',
+        name: '...a6, ...Ba7, ...h6',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 d6 6.O-O O-O 7.Re1 a6 8.Bb3 Ba7 9.h3 h6 10.Nbd2 Re8',
+        note: 'Η σύγχρονη κύρια βαριάντα. Τα ...a6 και ...Ba7 γλιτώνουν τον αξιωματικό από τις ενοχλήσεις με d4 και b4, το ...h6 σταματά τα Bg5 και Ng5. Σχεδιάστε ...Be6 για να αλλάξετε τον δυνατό αξιωματικό των λευκών.'
+      },
+      {
+        id: 'bi-d4-bb4', level: 'club',
+        group: 'Ανοιχτές βαριάντες (4.c3 Nf6 5.d4)',
+        name: '5.d4 exd4 6.cxd4 Bb4+',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d4 exd4 6.cxd4 Bb4+ 7.Bd2 Bxd2+ 8.Nbxd2 d5 9.exd5 Nxd5 10.Qb3 Nce7 11.O-O O-O',
+        note: 'Η κλασική απάντηση στο μεγάλο κέντρο: σαχ, αλλαγή αξιωματικών και χτύπημα με ...d5. Τα λευκά μένουν με απομονωμένο πιόνι d· εσείς έχετε ασφαλές μπλοκάρισμα στο d5.'
+      },
+      {
+        id: 'bi-d4-e5', level: 'club',
+        group: 'Ανοιχτές βαριάντες (4.c3 Nf6 5.d4)',
+        name: '6.e5 d5! 7.Bb5 Ne4',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d4 exd4 6.e5 d5 7.Bb5 Ne4 8.cxd4 Bb4+',
+        note: 'Όταν χτυπούν τον ίππο, αντεπιτεθείτε: το ...d5 χτυπά τον αξιωματικό, το ...Ne4 πιάνει δυνατό τετράγωνο και το ...Bb4+ ολοκληρώνει την ανάπτυξη με τέμπο.'
+      },
+      {
+        id: 'bi-evans', level: 'advanced',
+        group: 'Γκαμπί Έβανς (4.b4)',
+        name: 'Άμυνα Λάσκερ — επιστρέψτε το πιόνι',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4 Bxb4 5.c3 Ba5 6.d4 d6 7.O-O Bb6 8.dxe5 dxe5 9.Qxd8+ Nxd8 10.Nxe5 Be6',
+        note: 'Πάρτε το πιόνι του γκαμπί και μετά δώστε το πίσω για να σβήσετε την επίθεση των λευκών. Μετά την αλλαγή των βασιλισσών έχετε ένα υγιές, ελαφρώς καλύτερο φινάλε με το ζεύγος των αξιωματικών.'
+      }
+    ]
+  },
+  {
+    id: 'b-vs-scotch',
+    name: 'Εναντίον της Σκωτσέζικης (3.d4)',
+    section: 'black-e4',
+    side: 'b',
+    blurb: 'Πάρτε στο d4 και χτυπήστε το e4 με ...Nf6: η βαριάντα Σμιτ, οι Σκωτσέζικοι τέσσερις ίπποι και τα δύο Σκωτσέζικα γκαμπί.',
+    lines: [
+      {
+        id: 'bs-bd3', level: 'beginner',
+        group: 'Σμιτ (4...Nf6)',
+        name: '5.Nxc6 bxc6 6.Bd3 d5',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nxc6 bxc6 6.Bd3 d5 7.exd5 cxd5 8.O-O Be7 9.Re1 O-O',
+        note: 'Μετά την αλλαγή στο c6, το άμεσο ...d5 ελευθερώνει το παιχνίδι σας. Παίρνετε το κεντρικό πιόνι και μια ανοιχτή στήλη b για τον πύργο σας.'
+      },
+      {
+        id: 'bs-mieses', level: 'club',
+        group: 'Σμιτ (4...Nf6)',
+        name: 'Μίζες — 6.e5 Qe7',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nxc6 bxc6 6.e5 Qe7 7.Qe2 Nd5 8.c4 Ba6 9.b3 O-O-O',
+        note: 'Ο ίππος πρέπει να μετακινηθεί, γι\' αυτό το ...Qe7 καρφώνει πρώτα το πιόνι e5. Μετά το ...Ba6 το πιόνι c4 είναι καρφωμένο στη βασίλισσα, και εσείς κάνετε μεγάλο ροκέ και σπάτε με ...f6 ή ...d6.'
+      },
+      {
+        id: 'bs-four-knights', level: 'club',
+        group: 'Σκωτσέζικοι τέσσερις ίπποι (4...Nf6 5.Nc3)',
+        name: '5.Nc3 Bb4 — η κύρια βαριάντα',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nc3 Bb4 6.Nxc6 bxc6 7.Bd3 d5 8.exd5 cxd5 9.O-O O-O 10.Bg5 c6',
+        note: 'Καρφώστε τον ίππο c3 και χτυπήστε το e4. Τα ...d5 και ...c6 σας δίνουν στέρεο κέντρο· το κάρφωμα με Bg5 είναι ενοχλητικό, αλλά τα ...h6 ή ...Be7 το αντιμετωπίζουν.'
+      },
+      {
+        id: 'bs-scotch-gambit', level: 'club',
+        group: 'Σκωτσέζικο γκαμπί (4.Bc4)',
+        name: '4.Bc4 Bc5 — προς την Ιταλική',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4 Bc5 5.c3 Nf6 6.e5 d5 7.Bb5 Ne4 8.cxd4 Bb4+',
+        note: 'Μεταπίπτει στις βαριάντες σας της Ιταλικής — η ίδια αντεπίθεση με ...d5, ...Ne4 και ...Bb4+ δουλεύει τέλεια.'
+      },
+      {
+        id: 'bs-goring', level: 'advanced',
+        group: 'Γκαμπί Γκέρινγκ (4.c3)',
+        name: '4.c3 d5 — άρνηση με στιλ',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.c3 d5 5.exd5 Qxd5 6.cxd4 Bg4 7.Be2 Bb4+ 8.Nc3',
+        note: 'Μην πάρετε δεύτερο πιόνι. Το ...d5 απαντά στο κέντρο, το ...Bg4 πιέζει το d4 και το ...Bb4+ αναπτύσσει με σαχ. Τα μαύρα ισοφαρίζουν εύκολα.'
+      }
+    ]
+  },
+  {
+    id: 'b-vs-e4-others',
+    name: 'Εναντίον άλλων βαριαντών 1.e4 e5',
+    section: 'black-e4',
+    side: 'b',
+    blurb: 'Πρόωρες επιθέσεις της βασίλισσας, Τέσσερις ίπποι, Ποντσιάνι, Βιεννέζικη, Γκαμπί του βασιλιά, Άνοιγμα του αξιωματικού και Παρτίδα του κέντρου.',
+    lines: [
+      {
+        id: 'bo-scholars', level: 'beginner',
+        group: 'Πρόωρη επίθεση της βασίλισσας (2.Qh5)',
+        name: 'Πώς σταματάτε το ματ του βοσκού',
+        pgn: '1.e4 e5 2.Qh5 Nc6 3.Bc4 g6 4.Qf3 Nf6 5.Ne2 Bg7 6.Nbc3 d6',
+        note: 'Προστατέψτε το e5 με ...Nc6, κόψτε τη βασίλισσα με ...g6 και μετά κλείστε ξανά τον δρόμο προς το f7 με ...Nf6. Η πρόωρη βασίλισσα θα κυνηγηθεί και εσείς θα έχετε προβάδισμα στην ανάπτυξη.'
+      },
+      {
+        id: 'bo-four-knights', level: 'beginner',
+        group: 'Τέσσερις ίπποι (3.Nc3)',
+        name: 'Ρουμπινστάιν — 4.Bb5 Nd4',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Nd4 5.Nxd4 exd4 6.e5 dxc3 7.exf6 Qxf6 8.dxc3 Qe5+ 9.Qe2 Qxe2+ 10.Bxe2',
+        note: 'Η ενεργητική Άμυνα Ρουμπινστάιν: το ...Nd4 αποφεύγει το κάρφωμα και επιβάλλει αλλαγές προς ένα ισόπαλο φινάλε. Μαθαίνεται εύκολα και είναι πολύ στέρεη.'
+      },
+      {
+        id: 'bo-four-knights-d4', level: 'club',
+        group: 'Τέσσερις ίπποι (3.Nc3)',
+        name: '4.d4 — Σκωτσέζικοι τέσσερις ίπποι',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.d4 exd4 5.Nxd4 Bb4 6.Nxc6 bxc6 7.Bd3 d5',
+        note: 'Μεταπίπτει στη βαριάντα σας με τους Σκωτσέζικους τέσσερις ίππους. Ίδιο σχέδιο: κάρφωμα, ...d5, ροκέ.'
+      },
+      {
+        id: 'bo-ponziani', level: 'club',
+        group: 'Ποντσιάνι (3.c3)',
+        name: '3.c3 Nf6 4.d4 Nxe4',
+        pgn: '1.e4 e5 2.Nf3 Nc6 3.c3 Nf6 4.d4 Nxe4 5.d5 Ne7 6.Nxe5 Ng6 7.Nxg6 hxg6',
+        note: 'Αντεπιτεθείτε στο e4 αντί να αμυνθείτε. Μετά τις αλλαγές ο πύργος σας βρίσκεται ήδη στην ημιάνοιχτη στήλη h και η θέση είναι απόλυτα ίση.'
+      },
+      {
+        id: 'bo-centre-game', level: 'club',
+        group: 'Παρτίδα του κέντρου (2.d4)',
+        name: '2.d4 exd4 3.Qxd4 Nc6',
+        pgn: '1.e4 e5 2.d4 exd4 3.Qxd4 Nc6 4.Qe3 Nf6 5.Nc3 Bb4 6.Bd2 O-O 7.O-O-O Re8',
+        note: 'Αναπτυχθείτε με τέμπο πάνω στη βασίλισσα. Το ...Re8 χτυπά αμέσως το e4· η πρόωρη λευκή βασίλισσα κόστισε χρόνο και είστε άνετα.'
+      },
+      {
+        id: 'bo-vienna-f4', level: 'club',
+        group: 'Βιεννέζικη (2.Nc3)',
+        name: '2...Nf6 3.f4 d5',
+        pgn: '1.e4 e5 2.Nc3 Nf6 3.f4 d5 4.fxe5 Nxe4 5.Nf3 Be7 6.d4 O-O 7.Bd3 f5',
+        note: 'Η απάντηση σε ένα σπάσιμο πιονιού είναι το αντιχτύπημα στο κέντρο: ...d5, και μετά τα ...Nxe4 και ...f5 κρατούν έναν δυνατό ίππο στο e4.'
+      },
+      {
+        id: 'bo-vienna-bc4', level: 'club',
+        group: 'Βιεννέζικη (2.Nc3)',
+        name: '3.Bc4 Nc6 4.d3 Na5',
+        pgn: '1.e4 e5 2.Nc3 Nf6 3.Bc4 Nc6 4.d3 Na5 5.Nge2 Nxc4 6.dxc4 Bc5',
+        note: 'Πάρτε το ζεύγος των αξιωματικών αλλάζοντας το καλύτερο κομμάτι των λευκών. Το ...Bc5 αναπτύσσει ενεργητικά και το παιχνίδι είναι ισορροπημένο.'
+      },
+      {
+        id: 'bo-bishops', level: 'club',
+        group: 'Άνοιγμα του αξιωματικού (2.Bc4)',
+        name: '2.Bc4 Nf6 3.d3 c6',
+        pgn: '1.e4 e5 2.Bc4 Nf6 3.d3 c6 4.Nf3 d5 5.Bb3 Bd6 6.Nc3 Be6',
+        note: '...c6 και ...d5 χτίζουν πλατύ κέντρο και αμβλύνουν τον αξιωματικό c4. Το ...Be6 αναπτύσσει και αμφισβητεί τον αξιωματικό στο b3.'
+      },
+      {
+        id: 'bo-kings-gambit', level: 'advanced',
+        group: 'Γκαμπί του βασιλιά (2.f4)',
+        name: '2...exf4 3.Nf3 d5',
+        pgn: '1.e4 e5 2.f4 exf4 3.Nf3 d5 4.exd5 Nf6 5.Bc4 Nxd5 6.O-O Be7',
+        note: 'Πάρτε το πιόνι και μετά απαντήστε με ...d5. Ο ίππος φτάνει στο d5 και προστατεύει το f4, και τα ...Be7 και ...O-O αφήνουν τα μαύρα στέρεα και προς το παρόν με ένα πιόνι παραπάνω.'
+      }
+    ]
+  },
+
+  // =========================================================================
+  // BLACK vs 1.d4 and others — Queen's Gambit Declined set-up
+  // =========================================================================
+  {
+    id: 'b-qgd',
+    name: 'Μη αποδεκτό γκαμπί της βασίλισσας',
+    section: 'black-d4',
+    side: 'b',
+    blurb: '1...d5 και 2...e6: η κλασική, στέρεη απάντηση στο Γκαμπί της βασίλισσας, με την Ταρτακόβερ και τη βαριάντα της αλλαγής.',
+    lines: [
+      {
+        id: 'qgd-basic', level: 'beginner',
+        group: 'Ορθόδοξη (4.Bg5)',
+        name: 'Το κλασικό στήσιμο',
+        pgn: '1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 h6 7.Bh4 b6',
+        note: 'Κρατήστε το d5 με ...e6 και ...Nf6, ξεκαρφώστε με ...Be7, κάντε ροκέ, και το ...b6 προετοιμάζει το ...Bb7 για τον λευκοτετράγωνο αξιωματικό — το κομμάτι που αναπτύσσεται πιο δύσκολα στο Μη αποδεκτό γκαμπί.'
+      },
+      {
+        id: 'qgd-nf3', level: 'beginner',
+        group: '3.Nf3 / 4.Nf3',
+        name: '4.Nf3 Be7 5.Bf4 — το σύγχρονο Bf4',
+        pgn: '1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Nf3 Be7 5.Bf4 O-O 6.e3 c5 7.dxc5 Bxc5 8.Qc2 Nc6 9.a3 Qa5',
+        note: 'Απέναντι στο Bf4 χτυπήστε με ...c5. Μετά την αλλαγή ο αξιωματικός σας είναι ενεργός στο c5 και το ...Qa5 καρφώνει τον ίππο c3.'
+      },
+      {
+        id: 'qgd-tartakower', level: 'club',
+        group: 'Ορθόδοξη (4.Bg5)',
+        name: 'Ταρτακόβερ — 8.cxd5',
+        pgn: '1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 h6 7.Bh4 b6 8.cxd5 Nxd5 9.Bxe7 Qxe7 10.Nxd5 exd5 11.Rc1 Be6',
+        note: 'Οι αλλαγές ελευθερώνουν τη θέση σας. Αργότερα θα έχετε «κρεμάμενα πιόνια» ή απομονωμένο πιόνι, αλλά τα κομμάτια σας είναι ενεργά και το ...c5 είναι το βασικό σπάσιμο.'
+      },
+      {
+        id: 'qgd-exchange', level: 'club',
+        group: 'Βαριάντα της αλλαγής (4.cxd5)',
+        name: '4.cxd5 exd5 5.Bg5 — δομή Κάρλσμπαντ',
+        pgn: '1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.cxd5 exd5 5.Bg5 Be7 6.e3 O-O 7.Bd3 Nbd7 8.Qc2 Re8 9.Nge2 Nf8 10.O-O c6',
+        note: 'Η δομή Κάρλσμπαντ: τα λευκά παίζουν για την επίθεση μειονότητας με b4-b5, εσείς παίζετε στην πτέρυγα του βασιλιά με ...Nf8-g6 και ...Ne4. Μάθετε αυτή τη δομή — εμφανίζεται σε πολλά ανοίγματα.'
+      },
+      {
+        id: 'qgd-catalan', level: 'club',
+        group: '3.Nf3 / 4.Nf3',
+        name: 'Καταλανική — 4.g3 dxc4',
+        pgn: '1.d4 d5 2.c4 e6 3.Nf3 Nf6 4.g3 Be7 5.Bg2 O-O 6.O-O dxc4 7.Qc2 a6 8.Qxc4 b5 9.Qc2 Bb7',
+        note: 'Πάρτε το πιόνι c4 και εκμεταλλευτείτε τον χρόνο που ξοδεύουν τα λευκά για να το ξανακερδίσουν παίζοντας ...a6, ...b5 και ...Bb7, ώστε να αμβλύνετε τον δυνατό αξιωματικό g2.'
+      },
+      {
+        id: 'qgd-tartakower-deep', level: 'advanced',
+        group: 'Ορθόδοξη (4.Bg5)',
+        name: 'Ταρτακόβερ — 12.Qa4 c5',
+        pgn: '1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 h6 7.Bh4 b6 8.cxd5 Nxd5 9.Bxe7 Qxe7 10.Nxd5 exd5 11.Rc1 Be6 12.Qa4 c5 13.Qa3 Rc8',
+        note: 'Τα λευκά πιέζουν το c5 με Qa4-a3· εσείς κρατάτε με ...Rc8 και δέχεστε κρεμάμενα πιόνια στα c5 και d5. Τα ενεργά κομμάτια αποζημιώνουν — μια γνωστή, στέρεη κύρια βαριάντα.'
+      }
+    ]
+  },
+  {
+    id: 'b-vs-d4-systems',
+    name: 'Εναντίον Λονδίνου, Κόλε και 1.Nf3/1.c4',
+    section: 'black-d4',
+    side: 'b',
+    blurb: 'Το ίδιο στήσιμο ...d5, ...e6, ...Nf6 εναντίον των συστημάτων και των πλευρικών ανοιγμάτων, με το ...c5 ως βασικό σπάσιμο.',
+    lines: [
+      {
+        id: 'sys-london', level: 'beginner',
+        group: 'Σύστημα του Λονδίνου',
+        name: 'Λονδίνο — ...c5 και ...Bd6',
+        pgn: '1.d4 d5 2.Nf3 Nf6 3.Bf4 c5 4.e3 Nc6 5.Nbd2 e6 6.c3 Bd6 7.Bg3 O-O 8.Bd3 b6',
+        note: 'Απέναντι στο Λονδίνο, τα ...c5 και ...Bd6 αμφισβητούν τον αγαπημένο αξιωματικό των λευκών. Κάντε ροκέ, ...b6 και ...Bb7, και δεν έχετε κανένα απολύτως πρόβλημα.'
+      },
+      {
+        id: 'sys-colle', level: 'club',
+        group: 'Κόλε-Τσούκερτορτ',
+        name: 'Κόλε — 4.Bd3 c5 5.b3',
+        pgn: '1.d4 d5 2.Nf3 Nf6 3.e3 e6 4.Bd3 c5 5.b3 Nc6 6.O-O Bd6 7.Bb2 O-O',
+        note: 'Τα λευκά επιδιώκουν Ne5 και επίθεση στην πτέρυγα του βασιλιά. Αναπτυχθείτε συμμετρικά, κάντε ροκέ και προσέξτε τη διαγώνιο b1-h7 — τα ...b6 και ...Bb7 διεκδικούν τη μεγάλη διαγώνιο.'
+      },
+      {
+        id: 'sys-english', level: 'club',
+        group: 'Αγγλικό (1.c4)',
+        name: '1.c4 e6 — στήσιμο Μη αποδεκτού γκαμπί',
+        pgn: '1.c4 e6 2.Nf3 d5 3.g3 Nf6 4.Bg2 Be7 5.O-O O-O 6.b3 c5 7.Bb2 Nc6 8.e3 b6',
+        note: 'Αν τα λευκά αποφύγουν το d4, χτίστε μεγάλο κέντρο με ...d5 και ...c5. Τα ...b6 και ...Bb7 απαντούν στο διπλό φιανκέτο.'
+      },
+      {
+        id: 'sys-kia', level: 'club',
+        group: 'Ρέτι / Ινδική επίθεση του βασιλιά (1.Nf3)',
+        name: '1.Nf3 d5 2.g3 — Ινδική επίθεση του βασιλιά',
+        pgn: '1.Nf3 d5 2.g3 Nf6 3.Bg2 e6 4.O-O Be7 5.d3 O-O 6.Nbd2 c5 7.e4 Nc6 8.Re1 b5',
+        note: 'Στην Ινδική επίθεση του βασιλιά τα λευκά επιτίθενται στην πτέρυγα του βασιλιά μετά το e5. Εσείς τρέχετε στην πτέρυγα της βασίλισσας με ...b5, ...a5 και ...b4 — η ταχύτητα μετράει.'
+      },
+      {
+        id: 'sys-nf3-c4', level: 'advanced',
+        group: 'Ρέτι / Ινδική επίθεση του βασιλιά (1.Nf3)',
+        name: '1.Nf3 d5 2.c4 e6 — μετάθεση στο Μη αποδεκτό γκαμπί της βασίλισσας',
+        pgn: '1.Nf3 d5 2.c4 e6 3.d4 Nf6 4.Nc3 Be7 5.Bg5 h6 6.Bh4 O-O 7.e3 b6',
+        note: 'Άλλη σειρά κινήσεων, ίδια θέση: βρίσκεστε ξανά στην Ταρτακόβερ του Μη αποδεκτού γκαμπί. Οι μεταθέσεις σας γλιτώνουν από πολύ διάβασμα.'
+      }
+    ]
+  }
+];
+
+// ===========================================================================
+// Repertoire loading / validation
+// ===========================================================================
+function parseRepertoires(source){
+  const parsed = [];
+  const invalid = [];
+  for (const rep of source){
+    const lines = [];
+    for (const lineDef of rep.lines){
+      const g = new Chess();
+      const tokens = lineDef.pgn.replace(/\d+\.(\.\.)?/g,' ').trim().split(/\s+/).filter(Boolean);
+      const moves = [];
+      let ok = true;
+      let failToken = null;
+      for (const tok of tokens){
+        const res = g.move(tok);
+        if (!res){ ok = false; failToken = tok; break; }
+        moves.push(res);
+      }
+      if (ok && moves.length){
+        lines.push(Object.assign({}, lineDef, { repId: rep.id, repName: rep.name, side: rep.side, level: lineDef.level || 'club', moves, startFen: new Chess().fen() }));
+      } else {
+        invalid.push(rep.name + ' → "' + lineDef.name + '"' + (failToken ? (' (πρόβλημα στο "' + failToken + '")') : ' (δεν αναγνωρίστηκαν κινήσεις)'));
+      }
+    }
+    parsed.push({ id: rep.id, name: rep.name, side: rep.side, section: rep.section || (rep.side === 'w' ? 'white' : 'black-e4'), blurb: rep.blurb, lines });
+  }
+  return { repertoires: parsed, invalid };
+}
+
+const { repertoires: REPS, invalid: INVALID_LINES } = parseRepertoires(REPERTOIRES);
+
+// ===========================================================================
+// Spaced-repetition storage (localStorage, per browser)
+// ===========================================================================
+const STORAGE_KEY = 'eks_openings_progress_v1';
+const BOX_INTERVAL_DAYS = [0, 1, 3, 7, 16, 35]; // index = box number 0..5
+
+function loadProgress(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch(e){ return {}; }
+}
+function saveProgress(data){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch(e){ /* storage unavailable */ }
+}
+let PROGRESS = loadProgress();
+
+// ---- Dashboard preferences (level, section, preview) ----
+const PREFS_KEY = 'eks_openings_prefs_v1';
+const LEVELS = ['beginner', 'club', 'advanced'];
+const LEVEL_LABEL = { beginner: 'Αρχάριοι', club: 'Επίπεδο συλλόγου', advanced: 'Προχωρημένοι' };
+const SECTIONS = [
+  { id: 'white',    label: 'Λευκά · 1.e4',          blurb: 'Το ρεπερτόριό σας με τα λευκά μετά το 1.e4 — Σκωτσέζικη ή Ιταλική εναντίον του 1...e5, και ένα σύστημα για κάθε άλλη άμυνα.' },
+  { id: 'black-e4', label: 'Μαύρα εναντίον 1.e4',         blurb: '1...e5 εναντίον όλων: η κλειστή Ισπανική, η Ιταλική με 3...Bc5, η Σκωτσέζικη και όλες οι δευτερεύουσες βαριάντες.' },
+  { id: 'black-d4', label: 'Μαύρα εναντίον 1.d4 και άλλων', blurb: 'Ένα στήσιμο για όλα τα υπόλοιπα: ...d5, ...e6, ...Nf6 — το Μη αποδεκτό γκαμπί της βασίλισσας, με ...c5 εναντίον των συστημάτων και των πλευρικών ανοιγμάτων.' }
+];
+let PREFS = { level: 'beginner', section: 'all', preview: true };
+try { PREFS = Object.assign(PREFS, JSON.parse(localStorage.getItem(PREFS_KEY) || '{}')); } catch(e){}
+function savePrefs(){ try { localStorage.setItem(PREFS_KEY, JSON.stringify(PREFS)); } catch(e){} }
+function levelAllowed(line){ return LEVELS.indexOf(line.level) <= LEVELS.indexOf(PREFS.level); }
+function visibleLines(rep){ return rep.lines.filter(levelAllowed); }
+
+function entryFor(repId, lineId){
+  return (PROGRESS[repId] && PROGRESS[repId][lineId]) || null;
+}
+function statusFor(entry){
+  if (!entry) return 'new';
+  if (new Date(entry.due) <= new Date()) return 'due';
+  return entry.box >= 4 ? 'mastered' : 'learning';
+}
+function gradeLine(repId, lineId, mistakes){
+  if (!PROGRESS[repId]) PROGRESS[repId] = {};
+  const prev = PROGRESS[repId][lineId] || { box: 0, reps: 0, lapses: 0 };
+  const box = mistakes === 0 ? Math.min(prev.box + 1, 5) : 0;
+  const due = new Date(Date.now() + BOX_INTERVAL_DAYS[box] * 86400000).toISOString();
+  const entry = { box, due, reps: prev.reps + 1, lapses: prev.lapses + (mistakes > 0 ? 1 : 0) };
+  PROGRESS[repId][lineId] = entry;
+  saveProgress(PROGRESS);
+  return entry;
+}
+
+// ===========================================================================
+// Dashboard rendering
+// ===========================================================================
+const dashboardView = document.getElementById('dashboardView');
+const trainingView = document.getElementById('trainingView');
+const repCardsEl = document.getElementById('repCards');
+const statusLine = document.getElementById('statusLine');
+const warnBanner = document.getElementById('warnBanner');
+
+if (INVALID_LINES.length){
+  warnBanner.style.display = 'block';
+  warnBanner.innerHTML = '⚠ ' + INVALID_LINES.length + ' βαριάντες δεν φορτώθηκαν και παραλείφθηκαν:<br>' +
+    INVALID_LINES.map(s => '&middot; ' + s).join('<br>');
+}
+
+function fmtDue(entry){
+  if (!entry) return 'Νέα';
+  const d = new Date(entry.due);
+  const now = new Date();
+  if (d <= now) return 'Για επανάληψη τώρα';
+  const days = Math.ceil((d - now) / 86400000);
+  return 'σε ' + days + ' ημ.';
+}
+
+function renderDashboard(){
+  repCardsEl.innerHTML = '';
+  let totalDue = 0, totalNew = 0, totalLines = 0, totalMastered = 0;
+  const allDueQueue = [];
+
+  // ---- toolbar: level, section, preview, review-all ----
+  const bar = document.createElement('div');
+  bar.className = 'toolbar';
+  bar.innerHTML =
+    '<div class="tb-group"><span class="tb-label">Επίπεδο<\/span>' +
+      LEVELS.map(l => '<button class="chip' + (PREFS.level === l ? ' on' : '') + '" data-level="' + l + '">' + LEVEL_LABEL[l] + '</button>').join('') +
+    '</div>' +
+    '<div class="tb-group"><span class="tb-label">Εμφάνιση<\/span>' +
+      '<button class="chip' + (PREFS.section === 'all' ? ' on' : '') + '" data-section="all">Όλα<\/button>' +
+      SECTIONS.map(sec => '<button class="chip' + (PREFS.section === sec.id ? ' on' : '') + '" data-section="' + sec.id + '">' + sec.label + '</button>').join('') +
+    '</div>' +
+    '<label class="tb-check"><input type="checkbox" id="previewToggle"' + (PREFS.preview ? ' checked' : '') + '> Να βλέπω πρώτα τις νέες βαριάντες<\/label>';
+  repCardsEl.appendChild(bar);
+  bar.querySelectorAll('[data-level]').forEach(b => b.addEventListener('click', () => { PREFS.level = b.dataset.level; savePrefs(); renderDashboard(); }));
+  bar.querySelectorAll('[data-section]').forEach(b => b.addEventListener('click', () => { PREFS.section = b.dataset.section; savePrefs(); renderDashboard(); }));
+  bar.querySelector('#previewToggle').addEventListener('change', e => { PREFS.preview = e.target.checked; savePrefs(); });
+
+  const levelNote = document.createElement('p');
+  levelNote.className = 'hint level-note';
+  levelNote.innerHTML = {
+    beginner: '<b>Αρχάριοι<\/b> — οι βασικές ιδέες και οι παγίδες που πρέπει να ξέρετε, σε σύντομες βαριάντες. Ξεκινήστε από εδώ.',
+    club: '<b>Επίπεδο συλλόγου<\/b> — προσθέτει τις κύριες βαριάντες που συναντά στη σκακιέρα ένας παίκτης 1200–1900.',
+    advanced: '<b>Προχωρημένοι<\/b> — τα πάντα, μαζί με βαθύτερες κύριες βαριάντες και οξείες προσπάθειες.'
+  }[PREFS.level];
+  repCardsEl.appendChild(levelNote);
+
+  const reviewWrap = document.createElement('div');
+  reviewWrap.className = 'review-all';
+  repCardsEl.appendChild(reviewWrap);
+
+  SECTIONS.forEach(sec => {
+    if (PREFS.section !== 'all' && PREFS.section !== sec.id) return;
+    const reps = REPS.filter(r => r.section === sec.id);
+    if (!reps.length) return;
+    const head = document.createElement('div');
+    head.className = 'section-head';
+    head.innerHTML = '<h2>' + sec.label + '</h2><p class="hint">' + sec.blurb + '</p>';
+    repCardsEl.appendChild(head);
+
+    const grid = document.createElement('div');
+    grid.className = 'rep-grid';
+    repCardsEl.appendChild(grid);
+
+    reps.forEach(rep => {
+      const lines = visibleLines(rep);
+      const counts = { new: 0, due: 0, learning: 0, mastered: 0 };
+      lines.forEach(line => {
+        const entry = entryFor(rep.id, line.id);
+        const st = statusFor(entry);
+        counts[st]++;
+        if (st === 'due') allDueQueue.push({ line, due: entry.due });
+      });
+      totalDue += counts.due; totalNew += counts.new; totalLines += lines.length; totalMastered += counts.mastered;
+
+      const card = document.createElement('div');
+      card.className = 'rep-card';
+      const pct = lines.length ? Math.round(100 * counts.mastered / lines.length) : 0;
+
+      const top = document.createElement('div');
+      top.className = 'rep-card-top';
+      top.innerHTML =
+        '<div><span class="rep-side">' + (rep.side === 'w' ? 'Ρεπερτόριο λευκών' : 'Ρεπερτόριο μαύρων') + '</span>' +
+        '<h3>' + rep.name + '</h3>' +
+        '<p class="hint" style="margin:0;">' + (rep.blurb || '') + '</p></div>';
+      card.appendChild(top);
+
+      const stats = document.createElement('div');
+      stats.className = 'stat-row';
+      stats.innerHTML =
+        statPill(counts.due, 'Για επανάληψη', 'due') +
+        statPill(counts.new, 'Νέες', '') +
+        statPill(counts.learning, 'Σε εκμάθηση', '') +
+        statPill(counts.mastered, 'Κατακτημένες', 'mastered');
+      card.appendChild(stats);
+
+      const meter = document.createElement('div');
+      meter.className = 'meter';
+      meter.innerHTML = '<i style="width:' + pct + '%"></i>';
+      meter.title = pct + '% κατακτημένες';
+      card.appendChild(meter);
+
+      const actions = document.createElement('div');
+      actions.className = 'controls';
+      const startBtn = document.createElement('button');
+      startBtn.className = 'primary';
+      startBtn.textContent = counts.due ? 'Επανάληψη: ' + counts.due + (counts.new ? ' + νέες' : '') : (counts.new ? 'Μάθετε νέες βαριάντες' : 'Εξασκηθείτε ξανά');
+      startBtn.disabled = lines.length === 0;
+      startBtn.addEventListener('click', () => {
+        let q = buildQueue(rep);
+        if (!q.length) q = lines.slice().sort(() => Math.random() - 0.5).slice(0, 6); // nothing due: free practice
+        startSession(rep, q);
+      });
+      actions.appendChild(startBtn);
+      const toggle = document.createElement('button');
+      toggle.className = 'ghost';
+      toggle.textContent = 'Εμφάνιση βαριαντών: ' + lines.length;
+      actions.appendChild(toggle);
+      card.appendChild(actions);
+
+      const table = document.createElement('div');
+      table.className = 'lines-table';
+      table.style.display = 'none';
+      table.innerHTML = '<div class="lines-head"><span>Βαριάντα<\/span><span>Κινήσεις<\/span><span>Επίπεδο<\/span><span>Κατάσταση<\/span><span><\/span><\/div>';
+      lines.forEach(line => {
+        const entry = entryFor(rep.id, line.id);
+        const st = statusFor(entry);
+        const row = document.createElement('div');
+        row.className = 'line-row';
+        row.innerHTML =
+          '<span>' + line.name + '<span class="group">' + line.group + '</span></span>' +
+          '<span class="moves">' + line.pgn + '</span>' +
+          '<span><span class="badge lvl-' + line.level + '">' + LEVEL_LABEL[line.level] + '</span></span>' +
+          '<span class="badge ' + st + '">' + st + (st !== 'new' ? ' · ' + fmtDue(entry) : '') + '</span>';
+        const btn = document.createElement('button');
+        btn.textContent = 'Μελέτη';
+        btn.addEventListener('click', () => startSession(rep, [line]));
+        row.appendChild(btn);
+        table.appendChild(row);
+      });
+      toggle.addEventListener('click', () => {
+        const open = table.style.display === 'none';
+        table.style.display = open ? '' : 'none';
+        toggle.textContent = (open ? 'Απόκρυψη βαριαντών: ' : 'Εμφάνιση βαριαντών: ') + lines.length;
+      });
+      card.appendChild(table);
+      grid.appendChild(card);
+    });
+  });
+
+  if (allDueQueue.length){
+    allDueQueue.sort((a,b) => new Date(a.due) - new Date(b.due));
+    const btn = document.createElement('button');
+    btn.className = 'primary';
+    btn.textContent = 'Επανάληψη όλων: ' + allDueQueue.length + ' σε αναμονή' + (allDueQueue.length === 1 ? '' : '');
+    btn.addEventListener('click', () => startSession(null, allDueQueue.map(d => d.line).slice(0, 30)));
+    reviewWrap.appendChild(btn);
+    const p = document.createElement('span');
+    p.className = 'hint';
+    p.textContent = 'Ανακατεύει όλα τα ρεπερτόρια που βλέπετε, με τις παλαιότερες βαριάντες πρώτα.';
+    reviewWrap.appendChild(p);
+  }
+
+  statusLine.innerHTML = '<b>' + totalDue + '<\/b> για επανάληψη · <b>' + totalNew + '<\/b> νέες · <b>' + totalMastered + '</b>/' + totalLines + ' κατακτημένες';
+}
+
+function statPill(n, label, extraClass){
+  return '<div class="stat-pill ' + extraClass + '"><span class="num">' + n + '</span><span class="lbl">' + label + '</span></div>';
+}
+
+function buildQueue(rep){
+  const due = [];
+  const fresh = [];
+  visibleLines(rep).forEach(line => {
+    const entry = entryFor(rep.id, line.id);
+    const st = statusFor(entry);
+    if (st === 'due') due.push({ line, due: entry.due });
+    else if (st === 'new') fresh.push(line);
+  });
+  due.sort((a,b) => new Date(a.due) - new Date(b.due));
+  // beginner lines first, and only a few new lines per session so they stick
+  fresh.sort((a,b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level));
+  return due.map(d => d.line).concat(fresh.slice(0, 4));
+}
+
+// ===========================================================================
+// Training runner
+// ===========================================================================
+const FILES = ['a','b','c','d','e','f','g','h'];
+const pieceUnicode = { p:'♟', n:'♞', b:'♝', r:'♜', q:'♛', k:'♚' };
+
+let session = null; // { rep, queue, index, stats:[] }
+let train = null;   // per-line state: { line, game, ply, mistakes, selected, legalTargets, hintSquares, locked, flipped }
+let dragState = null;        // {sourceSquare, color, type, moved, startX, startY, ghostEl}
+let suppressNextClick = false;
+
+const boardEl = document.getElementById('board');
+const feedbackBox = document.getElementById('feedbackBox');
+const moveStrip = document.getElementById('moveStrip');
+const progressLine = document.getElementById('progressLine');
+const trainLineName = document.getElementById('trainLineName');
+const trainLineGroup = document.getElementById('trainLineGroup');
+const trainRepSide = document.getElementById('trainRepSide');
+const lineNote = document.getElementById('lineNote');
+const summaryBox = document.getElementById('summaryBox');
+const trainingLineInfo = document.getElementById('trainingLineInfo');
+
+function startSession(rep, queue){
+  if (!queue.length){
+    feedbackFlash('info', 'Δεν υπάρχει κάτι για μελέτη εδώ αυτή τη στιγμή — μπράβο που είστε ενήμεροι.');
+    return;
+  }
+  session = { rep, queue, index: 0, stats: [] };
+  dashboardView.classList.add('hidden');
+  trainingView.classList.add('active');
+  summaryBox.style.display = 'none';
+  trainingLineInfo.style.display = '';
+  document.querySelectorAll('#trainingView .controls button').forEach(b => b.disabled = false);
+  loadLine(session.queue[session.index]);
+}
+
+function endSession(){
+  session = null;
+  train = null;
+  trainingView.classList.remove('active');
+  dashboardView.classList.remove('hidden');
+  renderDashboard();
+}
+
+function loadLine(line){
+  train = {
+    line,
+    game: new Chess(),
+    ply: 0,
+    mistakes: 0,
+    selected: null,
+    legalTargets: [],
+    hintSquares: null,
+    locked: false,
+    flipped: line.side === 'b',
+    side: line.side
+  };
+  trainRepSide.textContent = (line.side === 'w' ? 'ΛΕΥΚΑ' : 'ΜΑΥΡΑ') + ' · ΡΕΠΕΡΤΟΡΙΟ · ' + line.repName.toUpperCase() + ' · ' + LEVEL_LABEL[line.level].toUpperCase();
+  trainLineName.textContent = line.name;
+  trainLineGroup.textContent = line.group;
+  lineNote.textContent = line.note || '';
+  buildLabels();
+  renderBoard();
+  updateProgressLine();
+  updateMoveStrip();
+  if (PREFS.preview && !entryFor(line.repId, line.id)) { previewLine(); return; }
+  feedbackFlash('info', 'Σειρά σας. Παίζετε με: ' + (line.side === 'w' ? 'Λευκά' : 'Μαύρα') + '.');
+  maybeAutoAdvance();
+}
+
+// New lines: play the whole line through once, then reset and test.
+function previewLine(){
+  train.locked = true;
+  train.previewing = true;
+  const thisTrain = train;
+  feedbackFlash('info', 'Νέα βαριάντα — δείτε τη μία φορά. Αμέσως μετά θα την παίξετε από μνήμης.');
+  const step = () => {
+    if (train !== thisTrain || !train.previewing) return;
+    if (train.ply >= train.line.moves.length){
+      setTimeout(() => {
+        if (train !== thisTrain || !train.previewing) return;
+        train.previewing = false;
+        train.game = new Chess();
+        train.ply = 0;
+        renderBoard(); updateProgressLine(); updateMoveStrip();
+        feedbackFlash('info', 'Σειρά σας, παίξτε τη βαριάντα. Χρώμα: ' + (train.side === 'w' ? 'Λευκά' : 'Μαύρα') + '.');
+        maybeAutoAdvance();
+      }, 1200);
+      return;
+    }
+    const mv = train.line.moves[train.ply];
+    train.game.move({ from: mv.from, to: mv.to, promotion: mv.promotion || undefined });
+    train.ply++;
+    renderBoard(); updateProgressLine(); updateMoveStrip(true);
+    setTimeout(step, 750);
+  };
+  setTimeout(step, 700);
+}
+
+function updateProgressLine(){
+  progressLine.textContent = 'Βαριάντα ' + (session.index + 1) + ' από ' + session.queue.length +
+    ' · ' + train.ply + '/' + train.line.moves.length + ' ημικινήσεις';
+}
+
+function updateMoveStrip(showAll){
+  const parts = [];
+  for (let i=0; i<train.line.moves.length; i++){
+    const mv = train.line.moves[i];
+    const num = Math.floor(i/2) + 1;
+    const prefix = (i % 2 === 0) ? (num + '.') : '';
+    const played = i < train.ply || showAll;
+    const cls = i === train.ply ? 'current' : '';
+    parts.push('<span class="' + cls + '">' + prefix + (played ? '<b>' + mv.san + '</b>' : (i===train.ply ? '?' : mv.san)) + '</span>');
+  }
+  moveStrip.innerHTML = parts.join(' ');
+}
+
+function feedbackFlash(kind, text){
+  feedbackBox.className = 'feedback ' + kind;
+  feedbackBox.textContent = text;
+}
+
+function currentMoveColor(){
+  return train.ply < train.line.moves.length ? train.line.moves[train.ply].color : null;
+}
+
+function maybeAutoAdvance(){
+  if (train.ply >= train.line.moves.length){
+    finishLine();
+    return;
+  }
+  const color = currentMoveColor();
+  if (color !== train.side){
+    // opponent's move — auto-play it after a short pause
+    train.locked = true;
+    const thisTrain = train;
+    setTimeout(() => {
+      if (train !== thisTrain) return;
+      const mv = train.line.moves[train.ply];
+      train.game.move({ from: mv.from, to: mv.to, promotion: mv.promotion || undefined });
+      train.ply++;
+      train.selected = null;
+      train.legalTargets = [];
+      train.hintSquares = null;
+      renderBoard();
+      updateProgressLine();
+      updateMoveStrip();
+      train.locked = false;
+      if (train.ply >= train.line.moves.length){ finishLine(); }
+      else { feedbackFlash('info', 'Σειρά σας.'); maybeAutoAdvance(); }
+    }, 550);
+  } else {
+    train.locked = false;
+  }
+}
+
+function finishLine(){
+  train.locked = true;
+  const entry = gradeLine(train.line.repId, train.line.id, train.mistakes);
+  session.stats.push({ line: train.line, mistakes: train.mistakes, entry });
+  feedbackFlash('done', train.mistakes === 0 ? 'Η βαριάντα ολοκληρώθηκε χωρίς λάθη! Επόμενη επανάληψη: ' + fmtDue(entry) + '.' : 'Η βαριάντα ολοκληρώθηκε. Λάθη: ' + train.mistakes + ' — επιστρέφει στο κουτί για αύριο.');
+  const thisSession = session;
+  setTimeout(() => {
+    if (session !== thisSession) return; // user left or started another session
+    session.index++;
+    if (session.index < session.queue.length){
+      loadLine(session.queue[session.index]);
+    } else {
+      showSessionSummary();
+    }
+  }, 1500);
+}
+
+function showSessionSummary(){
+  trainingLineInfo.style.display = 'none';
+  progressLine.textContent = '';
+  moveStrip.innerHTML = '';
+  lineNote.textContent = '';
+  feedbackFlash('done', 'Η εξάσκηση ολοκληρώθηκε!');
+  summaryBox.style.display = 'flex';
+  summaryBox.innerHTML = '';
+  session.stats.forEach(s => {
+    const row = document.createElement('div');
+    row.className = 'summary-row';
+    row.innerHTML = '<span>' + s.line.name + '</span><span class="' + (s.mistakes===0?'ok':'lapse') + '">' +
+      (s.mistakes === 0 ? 'Χωρίς λάθη' : s.mistakes + ' λάθος/λάθη') + '</span>';
+    summaryBox.appendChild(row);
+  });
+  const btn = document.createElement('button');
+  btn.className = 'primary';
+  btn.textContent = 'Πίσω στον πίνακα';
+  btn.style.marginTop = '6px';
+  btn.addEventListener('click', endSession);
+  summaryBox.appendChild(btn);
+}
+
+// ---- Board rendering & interaction ----
+function buildLabels(){
+  const rankLabels = document.getElementById('rankLabels');
+  const fileLabels = document.getElementById('fileLabels');
+  rankLabels.innerHTML = '';
+  fileLabels.innerHTML = '';
+  const ranks = train.flipped ? [1,2,3,4,5,6,7,8] : [8,7,6,5,4,3,2,1];
+  const files = train.flipped ? [...FILES].reverse() : FILES;
+  ranks.forEach(r => { const s = document.createElement('span'); s.textContent = r; rankLabels.appendChild(s); });
+  files.forEach(f => { const s = document.createElement('span'); s.textContent = f; fileLabels.appendChild(s); });
+}
+
+function lastMoveSquares(){
+  if (train.ply === 0) return null;
+  const mv = train.game.history({ verbose: true }).slice(-1)[0];
+  return mv ? { from: mv.from, to: mv.to } : null;
+}
+
+function renderBoard(){
+  boardEl.innerHTML = '';
+  const ranks = train.flipped ? [1,2,3,4,5,6,7,8] : [8,7,6,5,4,3,2,1];
+  const files = train.flipped ? [...FILES].reverse() : FILES;
+  const lastMove = lastMoveSquares();
+
+  ranks.forEach(rank => {
+    files.forEach(file => {
+      const sq = file + rank;
+      const fileIdx = FILES.indexOf(file);
+      const isLight = (fileIdx + rank) % 2 === 0;
+      const div = document.createElement('div');
+      div.className = 'square ' + (isLight ? 'light' : 'dark');
+      div.dataset.square = sq;
+
+      if (train.selected === sq) div.classList.add('selected');
+      if (lastMove && (lastMove.from === sq || lastMove.to === sq)) div.classList.add('lastmove');
+      if (train.hintSquares && (train.hintSquares.from === sq || train.hintSquares.to === sq)) div.classList.add('hint-square');
+
+      const targetInfo = train.legalTargets.find(t => t.to === sq);
+      if (targetInfo) div.classList.add(targetInfo.captured ? 'legal-capture' : 'legal-move');
+
+      const piece = train.game.get(sq);
+      if (piece){
+        const span = document.createElement('span');
+        span.className = 'piece ' + (piece.color === 'w' ? 'white-piece' : 'black-piece');
+        span.textContent = pieceUnicode[piece.type];
+        if (dragState && dragState.moved && dragState.sourceSquare === sq){
+          span.classList.add('piece-dragging');
+        }
+        div.appendChild(span);
+      }
+
+      div.addEventListener('click', () => {
+        if (suppressNextClick){ suppressNextClick = false; return; }
+        onSquareClick(sq);
+      });
+      div.addEventListener('pointerdown', (e) => onSquarePointerDown(e, sq));
+      boardEl.appendChild(div);
+    });
+  });
+}
+
+function onSquareClick(sq){
+  if (!train || train.locked) return;
+  if (train.ply >= train.line.moves.length) return;
+  if (currentMoveColor() !== train.side) return;
+
+  if (train.selected){
+    const target = train.legalTargets.find(t => t.to === sq);
+    if (target){ attemptMove(train.selected, sq); return; }
+    const piece = train.game.get(sq);
+    if (piece && piece.color === train.game.turn()){ selectSquare(sq); }
+    else { train.selected = null; train.legalTargets = []; renderBoard(); }
+    return;
+  }
+  const piece = train.game.get(sq);
+  if (piece && piece.color === train.game.turn()){ selectSquare(sq); }
+}
+
+function selectSquare(sq){
+  train.selected = sq;
+  const moves = train.game.moves({ square: sq, verbose: true });
+  train.legalTargets = moves.map(m => ({ to: m.to, captured: !!m.captured || m.flags.indexOf('e') !== -1 }));
+  renderBoard();
+}
+
+function attemptMove(from, to){
+  const candidates = train.game.moves({ square: from, verbose: true });
+  const candidate = candidates.find(m => m.to === to) || null;
+  const expected = train.line.moves[train.ply];
+  const expectedSan = expected.san.replace(/[+#]+$/,'');
+  const candidateSan = candidate ? candidate.san.replace(/[+#]+$/,'') : null;
+
+  if (candidate && candidateSan === expectedSan){
+    train.game.move({ from, to, promotion: candidate.promotion || undefined });
+    train.ply++;
+    train.selected = null;
+    train.legalTargets = [];
+    train.hintSquares = null;
+    renderBoard();
+    updateProgressLine();
+    updateMoveStrip();
+    feedbackFlash('correct', 'Σωστό — ' + expectedSan + '.');
+    maybeAutoAdvance();
+  } else {
+    train.mistakes++;
+    train.selected = null;
+    train.legalTargets = [];
+    renderBoard();
+    if (train.mistakes >= 2){
+      revealHint();
+      feedbackFlash('wrong', 'Όχι ακριβώς. Η κίνηση είναι φωτισμένη — παίξτε τη για να συνεχίσετε.');
+    } else {
+      feedbackFlash('wrong', 'Όχι ακριβώς — δοκιμάστε ξανά.');
+    }
+  }
+}
+
+function revealHint(){
+  const expected = train.line.moves[train.ply];
+  train.hintSquares = { from: expected.from, to: expected.to };
+  renderBoard();
+}
+
+// ---- Drag & drop (mirrors the Analysis Board's pointer-drag interaction) ----
+function onSquarePointerDown(e, sq){
+  if (!train || train.locked) return;
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  const piece = train.game.get(sq);
+  if (!piece) return;
+  if (piece.color !== train.game.turn()) return;
+  if (currentMoveColor() !== train.side) return;
+  dragState = { sourceSquare: sq, color: piece.color, type: piece.type, moved: false, startX: e.clientX, startY: e.clientY, ghostEl: null };
+}
+
+function createGhost(state){
+  const el = document.createElement('div');
+  el.className = 'drag-ghost piece ' + (state.color === 'w' ? 'white-piece' : 'black-piece');
+  el.textContent = pieceUnicode[state.type];
+  document.body.appendChild(el);
+  state.ghostEl = el;
+}
+
+function positionGhost(state, x, y){
+  if (state.ghostEl){ state.ghostEl.style.left = x + 'px'; state.ghostEl.style.top = y + 'px'; }
+}
+
+function destroyGhost(state){
+  if (state && state.ghostEl && state.ghostEl.parentNode){
+    state.ghostEl.parentNode.removeChild(state.ghostEl);
+  }
+}
+
+function onGlobalPointerMove(e){
+  if (!dragState) return;
+  const dx = e.clientX - dragState.startX, dy = e.clientY - dragState.startY;
+  if (!dragState.moved){
+    if (Math.hypot(dx,dy) < 4) return;
+    dragState.moved = true;
+    createGhost(dragState);
+    selectSquare(dragState.sourceSquare);
+  }
+  positionGhost(dragState, e.clientX, e.clientY);
+}
+
+function onGlobalPointerUp(e){
+  if (!dragState) return;
+  const state = dragState;
+  const wasMoved = state.moved;
+  destroyGhost(state);
+  dragState = null;
+  if (!wasMoved) return;
+  suppressNextClick = true;
+  const targetEl = document.elementFromPoint(e.clientX, e.clientY);
+  const squareEl = targetEl ? targetEl.closest('.square') : null;
+  const targetSq = squareEl ? squareEl.dataset.square : null;
+  handleDrop(state, targetSq);
+}
+
+function handleDrop(state, targetSq){
+  if (targetSq && targetSq !== state.sourceSquare){
+    attemptMove(state.sourceSquare, targetSq);
+  } else {
+    train.selected = null;
+    train.legalTargets = [];
+    renderBoard();
+  }
+}
+
+document.addEventListener('pointermove', onGlobalPointerMove);
+document.addEventListener('pointerup', onGlobalPointerUp);
+document.addEventListener('pointercancel', onGlobalPointerUp);
+
+document.getElementById('showAnswerBtn').addEventListener('click', () => {
+  if (!train || train.locked) return;
+  if (train.ply >= train.line.moves.length) return;
+  if (currentMoveColor() !== train.side) return;
+  train.mistakes++;
+  const mv = train.line.moves[train.ply];
+  train.game.move({ from: mv.from, to: mv.to, promotion: mv.promotion || undefined });
+  train.ply++;
+  train.selected = null;
+  train.legalTargets = [];
+  train.hintSquares = null;
+  renderBoard();
+  updateProgressLine();
+  updateMoveStrip();
+  feedbackFlash('wrong', 'Η απάντηση: ' + mv.san.replace(/[+#]+$/,'') + '.');
+  maybeAutoAdvance();
+});
+
+document.getElementById('flipBtn').addEventListener('click', () => {
+  if (!train) return;
+  train.flipped = !train.flipped;
+  buildLabels();
+  renderBoard();
+});
+
+document.getElementById('skipLineBtn').addEventListener('click', () => {
+  if (!session || !train) return;
+  train.previewing = false;
+  train.mistakes = Math.max(train.mistakes, 1);
+  train.ply = train.line.moves.length;
+  finishLine();
+});
+
+document.getElementById('exitSessionBtn').addEventListener('click', () => {
+  if (confirm('Έξοδος από την εξάσκηση; Η πρόοδος στις ολοκληρωμένες βαριάντες έχει ήδη αποθηκευτεί.')) { if (train) train.previewing = false; endSession(); }
+});
+
+// ===========================================================================
+renderDashboard();
+</script>
+</body>
+</html>
