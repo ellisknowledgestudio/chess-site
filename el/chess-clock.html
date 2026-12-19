@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="el; source dfb324c5cf86">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<title>Σκακιστικό χρονόμετρο — Ellis Knowledge Studio Σκάκι</title>
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/el/chess-clock.html">
+<link rel="alternate" hreflang="en" href="https://chess.ellisknowledgestudio.com/chess-clock.html">
+<link rel="alternate" hreflang="es" href="https://chess.ellisknowledgestudio.com/es/chess-clock.html">
+<link rel="alternate" hreflang="fr" href="https://chess.ellisknowledgestudio.com/fr/chess-clock.html">
+<link rel="alternate" hreflang="el" href="https://chess.ellisknowledgestudio.com/el/chess-clock.html">
+<link rel="alternate" hreflang="x-default" href="https://chess.ellisknowledgestudio.com/chess-clock.html">
+<meta name="description" content="Δωρεάν σκακιστικό χρονόμετρο για παιχνίδι σε κανονική σκακιέρα. Διαλέξτε χρόνο σκέψης ή ορίστε δικά σας λεπτά και προσαύξηση, βάλτε το κινητό ανάμεσά σας και πατήστε την πλευρά σας μετά από κάθε κίνηση.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<style>
+/* Uses the shared site.css tokens: --bg --panel --panel-2 --line --ivory --muted --gold --gold-dim --felt-dark --felt-light */
+:root{ --ok:#7fb069; --bad:#d9694f; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background: radial-gradient(ellipse at top left, rgba(201,162,75,0.07), transparent 55%), var(--bg);
+  color:var(--ivory); font-family:'Inter',sans-serif; min-height:100vh; font-size:15px; line-height:1.55;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:36px 28px 20px;display:flex;flex-direction:column;gap:24px}
+@media (max-width:600px){.wrap{padding:24px 16px 12px}}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.tag{margin:8px 0 0;color:var(--muted);max-width:62ch}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:16px;min-width:0}
+@media (max-width:600px){.card{padding:18px}}
+.lab{display:block;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+input.num{font:inherit;font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:600;width:100%;min-width:0;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;color:var(--ivory);padding:10px 12px;font-variant-numeric:tabular-nums}
+input.num:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+input.num.err{border-color:var(--bad)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button.b{font:inherit;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;border-radius:8px;padding:11px 14px;cursor:pointer;border:1px solid var(--line);background:var(--panel-2);color:var(--ivory)}
+button.b:hover:not(:disabled){border-color:var(--gold-dim)}
+button.b.primary{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+button.b[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+button.b:disabled{opacity:.4;cursor:not-allowed}
+button.b:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.custom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end;max-width:460px}
+@media (max-width:480px){.custom{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.custom button{grid-column:1 / -1}}
+.check{display:flex;align-items:flex-start;gap:10px;color:var(--muted);font-size:14px;cursor:pointer}
+.check input{margin-top:4px;accent-color:var(--gold);width:16px;height:16px;flex:none}
+.opts{display:flex;flex-wrap:wrap;gap:10px 24px}
+
+.clocks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:700px){.clocks{grid-template-columns:minmax(0,1fr)}}
+button.side{
+  font:inherit;color:var(--ivory);background:var(--panel-2);border:2px solid var(--line);border-radius:14px;
+  min-height:230px;padding:22px 16px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;min-width:0;
+}
+@media (max-width:700px){button.side{min-height:190px}}
+button.side:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button.side .who{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+button.side .time{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:clamp(52px,13vw,104px);line-height:1;font-variant-numeric:tabular-nums}
+button.side .moves{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+button.side.active{background:var(--felt-dark);border-color:var(--gold)}
+button.side.active .who,button.side.active .moves{color:var(--felt-light)}
+button.side.low .time{color:var(--bad)}
+button.side.active.low{border-color:var(--bad)}
+button.side.flag{background:#4a211a;border-color:var(--bad)}
+button.side.flag .time{color:var(--ivory)}
+.clocks.rot #sideB{transform:rotate(180deg)}
+.status{margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--felt-light);min-height:1.6em}
+
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.info h2{font-family:'Fraunces',serif;font-weight:600;font-size:22px;margin:0 0 8px}
+.info p,.info li{color:var(--muted);margin:0 0 8px}
+.info ul{margin:0;padding-left:18px}
+.info a{color:var(--gold)}
+.info strong{color:var(--ivory);font-weight:600}
+kbd{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--panel-2);border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--ivory)}
+</style>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/chess-clock.html" hreflang="en" lang="en">English</a><a href="/es/chess-clock.html" hreflang="es" lang="es">Español</a><a href="/fr/chess-clock.html" hreflang="fr" lang="fr">Français</a><b>Ελληνικά</b><span class="lm-note">Αγγλική σημειογραφία: K = βασιλιάς, Q = βασίλισσα, R = πύργος, B = αξιωματικός, N = ίππος</span></div></div><!-- LANG-MENU:END -->
+
+<nav class="site-nav">
+  <a href="/el/" class="brand">Ellis Knowledge Studio<span>Σκάκι</span></a>
+  <div class="links">
+    <a href="/el/">Αρχική</a> <a href="/el/analysis-board.html">Σκακιέρα ανάλυσης</a> <a href="/el/openings-trainer.html">Εξάσκηση ανοιγμάτων</a> <a href="/el/openings/">Οδηγοί ανοιγμάτων</a> <a href="/el/checkmate-academy.html">Ακαδημία ματ</a> <a href="/el/endgames/">Φινάλε</a> <a href="/coach/">Προπονητής AI</a> <a href="/junior-coaching.html">Μαθήματα για παιδιά</a>
+  </div>
+</nav>
+
+<div class="checker-divider">
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<div class="wrap">
+  <div>
+    <p class="eyebrow">Για παιχνίδι σε κανονική σκακιέρα · χωρίς εφαρμογή</p>
+    <h1>Σκακιστικό χρονόμετρο</h1>
+    <p class="tag">Διαλέξτε χρόνο σκέψης, βάλτε το κινητό ή το τάμπλετ ανάμεσά σας και πατήστε τη δική σας πλευρά μετά από κάθε κίνηση. Κατάλληλο για φιλικές παρτίδες, για βραδιές στον σύλλογο όταν δεν φτάνουν τα χρονόμετρα και για να εξασκηθείτε στο σπίτι στη διαχείριση του χρόνου.</p>
+  </div>
+
+  <div class="card">
+    <div class="clocks" id="clocks">
+      <button class="side" type="button" id="sideB" aria-label="Χρονόμετρο των μαύρων. Πατήστε αφού παίξουν τα μαύρα.">
+        <span class="who">Μαύρα</span> <span class="time" id="timeB">10:00</span> <span class="moves" id="movesB">Κινήσεις: 0</span>
+      </button>
+      <button class="side" type="button" id="sideW" aria-label="Χρονόμετρο των λευκών. Πατήστε αφού παίξουν τα λευκά.">
+        <span class="who">Λευκά</span> <span class="time" id="timeW">10:00</span> <span class="moves" id="movesW">Κινήσεις: 0</span>
+      </button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div class="btns">
+      <button class="b primary" type="button" id="pauseBtn" disabled>Παύση</button>
+      <button class="b" type="button" id="resetBtn">Επαναφορά</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div>
+      <span class="lab" id="presetLab">Χρόνος σκέψης: λεπτά + δευτερόλεπτα που προστίθενται ανά κίνηση</span>
+      <div class="btns" id="presets" role="group" aria-labelledby="presetLab">
+        <button class="b" type="button" data-m="3" data-i="2" aria-pressed="false">3 + 2</button>
+        <button class="b" type="button" data-m="5" data-i="0" aria-pressed="false">5 + 0</button>
+        <button class="b" type="button" data-m="5" data-i="3" aria-pressed="false">5 + 3</button>
+        <button class="b" type="button" data-m="10" data-i="0" aria-pressed="true">10 + 0</button>
+        <button class="b" type="button" data-m="10" data-i="5" aria-pressed="false">10 + 5</button>
+        <button class="b" type="button" data-m="15" data-i="10" aria-pressed="false">15 + 10</button>
+        <button class="b" type="button" data-m="30" data-i="0" aria-pressed="false">30 + 0</button>
+        <button class="b" type="button" data-m="60" data-i="0" aria-pressed="false">60 + 0</button>
+        <button class="b" type="button" data-m="90" data-i="30" aria-pressed="false">90 + 30</button>
+      </div>
+    </div>
+    <div class="custom">
+      <div>
+        <label class="lab" for="cMin">Δικός σας χρόνος: λεπτά</label>
+        <input class="num" id="cMin" type="number" inputmode="numeric" min="1" max="180" value="20">
+      </div>
+      <div>
+        <label class="lab" for="cInc">Προσαύξηση (δευτερόλεπτα)</label>
+        <input class="num" id="cInc" type="number" inputmode="numeric" min="0" max="60" value="10">
+      </div>
+      <button class="b" type="button" id="customBtn">Ορισμός</button>
+    </div>
+    <div class="opts">
+      <label class="check"><input type="checkbox" id="rotChk"> <span>Αναστροφή του χρονομέτρου των μαύρων, όταν οι δύο παίκτες κάθονται απέναντι.</span></label>
+      <label class="check"><input type="checkbox" id="sndChk" checked> <span>Ήχος όταν πέφτει η σημαία.</span></label>
+    </div>
+  </div>
+
+  <div class="info">
+    <div>
+      <h2>Πώς χρησιμοποιείται</h2>
+      <ul>
+        <li>Διαλέξτε χρόνο σκέψης. Το <strong>10 + 5</strong> σημαίνει δέκα λεπτά για τον καθένα, με πέντε δευτερόλεπτα που προστίθενται κάθε φορά που ολοκληρώνετε μια κίνηση.</li>
+        <li>Τα μαύρα πατούν την πλευρά τους για να ξεκινήσει το χρονόμετρο των λευκών.</li>
+        <li>Μετά από κάθε κίνηση, πατήστε τη <strong>δική σας</strong> πλευρά. Χρησιμοποιήστε το χέρι με το οποίο κινήσατε το κομμάτι, όπως θα κάνατε σε αγώνα.</li>
+        <li>Σε υπολογιστή: το <kbd>Space</kbd> ολοκληρώνει την κίνηση και το <kbd>P</kbd> κάνει παύση.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Καλό είναι να ξέρετε</h2>
+      <p>Το χρονόμετρο είναι ακριβές στο δευτερόλεπτο ακόμη κι αν σκοτεινιάσει η οθόνη, γιατί βασίζεται στην πραγματική ώρα και όχι σε μετρητή. Κρατήστε αυτή τη σελίδα ανοιχτή και την οθόνη ενεργή όσο παίζετε.</p>
+      <p>Όταν ένα χρονόμετρο φτάσει στο μηδέν, γίνεται κόκκινο και σταματά. Σε αγώνα, είναι δουλειά των παικτών να το προσέξουν και να διεκδικήσουν τη νίκη.</p>
+    </div>
+    <div>
+      <h2>Εξάσκηση με πίεση χρόνου</h2>
+      <p>Οι περισσότεροι παίκτες συλλόγων χάνουν από τον χρόνο περισσότερους βαθμούς απ' όσους νομίζουν. Παίξτε μερικές προπονητικές παρτίδες με τον χρόνο σκέψης του πρωταθλήματός σας και σημειώστε πού φεύγουν τα λεπτά.</p>
+      <p>Μετά ξανακερδίστε τα με πιο γρήγορα <a href="/el/openings/">ανοίγματα</a> και πιο σίγουρα <a href="/el/endgames/">φινάλε</a>, ή παίξτε με τον <a href="/coach/">Προπονητή AI</a> και αναλύστε μετά την παρτίδα. Για παιδιά: δείτε τα <a href="/junior-coaching.html">Μαθήματα για παιδιά</a>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="site-footer">ELLIS KNOWLEDGE STUDIO · ΣΚΑΚΙ · ΣΚΑΚΙΣΤΙΚΟ ΧΡΟΝΟΜΕΤΡΟ</div>
+
+<script>
+(function () {
+  var LOW_MS = 20000;
+  var baseMs = 10 * 60000, incMs = 0;
+  var rem = { w: baseMs, b: baseMs };     // time left when the current turn began
+  var moves = { w: 0, b: 0 };
+  var active = null;                      // 'w' | 'b' | null
+  var paused = null;                      // side whose turn it is while paused
+  var turnStart = 0;
+  var flagged = null;
+  var timer = null;
+  var wakeLock = null;
+  var audioCtx = null;
+
+  var el = {
+    clocks: document.getElementById('clocks'),
+    w: document.getElementById('sideW'), b: document.getElementById('sideB'),
+    tw: document.getElementById('timeW'), tb: document.getElementById('timeB'),
+    mw: document.getElementById('movesW'), mb: document.getElementById('movesB'),
+    status: document.getElementById('status'),
+    pause: document.getElementById('pauseBtn'), reset: document.getElementById('resetBtn'),
+    presets: document.getElementById('presets'),
+    cMin: document.getElementById('cMin'), cInc: document.getElementById('cInc'),
+    custom: document.getElementById('customBtn'),
+    rot: document.getElementById('rotChk'), snd: document.getElementById('sndChk')
+  };
+
+  function now() { return Date.now(); }
+  function other(s) { return s === 'w' ? 'b' : 'w'; }
+  function name(s) { return s === 'w' ? 'Λευκά' : 'Μαύρα'; }
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+  function fmt(ms) {
+    if (ms <= 0) return '0:00';
+    if (ms < LOW_MS) {
+      var tenths = Math.floor(ms / 100);
+      return '0:' + pad(Math.floor(tenths / 10)) + '.' + (tenths % 10);
+    }
+    var total = Math.ceil(ms / 1000);
+    var h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), s = total % 60;
+    if (h > 0) return h + ':' + pad(m) + ':' + pad(s);
+    return m + ':' + pad(s);
+  }
+  function left(s) {
+    if (active === s) return Math.max(0, rem[s] - (now() - turnStart));
+    return rem[s];
+  }
+
+  function render() {
+    var sides = ['w', 'b'], i, s, ms, node;
+    for (i = 0; i < 2; i++) {
+      s = sides[i]; ms = left(s); node = el[s];
+      el['t' + s].textContent = fmt(ms);
+      el['m' + s].textContent = 'Κινήσεις: ' + moves[s];
+      node.className = 'side' + (active === s ? ' active' : '') +
+        (ms < LOW_MS && flagged !== s ? ' low' : '') + (flagged === s ? ' flag' : '');
+    }
+    el.pause.disabled = !(active || paused);
+    el.pause.textContent = paused ? 'Συνέχεια' : 'Παύση';
+    if (flagged) el.status.textContent = name(flagged) + ": έπεσε η σημαία. " + name(other(flagged)) + ' κερδίζουν στον χρόνο, αν έχουν αρκετά κομμάτια για να δώσουν ματ.';
+    else if (paused) el.status.textContent = 'Σε παύση. ' + name(paused) + ' παίζουν.';
+    else if (active) el.status.textContent = name(active) + ' παίζουν.';
+    else el.status.textContent = "Έτοιμο. Τα μαύρα πατούν για να ξεκινήσει το χρονόμετρο των λευκών.";
+  }
+
+  function beep() {
+    if (!el.snd.checked) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.frequency.value = 880; g.gain.value = 0.15;
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + 0.6);
+    } catch (e) {}
+  }
+  function keepAwake(on) {
+    try {
+      if (on && navigator.wakeLock && !wakeLock) {
+        navigator.wakeLock.request('screen').then(function (l) { wakeLock = l; }, function () {});
+      } else if (!on && wakeLock) {
+        wakeLock.release(); wakeLock = null;
+      }
+    } catch (e) {}
+  }
+
+  function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+  function startTimer() { stopTimer(); timer = setInterval(tick, 100); }
+  function tick() {
+    if (active && left(active) <= 0) {
+      rem[active] = 0; flagged = active; active = null;
+      stopTimer(); keepAwake(false); beep();
+    }
+    render();
+  }
+
+  function begin(s) { active = s; turnStart = now(); startTimer(); keepAwake(true); }
+
+  function press(s) {
+    if (flagged || paused) return;
+    if (!active) { begin(other(s)); render(); return; }   // first tap starts the other side
+    if (active !== s) return;                              // not your turn
+    var ms = left(s);
+    if (ms <= 0) { tick(); return; }
+    rem[s] = ms + incMs;
+    moves[s]++;
+    begin(other(s));
+    render();
+  }
+
+  function togglePause() {
+    if (flagged) return;
+    if (active) {
+      rem[active] = left(active); paused = active; active = null;
+      stopTimer(); keepAwake(false);
+    } else if (paused) {
+      var s = paused; paused = null; begin(s);
+    }
+    render();
+  }
+
+  function reset() {
+    stopTimer(); keepAwake(false);
+    rem.w = baseMs; rem.b = baseMs; moves.w = 0; moves.b = 0;
+    active = null; paused = null; flagged = null;
+    render();
+  }
+
+  function markPreset(m, i) {
+    var bs = el.presets.getElementsByTagName('button'), n;
+    for (n = 0; n < bs.length; n++) {
+      bs[n].setAttribute('aria-pressed',
+        (parseInt(bs[n].getAttribute('data-m'), 10) === m && parseInt(bs[n].getAttribute('data-i'), 10) === i) ? 'true' : 'false');
+    }
+  }
+  function setControl(m, i) {
+    if ((active || paused) && !window.confirm('Να αρχίσει νέα παρτίδα με ' + m + ' + ' + i + '; Τα τρέχοντα χρονόμετρα θα μηδενιστούν.')) return;
+    baseMs = m * 60000; incMs = i * 1000;
+    markPreset(m, i);
+    reset();
+  }
+
+  el.w.addEventListener('click', function () { press('w'); });
+  el.b.addEventListener('click', function () { press('b'); });
+  el.pause.addEventListener('click', togglePause);
+  el.reset.addEventListener('click', function () {
+    if ((active || paused) && !window.confirm('Επαναφορά και των δύο χρονομέτρων;')) return;
+    reset();
+  });
+  el.presets.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.getAttribute || !t.getAttribute('data-m')) return;
+    setControl(parseInt(t.getAttribute('data-m'), 10), parseInt(t.getAttribute('data-i'), 10));
+  });
+  el.custom.addEventListener('click', function () {
+    var m = parseInt(el.cMin.value, 10), i = parseInt(el.cInc.value, 10);
+    var okM = !isNaN(m) && m >= 1 && m <= 180, okI = !isNaN(i) && i >= 0 && i <= 60;
+    el.cMin.className = 'num' + (okM ? '' : ' err');
+    el.cInc.className = 'num' + (okI ? '' : ' err');
+    if (okM && okI) setControl(m, i);
+  });
+  el.rot.addEventListener('change', function () {
+    el.clocks.className = 'clocks' + (el.rot.checked ? ' rot' : '');
+  });
+  document.addEventListener('keydown', function (e) {
+    var tag = e.target && e.target.tagName;
+    if (tag === 'INPUT') return;
+    if (e.key === ' ' || e.code === 'Space') {
+      if (tag === 'BUTTON' && e.target !== el.w && e.target !== el.b) return;   // let other buttons work as normal
+      e.preventDefault();
+      if (active) press(active);
+    } else if (e.key === 'p' || e.key === 'P') {
+      togglePause();
+    }
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') { if (active) { wakeLock = null; keepAwake(true); } tick(); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

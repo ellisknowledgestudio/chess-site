@@ -307,7 +307,7 @@ section { padding: 28px 0; }
       <h2 id="next-h">Συνεχίστε</h2>
       <p>Δουλέψτε τις βαριάντες με επανάληψη κατά διαστήματα στην εξάσκηση ανοιγμάτων, ή στήστε οποιαδήποτε θέση αυτής της σελίδας στη σκακιέρα ανάλυσης και ελέγξτε την με το Stockfish.</p>
       <div class="links">
-        <a href="/el/openings-trainer.html">Εξάσκηση ανοιγμάτων →</a> <a class="alt" href="/el/analysis-board.html">Σκακιέρα ανάλυσης →</a> <a class="alt" href="/el/openings/">Όλοι οι οδηγοί ανοιγμάτων →</a> <a class="alt" href="/middlegame/making-a-plan/">Σχέδια μέσου παιχνιδιού: Πώς φτιάχνουμε ένα σχέδιο →</a>
+        <a href="/el/openings-trainer.html">Εξάσκηση ανοιγμάτων →</a> <a class="alt" href="/el/analysis-board.html">Σκακιέρα ανάλυσης →</a> <a class="alt" href="/el/openings/">Όλοι οι οδηγοί ανοιγμάτων →</a> <a class="alt" href="/el/middlegame/making-a-plan/">Σχέδια μέσου παιχνιδιού: Πώς φτιάχνουμε ένα σχέδιο →</a>
       </div>
     </section>
 
@@ -702,7 +702,7 @@ section { padding: 28px 0; }
     var m = t.move(lineMoves()[T.ply]);
     if (T.hintStage === 0) {
       trainBoard.hint = [m.from];
-      setFb(trainFb, 'Υπόδειξη — κομμάτι που παίζει: ' + NAME[m.piece] + ' on ' + m.from + '.', '');
+      setFb(trainFb, 'Υπόδειξη — κομμάτι που παίζει: ' + NAME[m.piece] + ' στο ' + m.from + '.', '');
       T.hintStage = 1;
     } else {
       trainBoard.hint = [m.from, m.to];
