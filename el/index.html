@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="el; source a560c19a8cc8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Σκάκι — Ellis Knowledge Studio</title>
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/el/">
+<link rel="alternate" hreflang="en" href="https://chess.ellisknowledgestudio.com/">
+<link rel="alternate" hreflang="es" href="https://chess.ellisknowledgestudio.com/es/">
+<link rel="alternate" hreflang="fr" href="https://chess.ellisknowledgestudio.com/fr/">
+<link rel="alternate" hreflang="el" href="https://chess.ellisknowledgestudio.com/el/">
+<link rel="alternate" hreflang="x-default" href="https://chess.ellisknowledgestudio.com/">
+<meta name="description" content="Εργαλεία προπόνησης στο σκάκι από το Ellis Knowledge Studio: δωρεάν σκακιέρα ανάλυσης με Stockfish, εξάσκηση ανοιγμάτων, εξάσκηση φινάλε και προπονητής AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at top left, rgba(201,162,75,0.07), transparent 55%),
+      var(--bg);
+    color: var(--ivory);
+    font-family:'Inter', sans-serif;
+    min-height:100vh;
+  }
+
+  .hero{
+    position:relative;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 90px 28px 70px;
+    overflow: hidden;
+  }
+  .hero-watermark{
+    position:absolute;
+    top: -60px; right: -20px;
+    font-size: 420px;
+    line-height:1;
+    color: var(--gold);
+    opacity: 0.06;
+    pointer-events:none;
+    user-select:none;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 18px;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(34px, 5.4vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    margin: 0 0 22px;
+    max-width: 14ch;
+    color: var(--felt-light);
+    position:relative;
+  }
+  .hero p{
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--muted);
+    max-width: 46ch;
+    margin: 0 0 34px;
+    position:relative;
+  }
+  .cta{
+    display:inline-flex;
+    align-items:center;
+    gap: 10px;
+    background: var(--gold);
+    color: #1a1a12;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 13px 22px;
+    border-radius: 6px;
+    text-decoration:none;
+    transition: background .15s ease, transform .1s ease;
+  }
+  .cta:hover{ background:#dab35c; }
+  .cta:active{ transform: translateY(1px); }
+  .cta .arrow{ transition: transform .15s ease; }
+  .cta:hover .arrow{ transform: translateX(3px); }
+
+  .features{
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 54px 28px 80px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+  }
+  .card{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 28px 26px;
+    display:flex;
+    flex-direction:column;
+    gap: 14px;
+    text-decoration:none;
+    color: inherit;
+    transition: border-color .15s ease, transform .12s ease;
+  }
+  a.card:hover{ border-color: var(--gold-dim); transform: translateY(-2px); }
+  .card-glyph{
+    font-size: 40px;
+    color: var(--gold);
+    line-height:1;
+  }
+  .card h2{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: 21px;
+    margin: 0;
+    color: var(--ivory);
+  }
+  .card p{
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0;
+  }
+  .card-status{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: auto;
+    padding-top: 8px;
+  }
+  .card-status.live{ color: #8fbf7a; }
+  .card-status.soon{ color: var(--muted); }
+  .card.disabled{
+    opacity: 0.6;
+    cursor: default;
+  }
+  .card.disabled:hover{ transform:none; border-color: var(--line); }
+</style>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5cc90f3ffc2a4279aad9df861f599f5b"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/" hreflang="en" lang="en">English</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><b>Ελληνικά</b><span class="lm-note">Αγγλική σημειογραφία: K = βασιλιάς, Q = βασίλισσα, R = πύργος, B = αξιωματικός, N = ίππος</span></div></div><!-- LANG-MENU:END -->
+
+  <nav class="site-nav">
+    <a href="/el/" class="brand">Ellis Knowledge Studio<span>Σκάκι</span></a>
+    <div class="links">
+      <a href="/el/" class="current">Αρχική</a> <a href="/analysis-board.html">Σκακιέρα ανάλυσης</a> <a href="/openings-trainer.html">Εξάσκηση ανοιγμάτων</a> <a href="/el/openings/">Οδηγοί ανοιγμάτων</a> <a href="/el/checkmate-academy.html">Ακαδημία ματ</a> <a href="/el/endgames/">Φινάλε</a> <a href="/coach/">Προπονητής AI</a> <a href="/junior-coaching.html">Μαθήματα για παιδιά</a>
+    </div>
+  </nav>
+
+  <div class="checker-divider">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="hero">
+    <div class="hero-watermark" aria-hidden="true">♞</div>
+    <p class="eyebrow">Εργαλεία προπόνησης</p>
+    <h1>Μελετήστε σκάκι όπως το παίζετε: μία κίνηση τη φορά.</h1>
+    <p>Δωρεάν εργαλεία στον browser, φτιαγμένα για προπόνηση: στήστε οποιαδήποτε θέση, δουλέψτε μια βαριάντα με έναν μαθητή και ελέγξτε τις ιδέες σας με πραγματική μηχανή. Χωρίς εγκατάσταση, χωρίς λογαριασμό.</p>
+    <a class="cta" href="/analysis-board.html">Ανοίξτε τη σκακιέρα ανάλυσης <span class="arrow">→</span></a>
+  </div>
+
+  <div class="features">
+    <a class="card" href="/analysis-board.html">
+      <div class="card-glyph">♜</div>
+      <h2>Σκακιέρα ανάλυσης</h2>
+      <p>Παίξτε μια βαριάντα, σύρετε κομμάτια για να στήσετε δική σας θέση, εισαγάγετε PGN και δείτε την αξιολόγηση του Stockfish ή συνεχίστε τη θέση με αντίπαλο τον υπολογιστή.</p>
+      <div class="card-status live">● Διαθέσιμο</div>
+    </a>
+    <a class="card" href="/openings-trainer.html">
+      <div class="card-glyph">♝</div>
+      <h2>Εξάσκηση ανοιγμάτων</h2>
+      <p>Δουλέψτε το ρεπερτόριό σας κίνηση προς κίνηση, με επανάληψη κατά διαστήματα ώστε να μην ξεχνάτε τις βαριάντες που μάθατε. Αρχίζουμε με τη Σκωτσέζικη παρτίδα.</p>
+      <div class="card-status live">● Διαθέσιμο</div>
+    </a>
+    <a class="card" href="/el/openings/">
+      <div class="card-glyph">♞</div>
+      <h2>Οδηγοί ανοιγμάτων</h2>
+      <p>Οδηγοί σε απλή γλώσσα για την Ιταλική, την Ισπανική και το Μη αποδεκτό γκαμπί της βασίλισσας, με εξάσκηση στις βαριάντες, παγίδες και κουίζ στον καθένα, καθώς και ένα εργαλείο που ονομάζει κάθε άνοιγμα.</p>
+      <div class="card-status live">● Νέο</div>
+    </a>
+    <a class="card" href="/el/middlegame/">
+      <div class="card-glyph">♜</div>
+      <h2>Μέσο παιχνίδι</h2>
+      <p>Τακτική, δομές πιονιών και σχέδια μετά το άνοιγμα</p>
+      <div class="card-status live">● Νέο</div>
+    </a>
+    <a class="card" href="/el/checkmate-academy.html">
+      <div class="card-glyph">♚</div>
+      <h2>Ακαδημία ματ</h2>
+      <p>Δώδεκα διάσημα μοτίβα ματ για νεαρούς σκακιστές, από το ματ της τελευταίας γραμμής ως το ματ του Μπόντεν. Βρείτε το ματ σε μία, κερδίστε αστέρια και ξεκλειδώστε το επόμενο επίπεδο.</p>
+      <div class="card-status live">● Νέο · Παιδιά</div>
+    </a>
+    <a class="card" href="/el/endgames/">
+      <div class="card-glyph">♔</div>
+      <h2>Εξάσκηση φινάλε</h2>
+      <p>Παίξτε τα βασικά ματ (βασίλισσα, πύργος, δύο πύργοι, δύο αξιωματικοί, αξιωματικός και ίππος) και σημαντικά φινάλε απέναντι σε έναν προπονητή που αμύνεται τέλεια και βαθμολογεί κάθε κίνηση.</p>
+      <div class="card-status live">● Νέο</div>
+    </a>
+    <a class="card" href="/notation-trainer.html">
+      <div class="card-glyph">✎</div>
+      <h2>Εξάσκηση σημειογραφίας</h2>
+      <p>Μάθετε να διαβάζετε και να γράφετε κινήσεις. Δείτε μια κίνηση και διαλέξτε πώς γράφεται, ή διαβάστε μια κίνηση όπως Nxe5+ και παίξτε την στη σκακιέρα. Ιδανικό για παιδιά που ετοιμάζονται για το πρώτο τους τουρνουά.</p>
+      <div class="card-status live">● Νέο</div>
+    </a>
+    <a class="card" href="/capture-counter.html">
+      <div class="card-glyph">⚖</div>
+      <h2>Μετρητής αλλαγών</h2>
+      <p>Να το πάρετε; Ένα γρήγορο κουίζ για την αξία των κομματιών και το μέτρημα επιτιθέμενων και αμυνόμενων, με τον λογαριασμό κάθε αλλαγής έτοιμο. Για παιδιά και για όποιον ακόμη χάνει κανένα κομμάτι.</p>
+      <div class="card-status live">● Νέο</div>
+    </a>
+    <a class="card" href="/knights-tour.html">
+      <div class="card-glyph">♞</div>
+      <h2>Περιοδεία του ίππου</h2>
+      <p>Περάστε τον ίππο από κάθε τετράγωνο ακριβώς μία φορά. Ξεκινήστε σε σκακιέρα 5×5 και μετά δοκιμάστε ολόκληρη τη σκακιέρα, με υποδείξεις και αναίρεση. Εξάσκηση στις κινήσεις του ίππου για παιδιά και παίκτες συλλόγων.</p>
+      <div class="card-status live">● Νέο</div>
+    </a>
+    <a class="card" href="/coordinates-trainer.html">
+      <div class="card-glyph">♟</div>
+      <h2>Εξάσκηση συντεταγμένων</h2>
+      <p>Μάθετε τη σκακιέρα απ' έξω με ασκήσεις 30 δευτερολέπτων: βρείτε ένα τετράγωνο από το όνομά του, ονομάστε αυτό που φωτίζεται ή πείτε λευκό ή μαύρο με κρυμμένη τη σκακιέρα.</p>
+      <div class="card-status live">● Νέο</div>
+    </a>
+    <a class="card" href="/scoresheet.html">
+      <div class="card-glyph">♗</div>
+      <h2>Φύλλο παρτίδας για εκτύπωση</h2>
+      <p>Τυπώστε ένα καθαρό φύλλο παρτίδας A4 για αγώνες πρωταθλήματος, ανοιχτά τουρνουά και παιδικά τουρνουά. Προσθέστε αν θέλετε τη διοργάνωση και τους παίκτες και διαλέξτε 40, 60 ή 90 κινήσεις.</p>
+      <div class="card-status live">● Νέο</div>
+    </a>
+    <a class="card" href="/rating-calculator.html">
+      <div class="card-glyph">♖</div>
+      <h2>Υπολογιστής Elo</h2>
+      <p>Βάλτε το Elo σας, τους αντιπάλους και τα αποτελέσματά σας για να δείτε το αναμενόμενο σκορ, τη μεταβολή του Elo και την επίδοσή σας σε έναν αγώνα ή ένα τουρνουά.</p>
+      <div class="card-status live">● Νέο</div>
+    </a>
+    <a class="card" href="/chess-clock.html">
+      <div class="card-glyph">♕</div>
+      <h2>Σκακιστικό χρονόμετρο</h2>
+      <p>Χρονόμετρο για δύο παίκτες, για εξάσκηση πάνω στη σκακιέρα. Διαλέξτε ρυθμό σκέψης ή ορίστε δικά σας λεπτά και προσαύξηση, και μετά πατήστε την πλευρά σας έπειτα από κάθε κίνηση.</p>
+      <div class="card-status live">● Νέο</div>
+    </a>
+    <a class="card" href="/coach/">
+      <div class="card-glyph">♛</div>
+      <h2>Προπονητής AI</h2>
+      <p>Παίξτε με τον προπονητή στο επίπεδό σας και κάντε κλικ σε οποιαδήποτε κίνηση για μια απλή εξήγηση του γιατί ήταν δυνατή ή αδύναμη, με τη στήριξη του Stockfish. Απαντά στα αγγλικά.</p>
+      <div class="card-status live">● Νέο · Beta</div>
+    </a>
+  </div>
+
+  <div class="site-footer">ELLIS KNOWLEDGE STUDIO · ΣΚΑΚΙ</div>
+
+</body>
+</html>
