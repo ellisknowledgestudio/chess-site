@@ -2,7 +2,7 @@
 <html lang="el">
 <head>
 <meta charset="utf-8">
-<meta name="eks-i18n" content="el; source 09b2fef902cd">
+<meta name="eks-i18n" content="el; source 730883013784">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ιταλική παρτίδα — Ellis Knowledge Studio Σκάκι</title>
 <link rel="canonical" href="https://chess.ellisknowledgestudio.com/el/openings/italian-game/">
@@ -308,7 +308,7 @@ section { padding: 28px 0; }
       <h2 id="next-h">Συνεχίστε</h2>
       <p>Δουλέψτε τις βαριάντες με επανάληψη κατά διαστήματα στην εξάσκηση ανοιγμάτων, ή στήστε οποιαδήποτε θέση αυτής της σελίδας στη σκακιέρα ανάλυσης και ελέγξτε την με το Stockfish.</p>
       <div class="links">
-        <a href="/el/openings-trainer.html">Εξάσκηση ανοιγμάτων →</a> <a class="alt" href="/el/analysis-board.html">Σκακιέρα ανάλυσης →</a>
+        <a href="/el/openings-trainer.html">Εξάσκηση ανοιγμάτων →</a> <a class="alt" href="/el/analysis-board.html">Σκακιέρα ανάλυσης →</a> <a class="alt" href="/middlegame/attacking-the-short-castled-king/">Σχέδια μέσου παιχνιδιού: Επίθεση στον βασιλιά μετά το μικρό ροκέ →</a>
       </div>
     </section>
 
@@ -601,7 +601,7 @@ section { padding: 28px 0; }
       b.className = 'btn' + (T.done[doneKey(LINES[i].id)] ? ' done' : '');
       b.textContent = LINES[i].name;
       b.setAttribute('aria-pressed', T.idx === i && T.line ? 'true' : 'false');
-      b.setAttribute('aria-label', 'Εξάσκηση στη βαριάντα: ' + LINES[i].name + (T.done[doneKey(LINES[i].id)] ? ' (ολοκληρώθηκε)' : ''));
+      b.setAttribute('aria-label', 'Train line: ' + LINES[i].name + (T.done[doneKey(LINES[i].id)] ? ' (ολοκληρώθηκε)' : ''));
       b.addEventListener('click', (function (n) { return function () { startLine(n); }; })(i));
       li.appendChild(b);
       picker.appendChild(li);
@@ -644,7 +644,7 @@ section { padding: 28px 0; }
     document.getElementById('trainMoves').innerHTML = movesText(mv, T.ply, T.ply - 1) || '<span class="small">Αρχική θέση<\/span>';
     var count = 0, i;
     for (i = 0; i < LINES.length; i++) if (T.done[doneKey(LINES[i].id)]) count++;
-    document.getElementById('trainStats').textContent = 'Ολοκληρωμένες βαριάντες ' + (T.stage ? 'έως την κίνηση ' + T.stage : 'ως το τέλος') + ': ' + count + ' / ' + LINES.length + (T.line ? ' · Λάθη σε αυτή τη βαριάντα: ' + T.mistakes : '');
+    document.getElementById('trainStats').textContent = 'Ολοκληρωμένες βαριάντες ' + (T.stage ? 'παίζουν ' + T.stage : 'ως το τέλος') + ': ' + count + ' / ' + LINES.length + (T.line ? ' · Λάθη σε αυτή τη βαριάντα: ' + T.mistakes : '');
   }
   function startLine(n) {
     if (T.timer) { clearTimeout(T.timer); T.timer = null; }
@@ -697,7 +697,7 @@ section { padding: 28px 0; }
       trainBoard.set(T.game, m);
       updateTrainUI();
       if (T.ply >= mv.length) { finishLine(); return; }
-      setFb(trainFb, 'Τα μαύρα έπαιξαν ' + m.san + '. Σειρά σας.', '');
+      setFb(trainFb, 'Τα μαύρα έπαιξαν ' + m.san + '. Your move.', '');
     };
     if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
   }
@@ -706,7 +706,7 @@ section { padding: 28px 0; }
     T.done[doneKey(T.line.id)] = true;
     trainBoard.interactive = false;
     setFb(trainFb, (partial ? 'Το στάδιο ολοκληρώθηκε' : 'Η βαριάντα ολοκληρώθηκε') + (T.mistakes ? ' — λάθη: ' + T.mistakes + ' συνολικά' + (T.mistakes === 1 ? '' : '') : ' χωρίς λάθη') + '. ' +
-      (partial ? 'Ξέρετε αυτή τη βαριάντα έως την κίνηση ' + T.stage + '. Διαλέξτε μεγαλύτερο στάδιο για να προχωρήσετε.' : T.line.note), 'good');
+      (partial ? 'Ξέρετε αυτή τη βαριάντα έως την κίνηση ' + T.stage + '. Pick a longer stage to go deeper.' : T.line.note), 'good');
     buildPicker();
     updateTrainUI();
   }
@@ -716,7 +716,7 @@ section { padding: 28px 0; }
     var m = t.move(lineMoves()[T.ply]);
     if (T.hintStage === 0) {
       trainBoard.hint = [m.from];
-      setFb(trainFb, 'Υπόδειξη — κομμάτι που παίζει: ' + NAME[m.piece] + ' στο ' + m.from + '.', '');
+      setFb(trainFb, 'Υπόδειξη — κομμάτι που παίζει: ' + NAME[m.piece] + ' on ' + m.from + '.', '');
       T.hintStage = 1;
     } else {
       trainBoard.hint = [m.from, m.to];
@@ -740,7 +740,7 @@ section { padding: 28px 0; }
       var p = document.createElement('p'); p.textContent = TRAPS[i].text;
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'btn'; b.textContent = 'Δείτε στη σκακιέρα';
-      b.setAttribute('aria-label', 'Δείτε: ' + TRAPS[i].title + ' στη σκακιέρα');
+      b.setAttribute('aria-label', 'Show ' + TRAPS[i].title + ' στη σκακιέρα');
       b.addEventListener('click', (function (n) { return function () { loadTrap(n); }; })(i));
       d.appendChild(h); d.appendChild(p); d.appendChild(b);
       list.appendChild(d);
@@ -762,7 +762,7 @@ section { padding: 28px 0; }
     trapBoard.set(g, last);
     document.getElementById('trapMoves').innerHTML = movesText(mv, mv.length, ply - 1);
     var note = V.trap.notes[ply - 1];
-    setFb(document.getElementById('trapNote'), note || (ply === 0 ? 'Αρχική θέση.' : 'Κίνηση ' + Math.ceil(ply / 2) + '. Προχωρήστε για να συνεχίσετε.'), '');
+    setFb(document.getElementById('trapNote'), note || (ply === 0 ? 'Αρχική θέση.' : 'Κίνηση ' + Math.ceil(ply / 2) + '. Step forward to continue.'), '');
   }
   document.getElementById('trapStart').addEventListener('click', function () { gotoTrap(0); });
   document.getElementById('trapBack').addEventListener('click', function () { gotoTrap(V.ply - 1); });
@@ -799,7 +799,7 @@ section { padding: 28px 0; }
     var m = Q.game.move(ok ? san : item.accept[0]);
     quizBoard.interactive = false;
     quizBoard.set(Q.game, m);
-    setFb(quizFb, (ok ? 'Σωστό! ' : 'Όχι ακριβώς — παίξατε ' + san + '. Η απάντηση είναι ' + item.accept[0] + '. ') + item.explain, ok ? 'good' : 'bad');
+    setFb(quizFb, (ok ? 'Σωστό! ' : 'Όχι ακριβώς — παίξατε ' + san + '. The answer is ' + item.accept[0] + '. ') + item.explain, ok ? 'good' : 'bad');
     document.getElementById('quizNext').disabled = false;
     updateScore();
   }
