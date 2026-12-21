@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="eks-i18n" content="es; source 88e3c20deff4">
+<meta name="eks-i18n" content="es; source a0c0a50c3800">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Defensa Siciliana: Scheveningen — Ellis Knowledge Studio Ajedrez</title>
 <link rel="canonical" href="https://chess.ellisknowledgestudio.com/es/openings/sicilian-scheveningen/">
@@ -312,7 +312,7 @@ section { padding: 28px 0; }
       <h2 id="next-h">Sigue avanzando</h2>
       <p>Practica las líneas con repetición espaciada en el Entrenador de aperturas, o monta cualquier posición de esta página en el Tablero de análisis y compruébala con Stockfish.</p>
       <div class="links">
-        <a href="/es/openings-trainer.html">Entrenador de aperturas →</a> <a class="alt" href="/es/analysis-board.html">Tablero de análisis →</a> <a class="alt" href="/es/openings/">Todas las guías de aperturas →</a>
+        <a href="/es/openings-trainer.html">Entrenador de aperturas →</a> <a class="alt" href="/es/analysis-board.html">Tablero de análisis →</a> <a class="alt" href="/es/openings/">Todas las guías de aperturas →</a> <a class="alt" href="/es/middlegame/attacking-the-short-castled-king/">Planes de medio juego: atacar al rey con enroque corto →</a>
       </div>
     </section>
 
@@ -340,7 +340,7 @@ section { padding: 28px 0; }
     { id: 'classical', name: 'Clásica: 6.Be2',
       blurb: 'La línea principal. Los dos bandos enrocan corto. Completa tu esquema con ...Nc6, ...a6, ...Qc7 y ...Re8.',
       moves: 'e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 d6 Be2 Be7 O-O O-O Be3 Nc6 f4 a6 a4 Qc7 Kh1 Re8 Bf3 Rb8 g4 Nxd4 Bxd4 e5 fxe5 dxe5 Ba7 Ra8 g5 Rd8 Qe2 Ne8',
-      note: '...e5 ha liberado tu juego. El caballo de e8 se dirige a d6 o a c7 y e6. El peón blanco de g5 está demasiado avanzado, y la casilla d5 es lo único que debes vigilar.' },
+      note: '...e5 has freed your game. The knight on e8 is heading for d6 or c7 and e6. White\'s g5 pawn is overextended and the d5 square is the one thing to watch.' },
     { id: 'keres', name: 'Ataque Keres: 6.g4',
       blurb: 'El intento más agresivo de las blancas. Frena el peón con ...h6, desarróllate y, cuando llegue h4, fija el flanco de rey con ...h5.',
       moves: 'e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 d6 g4 h6 h4 Nc6 Rg1 h5 gxh5 Nxh5 Bg5 Nf6 Qd2 Qb6 Nb3 a6 O-O-O Bd7',
@@ -705,7 +705,7 @@ section { padding: 28px 0; }
       trainBoard.set(T.game, m);
       updateTrainUI();
       if (T.ply >= mv.length) { finishLine(); return; }
-      setFb(trainFb, 'Las blancas jugaron ' + m.san + '. Te toca.', '');
+      setFb(trainFb, 'Las blancas jugaron ' + m.san + '. Your move.', '');
     };
     if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
   }
@@ -714,7 +714,7 @@ section { padding: 28px 0; }
     T.done[doneKey(T.line.id)] = true;
     trainBoard.interactive = false;
     setFb(trainFb, (partial ? 'Tramo completado' : 'Línea completada') + (T.mistakes ? ' con ' + T.mistakes + ' fallo' + (T.mistakes === 1 ? '' : 's') : ' sin fallos') + '. ' +
-      (partial ? 'Ya conoces esta línea hasta la jugada ' + T.stage + '. Elige un tramo más largo para profundizar.' : T.line.note), 'good');
+      (partial ? 'Ya conoces esta línea hasta la jugada ' + T.stage + '. Pick a longer stage to go deeper.' : T.line.note), 'good');
     buildPicker();
     updateTrainUI();
   }
@@ -724,7 +724,7 @@ section { padding: 28px 0; }
     var m = t.move(lineMoves()[T.ply]);
     if (T.hintStage === 0) {
       trainBoard.hint = [m.from];
-      setFb(trainFb, 'Pista: mueve tu ' + NAME[m.piece] + ' en ' + m.from + '.', '');
+      setFb(trainFb, 'Pista: mueve tu ' + NAME[m.piece] + ' on ' + m.from + '.', '');
       T.hintStage = 1;
     } else {
       trainBoard.hint = [m.from, m.to];
@@ -748,7 +748,7 @@ section { padding: 28px 0; }
       var p = document.createElement('p'); p.textContent = TRAPS[i].text;
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'btn'; b.textContent = 'Ver en el tablero';
-      b.setAttribute('aria-label', 'Ver ' + TRAPS[i].title + ' en el tablero');
+      b.setAttribute('aria-label', 'Show ' + TRAPS[i].title + ' en el tablero');
       b.addEventListener('click', (function (n) { return function () { loadTrap(n); }; })(i));
       d.appendChild(h); d.appendChild(p); d.appendChild(b);
       list.appendChild(d);
@@ -770,7 +770,7 @@ section { padding: 28px 0; }
     trapBoard.set(g, last);
     document.getElementById('trapMoves').innerHTML = movesText(mv, mv.length, ply - 1);
     var note = V.trap.notes[ply - 1];
-    setFb(document.getElementById('trapNote'), note || (ply === 0 ? 'Posición inicial.' : 'Jugada ' + Math.ceil(ply / 2) + '. Avanza para continuar.'), '');
+    setFb(document.getElementById('trapNote'), note || (ply === 0 ? 'Posición inicial.' : 'Jugada ' + Math.ceil(ply / 2) + '. Step forward to continue.'), '');
   }
   document.getElementById('trapStart').addEventListener('click', function () { gotoTrap(0); });
   document.getElementById('trapBack').addEventListener('click', function () { gotoTrap(V.ply - 1); });
@@ -807,7 +807,7 @@ section { padding: 28px 0; }
     var m = Q.game.move(ok ? san : item.accept[0]);
     quizBoard.interactive = false;
     quizBoard.set(Q.game, m);
-    setFb(quizFb, (ok ? '¡Correcto! ' : 'No es esa: jugaste ' + san + '. La respuesta es ' + item.accept[0] + '. ') + item.explain, ok ? 'good' : 'bad');
+    setFb(quizFb, (ok ? '¡Correcto! ' : 'No es esa: jugaste ' + san + '. The answer is ' + item.accept[0] + '. ') + item.explain, ok ? 'good' : 'bad');
     document.getElementById('quizNext').disabled = false;
     updateScore();
   }

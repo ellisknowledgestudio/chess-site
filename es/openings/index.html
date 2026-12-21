@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="eks-i18n" content="es; source 8890ccc945e8">
+<meta name="eks-i18n" content="es; source 65f464644943">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aperturas de ajedrez — Ellis Knowledge Studio Ajedrez</title>
 <link rel="canonical" href="https://chess.ellisknowledgestudio.com/es/openings/">
@@ -355,6 +355,14 @@ section { padding: 28px 0; }
       url: '/es/openings/modern-benoni/', live: true, badge: 'Nuevo',
       desc: 'Desequilibra la partida contra 1.d4 con negras: la línea principal Clásica, el Ataque Taimanov (Flick-Knife), la línea principal Moderna con 9...b5, la trampa que hay que conocer y un cuestionario.',
       families: ['Benoni Defence'] },
+    { name: 'Defensa India de Dama', glyph: '♝', side: 'b', eco: 'E12–E19', level: 'Nivel club',
+      url: '/es/openings/queens-indian-defence/', live: true, badge: 'Nuevo',
+      desc: 'Responde a 3.Nf3 con 3...b6 con negras: la línea principal clásica 4.g3 Bb7, la variante Petrosian 4.a3, la tranquila 4.e3, la trampa Monticelli y un cuestionario.',
+      families: ['Queen\'s Indian Defence'] },
+    { name: 'Defensa Bogoindia', glyph: '♝', side: 'b', eco: 'E11', level: 'Nivel club',
+      url: '/es/openings/bogo-indian-defence/', live: true, badge: 'Nuevo',
+      desc: 'Responde a 3.Nf3 con 3...Bb4+ con negras: la línea principal 4.Bd2 Qe7 con 6.Nc3, el centro cerrado tras 6.Bg2, 4.Nbd2 b6 y un cuestionario.',
+      families: ['Bogo-Indian Defence'] },
     { name: 'Defensa Eslava', glyph: '♜', side: 'b', eco: 'D10–D19', level: 'Nivel club',
       url: '/es/openings/slav-defence/', live: true, badge: 'Nuevo',
       desc: 'Una respuesta robusta a 1.d4 con negras: la línea principal con 4...dxc4 y 5...Bf5, el Cambio y la Eslava lenta, y un cuestionario.',
@@ -675,7 +683,7 @@ section { padding: 28px 0; }
       b.className = 'btn';
       b.textContent = opts[i][1];
       b.setAttribute('aria-pressed', filter === opts[i][0] ? 'true' : 'false');
-      b.setAttribute('aria-label', 'Mostrar ' + (opts[i][0] === 'all' ? 'todas las guías' : 'guías para ' + opts[i][1]));
+      b.setAttribute('aria-label', 'Show ' + (opts[i][0] === 'all' ? 'all guides' : 'guías para ' + opts[i][1]));
       b.addEventListener('click', (function (v) { return function () { filter = v; buildFilters(); buildGuides(); }; })(opts[i][0]));
       li.appendChild(b);
       ul.appendChild(li);
@@ -709,9 +717,9 @@ section { padding: 28px 0; }
       card.appendChild(meta);
       card.appendChild(el('p', 'desc', g.desc));
       if (g.live) {
-        var a = el('a', 'go', 'Abrir ' + (g.url.indexOf('openings-trainer') !== -1 ? 'el entrenador' : 'la guía') + ' →');
+        var a = el('a', 'go', 'Open ' + (g.url.indexOf('openings-trainer') !== -1 ? 'el entrenador' : 'guide') + ' →');
         a.href = g.url;
-        a.setAttribute('aria-label', 'Abrir ' + g.name);
+        a.setAttribute('aria-label', 'Open ' + g.name);
         card.appendChild(a);
       }
       grid.appendChild(card);
@@ -971,7 +979,7 @@ section { padding: 28px 0; }
       b.innerHTML = '<b></b><span></span>';
       b.firstChild.textContent = bm[i].san;
       b.lastChild.textContent = bm[i].entry.full;
-      b.setAttribute('aria-label', 'Jugar ' + bm[i].san + ': ' + bm[i].entry.full + ', ' + bm[i].entry.eco);
+      b.setAttribute('aria-label', 'Play ' + bm[i].san + ': ' + bm[i].entry.full + ', ' + bm[i].entry.eco);
       b.addEventListener('click', (function (s) { return function () { playSan(s); }; })(bm[i].san));
       li.appendChild(b);
       list.appendChild(li);
