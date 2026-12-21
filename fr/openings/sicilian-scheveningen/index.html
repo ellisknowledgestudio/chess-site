@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="eks-i18n" content="fr; source 88e3c20deff4">
+<meta name="eks-i18n" content="fr; source a0c0a50c3800">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Défense sicilienne : Scheveningen — Ellis Knowledge Studio Échecs</title>
 <link rel="canonical" href="https://chess.ellisknowledgestudio.com/fr/openings/sicilian-scheveningen/">
@@ -312,7 +312,7 @@ section { padding: 28px 0; }
       <h2 id="next-h">Pour continuer</h2>
       <p>Travaillez les variantes avec la répétition espacée dans l'entraîneur d'ouvertures, ou installez n'importe quelle position de cette page sur l'échiquier d'analyse et vérifiez-la avec Stockfish.</p>
       <div class="links">
-        <a href="/fr/openings-trainer.html">Entraîneur d'ouvertures →</a> <a class="alt" href="/fr/analysis-board.html">Échiquier d'analyse →</a> <a class="alt" href="/fr/openings/">Tous les guides d'ouvertures →</a>
+        <a href="/fr/openings-trainer.html">Entraîneur d'ouvertures →</a> <a class="alt" href="/fr/analysis-board.html">Échiquier d'analyse →</a> <a class="alt" href="/fr/openings/">Tous les guides d'ouvertures →</a> <a class="alt" href="/middlegame/attacking-the-short-castled-king/">Plans de milieu de jeu : attaquer le roi qui a fait le petit roque →</a>
       </div>
     </section>
 
@@ -340,7 +340,7 @@ section { padding: 28px 0; }
     { id: 'classical', name: 'Classique : 6.Be2',
       blurb: 'La variante principale. Les deux camps font le petit roque. Complétez votre dispositif avec ...Nc6, ...a6, ...Qc7 et ...Re8.',
       moves: 'e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 d6 Be2 Be7 O-O O-O Be3 Nc6 f4 a6 a4 Qc7 Kh1 Re8 Bf3 Rb8 g4 Nxd4 Bxd4 e5 fxe5 dxe5 Ba7 Ra8 g5 Rd8 Qe2 Ne8',
-      note: '...e5 a libéré votre jeu. Le cavalier e8 se dirige vers d6, ou vers c7 et e6. Le pion blanc g5 est trop avancé, et la case d5 est la seule chose à surveiller.' },
+      note: '...e5 has freed your game. The knight on e8 is heading for d6 or c7 and e6. White\'s g5 pawn is overextended and the d5 square is the one thing to watch.' },
     { id: 'keres', name: 'Attaque Keres : 6.g4',
       blurb: 'L\'essai le plus agressif des Blancs. Freinez le pion avec ...h6, développez-vous et, quand h4 arrive, fixez l\'aile roi avec ...h5.',
       moves: 'e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 d6 g4 h6 h4 Nc6 Rg1 h5 gxh5 Nxh5 Bg5 Nf6 Qd2 Qb6 Nb3 a6 O-O-O Bd7',
@@ -650,7 +650,7 @@ section { padding: 28px 0; }
     document.getElementById('trainMoves').innerHTML = movesText(mv, T.ply, T.ply - 1) || '<span class="small">Position de départ<\/span>';
     var count = 0, i;
     for (i = 0; i < LINES.length; i++) if (T.done[doneKey(LINES[i].id)]) count++;
-    document.getElementById('trainStats').textContent = 'Variantes terminées ' + (T.stage ? 'jusqu\'au coup ' + T.stage : 'en entier') + ': ' + count + ' / ' + LINES.length + (T.line ? ' · Fautes dans cette variante : ' + T.mistakes : '');
+    document.getElementById('trainStats').textContent = 'Variantes terminées ' + (T.stage ? 'au trait ' + T.stage : 'en entier') + ': ' + count + ' / ' + LINES.length + (T.line ? ' · Fautes dans cette variante : ' + T.mistakes : '');
   }
   function startLine(n) {
     if (T.timer) { clearTimeout(T.timer); T.timer = null; }
@@ -705,7 +705,7 @@ section { padding: 28px 0; }
       trainBoard.set(T.game, m);
       updateTrainUI();
       if (T.ply >= mv.length) { finishLine(); return; }
-      setFb(trainFb, 'Les Blancs ont joué ' + m.san + '. À vous de jouer.', '');
+      setFb(trainFb, 'Les Blancs ont joué ' + m.san + '. Your move.', '');
     };
     if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
   }
@@ -714,7 +714,7 @@ section { padding: 28px 0; }
     T.done[doneKey(T.line.id)] = true;
     trainBoard.interactive = false;
     setFb(trainFb, (partial ? 'Étape terminée' : 'Variante terminée') + (T.mistakes ? ' avec ' + T.mistakes + ' faute' + (T.mistakes === 1 ? '' : 's') : ' sans faute') + '. ' +
-      (partial ? 'Vous connaissez cette variante jusqu\'au coup ' + T.stage + '. Choisissez une étape plus longue pour aller plus loin.' : T.line.note), 'good');
+      (partial ? 'Vous connaissez cette variante jusqu\'au coup ' + T.stage + '. Pick a longer stage to go deeper.' : T.line.note), 'good');
     buildPicker();
     updateTrainUI();
   }
@@ -724,7 +724,7 @@ section { padding: 28px 0; }
     var m = t.move(lineMoves()[T.ply]);
     if (T.hintStage === 0) {
       trainBoard.hint = [m.from];
-      setFb(trainFb, 'Indice : jouez votre ' + NAME[m.piece] + ' en ' + m.from + '.', '');
+      setFb(trainFb, 'Indice : jouez votre ' + NAME[m.piece] + ' on ' + m.from + '.', '');
       T.hintStage = 1;
     } else {
       trainBoard.hint = [m.from, m.to];
@@ -748,7 +748,7 @@ section { padding: 28px 0; }
       var p = document.createElement('p'); p.textContent = TRAPS[i].text;
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'btn'; b.textContent = 'Voir sur l\'échiquier';
-      b.setAttribute('aria-label', 'Voir ' + TRAPS[i].title + ' sur l\'échiquier');
+      b.setAttribute('aria-label', 'Show ' + TRAPS[i].title + ' sur l\'échiquier');
       b.addEventListener('click', (function (n) { return function () { loadTrap(n); }; })(i));
       d.appendChild(h); d.appendChild(p); d.appendChild(b);
       list.appendChild(d);
@@ -770,7 +770,7 @@ section { padding: 28px 0; }
     trapBoard.set(g, last);
     document.getElementById('trapMoves').innerHTML = movesText(mv, mv.length, ply - 1);
     var note = V.trap.notes[ply - 1];
-    setFb(document.getElementById('trapNote'), note || (ply === 0 ? 'Position de départ.' : 'Coup ' + Math.ceil(ply / 2) + '. Avancez pour continuer.'), '');
+    setFb(document.getElementById('trapNote'), note || (ply === 0 ? 'Position de départ.' : 'Coup ' + Math.ceil(ply / 2) + '. Step forward to continue.'), '');
   }
   document.getElementById('trapStart').addEventListener('click', function () { gotoTrap(0); });
   document.getElementById('trapBack').addEventListener('click', function () { gotoTrap(V.ply - 1); });
@@ -807,7 +807,7 @@ section { padding: 28px 0; }
     var m = Q.game.move(ok ? san : item.accept[0]);
     quizBoard.interactive = false;
     quizBoard.set(Q.game, m);
-    setFb(quizFb, (ok ? 'Correct ! ' : 'Pas tout à fait — vous avez joué ' + san + '. La réponse est ' + item.accept[0] + '. ') + item.explain, ok ? 'good' : 'bad');
+    setFb(quizFb, (ok ? 'Correct ! ' : 'Pas tout à fait — vous avez joué ' + san + '. The answer is ' + item.accept[0] + '. ') + item.explain, ok ? 'good' : 'bad');
     document.getElementById('quizNext').disabled = false;
     updateScore();
   }
