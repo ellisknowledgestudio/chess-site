@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="eks-i18n" content="es; source e814ab85dea4">
+<meta name="eks-i18n" content="es; source 1e077ec8b863">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Medio juego — Ellis Knowledge Studio Ajedrez</title>
 <link rel="canonical" href="https://chess.ellisknowledgestudio.com/es/middlegame/">
@@ -208,11 +208,14 @@ section { padding: 28px 0; }
   var PAGES = [
     { name: 'Ataques dobles', strand: 'tactics', glyph: '♞', level: 'Nivel club', url: '/es/middlegame/forks/', live: true, badge: 'Nuevo',
       desc: 'Ataques dobles de caballo, peón, dama, alfil, torre y rey, además de la horquilla real y la familiar. Siete posiciones modelo y doce para resolver.' },
-    { name: 'Clavadas', strand: 'tactics', live: false },
+    { name: 'Clavadas', strand: 'tactics', glyph: '♗', level: 'Nivel club', url: '/middlegame/pins/', live: true, badge: 'Nuevo',
+      desc: 'Clavadas absolutas y relativas, cargar sobre una pieza clavada, defensores clavados y cómo romper o escapar de una clavada. Seis posiciones modelo y diez para resolver.' },
     { name: 'Enfiladas y rayos X', strand: 'tactics', live: false },
     { name: 'El peón de dama aislado', strand: 'structures', glyph: '♙', level: 'Nivel club', url: '/es/middlegame/isolated-queens-pawn/', live: true, badge: 'Nuevo',
       desc: 'Cómo atacar con el peón de dama aislado (la ruptura en d5, la batería en el flanco de rey) y cómo jugar contra él (bloqueo, cambios, el final). Cinco posiciones modelo y once para resolver.' },
-    { name: 'Atacar al rey con enroque corto', strand: 'structures', live: false },
+    { name: 'Atacar al rey con enroque corto', strand: 'structures', glyph: '♚', level: 'Nivel club', url: '/es/middlegame/attacking-the-short-castled-king/', live: true, badge: 'Nuevo',
+      desc: 'Enroques del mismo lado: el sacrificio griego Bxh7+, las palancas de los peones h y g, cuándo funciona un ataque de peones, los ataques con piezas y cómo defender a tu propio rey. Cinco posiciones modelo y diez para resolver.' },
+    { name: 'Enroques opuestos y el rey con enroque largo', strand: 'structures', live: false },
     { name: 'Crear un plan más allá de la apertura', strand: 'strategy', glyph: '♘', level: 'Nivel club', url: '/es/middlegame/making-a-plan/', live: true, badge: 'Nuevo',
       desc: 'Cuatro preguntas que convierten una posición en un plan: seguridad del rey, estructura de peones, tu peor pieza y casillas débiles. Cinco posiciones modelo y diez para resolver.' },
     { name: 'Alfiles buenos y malos, puestos avanzados del caballo', strand: 'strategy', live: false }
@@ -253,7 +256,7 @@ section { padding: 28px 0; }
         card.appendChild(el('p', 'desc', p.desc));
         var a = el('a', 'go', 'Abrir la página →');
         a.href = p.url;
-        a.setAttribute('aria-label', 'Abrir ' + p.name);
+        a.setAttribute('aria-label', 'Open ' + p.name);
         card.appendChild(a);
         grid.appendChild(card);
       }
