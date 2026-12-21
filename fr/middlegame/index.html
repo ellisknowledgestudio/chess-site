@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="eks-i18n" content="fr; source e814ab85dea4">
+<meta name="eks-i18n" content="fr; source 1e077ec8b863">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Milieu de jeu — Ellis Knowledge Studio Échecs</title>
 <link rel="canonical" href="https://chess.ellisknowledgestudio.com/fr/middlegame/">
@@ -208,11 +208,14 @@ section { padding: 28px 0; }
   var PAGES = [
     { name: 'Fourchettes', strand: 'tactics', glyph: '♞', level: 'Club', url: '/fr/middlegame/forks/', live: true, badge: 'Nouveau',
       desc: 'Fourchettes de cavalier, de pion, de dame, de fou, de tour et de roi, plus les fourchettes royales et familiales. Sept positions modèles et douze à résoudre.' },
-    { name: 'Clouages', strand: 'tactics', live: false },
+    { name: 'Clouages', strand: 'tactics', glyph: '♗', level: 'Club', url: '/middlegame/pins/', live: true, badge: 'Nouveau',
+      desc: 'Clouages absolus et relatifs, accumuler la pression sur une pièce clouée, les défenseurs cloués, et comment rompre un clouage ou s\'en libérer. Six positions modèles et dix à résoudre.' },
     { name: 'Enfilades et rayons X', strand: 'tactics', live: false },
     { name: 'Le pion dame isolé', strand: 'structures', glyph: '♙', level: 'Club', url: '/fr/middlegame/isolated-queens-pawn/', live: true, badge: 'Nouveau',
       desc: 'Comment attaquer avec le pion dame isolé (la poussée d5, la batterie à l\'aile roi) et comment jouer contre lui (blocage, échanges, finale). Cinq positions modèles et onze à résoudre.' },
-    { name: 'Attaquer le roi qui a fait le petit roque', strand: 'structures', live: false },
+    { name: 'Attaquer le roi qui a fait le petit roque', strand: 'structures', glyph: '♚', level: 'Club', url: '/middlegame/attacking-the-short-castled-king/', live: true, badge: 'Nouveau',
+      desc: 'Roques du même côté : le sacrifice grec Bxh7+, les leviers du pion h et du pion g, quand un assaut de pions fonctionne, les attaques de pièces, et comment défendre votre propre roi. Cinq positions modèles et dix à résoudre.' },
+    { name: 'Roques opposés et le roi qui a fait le grand roque', strand: 'structures', live: false },
     { name: 'Élaborer un plan après l\'ouverture', strand: 'strategy', glyph: '♘', level: 'Club', url: '/fr/middlegame/making-a-plan/', live: true, badge: 'Nouveau',
       desc: 'Quatre questions qui transforment une position en plan : sécurité du roi, structure de pions, votre plus mauvaise pièce et cases faibles. Cinq positions modèles et dix à résoudre.' },
     { name: 'Bons et mauvais fous, avant-postes de cavalier', strand: 'strategy', live: false }
@@ -253,7 +256,7 @@ section { padding: 28px 0; }
         card.appendChild(el('p', 'desc', p.desc));
         var a = el('a', 'go', 'Ouvrir la page →');
         a.href = p.url;
-        a.setAttribute('aria-label', 'Ouvrir ' + p.name);
+        a.setAttribute('aria-label', 'Open ' + p.name);
         card.appendChild(a);
         grid.appendChild(card);
       }
