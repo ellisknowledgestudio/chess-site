@@ -683,7 +683,7 @@ section { padding: 28px 0; }
       b.className = 'btn';
       b.textContent = opts[i][1];
       b.setAttribute('aria-pressed', filter === opts[i][0] ? 'true' : 'false');
-      b.setAttribute('aria-label', 'Show ' + (opts[i][0] === 'all' ? 'all guides' : 'guías para ' + opts[i][1]));
+      b.setAttribute('aria-label', 'Mostrar: ' + (opts[i][0] === 'all' ? 'todas las guías' : 'guías para ' + opts[i][1]));
       b.addEventListener('click', (function (v) { return function () { filter = v; buildFilters(); buildGuides(); }; })(opts[i][0]));
       li.appendChild(b);
       ul.appendChild(li);
@@ -717,9 +717,9 @@ section { padding: 28px 0; }
       card.appendChild(meta);
       card.appendChild(el('p', 'desc', g.desc));
       if (g.live) {
-        var a = el('a', 'go', 'Open ' + (g.url.indexOf('openings-trainer') !== -1 ? 'el entrenador' : 'guide') + ' →');
+        var a = el('a', 'go', 'Abrir ' + (g.url.indexOf('openings-trainer') !== -1 ? 'el entrenador' : 'la guía') + ' →');
         a.href = g.url;
-        a.setAttribute('aria-label', 'Open ' + g.name);
+        a.setAttribute('aria-label', 'Abrir ' + g.name);
         card.appendChild(a);
       }
       grid.appendChild(card);

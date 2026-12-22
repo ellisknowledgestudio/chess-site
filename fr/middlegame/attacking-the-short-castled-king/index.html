@@ -899,7 +899,7 @@ section { padding: 28px 0; }
         trainBoard.set(T.game, r);
         updateTrainUI();
         if (T.ply >= item.sol.length) { finishPos(false); return; }
-        setFb(trainFb, sideName(r.color) + ' ont joué ' + r.san + '. Now finish it off.', '');
+        setFb(trainFb, sideName(r.color) + ' ont joué ' + r.san + '. À vous de conclure.', '');
       };
       if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
     } else {
@@ -919,7 +919,7 @@ section { padding: 28px 0; }
     } else {
       trainBoard.hint = [m.from];
       trainBoard.render();
-      setFb(trainFb, 'Indice : jouez votre ' + NAME[m.piece] + ' on ' + m.from + '.', '');
+      setFb(trainFb, 'Indice : jouez votre ' + NAME[m.piece] + ' en ' + m.from + '.', '');
     }
   });
   byId('solveBtn').addEventListener('click', function () {

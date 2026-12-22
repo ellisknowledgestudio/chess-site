@@ -689,7 +689,7 @@ section { padding: 28px 0; }
       trainBoard.set(T.game, m);
       updateTrainUI();
       if (T.ply >= mv.length) { finishLine(); return; }
-      setFb(trainFb, 'Τα λευκά έπαιξαν ' + m.san + '. Your move.', '');
+      setFb(trainFb, 'Τα λευκά έπαιξαν ' + m.san + '. Σειρά σας.', '');
     };
     if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
   }
@@ -698,7 +698,7 @@ section { padding: 28px 0; }
     T.done[doneKey(T.line.id)] = true;
     trainBoard.interactive = false;
     setFb(trainFb, (partial ? 'Το στάδιο ολοκληρώθηκε' : 'Η βαριάντα ολοκληρώθηκε') + (T.mistakes ? ' — λάθη: ' + T.mistakes + ' συνολικά' + (T.mistakes === 1 ? '' : '') : ' χωρίς λάθη') + '. ' +
-      (partial ? 'Ξέρετε αυτή τη βαριάντα έως την κίνηση ' + T.stage + '. Pick a longer stage to go deeper.' : T.line.note), 'good');
+      (partial ? 'Ξέρετε αυτή τη βαριάντα έως την κίνηση ' + T.stage + '. Επιλέξτε μεγαλύτερο στάδιο για να πάτε πιο βαθιά.' : T.line.note), 'good');
     buildPicker();
     updateTrainUI();
   }
@@ -708,7 +708,7 @@ section { padding: 28px 0; }
     var m = t.move(lineMoves()[T.ply]);
     if (T.hintStage === 0) {
       trainBoard.hint = [m.from];
-      setFb(trainFb, 'Υπόδειξη — κομμάτι που παίζει: ' + NAME[m.piece] + ' on ' + m.from + '.', '');
+      setFb(trainFb, 'Υπόδειξη — κομμάτι που παίζει: ' + NAME[m.piece] + ' στο ' + m.from + '.', '');
       T.hintStage = 1;
     } else {
       trainBoard.hint = [m.from, m.to];
@@ -754,7 +754,7 @@ section { padding: 28px 0; }
     trapBoard.set(g, last);
     document.getElementById('trapMoves').innerHTML = movesText(mv, mv.length, ply - 1);
     var note = V.trap.notes[ply - 1];
-    setFb(document.getElementById('trapNote'), note || (ply === 0 ? 'Αρχική θέση.' : 'Κίνηση ' + Math.ceil(ply / 2) + '. Step forward to continue.'), '');
+    setFb(document.getElementById('trapNote'), note || (ply === 0 ? 'Αρχική θέση.' : 'Κίνηση ' + Math.ceil(ply / 2) + '. Προχωρήστε για να συνεχίσετε.'), '');
   }
   document.getElementById('trapStart').addEventListener('click', function () { gotoTrap(0); });
   document.getElementById('trapBack').addEventListener('click', function () { gotoTrap(V.ply - 1); });
@@ -791,7 +791,7 @@ section { padding: 28px 0; }
     var m = Q.game.move(ok ? san : item.accept[0]);
     quizBoard.interactive = false;
     quizBoard.set(Q.game, m);
-    setFb(quizFb, (ok ? 'Σωστό! ' : 'Όχι ακριβώς — παίξατε ' + san + '. The answer is ' + item.accept[0] + '. ') + item.explain, ok ? 'good' : 'bad');
+    setFb(quizFb, (ok ? 'Σωστό! ' : 'Όχι ακριβώς — παίξατε ' + san + '. Η απάντηση είναι ' + item.accept[0] + '. ') + item.explain, ok ? 'good' : 'bad');
     document.getElementById('quizNext').disabled = false;
     updateScore();
   }

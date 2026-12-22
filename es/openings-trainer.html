@@ -1871,7 +1871,7 @@ function renderDashboard(){
       actions.className = 'controls';
       const startBtn = document.createElement('button');
       startBtn.className = 'primary';
-      startBtn.textContent = counts.due ? 'Repasar ' + counts.due + ' due' + (counts.new ? ' + nuevas' : '') : (counts.new ? 'Aprender líneas nuevas' : 'Practicar de nuevo');
+      startBtn.textContent = counts.due ? 'Repasar ' + counts.due + ' pendientes' + (counts.new ? ' + nuevas' : '') : (counts.new ? 'Aprender líneas nuevas' : 'Practicar de nuevo');
       startBtn.disabled = lines.length === 0;
       startBtn.addEventListener('click', () => {
         let q = buildQueue(rep);
@@ -1928,7 +1928,7 @@ function renderDashboard(){
     reviewWrap.appendChild(p);
   }
 
-  statusLine.innerHTML = '<b>' + totalDue + '<\/b> pendientes · <b>' + totalNew + '<\/b> nuevas · <b>' + totalMastered + '</b>/' + totalLines + ' mastered';
+  statusLine.innerHTML = '<b>' + totalDue + '<\/b> pendientes · <b>' + totalNew + '<\/b> nuevas · <b>' + totalMastered + '</b>/' + totalLines + ' dominadas';
 }
 
 function statPill(n, label, extraClass){
@@ -2050,7 +2050,7 @@ function previewLine(){
 }
 
 function updateProgressLine(){
-  progressLine.textContent = 'Line ' + (session.index + 1) + ' de ' + session.queue.length +
+  progressLine.textContent = 'Línea ' + (session.index + 1) + ' de ' + session.queue.length +
     ' · ' + train.ply + '/' + train.line.moves.length + ' semijugadas';
 }
 
