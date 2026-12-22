@@ -2,7 +2,7 @@
 <html lang="el">
 <head>
 <meta charset="utf-8">
-<meta name="eks-i18n" content="el; source 8890ccc945e8">
+<meta name="eks-i18n" content="el; source 65f464644943">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Σκακιστικά ανοίγματα — Ellis Knowledge Studio Σκάκι</title>
 <link rel="canonical" href="https://chess.ellisknowledgestudio.com/el/openings/">
@@ -355,6 +355,14 @@ section { padding: 28px 0; }
       url: '/el/openings/modern-benoni/', live: true, badge: 'Νέο',
       desc: 'Χαλάστε την ισορροπία εναντίον του 1.d4 με τα μαύρα: η κλασική κύρια βαριάντα, η επίθεση Ταϊμάνοφ (Flick-Knife), η μοντέρνα κύρια βαριάντα με 9...b5, η μία παγίδα που πρέπει να ξέρετε και κουίζ.',
       families: ['Benoni Defence'] },
+    { name: 'Ινδική άμυνα της βασίλισσας', glyph: '♝', side: 'b', eco: 'E12–E19', level: 'Επίπεδο συλλόγου',
+      url: '/el/openings/queens-indian-defence/', live: true, badge: 'Νέο',
+      desc: 'Απαντήστε στο 3.Nf3 με 3...b6 με τα μαύρα: η κλασική κύρια βαριάντα 4.g3 Bb7, η βαριάντα Πετροσιάν 4.a3, το ήσυχο 4.e3, η παγίδα Μοντιτσέλι και ένα κουίζ.',
+      families: ['Queen\'s Indian Defence'] },
+    { name: 'Μπογκοϊνδική άμυνα', glyph: '♝', side: 'b', eco: 'E11', level: 'Επίπεδο συλλόγου',
+      url: '/el/openings/bogo-indian-defence/', live: true, badge: 'Νέο',
+      desc: 'Απαντήστε στο 3.Nf3 με 3...Bb4+ με τα μαύρα: η κύρια βαριάντα 4.Bd2 Qe7 με 6.Nc3, το κλειστό κέντρο μετά το 6.Bg2, το 4.Nbd2 b6 και ένα κουίζ.',
+      families: ['Bogo-Indian Defence'] },
     { name: 'Σλαβική άμυνα', glyph: '♜', side: 'b', eco: 'D10–D19', level: 'Επίπεδο συλλόγου',
       url: '/el/openings/slav-defence/', live: true, badge: 'Νέο',
       desc: 'Μια γερή απάντηση στο 1.d4 για τα μαύρα: η κύρια βαριάντα με 4...dxc4 και 5...Bf5, η αλλαγή και η αργή Σλαβική, και κουίζ.',
@@ -675,7 +683,7 @@ section { padding: 28px 0; }
       b.className = 'btn';
       b.textContent = opts[i][1];
       b.setAttribute('aria-pressed', filter === opts[i][0] ? 'true' : 'false');
-      b.setAttribute('aria-label', 'Εμφάνιση ' + (opts[i][0] === 'all' ? 'όλων των οδηγών' : 'οδηγών: ' + opts[i][1]));
+      b.setAttribute('aria-label', 'Show ' + (opts[i][0] === 'all' ? 'all guides' : 'οδηγών: ' + opts[i][1]));
       b.addEventListener('click', (function (v) { return function () { filter = v; buildFilters(); buildGuides(); }; })(opts[i][0]));
       li.appendChild(b);
       ul.appendChild(li);
@@ -702,16 +710,16 @@ section { padding: 28px 0; }
       top.appendChild(el('span', 'badge' + (g.live ? '' : ' soon'), g.live ? g.badge : 'Σύντομα'));
       card.appendChild(top);
       var meta = el('ul', 'meta');
-      meta.setAttribute('aria-label', 'Λεπτομέρειες');
+      meta.setAttribute('aria-label', 'Details');
       meta.appendChild(el('li', '', sideLabel(g.side)));
       meta.appendChild(el('li', '', 'ECO ' + g.eco));
       meta.appendChild(el('li', '', g.level === 'Όλοι' ? 'Όλα τα επίπεδα' : g.level + ' '));
       card.appendChild(meta);
       card.appendChild(el('p', 'desc', g.desc));
       if (g.live) {
-        var a = el('a', 'go', 'Ανοίξτε ' + (g.url.indexOf('openings-trainer') !== -1 ? 'την εξάσκηση' : 'τον οδηγό') + ' →');
+        var a = el('a', 'go', 'Open ' + (g.url.indexOf('openings-trainer') !== -1 ? 'την εξάσκηση' : 'guide') + ' →');
         a.href = g.url;
-        a.setAttribute('aria-label', 'Ανοίξτε: ' + g.name);
+        a.setAttribute('aria-label', 'Open ' + g.name);
         card.appendChild(a);
       }
       grid.appendChild(card);
@@ -939,7 +947,7 @@ section { padding: 28px 0; }
       box.className = 'name-box' + (info.inBook ? '' : ' out');
       box.appendChild(el('span', 'eco', info.entry.eco));
       box.appendChild(el('span', 'nm', info.entry.full));
-      box.appendChild(el('span', 'sub', info.inBook ? 'Θέση με όνομα μετά από ' + X.history.length + (X.history.length === 1 ? ' ημικίνηση' : ' ημικινήσεις') + '.' :
+      box.appendChild(el('span', 'sub', info.inBook ? 'Θέση με όνομα μετά από ' + X.history.length + ' ημικινήσεις' + (X.history.length === 1 ? '' : '') + '.' :
         'Βγήκατε από τις βαριάντες με όνομα. Τελευταία θέση με όνομα: μετά από ' + moveText(X.history.slice(0, info.ply)) + '.'));
     } else {
       box.className = 'name-box out';
@@ -971,7 +979,7 @@ section { padding: 28px 0; }
       b.innerHTML = '<b></b><span></span>';
       b.firstChild.textContent = bm[i].san;
       b.lastChild.textContent = bm[i].entry.full;
-      b.setAttribute('aria-label', 'Παίξτε ' + bm[i].san + ': ' + bm[i].entry.full + ', ' + bm[i].entry.eco);
+      b.setAttribute('aria-label', 'Play ' + bm[i].san + ': ' + bm[i].entry.full + ', ' + bm[i].entry.eco);
       b.addEventListener('click', (function (s) { return function () { playSan(s); }; })(bm[i].san));
       li.appendChild(b);
       list.appendChild(li);
