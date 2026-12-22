@@ -340,7 +340,7 @@ section { padding: 28px 0; }
     { id: 'classical', name: 'Κλασική: 6.Be2',
       blurb: 'Η κύρια βαριάντα. Και οι δύο πλευρές κάνουν μικρό ροκέ. Ολοκληρώστε το στήσιμό σας με ...Nc6, ...a6, ...Qc7 και ...Re8.',
       moves: 'e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 d6 Be2 Be7 O-O O-O Be3 Nc6 f4 a6 a4 Qc7 Kh1 Re8 Bf3 Rb8 g4 Nxd4 Bxd4 e5 fxe5 dxe5 Ba7 Ra8 g5 Rd8 Qe2 Ne8',
-      note: '...e5 has freed your game. The knight on e8 is heading for d6 or c7 and e6. White\'s g5 pawn is overextended and the d5 square is the one thing to watch.' },
+      note: '...e5 απελευθέρωσε το παιχνίδι σας. Ο ίππος στο e8 πηγαίνει προς το d6 ή προς τα c7 και e6. Το λευκό πιόνι στο g5 έχει προχωρήσει υπερβολικά και το τετράγωνο d5 είναι το μόνο που πρέπει να προσέξετε.' },
     { id: 'keres', name: 'Επίθεση Κέρες: 6.g4',
       blurb: 'Η πιο επιθετική προσπάθεια των λευκών. Σταματήστε το πιόνι με ...h6, αναπτυχθείτε, και όταν έρθει το h4, σταθεροποιήστε την πτέρυγα του βασιλιά με ...h5.',
       moves: 'e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 d6 g4 h6 h4 Nc6 Rg1 h5 gxh5 Nxh5 Bg5 Nf6 Qd2 Qb6 Nb3 a6 O-O-O Bd7',
@@ -705,7 +705,7 @@ section { padding: 28px 0; }
       trainBoard.set(T.game, m);
       updateTrainUI();
       if (T.ply >= mv.length) { finishLine(); return; }
-      setFb(trainFb, 'Τα λευκά έπαιξαν ' + m.san + '. Your move.', '');
+      setFb(trainFb, 'Τα λευκά έπαιξαν ' + m.san + '. Σειρά σας.', '');
     };
     if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
   }
@@ -714,7 +714,7 @@ section { padding: 28px 0; }
     T.done[doneKey(T.line.id)] = true;
     trainBoard.interactive = false;
     setFb(trainFb, (partial ? 'Το στάδιο ολοκληρώθηκε' : 'Η βαριάντα ολοκληρώθηκε') + (T.mistakes ? ' — λάθη: ' + T.mistakes + ' συνολικά' + (T.mistakes === 1 ? '' : '') : ' χωρίς λάθη') + '. ' +
-      (partial ? 'Ξέρετε αυτή τη βαριάντα έως την κίνηση ' + T.stage + '. Pick a longer stage to go deeper.' : T.line.note), 'good');
+      (partial ? 'Ξέρετε αυτή τη βαριάντα έως την κίνηση ' + T.stage + '. Επιλέξτε μεγαλύτερο στάδιο για να πάτε πιο βαθιά.' : T.line.note), 'good');
     buildPicker();
     updateTrainUI();
   }
@@ -724,7 +724,7 @@ section { padding: 28px 0; }
     var m = t.move(lineMoves()[T.ply]);
     if (T.hintStage === 0) {
       trainBoard.hint = [m.from];
-      setFb(trainFb, 'Υπόδειξη — κομμάτι που παίζει: ' + NAME[m.piece] + ' on ' + m.from + '.', '');
+      setFb(trainFb, 'Υπόδειξη — κομμάτι που παίζει: ' + NAME[m.piece] + ' στο ' + m.from + '.', '');
       T.hintStage = 1;
     } else {
       trainBoard.hint = [m.from, m.to];
@@ -770,7 +770,7 @@ section { padding: 28px 0; }
     trapBoard.set(g, last);
     document.getElementById('trapMoves').innerHTML = movesText(mv, mv.length, ply - 1);
     var note = V.trap.notes[ply - 1];
-    setFb(document.getElementById('trapNote'), note || (ply === 0 ? 'Αρχική θέση.' : 'Κίνηση ' + Math.ceil(ply / 2) + '. Step forward to continue.'), '');
+    setFb(document.getElementById('trapNote'), note || (ply === 0 ? 'Αρχική θέση.' : 'Κίνηση ' + Math.ceil(ply / 2) + '. Προχωρήστε για να συνεχίσετε.'), '');
   }
   document.getElementById('trapStart').addEventListener('click', function () { gotoTrap(0); });
   document.getElementById('trapBack').addEventListener('click', function () { gotoTrap(V.ply - 1); });
@@ -807,7 +807,7 @@ section { padding: 28px 0; }
     var m = Q.game.move(ok ? san : item.accept[0]);
     quizBoard.interactive = false;
     quizBoard.set(Q.game, m);
-    setFb(quizFb, (ok ? 'Σωστό! ' : 'Όχι ακριβώς — παίξατε ' + san + '. The answer is ' + item.accept[0] + '. ') + item.explain, ok ? 'good' : 'bad');
+    setFb(quizFb, (ok ? 'Σωστό! ' : 'Όχι ακριβώς — παίξατε ' + san + '. Η απάντηση είναι ' + item.accept[0] + '. ') + item.explain, ok ? 'good' : 'bad');
     document.getElementById('quizNext').disabled = false;
     updateScore();
   }
