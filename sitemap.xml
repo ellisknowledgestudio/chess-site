@@ -53,6 +53,7 @@
   <url><loc>https://chess.ellisknowledgestudio.com/es/analysis-board.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/analysis-board.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/analysis-board.html</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/de/analysis-board.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/capture-counter.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/capture-counter.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/capture-counter.html</loc></url>
@@ -79,6 +80,7 @@
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/openings-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/openings-trainer.html</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/de/openings-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/rating-calculator.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/rating-calculator.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/rating-calculator.html</loc></url>
@@ -105,6 +107,8 @@
   <url><loc>https://chess.ellisknowledgestudio.com/es/middlegame/making-a-plan/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/middlegame/making-a-plan/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/middlegame/making-a-plan/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/es/middlegame/opposite-side-castling/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/fr/middlegame/opposite-side-castling/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/middlegame/pins/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/middlegame/pins/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/middlegame/pins/</loc></url>
@@ -115,15 +119,19 @@
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/bogo-indian-defence/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/bogo-indian-defence/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/openings/bogo-indian-defence/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/de/openings/bogo-indian-defence/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/caro-kann/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/caro-kann/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/openings/caro-kann/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/de/openings/caro-kann/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/catalan-opening/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/catalan-opening/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/openings/catalan-opening/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/de/openings/catalan-opening/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/dutch-defence/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/dutch-defence/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/openings/dutch-defence/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/de/openings/dutch-defence/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/english-opening/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/english-opening/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/openings/english-opening/</loc></url>

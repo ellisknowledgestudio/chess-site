@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="eks-i18n" content="fr; source 1f777e4dbb18">
+<meta name="eks-i18n" content="fr; source 69caa0680000">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Défense Caro-Kann — Ellis Knowledge Studio Échecs</title>
 <link rel="canonical" href="https://chess.ellisknowledgestudio.com/fr/openings/caro-kann/">
@@ -10,6 +10,7 @@
 <link rel="alternate" hreflang="es" href="https://chess.ellisknowledgestudio.com/es/openings/caro-kann/">
 <link rel="alternate" hreflang="fr" href="https://chess.ellisknowledgestudio.com/fr/openings/caro-kann/">
 <link rel="alternate" hreflang="el" href="https://chess.ellisknowledgestudio.com/el/openings/caro-kann/">
+<link rel="alternate" hreflang="de" href="https://chess.ellisknowledgestudio.com/de/openings/caro-kann/">
 <link rel="alternate" hreflang="x-default" href="https://chess.ellisknowledgestudio.com/openings/caro-kann/">
 <meta name="description" content="Apprenez la défense Caro-Kann avec les Noirs : idées clés et plans, un entraîneur de variantes coup par coup pour la classique 4...Bf5, la variante d'avance et la variante d'échange, un mat étouffé à éviter et un petit quiz. Gratuit, dans votre navigateur.">
 <!-- Google tag (gtag.js) -->
@@ -165,7 +166,7 @@ section { padding: 28px 0; }
   <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
 </div></div>
 <!-- ELLIS-BAR:END -->
-<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/openings/caro-kann/" hreflang="en" lang="en">English</a><a href="/es/openings/caro-kann/" hreflang="es" lang="es">Español</a><b>Français</b><a href="/el/openings/caro-kann/" hreflang="el" lang="el">Ελληνικά</a><span class="lm-note">Notation anglaise : K = roi, Q = dame, R = tour, B = fou, N = cavalier</span></div></div><!-- LANG-MENU:END -->
+<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/openings/caro-kann/" hreflang="en" lang="en">English</a><a href="/es/openings/caro-kann/" hreflang="es" lang="es">Español</a><b>Français</b><a href="/el/openings/caro-kann/" hreflang="el" lang="el">Ελληνικά</a><a href="/de/openings/caro-kann/" hreflang="de" lang="de">Deutsch</a><span class="lm-note">Notation anglaise : K = roi, Q = dame, R = tour, B = fou, N = cavalier</span></div></div><!-- LANG-MENU:END -->
 
 <header class="site-header">
   <div class="wrap">
@@ -307,7 +308,7 @@ section { padding: 28px 0; }
       <h2 id="next-h">Pour continuer</h2>
       <p>Travaillez les variantes avec la répétition espacée dans l'entraîneur d'ouvertures, ou installez n'importe quelle position de cette page sur l'échiquier d'analyse et vérifiez-la avec Stockfish.</p>
       <div class="links">
-        <a href="/fr/openings-trainer.html">Entraîneur d'ouvertures →</a> <a class="alt" href="/fr/analysis-board.html">Échiquier d'analyse →</a> <a class="alt" href="/fr/openings/">Tous les guides d'ouvertures →</a>
+        <a href="/fr/openings-trainer.html">Entraîneur d'ouvertures →</a> <a class="alt" href="/fr/analysis-board.html">Échiquier d'analyse →</a> <a class="alt" href="/fr/openings/">Tous les guides d'ouvertures →</a> <a class="alt" href="/fr/middlegame/opposite-side-castling/">Plans de milieu de jeu : roques opposés →</a>
       </div>
     </section>
 
@@ -588,7 +589,7 @@ section { padding: 28px 0; }
       b.className = 'btn' + (T.done[doneKey(LINES[i].id)] ? ' done' : '');
       b.textContent = LINES[i].name;
       b.setAttribute('aria-pressed', T.idx === i && T.line ? 'true' : 'false');
-      b.setAttribute('aria-label', 'Travailler la variante : ' + LINES[i].name + (T.done[doneKey(LINES[i].id)] ? ' (terminée)' : ''));
+      b.setAttribute('aria-label', 'Train line: ' + LINES[i].name + (T.done[doneKey(LINES[i].id)] ? ' (terminée)' : ''));
       b.addEventListener('click', (function (n) { return function () { startLine(n); }; })(i));
       li.appendChild(b);
       picker.appendChild(li);
@@ -631,7 +632,7 @@ section { padding: 28px 0; }
     document.getElementById('trainMoves').innerHTML = movesText(mv, T.ply, T.ply - 1) || '<span class="small">Position de départ<\/span>';
     var count = 0, i;
     for (i = 0; i < LINES.length; i++) if (T.done[doneKey(LINES[i].id)]) count++;
-    document.getElementById('trainStats').textContent = 'Variantes terminées ' + (T.stage ? 'jusqu\'au coup ' + T.stage : 'en entier') + ': ' + count + ' / ' + LINES.length + (T.line ? ' · Fautes dans cette variante : ' + T.mistakes : '');
+    document.getElementById('trainStats').textContent = 'Variantes terminées ' + (T.stage ? 'au trait ' + T.stage : 'en entier') + ': ' + count + ' / ' + LINES.length + (T.line ? ' · Fautes dans cette variante : ' + T.mistakes : '');
   }
   function startLine(n) {
     if (T.timer) { clearTimeout(T.timer); T.timer = null; }
@@ -695,7 +696,7 @@ section { padding: 28px 0; }
     T.done[doneKey(T.line.id)] = true;
     trainBoard.interactive = false;
     setFb(trainFb, (partial ? 'Étape terminée' : 'Variante terminée') + (T.mistakes ? ' avec ' + T.mistakes + ' faute' + (T.mistakes === 1 ? '' : 's') : ' sans faute') + '. ' +
-      (partial ? 'Vous connaissez cette variante jusqu\'au coup ' + T.stage + '. Choisissez une étape plus longue pour aller plus loin.' : T.line.note), 'good');
+      (partial ? 'Vous connaissez cette variante jusqu\'au coup ' + T.stage + '. Choisissez une étape plus longue pour approfondir.' : T.line.note), 'good');
     buildPicker();
     updateTrainUI();
   }
@@ -705,7 +706,7 @@ section { padding: 28px 0; }
     var m = t.move(lineMoves()[T.ply]);
     if (T.hintStage === 0) {
       trainBoard.hint = [m.from];
-      setFb(trainFb, 'Indice : jouez votre ' + NAME[m.piece] + ' de ' + m.from + '.', '');
+      setFb(trainFb, 'Indice : jouez votre ' + NAME[m.piece] + ' en ' + m.from + '.', '');
       T.hintStage = 1;
     } else {
       trainBoard.hint = [m.from, m.to];
@@ -729,7 +730,7 @@ section { padding: 28px 0; }
       var p = document.createElement('p'); p.textContent = TRAPS[i].text;
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'btn'; b.textContent = 'Voir sur l\'échiquier';
-      b.setAttribute('aria-label', 'Voir ' + TRAPS[i].title + ' sur l\'échiquier');
+      b.setAttribute('aria-label', 'Show ' + TRAPS[i].title + ' sur l\'échiquier');
       b.addEventListener('click', (function (n) { return function () { loadTrap(n); }; })(i));
       d.appendChild(h); d.appendChild(p); d.appendChild(b);
       list.appendChild(d);

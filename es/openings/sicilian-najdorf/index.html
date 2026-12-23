@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="eks-i18n" content="es; source 6276fe28269f">
+<meta name="eks-i18n" content="es; source 288ef975bd95">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Defensa Siciliana: Najdorf — Ellis Knowledge Studio Ajedrez</title>
 <link rel="canonical" href="https://chess.ellisknowledgestudio.com/es/openings/sicilian-najdorf/">
@@ -312,7 +312,7 @@ section { padding: 28px 0; }
       <h2 id="next-h">Sigue avanzando</h2>
       <p>Practica las líneas con repetición espaciada en el Entrenador de aperturas, o monta cualquier posición de esta página en el Tablero de análisis y compruébala con Stockfish.</p>
       <div class="links">
-        <a href="/es/openings-trainer.html">Entrenador de aperturas →</a> <a class="alt" href="/es/analysis-board.html">Tablero de análisis →</a> <a class="alt" href="/es/openings/">Todas las guías de aperturas →</a>
+        <a href="/es/openings-trainer.html">Entrenador de aperturas →</a> <a class="alt" href="/es/analysis-board.html">Tablero de análisis →</a> <a class="alt" href="/es/openings/">Todas las guías de aperturas →</a> <a class="alt" href="/es/middlegame/opposite-side-castling/">Planes de medio juego: enroques en flancos opuestos →</a>
       </div>
     </section>
 
@@ -714,7 +714,7 @@ section { padding: 28px 0; }
     T.done[doneKey(T.line.id)] = true;
     trainBoard.interactive = false;
     setFb(trainFb, (partial ? 'Tramo completado' : 'Línea completada') + (T.mistakes ? ' con ' + T.mistakes + ' fallo' + (T.mistakes === 1 ? '' : 's') : ' sin fallos') + '. ' +
-      (partial ? 'Ya conoces esta línea hasta la jugada ' + T.stage + '. Elige un tramo más largo para profundizar.' : T.line.note), 'good');
+      (partial ? 'Ya conoces esta línea hasta la jugada ' + T.stage + '. Elige una etapa más larga para profundizar.' : T.line.note), 'good');
     buildPicker();
     updateTrainUI();
   }
@@ -748,7 +748,7 @@ section { padding: 28px 0; }
       var p = document.createElement('p'); p.textContent = TRAPS[i].text;
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'btn'; b.textContent = 'Ver en el tablero';
-      b.setAttribute('aria-label', 'Ver ' + TRAPS[i].title + ' en el tablero');
+      b.setAttribute('aria-label', 'Show ' + TRAPS[i].title + ' en el tablero');
       b.addEventListener('click', (function (n) { return function () { loadTrap(n); }; })(i));
       d.appendChild(h); d.appendChild(p); d.appendChild(b);
       list.appendChild(d);
