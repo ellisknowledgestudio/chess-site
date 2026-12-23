@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="eks-i18n" content="it; source a560c19a8cc8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scacchi — Ellis Knowledge Studio</title>
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/it/">
+<link rel="alternate" hreflang="en" href="https://chess.ellisknowledgestudio.com/">
+<link rel="alternate" hreflang="es" href="https://chess.ellisknowledgestudio.com/es/">
+<link rel="alternate" hreflang="fr" href="https://chess.ellisknowledgestudio.com/fr/">
+<link rel="alternate" hreflang="el" href="https://chess.ellisknowledgestudio.com/el/">
+<link rel="alternate" hreflang="de" href="https://chess.ellisknowledgestudio.com/de/">
+<link rel="alternate" hreflang="it" href="https://chess.ellisknowledgestudio.com/it/">
+<link rel="alternate" hreflang="x-default" href="https://chess.ellisknowledgestudio.com/">
+<meta name="description" content="Strumenti di allenamento scacchistico di Ellis Knowledge Studio: una scacchiera di analisi gratuita con Stockfish, un allenamento sulle aperture, un allenamento sui finali e un allenatore di scacchi con IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at top left, rgba(201,162,75,0.07), transparent 55%),
+      var(--bg);
+    color: var(--ivory);
+    font-family:'Inter', sans-serif;
+    min-height:100vh;
+  }
+
+  .hero{
+    position:relative;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 90px 28px 70px;
+    overflow: hidden;
+  }
+  .hero-watermark{
+    position:absolute;
+    top: -60px; right: -20px;
+    font-size: 420px;
+    line-height:1;
+    color: var(--gold);
+    opacity: 0.06;
+    pointer-events:none;
+    user-select:none;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 18px;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(34px, 5.4vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    margin: 0 0 22px;
+    max-width: 14ch;
+    color: var(--felt-light);
+    position:relative;
+  }
+  .hero p{
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--muted);
+    max-width: 46ch;
+    margin: 0 0 34px;
+    position:relative;
+  }
+  .cta{
+    display:inline-flex;
+    align-items:center;
+    gap: 10px;
+    background: var(--gold);
+    color: #1a1a12;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 13px 22px;
+    border-radius: 6px;
+    text-decoration:none;
+    transition: background .15s ease, transform .1s ease;
+  }
+  .cta:hover{ background:#dab35c; }
+  .cta:active{ transform: translateY(1px); }
+  .cta .arrow{ transition: transform .15s ease; }
+  .cta:hover .arrow{ transform: translateX(3px); }
+
+  .features{
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 54px 28px 80px;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+  }
+  .card{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 28px 26px;
+    display:flex;
+    flex-direction:column;
+    gap: 14px;
+    text-decoration:none;
+    color: inherit;
+    transition: border-color .15s ease, transform .12s ease;
+  }
+  a.card:hover{ border-color: var(--gold-dim); transform: translateY(-2px); }
+  .card-glyph{
+    font-size: 40px;
+    color: var(--gold);
+    line-height:1;
+  }
+  .card h2{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: 21px;
+    margin: 0;
+    color: var(--ivory);
+  }
+  .card p{
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0;
+  }
+  .card-status{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: auto;
+    padding-top: 8px;
+  }
+  .card-status.live{ color: #8fbf7a; }
+  .card-status.soon{ color: var(--muted); }
+  .card.disabled{
+    opacity: 0.6;
+    cursor: default;
+  }
+  .card.disabled:hover{ transform:none; border-color: var(--line); }
+</style>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5cc90f3ffc2a4279aad9df861f599f5b"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/" hreflang="en" lang="en">English</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/fr/" hreflang="fr" lang="fr">Français</a><a href="/el/" hreflang="el" lang="el">Ελληνικά</a><a href="/de/" hreflang="de" lang="de">Deutsch</a><b>Italiano</b><span class="lm-note">Notazione inglese: K = re, Q = donna, R = torre, B = alfiere, N = cavallo</span></div></div><!-- LANG-MENU:END -->
+
+  <nav class="site-nav">
+    <a href="/it/" class="brand">Ellis Knowledge Studio<span>Scacchi</span></a>
+    <div class="links">
+      <a href="/it/" class="current">Home</a> <a href="/it/analysis-board.html">Scacchiera di analisi</a> <a href="/it/openings-trainer.html">Allenamento aperture</a> <a href="/it/openings/">Guide alle aperture</a> <a href="/it/checkmate-academy.html">Accademia dello scacco matto</a> <a href="/it/endgames/">Finali</a> <a href="/coach/">Allenatore IA</a> <a href="/junior-coaching.html">Corsi per ragazzi</a>
+    </div>
+  </nav>
+
+  <div class="checker-divider">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="hero">
+    <div class="hero-watermark" aria-hidden="true">♞</div>
+    <p class="eyebrow">Strumenti per l'allenamento</p>
+    <h1>Studia gli scacchi come li giochi: una mossa alla volta.</h1>
+    <p>Strumenti gratuiti nel browser, pensati per l'allenamento: imposta qualsiasi posizione, analizza una variante con un allievo e verifica le tue idee con un vero motore. Niente installazioni, niente account.</p>
+    <a class="cta" href="/it/analysis-board.html">Apri la scacchiera di analisi <span class="arrow">→</span></a>
+  </div>
+
+  <div class="features">
+    <a class="card" href="/it/analysis-board.html">
+      <div class="card-glyph">♜</div>
+      <h2>Scacchiera di analisi</h2>
+      <p>Gioca una variante, trascina i pezzi per impostare una posizione, importa un PGN e ottieni la valutazione di Stockfish, oppure gioca la posizione contro il computer.</p>
+      <div class="card-status live">● Attivo</div>
+    </a>
+    <a class="card" href="/it/openings-trainer.html">
+      <div class="card-glyph">♝</div>
+      <h2>Allenamento aperture</h2>
+      <p>Ripassa il tuo repertorio mossa per mossa, con la ripetizione dilazionata per tenere fresche le varianti che hai studiato. Si parte dalla Partita Scozzese.</p>
+      <div class="card-status live">● Attivo</div>
+    </a>
+    <a class="card" href="/it/openings/">
+      <div class="card-glyph">♞</div>
+      <h2>Guide alle aperture</h2>
+      <p>Guide in parole semplici alla Partita Italiana, alla Partita Spagnola e al Gambetto di Donna rifiutato, ognuna con un allenamento sulle varianti, trappole e un quiz, più uno strumento che riconosce qualsiasi apertura.</p>
+      <div class="card-status live">● Novità</div>
+    </a>
+    <a class="card" href="/it/middlegame/">
+      <div class="card-glyph">♜</div>
+      <h2>Mediogioco</h2>
+      <p>Tattica, strutture pedonali e piani oltre l'apertura</p>
+      <div class="card-status live">● Novità</div>
+    </a>
+    <a class="card" href="/it/checkmate-academy.html">
+      <div class="card-glyph">♚</div>
+      <h2>Accademia dello scacco matto</h2>
+      <p>Dodici celebri schemi di matto per giovani giocatori, dal matto del corridoio al matto di Boden. Trova il matto in una mossa, guadagna stelle e sblocca il livello successivo.</p>
+      <div class="card-status live">● Novità · Ragazzi</div>
+    </a>
+    <a class="card" href="/it/endgames/">
+      <div class="card-glyph">♔</div>
+      <h2>Allenamento finali</h2>
+      <p>Gioca i matti elementari (donna, torre, due torri, due alfieri, alfiere e cavallo) e i finali chiave contro un allenatore che difende alla perfezione e valuta ogni mossa.</p>
+      <div class="card-status live">● Novità</div>
+    </a>
+    <a class="card" href="/notation-trainer.html">
+      <div class="card-glyph">✎</div>
+      <h2>Allenamento notazione</h2>
+      <p>Impara a leggere e scrivere le mosse. Guarda una mossa e scegli come si scrive, oppure leggine una come Nxe5+ e giocala sulla scacchiera. Ideale per i ragazzi che si preparano al primo torneo.</p>
+      <div class="card-status live">● Novità</div>
+    </a>
+    <a class="card" href="/capture-counter.html">
+      <div class="card-glyph">⚖</div>
+      <h2>Conta le catture</h2>
+      <p>Conviene prendere? Un quiz veloce sul valore dei pezzi e sul conteggio di attaccanti e difensori, con ogni cambio calcolato per te. Per i ragazzi e per chiunque perda ancora qualche pezzo.</p>
+      <div class="card-status live">● Novità</div>
+    </a>
+    <a class="card" href="/knights-tour.html">
+      <div class="card-glyph">♞</div>
+      <h2>Giro del cavallo</h2>
+      <p>Porta un cavallo su ogni casa una sola volta. Comincia su una scacchiera 5×5, poi affronta la scacchiera intera, con suggerimenti e annullamento. Pratica dei salti di cavallo per ragazzi e giocatori di circolo.</p>
+      <div class="card-status live">● Novità</div>
+    </a>
+    <a class="card" href="/coordinates-trainer.html">
+      <div class="card-glyph">♟</div>
+      <h2>Allenamento coordinate</h2>
+      <p>Impara a memoria la scacchiera con esercizi da 30 secondi: trova una casa dal nome, di' il nome della casa che si illumina, oppure indovina se è chiara o scura a scacchiera nascosta.</p>
+      <div class="card-status live">● Novità</div>
+    </a>
+    <a class="card" href="/scoresheet.html">
+      <div class="card-glyph">♗</div>
+      <h2>Formulario stampabile</h2>
+      <p>Stampa un formulario A4 pulito per campionati a squadre, open e tornei giovanili. Aggiungi se vuoi il torneo e i giocatori, e scegli 40, 60 o 90 mosse.</p>
+      <div class="card-status live">● Novità</div>
+    </a>
+    <a class="card" href="/rating-calculator.html">
+      <div class="card-glyph">♖</div>
+      <h2>Calcolatore Elo</h2>
+      <p>Inserisci il tuo punteggio, quello degli avversari e i tuoi risultati per vedere il punteggio atteso, la variazione Elo e la performance di un incontro o di un torneo.</p>
+      <div class="card-status live">● Novità</div>
+    </a>
+    <a class="card" href="/chess-clock.html">
+      <div class="card-glyph">♕</div>
+      <h2>Orologio da scacchi</h2>
+      <p>Un orologio per due giocatori per allenarsi alla scacchiera. Scegli una cadenza o imposta minuti e incremento, poi tocca il tuo lato dopo ogni mossa.</p>
+      <div class="card-status live">● Novità</div>
+    </a>
+    <a class="card" href="/coach/">
+      <div class="card-glyph">♛</div>
+      <h2>Allenatore di scacchi IA</h2>
+      <p>Gioca contro l'allenatore al tuo livello, poi clicca su qualsiasi mossa per una spiegazione semplice (in inglese) del perché era forte o debole, con il supporto di Stockfish.</p>
+      <div class="card-status live">● Novità · Beta</div>
+    </a>
+  </div>
+
+  <div class="site-footer">ELLIS KNOWLEDGE STUDIO · SCACCHI</div>
+
+</body>
+</html>
