@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="eks-i18n" content="de; source c263c9e60c89">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fesselungen — Ellis Knowledge Studio Schach</title>
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/de/middlegame/pins/">
+<link rel="alternate" hreflang="en" href="https://chess.ellisknowledgestudio.com/middlegame/pins/">
+<link rel="alternate" hreflang="es" href="https://chess.ellisknowledgestudio.com/es/middlegame/pins/">
+<link rel="alternate" hreflang="fr" href="https://chess.ellisknowledgestudio.com/fr/middlegame/pins/">
+<link rel="alternate" hreflang="el" href="https://chess.ellisknowledgestudio.com/el/middlegame/pins/">
+<link rel="alternate" hreflang="de" href="https://chess.ellisknowledgestudio.com/de/middlegame/pins/">
+<link rel="alternate" hreflang="x-default" href="https://chess.ellisknowledgestudio.com/middlegame/pins/">
+<meta name="description" content="Fesselungen im Schach lernen: absolute und relative Fesselungen, wie man eine gefesselte Figur mehrfach angreift, warum eine gefesselte Figur nichts verteidigt und wie man eine Fesselung bricht oder ihr entkommt. Sechs Musterstellungen, zehn mit Stockfish geprüfte Aufgaben „Finde den Zug“ und ein kurzes Quiz. Kostenlos, im Browser.">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f1e7;
+  --surface: #fffdf8;
+  --ink: #1f2328;
+  --muted: #5d6470;
+  --line: #e2d9c8;
+  --accent: #8a5a2b;
+  --accent-ink: #ffffff;
+  --accent-soft: #f1e4d2;
+  --good: #2f7d4f;
+  --good-soft: #e3f2e8;
+  --bad: #b3402e;
+  --bad-soft: #f7e3df;
+  --sq-light: #efd9b4;
+  --sq-dark: #b58863;
+  --sq-sel: #f4e46a;
+  --sq-last: rgba(214, 196, 60, 0.55);
+  --sq-hint: rgba(47, 125, 79, 0.55);
+  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+/* Header and nav */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
+.logo { text-decoration: none; color: var(--ink); line-height: 1.15; }
+.logo strong { display: block; font-family: var(--font-head); font-size: 1.1rem; }
+.logo span { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.site-nav a { text-decoration: none; color: var(--muted); font-size: .92rem; font-weight: 500; }
+.site-nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 40px 0 24px; }
+.eyebrow { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+h2 { font-size: 1.6rem; margin-top: 8px; }
+h3 { font-size: 1.15rem; }
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 720px; margin: 0 0 16px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tags li { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 600; }
+
+section { padding: 28px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.card p { margin: 0 0 8px; }
+.card ul { margin: 0; padding-left: 20px; }
+.moves-inline { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; }
+
+/* Board */
+.board-shell { width: 100%; max-width: 480px; }
+.board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; aspect-ratio: 1 / 1; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; user-select: none; }
+.sq { position: relative; border: 0; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(1.5rem, 8.2vw, 2.6rem); line-height: 1; cursor: pointer; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.sq.light { background: var(--sq-light); }
+.sq.dark { background: var(--sq-dark); }
+.sq.last::before { content: ""; position: absolute; inset: 0; background: var(--sq-last); }
+.sq.sel::before { content: ""; position: absolute; inset: 0; background: var(--sq-sel); opacity: .8; }
+.sq.hint::before { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 4px var(--sq-hint); background: rgba(47,125,79,.18); }
+.sq.target::after { content: ""; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(31,35,40,.28); }
+.sq.target.occ::after { width: 86%; height: 86%; background: transparent; border: 4px solid rgba(31,35,40,.3); }
+.sq .pc { position: relative; z-index: 1; }
+.sq .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.sq .pc.b { color: #111; }
+.sq .co { position: absolute; z-index: 1; font-family: var(--font-body); font-size: .62rem; font-weight: 600; pointer-events: none; }
+.sq .co.f { right: 3px; bottom: 1px; }
+.sq .co.r { left: 3px; top: 1px; }
+.sq.light .co { color: var(--sq-dark); }
+.sq.dark .co { color: var(--sq-light); }
+.board { touch-action: none; }
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; transform: translate(-50%, -50%); line-height: 1; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.drag-ghost .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.drag-ghost .pc.b { color: #111; }
+
+/* Trainer layout */
+.tool { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 24px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.panel h3 { margin-bottom: 6px; }
+.stage-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.stage-row[hidden] { display: none; }
+.stage-row .line-picker { margin: 0; }
+.line-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.btn { font: inherit; font-size: .92rem; font-weight: 600; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 14px; cursor: pointer; min-height: 40px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn.done::after { content: " \2713"; color: var(--good); }
+.btn:disabled { opacity: .5; cursor: default; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.feedback { border-radius: 8px; padding: 10px 14px; margin: 12px 0; background: var(--accent-soft); min-height: 48px; }
+.feedback.good { background: var(--good-soft); color: var(--good); }
+.feedback.bad { background: var(--bad-soft); color: var(--bad); }
+.movelist { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--bg); border-radius: 8px; padding: 10px 12px; min-height: 44px; word-wrap: break-word; }
+.movelist .cur { background: var(--sq-sel); border-radius: 4px; padding: 0 2px; }
+.small { font-size: .88rem; color: var(--muted); }
+.score { font-weight: 600; }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+.links a { display: inline-block; text-decoration: none; background: var(--accent); color: var(--accent-ink); padding: 10px 18px; border-radius: 8px; font-weight: 600; }
+.links a.alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+
+.site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; margin-top: 24px; font-size: .78rem; letter-spacing: .14em; color: var(--muted); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+@media (max-width: 820px) {
+  .tool { grid-template-columns: 1fr; padding: 14px; }
+  .board-shell { margin: 0 auto; }
+}
+/* Middlegame pages */
+.pos-picker .btn { min-width: 44px; padding: 8px 10px; }
+.quiz-card { max-width: 720px; }
+.opts { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.btn.opt { width: 100%; text-align: left; font-weight: 500; }
+.btn.opt:disabled { opacity: 1; }
+.btn.opt.right { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.btn.opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.card ul li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/middlegame/pins/" hreflang="en" lang="en">English</a><a href="/es/middlegame/pins/" hreflang="es" lang="es">Español</a><a href="/fr/middlegame/pins/" hreflang="fr" lang="fr">Français</a><a href="/el/middlegame/pins/" hreflang="el" lang="el">Ελληνικά</a><b>Deutsch</b><span class="lm-note">Englische Notation: K = König, Q = Dame, R = Turm, B = Läufer, N = Springer</span></div></div><!-- LANG-MENU:END -->
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/de/" aria-label="Startseite von Ellis Knowledge Studio Schach"><strong>Ellis Knowledge Studio</strong><span>Schach</span></a>
+    <nav class="site-nav" aria-label="Hauptmenü">
+      <ul>
+        <li><a href="/de/">Start</a></li>
+        <li><a href="/de/analysis-board.html">Analysebrett</a></li>
+        <li><a href="/de/openings-trainer.html">Eröffnungstrainer</a></li>
+        <li><a href="/de/openings/">Eröffnungsratgeber</a></li>
+        <li><a href="/de/middlegame/" class="current">Mittelspiel</a></li>
+        <li><a href="/de/checkmate-academy.html">Mattakademie</a></li>
+        <li><a href="/de/endgames/">Endspiele</a></li>
+        <li><a href="/coach/">KI-Trainer</a></li>
+        <li><a href="/junior-coaching.html">Jugendtraining</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">Mittelspiel · Taktik</p>
+      <h1>Fesselungen</h1>
+      <p class="lead">Eine Fesselung hält eine Figur fest, weil etwas Wertvolleres auf derselben Linie hinter ihr steht. Die gefesselte Figur kann nicht ziehen oder nur zu einem Preis, und das macht sie zum Ziel und zu einem schlechten Verteidiger. Diese Seite behandelt absolute und relative Fesselungen, wie man sie ausnutzt und wie man sie bricht, und gibt dir dann zehn Stellungen zum Lösen.</p>
+      <ul class="tags" aria-label="Details zur Seite">
+        <li>Taktik</li>
+        <li>Vereinsniveau</li>
+        <li>6 Musterstellungen</li>
+        <li>10 Aufgaben</li>
+      </ul>
+    </div>
+
+    <section id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Überblick</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Was sie ist</h3>
+          <p>Ein Läufer, Turm oder eine Dame greift eine gegnerische Figur an, und eine wertvollere Figur steht dahinter auf derselben Linie, Reihe oder Diagonale. Ist die Figur dahinter der König, ist die Fesselung <strong>absolut</strong>: Die gefesselte Figur darf die Linie regelgemäß nicht verlassen. Ist es irgendetwas anderes, ist die Fesselung <strong>relativ</strong>: Die Figur kann ziehen, aber dahinter geht etwas verloren.</p>
+        </div>
+        <div class="card">
+          <h3>Wie man eine Fesselung ausnutzt</h3>
+          <ul>
+            <li><strong>Greif die gefesselte Figur mit einem Bauern an.</strong> Sie kann nicht weglaufen, also gewinnt sie der billigste Angreifer.</li>
+            <li><strong>Häuf Angreifer an.</strong> Bring so lange Angreifer heran, bis es mehr sind als Verteidiger.</li>
+            <li><strong>Zähl sie nicht als Verteidiger.</strong> Eine gefesselte Figur deckt oft gar nichts, also nimm, was sie scheinbar schützt.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Wie man herauskommt</h3>
+          <ul>
+            <li>Stell eine Figur dazwischen, sodass etwas Billigeres hinter der gefesselten Figur steht.</li>
+            <li>Stell die fesselnde Figur mit einem Bauern zur Rede (...h6 und ...g5 oder a3 und b4).</li>
+            <li>Zieh die Figur dahinter von der Linie weg.</li>
+            <li>Zieh die gefesselte Figur mit Schach oder einer größeren Drohung.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Wie du sie erkennst</h3>
+          <ul>
+            <li>Achte auf zwei gegnerische Figuren auf derselben Linie ohne etwas dazwischen, besonders auf einer Linie, die zum König oder zur Dame führt.</li>
+            <li>Prüf nach jedem Bauerntausch die offenen Linien und die langen Diagonalen.</li>
+            <li>Bevor du dich auf eine relative Fesselung verlässt, frag dich, was die gefesselte Figur tun könnte, wenn sie trotzdem zieht.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="learn" aria-labelledby="learn-h">
+      <h2 id="learn-h">Lernen: die Fesselungen</h2>
+      <p class="small">Wähle eine Idee und geh dann mit „Weiter“ durch die Züge. Jedes Brett zeigt eine Musterstellung.</p>
+      <ul class="line-picker" id="learnTabs" aria-label="Ideen zur Fesselung"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="learnBoard" class="board" role="grid" aria-label="Brett mit Musterstellung"></div>
+        </div>
+        <div class="panel">
+          <h3 id="learnTitle"></h3>
+          <p class="small" id="learnFrom"></p>
+          <div class="feedback" id="learnText" role="status" aria-live="polite"></div>
+          <div class="movelist" id="learnMoves" aria-label="Bisher gezeigte Züge"></div>
+          <div class="controls">
+            <button class="btn" id="learnPrev" type="button" aria-label="Vorheriger Zug">← Zurück</button>
+            <button class="btn primary" id="learnNext" type="button" aria-label="Nächster Zug">Weiter →</button>
+            <button class="btn" id="learnFlip" type="button" aria-label="Brett drehen">Brett drehen</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="train" aria-labelledby="train-h">
+      <h2 id="train-h">Training: die Fesselung nutzen</h2>
+      <p class="small">Zehn Stellungen. Spiel den Zug auf dem Brett: Klick eine Figur und dann ihr Zielfeld an oder zieh sie. Besteht die Lösung aus mehr als einem Zug, wird die Antwort für dich gespielt. Jede Stellung wurde mit Stockfish geprüft.</p>
+      <ul class="line-picker pos-picker" id="posPicker" aria-label="Wähle eine Stellung"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="trainBoard" class="board" role="grid" aria-label="Trainingsbrett"></div>
+        </div>
+        <div class="panel">
+          <h3 id="trainTitle"></h3>
+          <p class="small" id="trainFrom"></p>
+          <p id="trainPrompt"></p>
+          <div class="feedback" id="trainFeedback" role="status" aria-live="polite"></div>
+          <div class="movelist" id="trainMoves" aria-label="Bisher gespielte Züge"></div>
+          <div class="controls">
+            <button class="btn" id="hintBtn" type="button" aria-label="Tipp anzeigen">Tipp</button>
+            <button class="btn" id="solveBtn" type="button" aria-label="Lösung anzeigen">Lösung zeigen</button>
+            <button class="btn" id="retryBtn" type="button" aria-label="Diese Stellung noch einmal versuchen">Nochmal</button>
+            <button class="btn" id="flipBtn" type="button" aria-label="Brett drehen">Brett drehen</button>
+            <button class="btn primary" id="nextPosBtn" type="button" aria-label="Zur nächsten Stellung">Nächste Stellung</button>
+          </div>
+          <p class="small score" id="trainStats" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" aria-labelledby="quiz-h">
+      <h2 id="quiz-h">Kurzes Quiz</h2>
+      <div class="card quiz-card">
+        <h3 id="quizTitle"></h3>
+        <p id="quizPrompt"></p>
+        <ul class="opts" id="quizOpts" aria-label="Antworten"></ul>
+        <div class="feedback" id="quizFeedback" role="status" aria-live="polite"></div>
+        <div class="controls">
+          <button class="btn primary" id="quizNext" type="button">Nächste Frage</button>
+          <button class="btn" id="quizRestart" type="button" aria-label="Quiz neu starten">Quiz neu starten</button>
+        </div>
+        <p class="small score" id="quizScore" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="next" aria-labelledby="next-h">
+      <h2 id="next-h">Weiter geht's</h2>
+      <p>Stell eine beliebige Stellung dieser Seite auf dem Analysebrett auf und probier die anderen Züge selbst aus. Gabeln und Fesselungen wirken oft zusammen: Eine gefesselte Figur kann nichts gegen eine Gabel tun. Als Nächstes stehen auf der Taktikliste Spieße und Röntgenangriffe.</p>
+      <div class="links">
+        <a href="/de/analysis-board.html">Analysebrett →</a> <a class="alt" href="/de/middlegame/">Mittelspiel-Übersicht →</a> <a class="alt" href="/de/middlegame/forks/">Gabeln →</a> <a class="alt" href="/de/middlegame/making-a-plan/">Einen Plan fassen →</a> <a class="alt" href="/de/middlegame/isolated-queens-pawn/">Der isolierte Damenbauer →</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">ELLIS KNOWLEDGE STUDIO · SCHACH · FESSELUNGEN</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var REPLY_DELAY = (typeof window.EKS_REPLY_DELAY === 'number') ? window.EKS_REPLY_DELAY : 450;
+  var FILES = 'abcdefgh';
+  var GLYPH = { w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' },
+                b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' } };
+  var NAME = { k: 'König', q: 'Dame', r: 'Turm', b: 'Läufer', n: 'Springer', p: 'Bauer' };
+
+  /* ---------- Positions (every FEN and move checked with chess.js; Train positions checked with Stockfish 16 at depth 20) ----------
+     set: 'learn' (model positions, one per tab) or 'train' (find the move).
+     pre: the opening moves that reach the FEN, where the position comes from a real line.
+     sol: the moves in SAN, starting with the side to move. In Train the user plays moves 1, 3, 5... and the replies are automatic. */
+  var POSITIONS = [
+    {"id": "learn-absolute", "set": "learn", "tab": "Absolut", "title": "Die absolute Fesselung", "from": "Komponierte Stellung. Weiß am Zug.", "fen": "r1bqkb1r/ppp2ppp/3p4/4n3/2B5/2NP4/PPP2PPP/R1BQR1K1 w kq - 0 1", "sol": ["f4", "Be7", "fxe5", "dxe5"], "notes": ["Die Springer auf f3 und c6 wurden auf e5 getauscht, und die e-Linie ist offen. Der weiße Turm auf e1 blickt durch den Springer auf e5 auf den König auf e8. Das ist eine absolute Fesselung: Die Figur dahinter ist der König, also darf der Springer überhaupt nicht ziehen.", "Eine gefesselte Figur ist ein festes Ziel, also greif sie mit dem Billigsten an, was du hast. Der Bauer greift den Springer an, und der Springer kann nicht ausweichen. Das ist die erste Regel bei Fesselungen: Setz einen Bauern auf eine gefesselte Figur an.", "Schwarz verstellt die e-Linie und bricht damit die Fesselung. Aber das kommt einen Zug zu spät, denn der Springer ist weiterhin vom Bauern angegriffen.", "Weiß nimmt den Springer.", "Schwarz bekommt einen Bauern zurück, aber Weiß hat einen Springer gegen einen Bauern gewonnen."]},
+    {"id": "learn-relative", "set": "learn", "tab": "Relativ", "title": "Die relative Fesselung", "from": "Italienische Partie: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.Nc3 Nf6 5.d3 d6 6.Bg5 O-O?!", "pre": "e4 e5 Nf3 Nc6 Bc4 Bc5 Nc3 Nf6 d3 d6 Bg5 O-O", "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p1B1/2B1P3/2NP1N2/PPP2PPP/R2QK2R w KQ - 2 7", "sol": ["Nd5", "Be6", "Bxf6", "gxf6", "Nh4"], "notes": ["Der Läufer auf g5 fesselt den Springer auf f6 an die Dame auf d8. Das ist eine relative Fesselung: Der Springer darf ziehen, aber es würde die Dame kosten. Schwarz hat rochiert, statt den Läufer mit 6...h6 zur Rede zu stellen.", "Ein zweiter Angreifer kommt hinzu. Der Springer auf f6 ist jetzt zweimal angegriffen und zweimal gedeckt, aber einer der Verteidiger ist der Bauer g7, und mit ihm will Schwarz nicht zurückschlagen.", "Schwarz entwickelt sich und bereitet vor, den Springer auf d5 zu schlagen. Es gibt keine gute Möglichkeit, einen Verteidiger hinzuzufügen, und auf 7...h6 folgt das Schlagen auf f6.", "Weiß nimmt, solange der Springer noch gefesselt ist.", "Schlüge die Dame zurück, ginge sie an den Springer auf d5 verloren, also muss Schwarz mit dem Bauern nehmen und den König entblößen.", "Der Springer steuert f5 an, und die Dame folgt nach h5. Weiß hat kein Material gewonnen, aber die Fesselung hat die Bauern vor dem schwarzen König dauerhaft zerstört. Eine relative Fesselung zahlt sich oft in solchen Schäden aus."]},
+    {"id": "learn-pile", "set": "learn", "tab": "Angreifer anhäufen", "title": "Angreifer gegen eine gefesselte Figur anhäufen", "from": "Morphy – Herzog von Braunschweig und Graf Isouard, Paris 1858, nach 12...Rd8", "pre": "e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8", "fen": "3rkb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R w k - 3 13", "sol": ["Rxd7", "Rxd7", "Rd1", "Qe6", "Bxd7+", "Nxd7", "Qb8+", "Nxb8", "Rd8#"], "notes": ["Die berühmteste Fesselung der Schachgeschichte. Der Läufer auf b5 fesselt den Springer auf d7 an den König, und der Läufer auf g5 fesselt den Springer auf f6 an die Dame. Der letzte schwarze Zug hat d7 ein zweites Mal gedeckt. Weiß bringt jetzt schneller Angreifer heran, als Schwarz Verteidiger hinzufügen kann.", "Morphy gibt einen Turm für den gefesselten Springer. Es geht nicht um das Material, sondern darum, dass die zurückschlagende Figur ihrerseits gefesselt wird.", "Der Turm schlägt zurück, und jetzt ist der Turm auf d7 durch den Läufer auf b5 an den König gefesselt.", "Die letzte weiße Figur kommt mit Tempogewinn auf die d-Linie. Der Turm auf d7 ist zweimal angegriffen. Der Springer auf f6 deckt ihn, aber auch dieser Springer ist gefesselt.", "Schwarz entfesselt den Springer auf f6 und hofft auf einen Damentausch.", "Weiß schlägt mit Schach.", "Der Springer muss zurückschlagen und verlässt damit die Grundreihe.", "Ein Damenopfer zum Abschluss. Der Springer ist die einzige Figur, die schlagen kann.", "Und jetzt ist d8 ungedeckt.", "Matt mit den letzten beiden Figuren, die Weiß noch hat. Jeder Zug dieser Kombination entsprang den beiden Fesselungen."]},
+    {"id": "learn-defender", "set": "learn", "tab": "Gefesselter Verteidiger", "title": "Eine gefesselte Figur verteidigt nicht", "from": "Caro-Kann-Verteidigung: 1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Nd7 5.Qe2 Ngf6??", "pre": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Qe2 Ngf6", "fen": "r1bqkb1r/pp1npppp/2p2n2/8/3PN3/8/PPP1QPPP/R1B1KBNR w KQkq - 3 6", "sol": ["Nd6#"], "notes": ["Mit dem fünften Zug hat Weiß die Dame auf die e-Linie gestellt, gegenüber dem schwarzen König. Nur der Springer auf e4 und der Bauer auf e7 stehen dazwischen. Schwarz hat sich natürlich entwickelt und die Pointe übersehen.", "Schachmatt. Der Bauer e7 scheint d6 zu decken, aber sobald der Springer e4 verlässt, ist der Bauer durch die Dame an den König gefesselt und kann nicht schlagen. Der König hat keine Felder, weil ihn seine eigenen Figuren umstellen. Zähl eine gefesselte Figur als Verteidiger von nichts."]},
+    {"id": "learn-break", "set": "learn", "tab": "Fesselung brechen", "title": "Eine relative Fesselung brechen: das Seekadettenmatt", "from": "Philidor-Verteidigung: 1.e4 e5 2.Nf3 d6 3.Bc4 Bg4 4.Nc3 g6?", "pre": "e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6", "fen": "rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5", "sol": ["Nxe5", "Bxd1", "Bxf7+", "Ke7", "Nd5#"], "notes": ["Der Läufer auf g4 fesselt den Springer auf f3 an die Dame. Aber das ist nur eine relative Fesselung, und der Springer darf ziehen, wenn das, was er gewinnt, mehr wert ist als die Dame.", "Der Springer ignoriert die Fesselung und nimmt einen Bauern. Schlägt Schwarz einfach mit 5...dxe5 zurück, spielt Weiß 6.Qxg4 und hat einen Bauern gewonnen. Schwarz nimmt stattdessen die Dame.", "Schwarz hat für einen Zug eine Dame mehr.", "Der Läufer gibt auf f7 Schach, gedeckt vom Springer auf e5.", "Der einzige legale Zug.", "Matt durch drei Leichtfiguren. Das ist das Seekadettenmatt (international nach Légal benannt), zuerst im 18. Jahrhundert gespielt. Bevor du dich auf eine relative Fesselung verlässt, prüf, was die gefesselte Figur tun kann, wenn sie trotzdem zieht."]},
+    {"id": "learn-escape", "set": "learn", "tab": "Herauskommen", "title": "Drei Wege aus einer Fesselung", "from": "Abgelehntes Damengambit, Lasker-Verteidigung: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5", "pre": "d4 d5 c4 e6 Nc3 Nf6 Bg5", "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4", "sol": ["Be7", "e3", "O-O", "Nf3", "h6", "Bh4", "Ne4", "Bxe7", "Qxe7"], "notes": ["Weiß hat den Springer auf f6 an die Dame gefesselt. Schwarz braucht keinen Trick, um herauszukommen. Diese Hauptvariante zeigt die drei Standardmethoden nacheinander.", "Erste Methode: eine Figur dazwischenstellen. Mit dem Läufer auf e7 ist der Springer nicht mehr gefesselt, denn sein Wegziehen würde nur einen Läufertausch anbieten.", "Weiß entwickelt sich.", "Schwarz rochiert. Jetzt steht hinter dem Springer nur noch ein gedeckter Läufer.", "Weitere Entwicklung.", "Zweite Methode: die fesselnde Figur zur Rede stellen. Der Läufer muss sich entscheiden, ob er schlägt, zurückgeht oder auf der Diagonale bleibt.", "Er bleibt auf der Diagonale.", "Dritte Methode: die gefesselte Figur mit einer Drohung ziehen. Der Springer gibt einen Angriff auf den Läufer h4 frei, hinter dessen Ziel jetzt nur noch der Läufer auf e7 steht.", "Weiß tauscht.", "Die Fesselung ist weg, ein Figurenpaar ist vom Brett, und Schwarz hat eine solide Stellung. Dazwischenstellen, zur Rede stellen und mit Drohung wegziehen: Damit kommst du aus den meisten Fesselungen heraus."]},
+    {"id": "train-scandi", "set": "train", "kind": "Die Dame fesseln", "from": "Skandinavische Verteidigung: 1.e4 d5 2.exd5 Qxd5 3.Nc3 Qc6??", "pre": "e4 d5 exd5 Qxd5 Nc3 Qc6", "fen": "rnb1kbnr/ppp1pppp/2q5/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4", "sol": ["Bb5"], "prompt": "Weiß am Zug. Die Dame hat sich auf dieselbe Diagonale wie ihr König gestellt. Gewinne sie.", "hint": "Welche deiner Figuren kann auf einem gedeckten Feld auf der Linie zwischen Dame und König landen?", "explain": "4.Bb5! fesselt die Dame an den König. Sie kann die Diagonale nicht verlassen, und nimmt sie den Läufer, schlägt der Springer auf c3 zurück, also verliert Schwarz die Dame für einen Läufer. Eine Fesselung durch eine billigere gegen eine teurere Figur gewinnt Material, selbst wenn die gefesselte Figur gedeckt ist."},
+    {"id": "train-petroff", "set": "train", "kind": "Fesselung auf der e-Linie", "from": "Russische Verteidigung: 1.e4 e5 2.Nf3 Nf6 3.Nxe5 d6 4.Nf3 Nxe4 5.Nc3 Bf5??", "pre": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Bf5", "fen": "rn1qkb1r/ppp2ppp/3p4/5b2/4n3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 2 6", "sol": ["Qe2", "d5", "d3"], "prompt": "Weiß am Zug. Der Springer auf e4 steht auf einer offenen Linie vor seinem eigenen König. Gewinne ihn.", "hint": "Fessle den Springer an den König und greif ihn dann noch einmal an.", "explain": "6.Qe2! fesselt den Springer auf e4 an den König. Er kann nicht ziehen, und nach 6...d5 7.d3 ist er dreimal angegriffen und zweimal gedeckt, mit einem Bauern unter den Angreifern. Auf 6...Qe7 jagt 7.Nd5 die Dame weg. Weiß gewinnt eine Figur."},
+    {"id": "train-budapest", "set": "train", "kind": "Gefesselter Bauer", "from": "Budapester Gambit: 1.d4 Nf6 2.c4 e5 3.dxe5 Ng4 4.Bf4 Nc6 5.Nf3 Bb4+ 6.Nbd2 Qe7 7.a3 Ngxe5 8.axb4??", "pre": "d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nbd2 Qe7 a3 Ngxe5 axb4", "fen": "r1b1k2r/ppppqppp/2n5/4n3/1PP2B2/5N2/1P1NPPPP/R2QKB1R b KQkq - 0 8", "sol": ["Nd3#"], "prompt": "Schwarz am Zug. Weiß hat gerade deinen Läufer geschlagen. Schau dir die e-Linie an, bevor du zurückschlägst.", "hint": "Der Bauer e2 ist durch deine Dame an den König gefesselt. Welches Feld deckt er nicht mehr?", "explain": "8...Nd3 matt. Der Bauer e2 kann den Springer nicht schlagen, weil das den König der Dame auf e7 aussetzen würde, und der König ist von seinen eigenen Figuren eingeschlossen. Ein gefesselter Bauer deckt nichts."},
+    {"id": "train-qxh6", "set": "train", "kind": "Gefesselter Bauer", "from": "Komponierte Stellung. Weiß am Zug.", "fen": "r2q1rk1/pp2bpp1/2n1p2p/3p4/3P4/2PB1NR1/PP1Q1PPP/R5K1 w - - 0 1", "sol": ["Qxh6"], "prompt": "Weiß am Zug. Der Turm auf g3 blickt die g-Linie hinunter auf den schwarzen König. Was bedeutet das für den Bauern auf g7?", "hint": "Der Bauer g7 ist an den König gefesselt. Nimm etwas, das er nur scheinbar schützt.", "explain": "1.Qxh6! Der Bauer g7 kann nicht schlagen, weil er vom Turm auf g3 gefesselt ist. Weiß droht 2.Qxg7 matt, und 1...Bf6 erlaubt 2.Qh7 matt. Nach 1...g6 2.Bxg6 fxg6 3.Qxg6+ Kh8 ist 4.Qh6 matt."},
+    {"id": "train-bh3", "set": "train", "kind": "Gefesselter Bauer", "from": "Komponierte Stellung. Schwarz am Zug.", "fen": "r1b2rk1/ppp2ppp/2n3q1/3p4/Q2P4/2P1P3/PP1N1PPP/R1B2RK1 b - - 0 1", "sol": ["Bh3"], "prompt": "Schwarz am Zug. Deine Dame auf g6 steht dem König auf g1 gegenüber, nur der Bauer g2 dazwischen. Nutze das.", "hint": "Stell eine Figur auf ein Feld, das der Bauer g2 scheinbar deckt, und drohe Matt.", "explain": "1...Bh3! Der Bauer g2 ist durch die Dame an den König gefesselt und kann den Läufer nicht schlagen. Schwarz droht 2...Qxg2 matt. Weiß muss 2.g3 spielen, und 2...Bxf1 gewinnt einen Turm für einen Läufer."},
+    {"id": "train-elephant", "set": "train", "kind": "Die Fesselung, die keine ist", "from": "Abgelehntes Damengambit, Elefantenfalle: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Nbd7 5.cxd5 exd5 6.Nxd5??", "pre": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5", "fen": "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6", "sol": ["Nxd5"], "prompt": "Schwarz am Zug. Weiß dachte, dein Springer auf f6 sei an die Dame gefesselt, und hat einen Bauern auf d5 genommen. War er das?", "hint": "Die Fesselung ist nur relativ. Was bekommst du für die Dame, wenn der Springer zieht?", "explain": "6...Nxd5! 7.Bxd8 Bb4+. Weiß kann das Schach nur mit der Dame decken: 8.Qd2 Bxd2+ 9.Kxd2 Kxd8, und Schwarz hat einen Springer gegen einen Bauern gewonnen. Eine relative Fesselung wirkt nicht mehr, wenn die gefesselte Figur mit einer größeren Drohung ziehen kann."},
+    {"id": "train-dragon", "set": "train", "kind": "Die Fesselung schaffen", "from": "Sizilianisch, Drachenvariante: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Ng4??", "pre": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Ng4", "fen": "rnbqkb1r/pp2pp1p/3p2p1/8/3NP1n1/2N1B3/PPP2PPP/R2QKB1R w KQkq - 2 7", "sol": ["Bb5+"], "prompt": "Weiß am Zug. Der Springer auf g4 greift deinen Läufer an und ist vom Läufer auf c8 gedeckt. Finde ein Schach, das das ändert.", "hint": "Nach deinem Schach ist jede Figur, die auf d7 dazwischenzieht, an den König gefesselt.", "explain": "7.Bb5+! Auf 7...Bd7 ist der Läufer jetzt an den König gefesselt und deckt g4 nicht mehr, also gewinnt 8.Qxg4 einen Springer. Auf 7...Nc6 gewinnt Weiß mit 8.Nxc6 bxc6 9.Bxc6+. Deshalb warten Drachenspieler, bis Weiß einen Zug in f3 oder Be2 gesteckt hat, bevor sie an ...Ng4 denken."},
+    {"id": "train-twoknights", "set": "train", "kind": "Zwei Fesselungen auf einmal", "from": "Zweispringerspiel im Nachzuge: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.d4 exd4 5.O-O Nxe4 6.Re1 d5 7.Bxd5 Qxd5", "pre": "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 O-O Nxe4 Re1 d5 Bxd5 Qxd5", "fen": "r1b1kb1r/ppp2ppp/2n5/3q4/3pn3/5N2/PPP2PPP/RNBQR1K1 w kq - 0 8", "sol": ["Nc3"], "prompt": "Weiß am Zug. Du hast einen Läufer hergegeben und liegst eine Figur und zwei Bauern zurück. Ein einziger Zug holt die Figur zurück.", "hint": "Der Springer auf e4 ist an den König gefesselt, und der Bauer auf d4 an die Dame. Welcher Zug nutzt beide Fesselungen?", "explain": "8.Nc3! greift die Dame an. Der Bauer d4 kann den Springer nicht schlagen, weil 8...dxc3 die Dame an 9.Qxd5 verliert, und der Springer auf e4 kann ihn nicht schlagen, weil er vom Turm an den König gefesselt ist. Die Dame muss ziehen, und Weiß spielt 9.Nxe4 mit ausgeglichenem Spiel."},
+    {"id": "train-tarrasch", "set": "train", "kind": "Gefesselter Bauer", "from": "Spanische Partie, Offene Variante, Tarrasch-Falle: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Nxe4 6.d4 b5 7.Bb3 d5 8.dxe5 Be6 9.c3 Be7 10.Re1 O-O 11.Nd4 Qd7?", "pre": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Be7 Re1 O-O Nd4 Qd7", "fen": "r4rk1/2pqbppp/p1n1b3/1p1pP3/3Nn3/1BP5/PP3PPP/RNBQR1K1 w - - 5 12", "sol": ["Nxe6", "fxe6", "Rxe4"], "prompt": "Weiß am Zug. Schwarz hat die Dame gerade nach d7 gestellt, hinter den Bauern d5. Gewinne in zwei Zügen eine Figur.", "hint": "Tausch zuerst auf e6. Dann frag dich, woran der Bauer d5 gefesselt ist.", "explain": "12.Nxe6! und egal, wie Schwarz zurückschlägt, 13.Rxe4 gewinnt einen Springer. Nach 12...fxe6 ist der Bauer d5 durch die Dame auf d1 an die Dame auf d7 gefesselt, also verliert 13...dxe4 die Dame. Nach 12...Qxe6 ist er durch den Läufer auf b3 an die Dame auf e6 gefesselt. Tarrasch hat auf diese Weise zwei WM-Herausforderer erwischt."},
+    {"id": "train-marco", "set": "train", "kind": "Bauer gegen gefesselte Figur", "from": "Tarrasch – Marco, Dresden 1892, nach 13...f5", "pre": "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3 Nf6 O-O Be7 Re1 O-O Bxc6 Bxc6 dxe5 dxe5 Qxd8 Raxd8 Nxe5 Bxe4 Nxe4 Nxe4 Nd3 f5", "fen": "3r1rk1/ppp1b1pp/8/5p2/4n3/3N4/PPP2PPP/R1B1R1K1 w - - 0 14", "sol": ["f3"], "prompt": "Weiß am Zug. Das Material ist ausgeglichen, und die Damen sind getauscht. Hinter dem Springer auf e4 steht auf der e-Linie ein Läufer. Gewinne Material.", "hint": "Der Springer kann nicht ziehen, ohne den Läufer auf e7 zu verlieren. Greif ihn mit einem Bauern an.", "explain": "14.f3! Der Springer auf e4 ist an den ungedeckten Läufer auf e7 gefesselt. Die Partie ging weiter mit 14...Bc5+ 15.Nxc5 Nxc5 16.Bg5! Rd5 17.Be7 Re8 18.c4, und Schwarz gab auf, weil Weiß mindestens einen Turm für einen Läufer gewinnt. Am besten ist für Schwarz 14...Bh4, was trotzdem eine Figur gegen zwei Bauern kostet."}
+  ];
+
+  var QUIZ = [
+    {"q": "Was ist der Unterschied zwischen einer absoluten und einer relativen Fesselung?", "opts": ["Eine absolute Fesselung macht ein Turm, eine relative ein Läufer", "Bei einer absoluten Fesselung ist die Figur dahinter der König, also darf die gefesselte Figur nicht ziehen. Bei einer relativen darf sie ziehen, mit Kosten", "Eine absolute Fesselung hält den Rest der Partie an"], "answer": 1, "explain": "Steht der König dahinter, ist das Ziehen der gefesselten Figur regelwidrig. Steht etwas anderes dahinter, kann die Figur ziehen, und manchmal sollte sie das auch."},
+    {"q": "Welche Figuren können fesseln?", "opts": ["Läufer, Türme und Damen", "Jede Figur außer dem König", "Springer und Läufer"], "answer": 0, "explain": "Eine Fesselung verläuft entlang einer Linie (Linie, Reihe oder Diagonale) durch eine Figur hindurch auf eine andere dahinter. Das können nur die langschrittigen Figuren. Springer, Bauern und Könige fesseln nie."},
+    {"q": "Der gegnerische Springer ist an den König gefesselt. Wie greift man ihn meistens am stärksten an?", "opts": ["Mit deiner Dame", "Mit einem Bauern", "Sofort mit der fesselnden Figur nehmen"], "answer": 1, "explain": "Eine gefesselte Figur kann nicht weglaufen, also gewinnt sie der billigste Angreifer. Sofort mit der fesselnden Figur zu nehmen tauscht nur ab und gibt die Fesselung aus der Hand."},
+    {"q": "Ein Bauer auf g7 ist von einem Turm auf der g-Linie an seinen König gefesselt. Eine gegnerische Dame landet auf h6. Kann der Bauer sie schlagen?", "opts": ["Ja, Schlagen bricht immer eine Fesselung", "Nur wenn die Dame ungedeckt ist", "Nein. Das Schlagen würde den Bauern von der g-Linie nehmen und den König freilegen, also ist es regelwidrig"], "answer": 2, "explain": "Eine an den König gefesselte Figur darf nur entlang der Fesselungslinie ziehen. Der Bauer g7 kann nach g6 vorrücken, aber nicht seitlich schlagen. Zähl ihn als Verteidiger von nichts."},
+    {"q": "Dein Springer auf f6 ist von einem Läufer auf g5 an deine Dame gefesselt. Was davon bringt dich nicht aus der Fesselung?", "opts": ["...Be7, eine Figur dazwischenstellen", "...h6, den Läufer zur Rede stellen", "...a6, ein ruhiger Zug auf dem anderen Flügel"], "answer": 2, "explain": "Die Linie verstellen, die fesselnde Figur zur Rede stellen, die Figur dahinter wegziehen oder die gefesselte Figur mit einer Drohung ziehen. Wer eine Fesselung ignoriert, gibt dem Gegner Zeit, weitere Angreifer heranzubringen."}
+  ];
+
+  /* ---------- Board component ---------- */
+  function Board(el, opts) {
+    this.el = el;
+    this.orientation = 'w';
+    this.game = null;
+    this.selected = null;
+    this.last = null;
+    this.hint = null;
+    this.interactive = false;
+    this.onMove = opts.onMove || null;
+    this.squares = {};
+    this.build();
+    this.initDrag();
+  }
+  Board.prototype.build = function () {
+    var self = this, r, f, sq, btn;
+    this.el.innerHTML = '';
+    this.squares = {};
+    for (r = 0; r < 8; r++) {
+      for (f = 0; f < 8; f++) {
+        var file = this.orientation === 'w' ? f : 7 - f;
+        var rank = this.orientation === 'w' ? 8 - r : r + 1;
+        sq = FILES.charAt(file) + rank;
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sq ' + (((file + rank) % 2 === 0) ? 'light' : 'dark');
+        btn.setAttribute('data-sq', sq);
+        btn.setAttribute('role', 'gridcell');
+        btn.tabIndex = (r === 7 && f === 0) ? 0 : -1;
+        btn.addEventListener('click', (function (s) { return function () { self.clickSquare(s); }; })(sq));
+        btn.addEventListener('keydown', (function (s) { return function (e) { self.keyNav(e, s); }; })(sq));
+        this.el.appendChild(btn);
+        this.squares[sq] = btn;
+      }
+    }
+  };
+  Board.prototype.initDrag = function () {
+    var self = this, drag = null;
+    function sqAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      while (el && el !== self.el && !(el.getAttribute && el.getAttribute('data-sq'))) el = el.parentNode;
+      return (el && el !== self.el) ? el.getAttribute('data-sq') : null;
+    }
+    this.el.addEventListener('pointerdown', function (e) {
+      if (!self.interactive || !self.game || e.button !== 0) return;
+      var sq = sqAt(e.clientX, e.clientY);
+      if (!sq) return;
+      var p = self.game.get(sq);
+      if (!p || p.color !== self.game.turn()) return;
+      drag = { from: sq, x: e.clientX, y: e.clientY, ghost: null, moved: false };
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (!drag.moved) {
+        if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return;
+        drag.moved = true;
+        self.selected = drag.from;
+        self.render();
+        var src = self.squares[drag.from], pc = src.querySelector('.pc');
+        var g = document.createElement('div');
+        g.className = 'drag-ghost';
+        g.innerHTML = pc.outerHTML;
+        g.style.fontSize = window.getComputedStyle(src).fontSize;
+        document.body.appendChild(g);
+        drag.ghost = g;
+        pc.style.opacity = '0.25';
+      }
+      e.preventDefault();
+      drag.ghost.style.left = e.clientX + 'px';
+      drag.ghost.style.top = e.clientY + 'px';
+    }, { passive: false });
+    function end(e) {
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      if (!d.moved) return;
+      if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+      var swallow = function (ev) { ev.stopPropagation(); self.el.removeEventListener('click', swallow, true); };
+      self.el.addEventListener('click', swallow, true);
+      setTimeout(function () { self.el.removeEventListener('click', swallow, true); }, 0);
+      var to = e.type === 'pointerup' ? sqAt(e.clientX, e.clientY) : null;
+      var ok = false, legal, i;
+      if (to && to !== d.from) {
+        legal = self.game.moves({ square: d.from, verbose: true });
+        for (i = 0; i < legal.length; i++) if (legal[i].to === to) ok = true;
+      }
+      self.selected = null;
+      self.render();
+      if (ok && self.onMove) self.onMove(d.from, to);
+    }
+    document.addEventListener('pointerup', end);
+    document.addEventListener('pointercancel', end);
+  };
+  Board.prototype.keyNav = function (e, sq) {
+    var dx = 0, dy = 0;
+    if (e.key === 'ArrowLeft') dx = -1; else if (e.key === 'ArrowRight') dx = 1;
+    else if (e.key === 'ArrowUp') dy = 1; else if (e.key === 'ArrowDown') dy = -1;
+    else return;
+    e.preventDefault();
+    if (this.orientation === 'b') { dx = -dx; dy = -dy; }
+    var f = FILES.indexOf(sq.charAt(0)) + dx, r = parseInt(sq.charAt(1), 10) + dy;
+    if (f < 0 || f > 7 || r < 1 || r > 8) return;
+    var next = this.squares[FILES.charAt(f) + r];
+    var k;
+    for (k in this.squares) { if (this.squares.hasOwnProperty(k)) this.squares[k].tabIndex = -1; }
+    next.tabIndex = 0;
+    next.focus();
+  };
+  Board.prototype.flip = function () {
+    this.orientation = this.orientation === 'w' ? 'b' : 'w';
+    this.build();
+    this.render();
+  };
+  Board.prototype.set = function (game, last) {
+    this.game = game;
+    this.last = last || null;
+    this.selected = null;
+    this.hint = null;
+    this.render();
+  };
+  Board.prototype.render = function () {
+    if (!this.game) return;
+    var targets = {}, k, i, moves;
+    if (this.selected) {
+      moves = this.game.moves({ square: this.selected, verbose: true });
+      for (i = 0; i < moves.length; i++) targets[moves[i].to] = true;
+    }
+    for (k in this.squares) {
+      if (!this.squares.hasOwnProperty(k)) continue;
+      var btn = this.squares[k];
+      var p = this.game.get(k);
+      var cls = btn.className.split(' ').slice(0, 2).join(' ');
+      if (this.last && (this.last.from === k || this.last.to === k)) cls += ' last';
+      if (this.selected === k) cls += ' sel';
+      if (this.hint && this.hint.indexOf(k) !== -1) cls += ' hint';
+      if (targets[k]) cls += ' target' + (p ? ' occ' : '');
+      btn.className = cls;
+      var html = '';
+      if (p) html += '<span class="pc ' + p.color + '" aria-hidden="true">' + GLYPH[p.color][p.type] + '</span>';
+      var file = k.charAt(0), rank = k.charAt(1);
+      var bottomRank = this.orientation === 'w' ? '1' : '8';
+      var leftFile = this.orientation === 'w' ? 'a' : 'h';
+      if (rank === bottomRank) html += '<span class="co f" aria-hidden="true">' + file + '</span>';
+      if (file === leftFile) html += '<span class="co r" aria-hidden="true">' + rank + '</span>';
+      btn.innerHTML = html;
+      btn.setAttribute('aria-label', k + (p ? ', ' + (p.color === 'w' ? 'Weiß: ' : 'Schwarz: ') + NAME[p.type] : ', leer') + (targets[k] ? ', legaler Zug' : ''));
+    }
+  };
+  Board.prototype.clickSquare = function (sq) {
+    if (!this.interactive || !this.game) return;
+    var p = this.game.get(sq);
+    if (this.selected) {
+      if (sq === this.selected) { this.selected = null; this.render(); return; }
+      var legal = this.game.moves({ square: this.selected, verbose: true });
+      var i, found = null;
+      for (i = 0; i < legal.length; i++) if (legal[i].to === sq) { found = legal[i]; break; }
+      if (found) {
+        var from = this.selected;
+        this.selected = null;
+        if (this.onMove) this.onMove(from, sq);
+        return;
+      }
+    }
+    if (p && p.color === this.game.turn()) { this.selected = sq; } else { this.selected = null; }
+    this.render();
+  };
+
+  function sanFor(game, from, to) {
+    var t = new Chess(game.fen());
+    var m = t.move({ from: from, to: to, promotion: 'q' });
+    return m ? m.san : null;
+  }
+  function setFb(el, text, kind) {
+    el.className = 'feedback' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+  }
+
+  function byId(id) { return document.getElementById(id); }
+  function listFor(set) { var out = [], i; for (i = 0; i < POSITIONS.length; i++) if (POSITIONS[i].set === set) out.push(POSITIONS[i]); return out; }
+  var LEARN = listFor('learn'), TRAIN = listFor('train');
+  function sideOf(fen) { return fen.split(' ')[1]; }
+  function sideName(c) { return c === 'w' ? 'Weiß' : 'Schwarz'; }
+  /* Numbered move text starting from any position, e.g. "5...d5 6.Bd3". */
+  function numbered(fen, list, upto, highlightIndex) {
+    var parts = fen.split(' '), black = parts[1] === 'b', n = parseInt(parts[5], 10) || 1, out = [], i;
+    for (i = 0; i < upto; i++) {
+      var txt = (black ? (i === 0 ? n + '...' : '') : n + '.') + list[i];
+      if (i === highlightIndex) txt = '<span class="cur">' + txt + '</span>';
+      out.push(txt);
+      if (black) n++;
+      black = !black;
+    }
+    return out.join(' ');
+  }
+  function orient(board, color) {
+    if (board.orientation !== color) { board.orientation = color; board.build(); }
+  }
+
+  /* ---------- Learn ---------- */
+  var L = { idx: 0, step: 0, game: null };
+  var learnBoard = new Board(byId('learnBoard'), {});
+  function buildLearnTabs() {
+    var ul = byId('learnTabs'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < LEARN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.textContent = LEARN[i].tab;
+      b.setAttribute('aria-pressed', L.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Show the model position: ' + LEARN[i].tab);
+      b.addEventListener('click', (function (n) { return function () { showLearn(n, true); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function renderLearn() {
+    var item = LEARN[L.idx], g = new Chess(item.fen), last = null, i;
+    for (i = 0; i < L.step; i++) last = g.move(item.sol[i]);
+    L.game = g;
+    learnBoard.set(g, last);
+    byId('learnTitle').textContent = item.title;
+    byId('learnFrom').textContent = item.from;
+    setFb(byId('learnText'), item.notes[L.step], L.step === item.sol.length ? 'good' : '');
+    byId('learnMoves').innerHTML = numbered(item.fen, item.sol, L.step, L.step - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' am Zug<\/span>';
+    byId('learnPrev').disabled = L.step === 0;
+    byId('learnNext').disabled = L.step >= item.sol.length;
+  }
+  function showLearn(n, focus) {
+    L.idx = n;
+    L.step = 0;
+    orient(learnBoard, sideOf(LEARN[n].fen));
+    buildLearnTabs();
+    renderLearn();
+    if (focus) { var pressed = document.querySelector('#learnTabs button[aria-pressed="true"]'); if (pressed) pressed.focus(); }
+  }
+  byId('learnPrev').addEventListener('click', function () { if (L.step > 0) { L.step--; renderLearn(); } });
+  byId('learnNext').addEventListener('click', function () { if (L.step < LEARN[L.idx].sol.length) { L.step++; renderLearn(); } });
+  byId('learnFlip').addEventListener('click', function () { learnBoard.flip(); });
+
+  /* ---------- Train: find the move ---------- */
+  var T = { idx: 0, ply: 0, game: null, mistakes: 0, hintStage: 0, busy: false, finished: false, solved: {}, shown: {}, timer: null };
+  var trainBoard = new Board(byId('trainBoard'), { onMove: trainMove });
+  var trainFb = byId('trainFeedback');
+  function buildPosPicker() {
+    var ul = byId('posPicker'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < TRAIN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn' + (T.solved[TRAIN[i].id] ? ' done' : '');
+      b.textContent = String(i + 1);
+      b.setAttribute('aria-pressed', T.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Position ' + (i + 1) + (T.solved[TRAIN[i].id] ? ' (gelöst)' : ''));
+      b.addEventListener('click', (function (n) { return function () { startPos(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function updateTrainUI() {
+    var item = TRAIN[T.idx], count = 0, i;
+    byId('trainMoves').innerHTML = numbered(item.fen, item.sol, T.ply, T.ply - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' am Zug<\/span>';
+    for (i = 0; i < TRAIN.length; i++) if (T.solved[TRAIN[i].id]) count++;
+    byId('trainStats').textContent = 'Gelöst: ' + count + ' / ' + TRAIN.length + ' · Fehlversuche hier: ' + T.mistakes;
+  }
+  function startPos(n) {
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[n];
+    T.idx = n;
+    T.ply = 0;
+    T.mistakes = 0;
+    T.hintStage = 0;
+    T.busy = false;
+    T.finished = false;
+    T.game = new Chess(item.fen);
+    orient(trainBoard, sideOf(item.fen));
+    trainBoard.interactive = true;
+    trainBoard.set(T.game, null);
+    byId('trainTitle').textContent = 'Stellung ' + (n + 1) + ' von ' + TRAIN.length;
+    byId('trainFrom').textContent = item.from;
+    byId('trainPrompt').textContent = item.prompt;
+    setFb(trainFb, 'Dein Zug als ' + sideName(sideOf(item.fen)) + '.', '');
+    buildPosPicker();
+    updateTrainUI();
+  }
+  function finishPos(shown) {
+    var item = TRAIN[T.idx];
+    T.finished = true;
+    T.busy = false;
+    trainBoard.interactive = false;
+    if (shown) { T.shown[item.id] = true; } else if (!T.shown[item.id]) { T.solved[item.id] = true; }
+    setFb(trainFb, (shown ? 'Lösung: ' : (T.mistakes ? 'Gelöst. ' : 'Auf Anhieb gelöst. ')) + item.explain, 'good');
+    buildPosPicker();
+    updateTrainUI();
+  }
+  function trainMove(from, to) {
+    if (T.busy || T.finished) return;
+    var item = TRAIN[T.idx], expected = item.sol[T.ply], san = sanFor(T.game, from, to);
+    if (san === expected) {
+      var m = T.game.move(expected);
+      T.ply++;
+      T.hintStage = 0;
+      trainBoard.set(T.game, m);
+      updateTrainUI();
+      if (T.ply >= item.sol.length) { finishPos(false); return; }
+      setFb(trainFb, 'Richtig. ' + sideName(T.game.turn()) + ' antwortet…', 'good');
+      T.busy = true;
+      var doReply = function () {
+        T.timer = null;
+        var r = T.game.move(item.sol[T.ply]);
+        T.ply++;
+        T.busy = false;
+        trainBoard.set(T.game, r);
+        updateTrainUI();
+        if (T.ply >= item.sol.length) { finishPos(false); return; }
+        setFb(trainFb, sideName(r.color) + ' spielte ' + r.san + '. Jetzt bring es zu Ende.', '');
+      };
+      if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
+    } else {
+      T.mistakes++;
+      trainBoard.set(T.game, trainBoard.last);
+      setFb(trainFb, (san || 'Der Zug') + ' ist hier nicht der richtige Zug. Versuch es noch einmal oder drück auf „Tipp“.', 'bad');
+      updateTrainUI();
+    }
+  }
+  byId('hintBtn').addEventListener('click', function () {
+    if (T.busy || T.finished) return;
+    var item = TRAIN[T.idx], t = new Chess(T.game.fen()), m = t.move(item.sol[T.ply]);
+    if (T.hintStage === 0) {
+      setFb(trainFb, 'Tipp: ' + (T.ply === 0 ? item.hint : 'Weiter: Die gefesselte Figur kann immer noch nicht ziehen.'), '');
+      T.hintStage = 1;
+    } else {
+      trainBoard.hint = [m.from];
+      trainBoard.render();
+      setFb(trainFb, 'Tipp: Zieh diese Figur: ' + NAME[m.piece] + ' auf ' + m.from + '.', '');
+    }
+  });
+  byId('solveBtn').addEventListener('click', function () {
+    if (T.finished) return;
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[T.idx], last = trainBoard.last;
+    while (T.ply < item.sol.length) { last = T.game.move(item.sol[T.ply]); T.ply++; }
+    trainBoard.set(T.game, last);
+    finishPos(true);
+  });
+  byId('retryBtn').addEventListener('click', function () { startPos(T.idx); });
+  byId('flipBtn').addEventListener('click', function () { trainBoard.flip(); });
+  byId('nextPosBtn').addEventListener('click', function () { startPos((T.idx + 1) % TRAIN.length); });
+
+  /* ---------- Quiz (multiple choice) ---------- */
+  var Q = { i: 0, score: 0, answered: 0, locked: false };
+  var quizFb = byId('quizFeedback');
+  function updateScore() { byId('quizScore').textContent = 'Punkte: ' + Q.score + ' / ' + Q.answered; }
+  function loadQuestion() {
+    var item = QUIZ[Q.i], ul = byId('quizOpts'), i;
+    Q.locked = false;
+    byId('quizTitle').textContent = 'Frage ' + (Q.i + 1) + ' von ' + QUIZ.length;
+    byId('quizPrompt').textContent = item.q;
+    ul.innerHTML = '';
+    for (i = 0; i < item.opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn opt';
+      b.textContent = item.opts[i];
+      b.addEventListener('click', (function (n) { return function () { answer(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+    setFb(quizFb, 'Wähle eine Antwort.', '');
+    byId('quizNext').disabled = true;
+    byId('quizNext').textContent = Q.i === QUIZ.length - 1 ? 'Ergebnis anzeigen' : 'Nächste Frage';
+    updateScore();
+  }
+  function answer(n) {
+    if (Q.locked) return;
+    var item = QUIZ[Q.i], btns = byId('quizOpts').getElementsByTagName('button'), ok = n === item.answer, i;
+    Q.locked = true;
+    Q.answered++;
+    if (ok) Q.score++;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === item.answer) btns[i].className += ' right';
+      else if (i === n) btns[i].className += ' wrong';
+    }
+    setFb(quizFb, (ok ? 'Richtig. ' : 'Nicht ganz. ') + item.explain, ok ? 'good' : 'bad');
+    byId('quizNext').disabled = false;
+    updateScore();
+  }
+  byId('quizNext').addEventListener('click', function () {
+    if (Q.i < QUIZ.length - 1) { Q.i++; loadQuestion(); return; }
+    var pct = Math.round(100 * Q.score / QUIZ.length);
+    byId('quizTitle').textContent = 'Quiz beendet';
+    byId('quizPrompt').textContent = '';
+    byId('quizOpts').innerHTML = '';
+    setFb(quizFb, 'Deine Punktzahl: ' + Q.score + ' / ' + QUIZ.length + ' (' + pct + '%). ' + (pct === 100 ? 'Ausgezeichnet. Halte jetzt in deinen eigenen Partien nach Fesselungen Ausschau.' : 'Sieh dir die Musterstellungen noch einmal an und versuch es dann erneut.'), pct >= 70 ? 'good' : '');
+    byId('quizNext').disabled = true;
+  });
+  byId('quizRestart').addEventListener('click', function () { Q.i = 0; Q.score = 0; Q.answered = 0; loadQuestion(); });
+
+  /* ---------- Init ---------- */
+  showLearn(0, false);
+  startPos(0);
+  loadQuestion();
+
+  window.EKSPins = { POSITIONS: POSITIONS, QUIZ: QUIZ, state: { L: L, T: T, Q: Q } };
+})();
+</script>
+</body>
+</html>
