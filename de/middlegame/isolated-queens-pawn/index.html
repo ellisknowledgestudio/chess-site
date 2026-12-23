@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="eks-i18n" content="de; source 4d1459cef207">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Der isolierte Damenbauer — Ellis Knowledge Studio Schach</title>
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/de/middlegame/isolated-queens-pawn/">
+<link rel="alternate" hreflang="en" href="https://chess.ellisknowledgestudio.com/middlegame/isolated-queens-pawn/">
+<link rel="alternate" hreflang="es" href="https://chess.ellisknowledgestudio.com/es/middlegame/isolated-queens-pawn/">
+<link rel="alternate" hreflang="fr" href="https://chess.ellisknowledgestudio.com/fr/middlegame/isolated-queens-pawn/">
+<link rel="alternate" hreflang="el" href="https://chess.ellisknowledgestudio.com/el/middlegame/isolated-queens-pawn/">
+<link rel="alternate" hreflang="de" href="https://chess.ellisknowledgestudio.com/de/middlegame/isolated-queens-pawn/">
+<link rel="alternate" hreflang="x-default" href="https://chess.ellisknowledgestudio.com/middlegame/isolated-queens-pawn/">
+<meta name="description" content="Der isolierte Damenbauer (IDB) für Vereinsspieler erklärt: wie man damit angreift, mit dem Durchbruch d5 und der Batterie am Königsflügel, und wie man dagegen spielt, mit Blockade und Abtausch. Fünf Musterstellungen, elf Aufgaben, alle mit Stockfish geprüft.">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f1e7;
+  --surface: #fffdf8;
+  --ink: #1f2328;
+  --muted: #5d6470;
+  --line: #e2d9c8;
+  --accent: #8a5a2b;
+  --accent-ink: #ffffff;
+  --accent-soft: #f1e4d2;
+  --good: #2f7d4f;
+  --good-soft: #e3f2e8;
+  --bad: #b3402e;
+  --bad-soft: #f7e3df;
+  --sq-light: #efd9b4;
+  --sq-dark: #b58863;
+  --sq-sel: #f4e46a;
+  --sq-last: rgba(214, 196, 60, 0.55);
+  --sq-hint: rgba(47, 125, 79, 0.55);
+  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+/* Header and nav */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
+.logo { text-decoration: none; color: var(--ink); line-height: 1.15; }
+.logo strong { display: block; font-family: var(--font-head); font-size: 1.1rem; }
+.logo span { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.site-nav a { text-decoration: none; color: var(--muted); font-size: .92rem; font-weight: 500; }
+.site-nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 40px 0 24px; }
+.eyebrow { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+h2 { font-size: 1.6rem; margin-top: 8px; }
+h3 { font-size: 1.15rem; }
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 720px; margin: 0 0 16px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tags li { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 600; }
+
+section { padding: 28px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.card p { margin: 0 0 8px; }
+.card ul { margin: 0; padding-left: 20px; }
+.moves-inline { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; }
+
+/* Board */
+.board-shell { width: 100%; max-width: 480px; }
+.board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; aspect-ratio: 1 / 1; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; user-select: none; }
+.sq { position: relative; border: 0; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(1.5rem, 8.2vw, 2.6rem); line-height: 1; cursor: pointer; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.sq.light { background: var(--sq-light); }
+.sq.dark { background: var(--sq-dark); }
+.sq.last::before { content: ""; position: absolute; inset: 0; background: var(--sq-last); }
+.sq.sel::before { content: ""; position: absolute; inset: 0; background: var(--sq-sel); opacity: .8; }
+.sq.hint::before { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 4px var(--sq-hint); background: rgba(47,125,79,.18); }
+.sq.target::after { content: ""; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(31,35,40,.28); }
+.sq.target.occ::after { width: 86%; height: 86%; background: transparent; border: 4px solid rgba(31,35,40,.3); }
+.sq .pc { position: relative; z-index: 1; }
+.sq .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.sq .pc.b { color: #111; }
+.sq .co { position: absolute; z-index: 1; font-family: var(--font-body); font-size: .62rem; font-weight: 600; pointer-events: none; }
+.sq .co.f { right: 3px; bottom: 1px; }
+.sq .co.r { left: 3px; top: 1px; }
+.sq.light .co { color: var(--sq-dark); }
+.sq.dark .co { color: var(--sq-light); }
+.board { touch-action: none; }
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; transform: translate(-50%, -50%); line-height: 1; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.drag-ghost .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.drag-ghost .pc.b { color: #111; }
+
+/* Trainer layout */
+.tool { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 24px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.panel h3 { margin-bottom: 6px; }
+.stage-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.stage-row[hidden] { display: none; }
+.stage-row .line-picker { margin: 0; }
+.line-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.btn { font: inherit; font-size: .92rem; font-weight: 600; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 14px; cursor: pointer; min-height: 40px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn.done::after { content: " \2713"; color: var(--good); }
+.btn:disabled { opacity: .5; cursor: default; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.feedback { border-radius: 8px; padding: 10px 14px; margin: 12px 0; background: var(--accent-soft); min-height: 48px; }
+.feedback.good { background: var(--good-soft); color: var(--good); }
+.feedback.bad { background: var(--bad-soft); color: var(--bad); }
+.movelist { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--bg); border-radius: 8px; padding: 10px 12px; min-height: 44px; word-wrap: break-word; }
+.movelist .cur { background: var(--sq-sel); border-radius: 4px; padding: 0 2px; }
+.small { font-size: .88rem; color: var(--muted); }
+.score { font-weight: 600; }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+.links a { display: inline-block; text-decoration: none; background: var(--accent); color: var(--accent-ink); padding: 10px 18px; border-radius: 8px; font-weight: 600; }
+.links a.alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+
+.site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; margin-top: 24px; font-size: .78rem; letter-spacing: .14em; color: var(--muted); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+@media (max-width: 820px) {
+  .tool { grid-template-columns: 1fr; padding: 14px; }
+  .board-shell { margin: 0 auto; }
+}
+/* Middlegame pages */
+.pos-picker .btn { min-width: 44px; padding: 8px 10px; }
+.quiz-card { max-width: 720px; }
+.opts[hidden] { display: none; }
+.opts { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.btn.opt { width: 100%; text-align: left; font-weight: 500; }
+.btn.opt:disabled { opacity: 1; }
+.btn.opt.right { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.btn.opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.card ul li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/middlegame/isolated-queens-pawn/" hreflang="en" lang="en">English</a><a href="/es/middlegame/isolated-queens-pawn/" hreflang="es" lang="es">Español</a><a href="/fr/middlegame/isolated-queens-pawn/" hreflang="fr" lang="fr">Français</a><a href="/el/middlegame/isolated-queens-pawn/" hreflang="el" lang="el">Ελληνικά</a><b>Deutsch</b><span class="lm-note">Englische Notation: K = König, Q = Dame, R = Turm, B = Läufer, N = Springer</span></div></div><!-- LANG-MENU:END -->
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/de/" aria-label="Startseite von Ellis Knowledge Studio Schach"><strong>Ellis Knowledge Studio</strong><span>Schach</span></a>
+    <nav class="site-nav" aria-label="Hauptmenü">
+      <ul>
+        <li><a href="/de/">Start</a></li>
+        <li><a href="/de/analysis-board.html">Analysebrett</a></li>
+        <li><a href="/de/openings-trainer.html">Eröffnungstrainer</a></li>
+        <li><a href="/de/openings/">Eröffnungsratgeber</a></li>
+        <li><a href="/de/middlegame/" class="current">Mittelspiel</a></li>
+        <li><a href="/de/checkmate-academy.html">Mattakademie</a></li>
+        <li><a href="/de/endgames/">Endspiele</a></li>
+        <li><a href="/coach/">KI-Trainer</a></li>
+        <li><a href="/junior-coaching.html">Jugendtraining</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">Mittelspiel · Bauernstrukturen</p>
+      <h1>Der isolierte Damenbauer</h1>
+      <p class="lead">Ein isolierter Damenbauer, kurz IDB, ist ein d-Bauer ohne eigenen Bauern auf der c- oder der e-Linie. Er entsteht aus einem Dutzend verschiedener Eröffnungen und teilt die Partie in zwei klare Aufgaben. Die Seite mit dem Bauern hat Raum und aktive Figuren und muss angreifen. Die andere Seite blockiert den Bauern, tauscht Figuren und strebt ein Endspiel an. Diese Seite behandelt beides.</p>
+      <ul class="tags" aria-label="Details zur Seite">
+        <li>Bauernstruktur</li>
+        <li>Vereinsniveau</li>
+        <li>5 Musterstellungen</li>
+        <li>11 Aufgaben</li>
+      </ul>
+    </div>
+
+    <section id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Überblick</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Was sie ist</h3>
+          <p>Ein Bauer auf d4 (oder d5 bei Schwarz) ohne Nachbarn, den also nur Figuren decken können. Dafür hat sein Besitzer mehr Raum, offene Diagonalen für beide Läufer, die halboffene e-Linie und Vorposten auf e5 und c5. Die meisten Beispiele hier geben Weiß den Bauern; mit dem schwarzen Bauern auf d5 gelten dieselben Ideen mit vertauschten Farben.</p>
+        </div>
+        <div class="card">
+          <h3>Mit dem IDB spielen</h3>
+          <ul>
+            <li><strong>Angriff.</strong> Springer nach e5, die Läufer auf den König gerichtet und die Batterie aus Dame und Läufer gegen h7.</li>
+            <li><strong>Der Durchbruch d4–d5.</strong> Wenn der Bauer gefahrlos vorrücken kann, öffnen sich Linien für deine besser postierten Figuren.</li>
+            <li><strong>Figuren auf dem Brett lassen.</strong> Vermeide Abtausch, wenn er nichts gewinnt.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Gegen den IDB spielen</h3>
+          <ul>
+            <li><strong>Blockade.</strong> Stell einen Springer auf das Feld vor dem Bauern. Kein Bauer kann ihn vertreiben.</li>
+            <li><strong>Figuren tauschen.</strong> Jeder Abtausch schwächt den Angriff und macht den Bauern schwächer.</li>
+            <li><strong>Dann den Bauern angreifen.</strong> Sind die Angreifer weg, belagere den Bauern oder steuere das Endspiel an.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Faustregeln</h3>
+          <ul>
+            <li>Der Besitzer des Bauern will ein Mittelspiel. Die andere Seite will ein Endspiel.</li>
+            <li>Schlag den Bauern nicht, ohne einen Abzugsangriff auf deine Dame zu prüfen.</li>
+            <li>Gegen die Batterie deckt ...g6 oder ein Springer auf f8 das Feld h7.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="openings" aria-labelledby="openings-h">
+      <h2 id="openings-h">Welche Eröffnungen führen hierher?</h2>
+      <div class="card">
+        <p>Dieselbe Struktur entsteht aus vielen Eröffnungen; wer sie einmal lernt, profitiert in allen davon. Diese Ratgeber auf der Seite führen zu ihr:</p>
+        <ul>
+          <li><a href="/de/openings/sicilian-alapin/">Sizilianisch, Alapin-Variante</a>: Nach 2.c3 d5 3.exd5 Qxd5 4.d4 und einem Abtausch auf d4 hat Weiß den IDB.</li>
+          <li><a href="/de/openings/nimzo-indian-defence/">Nimzowitsch-Indische Verteidigung</a>: Die Hauptvariante des Rubinstein-Systems mit ...cxd4 und ...dxc4 gibt Weiß den IDB.</li>
+          <li><a href="/de/openings/queens-gambit-declined/">Abgelehntes Damengambit</a>: Varianten, in denen Schwarz ...c5 spielt und beide Zentralbauern getauscht werden, wie in Botwinnik – Vidmar weiter unten.</li>
+          <li><a href="/de/openings/caro-kann/">Caro-Kann-Verteidigung</a>: Der Panow-Angriff (3.exd5 cxd5 4.c4) ist der klassische Weg. Der Trainer des Ratgebers behandelt andere Varianten.</li>
+          <li><a href="/de/openings/french-defence/">Französische Verteidigung</a>: In der Tarrasch-Variante mit 3...c5 ist es Schwarz, der den isolierten Bauern übernimmt, auf d5.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="learn" aria-labelledby="learn-h">
+      <h2 id="learn-h">Lernen: die Leitideen</h2>
+      <p class="small">Wähle eine Idee und geh die Züge mit „Weiter“ durch. Die ersten drei Bretter zeigen die Seite mit dem Bauern, die letzten beiden die Seite, die dagegen spielt.</p>
+      <ul class="line-picker" id="learnTabs" aria-label="Idee"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="learnBoard" class="board" role="grid" aria-label="Brett mit Musterstellung"></div>
+        </div>
+        <div class="panel">
+          <h3 id="learnTitle"></h3>
+          <p class="small" id="learnFrom"></p>
+          <div class="feedback" id="learnText" role="status" aria-live="polite"></div>
+          <div class="movelist" id="learnMoves" aria-label="Bisher gezeigte Züge"></div>
+          <div class="controls">
+            <button class="btn" id="learnPrev" type="button" aria-label="Vorheriger Zug">← Zurück</button>
+            <button class="btn primary" id="learnNext" type="button" aria-label="Nächster Zug">Weiter →</button>
+            <button class="btn" id="learnFlip" type="button" aria-label="Brett drehen">Brett drehen</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="train" aria-labelledby="train-h">
+      <h2 id="train-h">Training: den Zug finden, den Plan finden</h2>
+      <p class="small">Elf Stellungen. Bei <strong>Finde den Zug</strong> spielst du den Zug auf dem Brett: Klick auf eine Figur und dann auf ihr Zielfeld, oder zieh sie; die Antworten werden für dich gespielt. Bei <strong>Was ist der Plan?</strong> wählst du einen von drei Plänen. Jede Stellung wurde mit Stockfish geprüft.</p>
+      <ul class="line-picker pos-picker" id="posPicker" aria-label="Wähle eine Stellung"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="trainBoard" class="board" role="grid" aria-label="Trainingsbrett"></div>
+        </div>
+        <div class="panel">
+          <h3 id="trainTitle"></h3>
+          <p class="small" id="trainFrom"></p>
+          <p id="trainPrompt"></p>
+          <ul class="opts" id="planOpts" aria-label="Pläne zur Auswahl" hidden></ul>
+          <div class="feedback" id="trainFeedback" role="status" aria-live="polite"></div>
+          <div class="movelist" id="trainMoves" aria-label="Bisher gespielte Züge"></div>
+          <div class="controls">
+            <button class="btn" id="hintBtn" type="button" aria-label="Tipp anzeigen">Tipp</button>
+            <button class="btn" id="solveBtn" type="button" aria-label="Lösung anzeigen">Lösung zeigen</button>
+            <button class="btn" id="retryBtn" type="button" aria-label="Diese Stellung noch einmal versuchen">Nochmal</button>
+            <button class="btn" id="flipBtn" type="button" aria-label="Brett drehen">Brett drehen</button>
+            <button class="btn primary" id="nextPosBtn" type="button" aria-label="Zur nächsten Stellung">Nächste Stellung</button>
+          </div>
+          <p class="small score" id="trainStats" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" aria-labelledby="quiz-h">
+      <h2 id="quiz-h">Kurzes Quiz</h2>
+      <div class="card quiz-card">
+        <h3 id="quizTitle"></h3>
+        <p id="quizPrompt"></p>
+        <ul class="opts" id="quizOpts" aria-label="Antworten"></ul>
+        <div class="feedback" id="quizFeedback" role="status" aria-live="polite"></div>
+        <div class="controls">
+          <button class="btn primary" id="quizNext" type="button">Nächste Frage</button>
+          <button class="btn" id="quizRestart" type="button" aria-label="Quiz neu starten">Quiz neu starten</button>
+        </div>
+        <p class="small score" id="quizScore" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="next" aria-labelledby="next-h">
+      <h2 id="next-h">Weiter geht's</h2>
+      <p>Stell jede Stellung dieser Seite auf dem Analysebrett auf und probier die anderen Züge selbst aus. Offene Stellungen wie diese stecken voller Taktik, deshalb passt die Seite über Gabeln gut dazu. Als Nächstes auf der Strategieliste: einen Plan jenseits der Eröffnung fassen.</p>
+      <div class="links">
+        <a href="/de/analysis-board.html">Analysebrett →</a> <a class="alt" href="/de/middlegame/">Mittelspiel-Übersicht →</a> <a class="alt" href="/de/middlegame/forks/">Gabeln →</a> <a class="alt" href="/de/openings/">Eröffnungsratgeber →</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">ELLIS KNOWLEDGE STUDIO · SCHACH · DER ISOLIERTE DAMENBAUER</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var REPLY_DELAY = (typeof window.EKS_REPLY_DELAY === 'number') ? window.EKS_REPLY_DELAY : 450;
+  var FILES = 'abcdefgh';
+  var GLYPH = { w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' },
+                b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' } };
+  var NAME = { k: 'König', q: 'Dame', r: 'Turm', b: 'Läufer', n: 'Springer', p: 'Bauer' };
+
+  /* ---------- Positions (every FEN and move checked with chess.js; Train positions checked with Stockfish 16) ----------
+     set: 'learn' (model positions, one per tab) or 'train'.
+     type (train only): 'move' = find the move on the board; 'plan' = choose one of three plans (opts, answer).
+     pre: the moves that reach the FEN, where the position comes from a real line or game.
+     sol: the moves in SAN, starting with the side to move. In 'move' positions the user plays moves 1, 3, 5... and the replies are automatic.
+     In 'plan' positions sol holds the first move of the right plan. */
+  var POSITIONS = [
+    { id: "learn-structure",
+      set: "learn",
+      tab: "Die Struktur",
+      title: "Wie der isolierte Bauer entsteht",
+      from: "Caro-Kann, Panow-Angriff: 1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 e6 6.Nf3 Be7",
+      pre: "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7",
+      fen: "rnbqk2r/pp2bppp/4pn2/3p4/2PP4/2N2N2/PP3PPP/R1BQKB1R w KQkq - 2 7",
+      sol: ["cxd5", "Nxd5", "Bd3", "Nc6", "O-O", "O-O", "Re1"],
+      notes: ["Schwarz hat gerade den Läufer nach e7 entwickelt. Jetzt entscheidet Weiß über die Bauernstruktur.", "Weiß tauscht den c-Bauern gegen den schwarzen d-Bauern.", "Schwarz schlägt mit dem Springer zurück. Sieh dir jetzt den weißen d-Bauern an. Auf der c- und der e-Linie steht kein weißer Bauer, also kann ihn nie ein Bauer decken. Das ist ein isolierter Damenbauer, ein IDB.", "Weiß entwickelt den Läufer auf die Diagonale, die auf h7 zielt. Der Bauer auf d4 gibt Weiß mehr Raum und hält die schwarzen Figuren von c5 und e5 fern.", "Schwarz entwickelt sich und greift d4 an.", "Weiß rochiert.", "Auch Schwarz rochiert.", "Die Standardstellung. Weiß hat die halboffene e-Linie, freie Diagonalen für beide Läufer und einen Vorposten auf e5. Schwarz hat das Feld d5, das kein weißer Bauer je angreifen kann, und ein langfristiges Ziel auf d4. Der Rest dieser Seite folgt aus diesem Handel: Weiß will ein Mittelspiel, Schwarz ein Endspiel."] },
+    { id: "learn-attack",
+      set: "learn",
+      tab: "Angriff am Königsflügel",
+      title: "Jede Figur greift mit an",
+      from: "Botwinnik – Vidmar, Nottingham 1936. Stellung nach 16...Nbxd5",
+      pre: "c4 e6 Nf3 d5 d4 Nf6 Nc3 Be7 Bg5 O-O e3 Nbd7 Bd3 c5 O-O cxd4 exd4 dxc4 Bxc4 Nb6 Bb3 Bd7 Qd3 Nbd5 Ne5 Bc6 Rad1 Nb4 Qh3 Bd5 Nxd5 Nbxd5",
+      fen: "r2q1rk1/pp2bppp/4pn2/3nN1B1/3P4/1B5Q/PP3PPP/3R1RK1 w - - 0 17",
+      sol: ["f4", "Rc8", "f5", "exf5", "Rxf5", "Qd6", "Nxf7", "Rxf7", "Bxf6", "Bxf6"],
+      notes: ["Botwinnik hat den IDB, und seine Figuren zielen auf den Königsflügel: der Springer auf dem Vorposten e5, der Läufer auf b3 mit Blick auf d5 und dahinter f7, die Dame auf h3, der Läufer auf g5 mit Druck auf f6. Vidmar hat die Blockade auf d5. Weiß braucht noch einen Angreifer.", "Der f-Bauer macht mit. Der Plan ist f4–f5, um die f-Linie für den Turm zu öffnen und den Bauern e6 zu beseitigen, der den Springer auf d5 stützt.", "Schwarz besetzt die offene Linie, doch das bremst den Angriff nicht.", "Der Hebel. Fällt der Bauer e6, steht nur noch der Springer auf d5 zwischen dem Läufer b3 und f7.", "Schwarz schlägt.", "Jetzt greift auch der Turm mit an und verstärkt den Druck auf d5 und f7.", "Der Verlustzug, obwohl er natürlich aussieht. Mit 19...Rc6, dem Zug der Engine, bleibt Schwarz im Spiel. Mit der Dame auf d6 funktionieren alle Taktiken auf f7 und d5.", "Das Opfer. Springer, Turm und Läufer zielen alle auf f7.", "Schwarz schlägt mit dem Turm zurück. Alles andere verliert mehr.", "Weiß beseitigt einen der Verteidiger von d5.", "Schwarz schlägt mit dem Läufer zurück. Weiß hat einen Springer für einen Bauern gegeben, aber der Springer auf d5 ist jetzt durch den Läufer auf b3 gegen den Turm auf f7 gefesselt. Den Abschluss findest du selbst: Es ist Stellung 10 im Training unten."] },
+    { id: "learn-break",
+      set: "learn",
+      tab: "Der Durchbruch d5",
+      title: "Der Durchbruch d4–d5",
+      from: "Angenommenes Damengambit: 1.d4 d5 2.c4 dxc4 3.Nf3 Nf6 4.e3 c5 5.Bxc4 e6 6.O-O a6 7.Qe2 b5 8.Bb3 Nc6 9.Nc3 cxd4 10.Rd1 Bb7 11.exd4 Nb4",
+      pre: "d4 d5 c4 dxc4 Nf3 Nf6 e3 c5 Bxc4 e6 O-O a6 Qe2 b5 Bb3 Nc6 Nc3 cxd4 Rd1 Bb7 exd4 Nb4",
+      fen: "r2qkb1r/1b3ppp/p3pn2/1p6/1n1P4/1BN2N2/PP2QPPP/R1BR2K1 w kq - 1 12",
+      sol: ["d5", "Nbxd5", "Bg5", "Be7", "Bxf6", "gxf6", "Nxd5", "exd5"],
+      notes: ["Weiß hat den IDB und einen Entwicklungsvorsprung: Der schwarze König steht noch auf e8, und der Läufer auf f8 hat sich nicht bewegt. Schwarz hat gerade 11...Nb4 gespielt, auf dem Weg nach d5. Einen Zug später stünde die Blockade. Weiß kommt zuerst.", "Der Durchbruch. Kann der Bauer vorrücken, ist er keine Schwäche mehr: Linien öffnen sich, und offene Linien begünstigen die besser entwickelte Seite. Hier ist es ein Bauernopfer, und zwar ein starkes.", "Schwarz schlägt mit dem Springer von b4.", "Weiß fesselt den Springer f6, einen der Verteidiger von d5. Der Springer auf c3, der Läufer auf b3 und der Turm auf d1 greifen dieses Feld schon an.", "Schwarz löst die Fesselung und bereitet die Rochade vor.", "Weiß nimmt einen Verteidiger von d5, bevor Schwarz rochieren kann.", "Der Bauer muss zurückschlagen. Nach 14...Bxf6 wäre der Bauer e6 durch die Dame auf e2 an den König gefesselt, würde d5 also nicht mehr decken, und Weiß gewinnt dort Material.", "Weiß schlägt auf d5.", "Schwarz hat immer noch einen Bauern mehr, aber sieh dir den Preis an: Die Bauern am Königsflügel sind zerrissen, der König hat kein sicheres Zuhause, und der Bauer auf d5 ist jetzt ein eigener isolierter Bauer von Schwarz. Der weiße Springer strebt nach f5, und die Engine sieht einen klaren Vorteil für Weiß. Ein schwacher Bauer wurde zum Angriff, weil er im richtigen Moment vorgestoßen wurde."] },
+    { id: "learn-blockade",
+      set: "learn",
+      tab: "Blockade",
+      title: "Gegen den IDB spielen: die Blockade auf d5",
+      from: "Sizilianisch, Alapin-Variante: 1.e4 c5 2.c3 d5 3.exd5 Qxd5 4.d4 Nf6 5.Nf3 e6 6.Be2 Nc6 7.O-O cxd4 8.cxd4",
+      pre: "e4 c5 c3 d5 exd5 Qxd5 d4 Nf6 Nf3 e6 Be2 Nc6 O-O cxd4 cxd4",
+      fen: "r1b1kb1r/pp3ppp/2n1pn2/3q4/3P4/5N2/PP2BPPP/RNBQ1RK1 b kq - 0 8",
+      sol: ["Be7", "Nc3", "Qd6", "Nb5", "Qd8", "Bf4", "Nd5", "Bg3", "O-O"],
+      notes: ["Diesmal spielst du Schwarz, gegen den isolierten Bauern. Die erste Aufgabe ist, die Entwicklung abzuschließen, ohne den d-Bauern vorrücken zu lassen.", "Schwarz entwickelt sich und bereitet die Rochade vor.", "Weiß entwickelt sich mit Tempogewinn gegen die Dame.", "Die Dame weicht zurück, bleibt aber auf der d-Linie und behält d4 und d5 im Blick.", "Weiß jagt die Dame erneut.", "Die Dame geht nach Hause. Den Springer auf b5 kann man später mit ...a6 vertreiben.", "Weiß droht Nc7+, eine Gabel gegen König und Turm.", "Die Blockade. Der Springer stoppt den Bauern, deckt c7 und greift den Läufer an. Kein weißer Bauer kann ihn je vertreiben, denn c- und e-Bauer sind weg.", "Der Läufer zieht sich zurück.", "Schwarz ist voll entwickelt, mit einem fest verankerten Springer auf d5. Als Nächstes kommen ...a6, ein Läufer nach d7 oder b7, ein Turm nach c8 und Angebote, Leichtfiguren zu tauschen. Jeder Tausch nimmt einen Angreifer weg und macht den Bauern d4 ein wenig schwächer."] },
+    { id: "learn-ending",
+      set: "learn",
+      tab: "Das Endspiel",
+      title: "Warum Schwarz ein Endspiel will",
+      from: "Musterendspiel: Springer gegen Läufer",
+      fen: "5k2/pp3ppp/4p3/3n4/3P4/4B3/PP3PPP/5K2 b - - 0 1",
+      sol: ["Ke7", "Ke2", "Kd6", "Kd3", "b5"],
+      notes: ["Damen und Türme sind vom Brett, und das ist genau die Art Endspiel, die Schwarz angestrebt hat. Der weiße Läufer läuft auf dunklen Feldern, derselben Farbe wie der Bauer d4; er kann den Bauern also decken, aber nichts angreifen. Der Springer auf d5 lässt sich nicht vertreiben.", "Ohne Damen ist der König eine kämpfende Figur. Er marschiert ins Zentrum.", "Der weiße König kommt zur Verteidigung.", "Der König stützt den Springer und ist bereit, über die hellen Felder weiter vorzudringen.", "Weiß kann nur abwarten.", "Schwarz gewinnt Raum am Damenflügel und kann auf beiden Flügeln Druck machen. Die Engine sieht Schwarz hier nur leicht besser, und Weiß sollte mit genauem Spiel halten. Aber nur Schwarz kann gewinnen, und auf Vereinsniveau gehen solche Endspiele für den Verteidiger immer wieder verloren. Deshalb tauscht die Seite, die gegen den IDB spielt, gern Figuren."] },
+    { id: "train-bxh7",
+      set: "train",
+      type: "move",
+      kind: "Finde den Zug",
+      from: "Caro-Kann, Panow-Angriff: 1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 e6 6.Nf3 Be7 7.cxd5 Nxd5 8.Bd3 Nc6 9.O-O O-O 10.Re1 Nf6 11.a3 Nxd4? 12.Nxd4 Qxd4??",
+      pre: "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6 O-O O-O Re1 Nf6 a3 Nxd4 Nxd4 Qxd4",
+      fen: "r1b2rk1/pp2bppp/4pn2/8/3q4/P1NB4/1P3PPP/R1BQR1K1 w - - 0 13",
+      sol: ["Bxh7+", "Nxh7", "Qxd4"],
+      prompt: "Weiß am Zug. Schwarz hat den Bauern auf d4 geschlagen. Bestrafe das.",
+      hint: "Die schwarze Dame auf d4 und deine Dame auf d1 stehen auf derselben Linie, nur dein Läufer steht dazwischen.",
+      explain: "13.Bxh7+! Der Läufer verlässt die d-Linie mit Schach, und dann schlägt die Dame d1 die Dame auf d4. Das ist die älteste Falle in IDB-Stellungen: Der Bauer d4 ist oft taktisch gedeckt. Bevor du ihn nimmst, prüf, was der Läufer auf d3 kann." },
+    { id: "plan-black-build",
+      set: "train",
+      type: "plan",
+      kind: "Was ist der Plan?",
+      from: "Caro-Kann, Panow-Angriff: 1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 e6 6.Nf3 Be7 7.cxd5 Nxd5 8.Bd3 Nc6 9.O-O O-O 10.Re1",
+      pre: "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6 O-O O-O Re1",
+      fen: "r1bq1rk1/pp2bppp/2n1p3/3n4/3P4/2NB1N2/PP3PPP/R1BQR1K1 b - - 5 10",
+      sol: ["Bf6"],
+      answer: 0,
+      prompt: "Schwarz am Zug. Weiß hat den isolierten Bauern. Was ist dein Plan?",
+      hint: "Schwarz hat schon den idealen Blockadespringer. Lass ihn dort stehen und baue weiter auf.",
+      opts: [{"t": "Spiele 10...Bf6: den Springer auf d5 lassen und einen weiteren Angreifer gegen d4 bringen", "move": "Bf6", "why": "Der Springer bleibt auf dem Blockadefeld, der Läufer unterstützt den Springer c6 im Druck auf d4, und nichts wird geschwächt. Das ist eine der Hauptvarianten."}, {"t": "Spiele 10...Nxd4 und gewinne den Bauern", "move": "Nxd4", "why": "Das verliert eine Figur. Nach 11.Nxd4 kann deine Dame nicht zurückschlagen, denn dein eigener Springer auf d5 steht im Weg."}, {"t": "Spiele 10...f5, um Weiß das Feld e4 zu nehmen und einen Angriff am Königsflügel zu beginnen", "move": "f5", "why": "Das lässt den Bauern e6 rückständig auf einer halboffenen Linie zurück und schenkt Weiß das Feld e5 für immer. Gegen den IDB willst du weniger Schwächen, nicht mehr."}],
+      explain: "Der Springer bleibt auf dem Blockadefeld, der Läufer unterstützt den Springer c6 im Druck auf d4, und nichts wird geschwächt. Das ist eine der Hauptvarianten." },
+    { id: "plan-white-battery",
+      set: "train",
+      type: "plan",
+      kind: "Was ist der Plan?",
+      from: "Caro-Kann, Panow-Angriff: 1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 e6 6.Nf3 Be7 7.cxd5 Nxd5 8.Bd3 Nc6 9.O-O O-O 10.Re1 Nf6 11.a3 b6",
+      pre: "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6 O-O O-O Re1 Nf6 a3 b6",
+      fen: "r1bq1rk1/p3bppp/1pn1pn2/8/3P4/P1NB1N2/1P3PPP/R1BQR1K1 w - - 0 12",
+      sol: ["Bc2"],
+      answer: 1,
+      prompt: "Weiß am Zug. Du hast den isolierten Bauern. Was ist dein Plan?",
+      hint: "Wohin zielt der Läufer auf d3, und welche Figur hättest du gern davor?",
+      opts: [{"t": "Spiele 12.Ne4, um Springer zu tauschen und den Druck auf d4 zu lindern", "move": "Ne4", "why": "Jeder Tausch hilft Schwarz. Mit weniger Figuren gibt es keinen Angriff, und der Bauer d4 bleibt schwach."}, {"t": "Spiele 12.Bc2, dann Qd3: Dame und Läufer gegen h7 in Stellung bringen", "move": "Bc2", "why": "Der klassische Aufbau. Die Dame stellt sich vor den Läufer, Bg5 folgt, und Schwarz muss meist mit ...g6 den Königsflügel schwächen. Der IDB gibt dir den Raum zum Angriff, also nutze ihn."}, {"t": "Spiele sofort 12.d5, um den isolierten Bauern loszuwerden", "move": "d5", "why": "Nach 12...exd5 sagt die Engine, es sei etwa ausgeglichen, mehr aber nicht. Der Durchbruch ist am stärksten, wenn Schwarz nicht gefahrlos schlagen kann."}],
+      explain: "Der klassische Aufbau. Die Dame stellt sich vor den Läufer, Bg5 folgt, und Schwarz muss meist mit ...g6 den Königsflügel schwächen. Der IDB gibt dir den Raum zum Angriff, also nutze ihn." },
+    { id: "train-bxf6",
+      set: "train",
+      type: "move",
+      kind: "Finde den Zug",
+      from: "Caro-Kann, Panow-Angriff: 1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 e6 6.Nf3 Be7 7.cxd5 Nxd5 8.Bd3 Nc6 9.O-O O-O 10.Re1 Nf6 11.Bg5 b6 12.a3 Bb7 13.Bc2 Rc8 14.Qd3 Na5??",
+      pre: "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6 O-O O-O Re1 Nf6 Bg5 b6 a3 Bb7 Bc2 Rc8 Qd3 Na5",
+      fen: "2rq1rk1/pb2bppp/1p2pn2/n5B1/3P4/P1NQ1N2/1PB2PPP/R3R1K1 w - - 5 15",
+      sol: ["Bxf6"],
+      prompt: "Weiß am Zug. Dame und Läufer zielen auf h7. Was steht im Weg?",
+      hint: "Nur eine schwarze Figur deckt h7.",
+      explain: "15.Bxf6! beseitigt den einzigen Verteidiger von h7. Auf 15...Bxf6 ist 16.Qxh7 matt. Schwarz muss 15...g6 spielen und verliert nach 16.Bxe7 eine Figur. Das ist die Drohung hinter der Batterie Bc2 und Qd3." },
+    { id: "train-g6",
+      set: "train",
+      type: "move",
+      kind: "Finde den Zug",
+      from: "Caro-Kann, Panow-Angriff: 1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 e6 6.Nf3 Be7 7.cxd5 Nxd5 8.Bd3 Nc6 9.O-O O-O 10.Re1 Nf6 11.Bg5 b6 12.a3 Bb7 13.Bc2 Rc8 14.Qd3",
+      pre: "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6 O-O O-O Re1 Nf6 Bg5 b6 a3 Bb7 Bc2 Rc8 Qd3",
+      fen: "2rq1rk1/pb2bppp/1pn1pn2/6B1/3P4/P1NQ1N2/1PB2PPP/R3R1K1 b - - 4 14",
+      sol: ["g6"],
+      prompt: "Schwarz am Zug. Weiß droht 15.Bxf6 und 16.Qxh7 matt. Finde die einzige gute Verteidigung.",
+      hint: "Sperre die Diagonale von c2 nach h7.",
+      explain: "14...g6! sperrt den Läufer auf c2 aus. Das schwächt zwar die dunklen Felder f6 und h6, und genau deshalb baut Weiß die Batterie überhaupt auf, aber jeder andere Zug verliert Material. Kenne diese Verteidigung, wenn du gegen den IDB spielst." },
+    { id: "plan-black-nf8",
+      set: "train",
+      type: "plan",
+      kind: "Was ist der Plan?",
+      from: "Nimzowitsch-Indisch, Rubinstein-System: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.e3 O-O 5.Bd3 d5 6.Nf3 c5 7.O-O cxd4 8.exd4 dxc4 9.Bxc4 b6 10.Bg5 Bb7 11.Re1 Nbd7 12.Rc1 Rc8 13.Bd3 Be7 14.Bb1 Re8 15.Qd3",
+      pre: "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O cxd4 exd4 dxc4 Bxc4 b6 Bg5 Bb7 Re1 Nbd7 Rc1 Rc8 Bd3 Be7 Bb1 Re8 Qd3",
+      fen: "2rqr1k1/pb1nbppp/1p2pn2/6B1/3P4/2NQ1N2/PP3PPP/1BR1R1K1 b - - 11 15",
+      sol: ["Nf8"],
+      answer: 2,
+      prompt: "Schwarz am Zug. Weiß hat die Batterie wieder aufgebaut, diesmal mit dem Läufer auf b1. Wie begegnest du ihr?",
+      hint: "Warum hat Schwarz im letzten Zug ...Re8 gespielt?",
+      opts: [{"t": "Spiele 15...Nd5, um den Bauern zu blockieren", "move": "Nd5", "why": "Die richtige Idee im falschen Moment. Der Springer f6 hat h7 gedeckt: 16.Qxh7+ Kf8 17.Qh8 ist matt."}, {"t": "Spiele 15...h6, um den Läufer von g5 zu vertreiben", "move": "h6", "why": "Spielbar, und die Engine bewertet es nur wenig schlechter. Aber der Bauer auf h6 gibt Weiß ein Ziel für ein späteres Opfer, und er kann nicht zurück. Wenn ein Figurenzug die Aufgabe erfüllt, zieh ihn einem Bauernzug vor."}, {"t": "Spiele 15...Nf8: Der Springer deckt h7, und kein Bauer muss ziehen", "move": "Nf8", "why": "Der Turm hat f8 einen Zug vorher geräumt, um dafür Platz zu machen. Der Springer deckt h7, die Bauern am Königsflügel bleiben stehen, und der Springer kann später nach g6. Es ist die erste Wahl der Engine."}],
+      explain: "Der Turm hat f8 einen Zug vorher geräumt, um dafür Platz zu machen. Der Springer deckt h7, die Bauern am Königsflügel bleiben stehen, und der Springer kann später nach g6. Es ist die erste Wahl der Engine." },
+    { id: "plan-white-break",
+      set: "train",
+      type: "plan",
+      kind: "Was ist der Plan?",
+      from: "Caro-Kann, Panow-Angriff: 1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 e6 6.Nf3 Be7 7.cxd5 Nxd5 8.Bd3 Nc6 9.O-O O-O 10.Re1 Nf6 11.a3 b6 12.Bc2 Bb7 13.Qd3 Rc8?",
+      pre: "e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6 O-O O-O Re1 Nf6 a3 b6 Bc2 Bb7 Qd3 Rc8",
+      fen: "2rq1rk1/pb2bppp/1pn1pn2/8/3P4/P1NQ1N2/1PB2PPP/R1B1R1K1 w - - 4 14",
+      sol: ["d5"],
+      answer: 0,
+      prompt: "Weiß am Zug. Schwarz hat 13...Rc8 gespielt, ohne sich um die Batterie zu kümmern. Was jetzt?",
+      hint: "Schwarz hat weder ...g6 gespielt noch einen Springer auf d5. Welches Feld bleibt dadurch frei?",
+      opts: [{"t": "Spiele 14.d5: Durchbruch im Zentrum, solange Schwarz nicht bereit ist", "move": "d5", "why": "Die erste Wahl der Engine. Auf 14...exd5 droht nach 15.Bg5 Bxf6 und Matt auf h7, und nach 15...g6 16.Rxe7! Qxe7 17.Nxd5 steht Weiß besser da. Am besten für Schwarz ist 14...Na5, und Weiß behält die Initiative."}, {"t": "Spiele 14.Bg5 und baue weiter auf", "move": "Bg5", "why": "Natürlich, aber es gibt Schwarz Zeit für 14...g6, und der Moment ist vorbei. Wenn der Durchbruch funktioniert, spiel ihn, bevor die Verteidigung bereit ist."}, {"t": "Spiele 14.Ne4, um den Springer zu tauschen, der h7 deckt", "move": "Ne4", "why": "Nach 14...Nxe4 15.Qxe4 g6 steht Schwarz sicher, und ein Springerpaar ist vom Brett, was der Seite gegen den Bauern entgegenkommt."}],
+      explain: "Die erste Wahl der Engine. Auf 14...exd5 droht nach 15.Bg5 Bxf6 und Matt auf h7, und nach 15...g6 16.Rxe7! Qxe7 17.Nxd5 steht Weiß besser da. Am besten für Schwarz ist 14...Na5, und Weiß behält die Initiative." },
+    { id: "train-d5-qga",
+      set: "train",
+      type: "move",
+      kind: "Finde den Zug",
+      from: "Angenommenes Damengambit: 1.d4 d5 2.c4 dxc4 3.Nf3 Nf6 4.e3 c5 5.Bxc4 e6 6.O-O a6 7.Qe2 b5 8.Bb3 Nc6 9.Nc3 cxd4 10.Rd1 Bb7 11.exd4 Be7?",
+      pre: "d4 d5 c4 dxc4 Nf3 Nf6 e3 c5 Bxc4 e6 O-O a6 Qe2 b5 Bb3 Nc6 Nc3 cxd4 Rd1 Bb7 exd4 Be7",
+      fen: "r2qk2r/1b2bppp/p1n1pn2/1p6/3P4/1BN2N2/PP2QPPP/R1BR2K1 w kq - 1 12",
+      sol: ["d5", "Nxd5", "Nxd5", "exd5", "Bxd5"],
+      prompt: "Weiß am Zug. Schwarz hat nicht rochiert und kontrolliert d5 nicht genug. Spiel den Durchbruch und setz ihn fort (drei Züge).",
+      hint: "Zähl die Figuren, die d5 kontrollieren. Weiß hat einen Springer, einen Läufer und den Turm hinter dem Bauern.",
+      explain: "12.d5! Weiß hat den Bauern zurückgewonnen, und der Läufer auf d5 beherrscht das Brett: Der Turm dahinter steht der schwarzen Dame gegenüber, der König steht noch in der Mitte, und Bg5 folgt. Die Engine gibt Weiß etwa zwei Bauern Vorteil. Wenn Schwarz in der Entwicklung zurückbleibt, ist d4–d5 der Zug, nach dem du suchen solltest." },
+    { id: "plan-black-nd5",
+      set: "train",
+      type: "plan",
+      kind: "Was ist der Plan?",
+      from: "Nimzowitsch-Indisch, Rubinstein-System: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.e3 O-O 5.Bd3 d5 6.Nf3 c5 7.O-O cxd4 8.exd4 dxc4 9.Bxc4 b6 10.Bg5 Bb7 11.Re1 Nbd7 12.Rc1 Rc8 13.Bd3 Be7 14.Qe2 h6 15.Bf4",
+      pre: "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O cxd4 exd4 dxc4 Bxc4 b6 Bg5 Bb7 Re1 Nbd7 Rc1 Rc8 Bd3 Be7 Qe2 h6 Bf4",
+      fen: "2rq1rk1/pb1nbpp1/1p2pn1p/8/3P1B2/2NB1N2/PP2QPPP/2R1R1K1 b - - 1 15",
+      sol: ["Nd5"],
+      answer: 1,
+      prompt: "Schwarz am Zug. Die weißen Figuren stehen gut, aber es gibt keine direkte Drohung. Was ist dein Plan?",
+      hint: "Welches Feld kann nie ein weißer Bauer angreifen?",
+      opts: [{"t": "Spiele 15...g5, um den Läufer zurückzudrängen und anzugreifen", "move": "g5", "why": "Das zerstört die Deckung deines eigenen Königs. Die Seite mit dem IDB hat mehr Raum und aktivere Figuren, also hilft ein offener Königsflügel Weiß, nicht dir."}, {"t": "Spiele 15...Nd5: das Blockadefeld besetzen und einen Tausch anbieten", "move": "Nd5", "why": "Der Springer greift den Läufer auf f4 an, und schlägt Weiß auf d5, nimmt der Läufer b7 zurück und hält die Blockade. Jeder Tausch macht den weißen Angriff kleiner und den Bauern d4 schwächer."}, {"t": "Spiele 15...Bxf3, um den weißen Königsflügel zu beschädigen", "move": "Bxf3", "why": "Weiß schlägt mit der Dame zurück, 16.Qxf3, und nichts ist beschädigt. Du hast den Läufer, der d5 kontrolliert, umsonst hergegeben."}],
+      explain: "Der Springer greift den Läufer auf f4 an, und schlägt Weiß auf d5, nimmt der Läufer b7 zurück und hält die Blockade. Jeder Tausch macht den weißen Angriff kleiner und den Bauern d4 schwächer." },
+    { id: "train-botvinnik",
+      set: "train",
+      type: "move",
+      kind: "Finde den Zug",
+      from: "Botwinnik – Vidmar, Nottingham 1936. Stellung nach 21...Bxf6",
+      pre: "c4 e6 Nf3 d5 d4 Nf6 Nc3 Be7 Bg5 O-O e3 Nbd7 Bd3 c5 O-O cxd4 exd4 dxc4 Bxc4 Nb6 Bb3 Bd7 Qd3 Nbd5 Ne5 Bc6 Rad1 Nb4 Qh3 Bd5 Nxd5 Nbxd5 f4 Rc8 f5 exf5 Rxf5 Qd6 Nxf7 Rxf7 Bxf6 Bxf6",
+      fen: "2r3k1/pp3rpp/3q1b2/3n1R2/3P4/1B5Q/PP4PP/3R2K1 w - - 0 22",
+      sol: ["Rxd5"],
+      prompt: "Weiß am Zug. Botwinnik hat einen Springer auf f7 geopfert. Gewinne die Figur mit Zinsen zurück.",
+      hint: "Der Springer auf d5 ist durch den Läufer auf b3 gegen den Turm auf f7 gefesselt.",
+      explain: "22.Rxd5! Der Springer war gefesselt, und jetzt ist die Dame auf d6 angegriffen. Auf 22...Qxd5 fesselt 23.Bxd5 den Turm auf f7, und die Dame auf h3 hat zugleich den Turm auf c8 im Visier. Die Partie endete mit 22...Qc6 23.Rd6 Qe8 24.Rd7, und Schwarz gab auf. Jede weiße Figur nahm am Angriff teil, und genau das soll dir der isolierte Bauer geben." },
+    { id: "plan-black-queens",
+      set: "train",
+      type: "plan",
+      kind: "Was ist der Plan?",
+      from: "Musterstellung: Damen, Türme und Springer",
+      fen: "3r2k1/p4ppp/1p2pn2/3q4/3P4/1Q3N1P/PP3PP1/3R2K1 b - - 0 1",
+      sol: ["Qxb3"],
+      answer: 2,
+      prompt: "Schwarz am Zug. Die meisten Leichtfiguren sind getauscht. Was ist dein Plan?",
+      hint: "Welcher Seite helfen Abtausche?",
+      opts: [{"t": "Spiele 1...e5, um das Zentrum zu öffnen", "move": "e5", "why": "Das verliert einen Bauern: 2.Qxd5 Rxd5 3.Nxe5. Und selbst wenn es ginge, würde es genau den Bauern abtauschen, den du angreifen willst."}, {"t": "Spiele 1...g5 und greif den König an", "move": "g5", "why": "Mit so wenigen Figuren hast du keinen Angriff, und der Bauernzug hinterlässt Löcher um deinen eigenen König. Laut Engine ist der schwarze Vorteil dahin."}, {"t": "Spiele 1...Qxb3: Damen tauschen und ins Endspiel gehen", "move": "Qxb3", "why": "Ohne Damen hat Weiß überhaupt keinen Angriff. Nach 2.axb3 Nd5 steht dein Springer auf dem Blockadefeld, der Bauer d4 ist fixiert, und Weiß hat zudem Doppelbauern auf der b-Linie. Weiß steht eine lange Verteidigung bevor. Es ist die erste Wahl der Engine."}],
+      explain: "Ohne Damen hat Weiß überhaupt keinen Angriff. Nach 2.axb3 Nd5 steht dein Springer auf dem Blockadefeld, der Bauer d4 ist fixiert, und Weiß hat zudem Doppelbauern auf der b-Linie. Weiß steht eine lange Verteidigung bevor. Es ist die erste Wahl der Engine." }
+  ];
+
+  var QUIZ = [
+    { q: "Was macht einen d-Bauern zum isolierten Damenbauern?",
+      opts: ["Er ist über die vierte Reihe hinaus vorgerückt", "Auf der c- und der e-Linie stehen keine Bauern seiner Farbe", "Er wird von einer gegnerischen Figur blockiert"],
+      answer: 1,
+      explain: "Isoliert heißt: kein eigener Bauer auf einer Nachbarlinie, also können ihn nur Figuren decken. Eine Figur vor ihm ist ein Blockadeur; das ist eine andere Idee." },
+    { q: "Wem hilft es in einer IDB-Stellung meist, wenn Leichtfiguren getauscht werden?",
+      opts: ["Der Seite, die gegen den Bauern spielt", "Der Seite mit dem Bauern", "Keiner: Abtausche ändern nichts"],
+      answer: 0,
+      explain: "Der Besitzer des Bauern braucht Figuren für den Angriff. Jeder Tausch bringt das Endspiel näher, in dem der Bauer nur noch eine Schwäche ist." },
+    { q: "Welche Figur ist der beste Blockadeur auf dem Feld vor dem isolierten Bauern?",
+      opts: ["Die Dame", "Ein Turm", "Ein Springer"],
+      answer: 2,
+      explain: "Ein Springer verliert auf d5 nichts von seiner Kraft, wirkt von dort in alle Richtungen und kann von keinem Bauern vertrieben werden. Dame oder Turm sind zu wertvoll, um an Wachdienst gebunden zu sein, und leicht anzugreifen." },
+    { q: "Weiß hat einen Läufer auf c2, die Dame auf d3 und einen Läufer auf g5. Der einzige Verteidiger von h7 ist der Springer auf f6. Was ist die Drohung, und was die übliche Verteidigung?",
+      opts: ["Sofort Qxh7+; Schwarz muss ...h6 spielen", "Bxf6 und dann Qxh7 matt; Schwarz spielt ...g6, um die Diagonale zu sperren", "d5; Schwarz muss ...Nd5 spielen"],
+      answer: 1,
+      explain: "Das Schlagen des Springers f6 beseitigt den Wächter von h7. Die übliche Antwort ist ...g6, das den Läufer auf c2 aussperrt, auch wenn es die dunklen Felder schwächt." },
+    { q: "Wann ist der Durchbruch d4–d5 am stärksten?",
+      opts: ["Wenn die Damen getauscht sind", "So früh wie möglich, egal wie die Stellung ist", "Wenn Schwarz in der Entwicklung zurückliegt oder die Kontrolle über d5 verloren hat"],
+      answer: 2,
+      explain: "Der Vorstoß öffnet Linien für die besser postierten weißen Figuren. Ist Schwarz voll entwickelt und hält d5 fest im Griff, verliert der Vorstoß nur den Bauern oder tauscht ihn ab." }
+  ];
+
+  /* ---------- Board component ---------- */
+  function Board(el, opts) {
+    this.el = el;
+    this.orientation = 'w';
+    this.game = null;
+    this.selected = null;
+    this.last = null;
+    this.hint = null;
+    this.interactive = false;
+    this.onMove = opts.onMove || null;
+    this.squares = {};
+    this.build();
+    this.initDrag();
+  }
+  Board.prototype.build = function () {
+    var self = this, r, f, sq, btn;
+    this.el.innerHTML = '';
+    this.squares = {};
+    for (r = 0; r < 8; r++) {
+      for (f = 0; f < 8; f++) {
+        var file = this.orientation === 'w' ? f : 7 - f;
+        var rank = this.orientation === 'w' ? 8 - r : r + 1;
+        sq = FILES.charAt(file) + rank;
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sq ' + (((file + rank) % 2 === 0) ? 'light' : 'dark');
+        btn.setAttribute('data-sq', sq);
+        btn.setAttribute('role', 'gridcell');
+        btn.tabIndex = (r === 7 && f === 0) ? 0 : -1;
+        btn.addEventListener('click', (function (s) { return function () { self.clickSquare(s); }; })(sq));
+        btn.addEventListener('keydown', (function (s) { return function (e) { self.keyNav(e, s); }; })(sq));
+        this.el.appendChild(btn);
+        this.squares[sq] = btn;
+      }
+    }
+  };
+  Board.prototype.initDrag = function () {
+    var self = this, drag = null;
+    function sqAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      while (el && el !== self.el && !(el.getAttribute && el.getAttribute('data-sq'))) el = el.parentNode;
+      return (el && el !== self.el) ? el.getAttribute('data-sq') : null;
+    }
+    this.el.addEventListener('pointerdown', function (e) {
+      if (!self.interactive || !self.game || e.button !== 0) return;
+      var sq = sqAt(e.clientX, e.clientY);
+      if (!sq) return;
+      var p = self.game.get(sq);
+      if (!p || p.color !== self.game.turn()) return;
+      drag = { from: sq, x: e.clientX, y: e.clientY, ghost: null, moved: false };
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (!drag.moved) {
+        if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return;
+        drag.moved = true;
+        self.selected = drag.from;
+        self.render();
+        var src = self.squares[drag.from], pc = src.querySelector('.pc');
+        var g = document.createElement('div');
+        g.className = 'drag-ghost';
+        g.innerHTML = pc.outerHTML;
+        g.style.fontSize = window.getComputedStyle(src).fontSize;
+        document.body.appendChild(g);
+        drag.ghost = g;
+        pc.style.opacity = '0.25';
+      }
+      e.preventDefault();
+      drag.ghost.style.left = e.clientX + 'px';
+      drag.ghost.style.top = e.clientY + 'px';
+    }, { passive: false });
+    function end(e) {
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      if (!d.moved) return;
+      if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+      var swallow = function (ev) { ev.stopPropagation(); self.el.removeEventListener('click', swallow, true); };
+      self.el.addEventListener('click', swallow, true);
+      setTimeout(function () { self.el.removeEventListener('click', swallow, true); }, 0);
+      var to = e.type === 'pointerup' ? sqAt(e.clientX, e.clientY) : null;
+      var ok = false, legal, i;
+      if (to && to !== d.from) {
+        legal = self.game.moves({ square: d.from, verbose: true });
+        for (i = 0; i < legal.length; i++) if (legal[i].to === to) ok = true;
+      }
+      self.selected = null;
+      self.render();
+      if (ok && self.onMove) self.onMove(d.from, to);
+    }
+    document.addEventListener('pointerup', end);
+    document.addEventListener('pointercancel', end);
+  };
+  Board.prototype.keyNav = function (e, sq) {
+    var dx = 0, dy = 0;
+    if (e.key === 'ArrowLeft') dx = -1; else if (e.key === 'ArrowRight') dx = 1;
+    else if (e.key === 'ArrowUp') dy = 1; else if (e.key === 'ArrowDown') dy = -1;
+    else return;
+    e.preventDefault();
+    if (this.orientation === 'b') { dx = -dx; dy = -dy; }
+    var f = FILES.indexOf(sq.charAt(0)) + dx, r = parseInt(sq.charAt(1), 10) + dy;
+    if (f < 0 || f > 7 || r < 1 || r > 8) return;
+    var next = this.squares[FILES.charAt(f) + r];
+    var k;
+    for (k in this.squares) { if (this.squares.hasOwnProperty(k)) this.squares[k].tabIndex = -1; }
+    next.tabIndex = 0;
+    next.focus();
+  };
+  Board.prototype.flip = function () {
+    this.orientation = this.orientation === 'w' ? 'b' : 'w';
+    this.build();
+    this.render();
+  };
+  Board.prototype.set = function (game, last) {
+    this.game = game;
+    this.last = last || null;
+    this.selected = null;
+    this.hint = null;
+    this.render();
+  };
+  Board.prototype.render = function () {
+    if (!this.game) return;
+    var targets = {}, k, i, moves;
+    if (this.selected) {
+      moves = this.game.moves({ square: this.selected, verbose: true });
+      for (i = 0; i < moves.length; i++) targets[moves[i].to] = true;
+    }
+    for (k in this.squares) {
+      if (!this.squares.hasOwnProperty(k)) continue;
+      var btn = this.squares[k];
+      var p = this.game.get(k);
+      var cls = btn.className.split(' ').slice(0, 2).join(' ');
+      if (this.last && (this.last.from === k || this.last.to === k)) cls += ' last';
+      if (this.selected === k) cls += ' sel';
+      if (this.hint && this.hint.indexOf(k) !== -1) cls += ' hint';
+      if (targets[k]) cls += ' target' + (p ? ' occ' : '');
+      btn.className = cls;
+      var html = '';
+      if (p) html += '<span class="pc ' + p.color + '" aria-hidden="true">' + GLYPH[p.color][p.type] + '</span>';
+      var file = k.charAt(0), rank = k.charAt(1);
+      var bottomRank = this.orientation === 'w' ? '1' : '8';
+      var leftFile = this.orientation === 'w' ? 'a' : 'h';
+      if (rank === bottomRank) html += '<span class="co f" aria-hidden="true">' + file + '</span>';
+      if (file === leftFile) html += '<span class="co r" aria-hidden="true">' + rank + '</span>';
+      btn.innerHTML = html;
+      btn.setAttribute('aria-label', k + (p ? ', ' + (p.color === 'w' ? 'Weiß: ' : 'Schwarz: ') + NAME[p.type] : ', leer') + (targets[k] ? ', legaler Zug' : ''));
+    }
+  };
+  Board.prototype.clickSquare = function (sq) {
+    if (!this.interactive || !this.game) return;
+    var p = this.game.get(sq);
+    if (this.selected) {
+      if (sq === this.selected) { this.selected = null; this.render(); return; }
+      var legal = this.game.moves({ square: this.selected, verbose: true });
+      var i, found = null;
+      for (i = 0; i < legal.length; i++) if (legal[i].to === sq) { found = legal[i]; break; }
+      if (found) {
+        var from = this.selected;
+        this.selected = null;
+        if (this.onMove) this.onMove(from, sq);
+        return;
+      }
+    }
+    if (p && p.color === this.game.turn()) { this.selected = sq; } else { this.selected = null; }
+    this.render();
+  };
+
+  function sanFor(game, from, to) {
+    var t = new Chess(game.fen());
+    var m = t.move({ from: from, to: to, promotion: 'q' });
+    return m ? m.san : null;
+  }
+  function setFb(el, text, kind) {
+    el.className = 'feedback' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+  }
+
+  function byId(id) { return document.getElementById(id); }
+  function listFor(set) { var out = [], i; for (i = 0; i < POSITIONS.length; i++) if (POSITIONS[i].set === set) out.push(POSITIONS[i]); return out; }
+  var LEARN = listFor('learn'), TRAIN = listFor('train');
+  function sideOf(fen) { return fen.split(' ')[1]; }
+  function sideName(c) { return c === 'w' ? 'Weiß' : 'Schwarz'; }
+  /* Numbered move text starting from any position, e.g. "5...d5 6.Bd3". */
+  function numbered(fen, list, upto, highlightIndex) {
+    var parts = fen.split(' '), black = parts[1] === 'b', n = parseInt(parts[5], 10) || 1, out = [], i;
+    for (i = 0; i < upto; i++) {
+      var txt = (black ? (i === 0 ? n + '...' : '') : n + '.') + list[i];
+      if (i === highlightIndex) txt = '<span class="cur">' + txt + '</span>';
+      out.push(txt);
+      if (black) n++;
+      black = !black;
+    }
+    return out.join(' ');
+  }
+  function orient(board, color) {
+    if (board.orientation !== color) { board.orientation = color; board.build(); }
+  }
+
+  /* ---------- Learn ---------- */
+  var L = { idx: 0, step: 0, game: null };
+  var learnBoard = new Board(byId('learnBoard'), {});
+  function buildLearnTabs() {
+    var ul = byId('learnTabs'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < LEARN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.textContent = LEARN[i].tab;
+      b.setAttribute('aria-pressed', L.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Show: ' + LEARN[i].tab);
+      b.addEventListener('click', (function (n) { return function () { showLearn(n, true); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function renderLearn() {
+    var item = LEARN[L.idx], g = new Chess(item.fen), last = null, i;
+    for (i = 0; i < L.step; i++) last = g.move(item.sol[i]);
+    L.game = g;
+    learnBoard.set(g, last);
+    byId('learnTitle').textContent = item.title;
+    byId('learnFrom').textContent = item.from;
+    setFb(byId('learnText'), item.notes[L.step], L.step === item.sol.length ? 'good' : '');
+    byId('learnMoves').innerHTML = numbered(item.fen, item.sol, L.step, L.step - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' am Zug<\/span>';
+    byId('learnPrev').disabled = L.step === 0;
+    byId('learnNext').disabled = L.step >= item.sol.length;
+  }
+  function showLearn(n, focus) {
+    L.idx = n;
+    L.step = 0;
+    orient(learnBoard, sideOf(LEARN[n].fen));
+    buildLearnTabs();
+    renderLearn();
+    if (focus) { var pressed = document.querySelector('#learnTabs button[aria-pressed="true"]'); if (pressed) pressed.focus(); }
+  }
+  byId('learnPrev').addEventListener('click', function () { if (L.step > 0) { L.step--; renderLearn(); } });
+  byId('learnNext').addEventListener('click', function () { if (L.step < LEARN[L.idx].sol.length) { L.step++; renderLearn(); } });
+  byId('learnFlip').addEventListener('click', function () { learnBoard.flip(); });
+
+  /* ---------- Train: find the move ---------- */
+  var T = { idx: 0, ply: 0, game: null, mistakes: 0, hintStage: 0, busy: false, finished: false, solved: {}, shown: {}, timer: null };
+  var trainBoard = new Board(byId('trainBoard'), { onMove: trainMove });
+  var trainFb = byId('trainFeedback');
+  function buildPosPicker() {
+    var ul = byId('posPicker'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < TRAIN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn' + (T.solved[TRAIN[i].id] ? ' done' : '');
+      b.textContent = String(i + 1);
+      b.setAttribute('aria-pressed', T.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Position ' + (i + 1) + (T.solved[TRAIN[i].id] ? ' (gelöst)' : ''));
+      b.addEventListener('click', (function (n) { return function () { startPos(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function updateTrainUI() {
+    var item = TRAIN[T.idx], count = 0, i;
+    byId('trainMoves').innerHTML = numbered(item.fen, item.sol, T.ply, T.ply - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' am Zug<\/span>';
+    for (i = 0; i < TRAIN.length; i++) if (T.solved[TRAIN[i].id]) count++;
+    byId('trainStats').textContent = 'Gelöst: ' + count + ' / ' + TRAIN.length + ' · Fehlversuche hier: ' + T.mistakes;
+  }
+  function startPos(n) {
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[n];
+    T.idx = n;
+    T.ply = 0;
+    T.mistakes = 0;
+    T.hintStage = 0;
+    T.busy = false;
+    T.finished = false;
+    T.game = new Chess(item.fen);
+    orient(trainBoard, sideOf(item.fen));
+    trainBoard.interactive = item.type !== 'plan';
+    trainBoard.set(T.game, null);
+    byId('trainTitle').textContent = 'Stellung ' + (n + 1) + ' von ' + TRAIN.length + ': ' + item.kind;
+    byId('trainFrom').textContent = item.from;
+    byId('trainPrompt').textContent = item.prompt;
+    setFb(trainFb, item.type === 'plan' ? 'Wähle einen Plan für ' + sideName(sideOf(item.fen)) + '.' : 'Dein Zug als ' + sideName(sideOf(item.fen)) + '.', '');
+    buildPlanOpts();
+    buildPosPicker();
+    updateTrainUI();
+  }
+  /* "What's the plan?" positions: three buttons instead of a move on the board. */
+  function buildPlanOpts() {
+    var item = TRAIN[T.idx], ul = byId('planOpts'), i;
+    ul.innerHTML = '';
+    if (item.type !== 'plan') { ul.hidden = true; return; }
+    ul.hidden = false;
+    for (i = 0; i < item.opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn opt';
+      b.textContent = item.opts[i].t;
+      b.addEventListener('click', (function (n) { return function () { choosePlan(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function markPlan() {
+    var item = TRAIN[T.idx], btns = byId('planOpts').getElementsByTagName('button'), i;
+    if (item.type !== 'plan') return;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === item.answer && btns[i].className.indexOf(' right') < 0) btns[i].className += ' right';
+    }
+  }
+  function choosePlan(n) {
+    if (T.finished) return;
+    var item = TRAIN[T.idx], btns = byId('planOpts').getElementsByTagName('button');
+    if (n === item.answer) {
+      var m = T.game.move(item.sol[0]);
+      T.ply = 1;
+      trainBoard.set(T.game, m);
+      finishPos(false);
+    } else {
+      T.mistakes++;
+      btns[n].disabled = true;
+      btns[n].className += ' wrong';
+      setFb(trainFb, 'Nicht der beste Plan. ' + item.opts[n].why + ' Versuch einen anderen.', 'bad');
+      updateTrainUI();
+    }
+  }
+  function finishPos(shown) {
+    var item = TRAIN[T.idx];
+    markPlan();
+    T.finished = true;
+    T.busy = false;
+    trainBoard.interactive = false;
+    if (shown) { T.shown[item.id] = true; } else if (!T.shown[item.id]) { T.solved[item.id] = true; }
+    setFb(trainFb, (shown ? 'Lösung: ' : (T.mistakes ? 'Gelöst. ' : 'Auf Anhieb gelöst. ')) + (item.type === 'plan' ? numbered(item.fen, item.sol, 1, -1) + '. ' : '') + item.explain, 'good');
+    buildPosPicker();
+    updateTrainUI();
+  }
+  function trainMove(from, to) {
+    if (T.busy || T.finished || TRAIN[T.idx].type === 'plan') return;
+    var item = TRAIN[T.idx], expected = item.sol[T.ply], san = sanFor(T.game, from, to);
+    if (san === expected) {
+      var m = T.game.move(expected);
+      T.ply++;
+      T.hintStage = 0;
+      trainBoard.set(T.game, m);
+      updateTrainUI();
+      if (T.ply >= item.sol.length) { finishPos(false); return; }
+      setFb(trainFb, 'Richtig. ' + sideName(T.game.turn()) + ' antwortet…', 'good');
+      T.busy = true;
+      var doReply = function () {
+        T.timer = null;
+        var r = T.game.move(item.sol[T.ply]);
+        T.ply++;
+        T.busy = false;
+        trainBoard.set(T.game, r);
+        updateTrainUI();
+        if (T.ply >= item.sol.length) { finishPos(false); return; }
+        setFb(trainFb, sideName(r.color) + ' spielte ' + r.san + '. Jetzt bring es zu Ende.', '');
+      };
+      if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
+    } else {
+      T.mistakes++;
+      trainBoard.set(T.game, trainBoard.last);
+      setFb(trainFb, (san || 'Der Zug') + ' ist hier nicht der richtige Zug. Versuch es noch einmal oder drück auf „Tipp“.', 'bad');
+      updateTrainUI();
+    }
+  }
+  byId('hintBtn').addEventListener('click', function () {
+    if (T.busy || T.finished) return;
+    var item = TRAIN[T.idx], t = new Chess(T.game.fen()), m = t.move(item.sol[T.ply]);
+    if (item.type === 'plan') { setFb(trainFb, 'Tipp: ' + item.hint, ''); return; }
+    if (T.hintStage === 0) {
+      setFb(trainFb, 'Tipp: ' + (T.ply === 0 ? item.hint : 'Mach mit dem forciertesten Zug weiter.'), '');
+      T.hintStage = 1;
+    } else {
+      trainBoard.hint = [m.from];
+      trainBoard.render();
+      setFb(trainFb, 'Tipp: Zieh diese Figur: ' + NAME[m.piece] + ' auf ' + m.from + '.', '');
+    }
+  });
+  byId('solveBtn').addEventListener('click', function () {
+    if (T.finished) return;
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[T.idx], last = trainBoard.last;
+    while (T.ply < item.sol.length) { last = T.game.move(item.sol[T.ply]); T.ply++; }
+    trainBoard.set(T.game, last);
+    finishPos(true);
+  });
+  byId('retryBtn').addEventListener('click', function () { startPos(T.idx); });
+  byId('flipBtn').addEventListener('click', function () { trainBoard.flip(); });
+  byId('nextPosBtn').addEventListener('click', function () { startPos((T.idx + 1) % TRAIN.length); });
+
+  /* ---------- Quiz (multiple choice) ---------- */
+  var Q = { i: 0, score: 0, answered: 0, locked: false };
+  var quizFb = byId('quizFeedback');
+  function updateScore() { byId('quizScore').textContent = 'Punkte: ' + Q.score + ' / ' + Q.answered; }
+  function loadQuestion() {
+    var item = QUIZ[Q.i], ul = byId('quizOpts'), i;
+    Q.locked = false;
+    byId('quizTitle').textContent = 'Frage ' + (Q.i + 1) + ' von ' + QUIZ.length;
+    byId('quizPrompt').textContent = item.q;
+    ul.innerHTML = '';
+    for (i = 0; i < item.opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn opt';
+      b.textContent = item.opts[i];
+      b.addEventListener('click', (function (n) { return function () { answer(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+    setFb(quizFb, 'Wähle eine Antwort.', '');
+    byId('quizNext').disabled = true;
+    byId('quizNext').textContent = Q.i === QUIZ.length - 1 ? 'Ergebnis anzeigen' : 'Nächste Frage';
+    updateScore();
+  }
+  function answer(n) {
+    if (Q.locked) return;
+    var item = QUIZ[Q.i], btns = byId('quizOpts').getElementsByTagName('button'), ok = n === item.answer, i;
+    Q.locked = true;
+    Q.answered++;
+    if (ok) Q.score++;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === item.answer) btns[i].className += ' right';
+      else if (i === n) btns[i].className += ' wrong';
+    }
+    setFb(quizFb, (ok ? 'Richtig. ' : 'Nicht ganz. ') + item.explain, ok ? 'good' : 'bad');
+    byId('quizNext').disabled = false;
+    updateScore();
+  }
+  byId('quizNext').addEventListener('click', function () {
+    if (Q.i < QUIZ.length - 1) { Q.i++; loadQuestion(); return; }
+    var pct = Math.round(100 * Q.score / QUIZ.length);
+    byId('quizTitle').textContent = 'Quiz beendet';
+    byId('quizPrompt').textContent = '';
+    byId('quizOpts').innerHTML = '';
+    setFb(quizFb, 'Deine Punktzahl: ' + Q.score + ' / ' + QUIZ.length + ' (' + pct + '%). ' + (pct === 100 ? 'Ausgezeichnet. Probier jetzt beide Seiten der Struktur in deinen eigenen Partien aus.' : 'Sieh dir die Musterstellungen noch einmal an und versuch es dann erneut.'), pct >= 70 ? 'good' : '');
+    byId('quizNext').disabled = true;
+  });
+  byId('quizRestart').addEventListener('click', function () { Q.i = 0; Q.score = 0; Q.answered = 0; loadQuestion(); });
+
+  /* ---------- Init ---------- */
+  showLearn(0, false);
+  startPos(0);
+  loadQuestion();
+
+  window.EKSIqp = { POSITIONS: POSITIONS, QUIZ: QUIZ, state: { L: L, T: T, Q: Q } };
+})();
+</script>
+</body>
+</html>
