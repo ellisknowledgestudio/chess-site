@@ -23,7 +23,9 @@ import hashlib, html, json, os, posixpath, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://chess.ellisknowledgestudio.com"
 # Order = the order languages are rolled out in. Add a language here to start it.
-LANGS = [("es", "Español"), ("fr", "Français"), ("el", "Ελληνικά")]
+LANGS = [("es", "Español"), ("fr", "Français"), ("el", "Ελληνικά"),
+         ("de", "Deutsch"), ("it", "Italiano"), ("nl", "Nederlands"), ("pt", "Português"),
+         ("pl", "Polski")]
 LANG_NAMES = dict(LANGS + [("en", "English")])
 CODES = [c for c, _ in LANGS]
 SKIP_DIRS = {".git", ".github", "tools", "docs", "node_modules"}
@@ -40,6 +42,11 @@ NOTATION = {
     "es": "Notación inglesa: K = rey, Q = dama, R = torre, B = alfil, N = caballo",
     "fr": "Notation anglaise : K = roi, Q = dame, R = tour, B = fou, N = cavalier",
     "el": "Αγγλική σημειογραφία: K = βασιλιάς, Q = βασίλισσα, R = πύργος, B = αξιωματικός, N = ίππος",
+    "de": "Englische Notation: K = König, Q = Dame, R = Turm, B = Läufer, N = Springer",
+    "it": "Notazione inglese: K = re, Q = donna, R = torre, B = alfiere, N = cavallo",
+    "nl": "Engelse notatie: K = koning, Q = dame, R = toren, B = loper, N = paard",
+    "pt": "Notação inglesa: K = rei, Q = dama, R = torre, B = bispo, N = cavalo",
+    "pl": "Notacja angielska: K = król, Q = hetman, R = wieża, B = goniec, N = skoczek",
 }
 
 
