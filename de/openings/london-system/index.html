@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="eks-i18n" content="de; source ca5e6509b34e">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Londoner System — Ellis Knowledge Studio Schach</title>
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/de/openings/london-system/">
+<link rel="alternate" hreflang="en" href="https://chess.ellisknowledgestudio.com/openings/london-system/">
+<link rel="alternate" hreflang="es" href="https://chess.ellisknowledgestudio.com/es/openings/london-system/">
+<link rel="alternate" hreflang="fr" href="https://chess.ellisknowledgestudio.com/fr/openings/london-system/">
+<link rel="alternate" hreflang="el" href="https://chess.ellisknowledgestudio.com/el/openings/london-system/">
+<link rel="alternate" hreflang="de" href="https://chess.ellisknowledgestudio.com/de/openings/london-system/">
+<link rel="alternate" hreflang="x-default" href="https://chess.ellisknowledgestudio.com/openings/london-system/">
+<meta name="description" content="Lerne das Londoner System mit Weiß: Grundideen und Pläne, ein Variantentrainer Zug für Zug gegen ...d5 und ...e6, den Königsindischen Aufbau und das frühe ...c5 mit ...Qb6, dazu ein kurzes Quiz. Kostenlos, direkt im Browser.">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f1e7;
+  --surface: #fffdf8;
+  --ink: #1f2328;
+  --muted: #5d6470;
+  --line: #e2d9c8;
+  --accent: #8a5a2b;
+  --accent-ink: #ffffff;
+  --accent-soft: #f1e4d2;
+  --good: #2f7d4f;
+  --good-soft: #e3f2e8;
+  --bad: #b3402e;
+  --bad-soft: #f7e3df;
+  --sq-light: #efd9b4;
+  --sq-dark: #b58863;
+  --sq-sel: #f4e46a;
+  --sq-last: rgba(214, 196, 60, 0.55);
+  --sq-hint: rgba(47, 125, 79, 0.55);
+  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+/* Header and nav */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
+.logo { text-decoration: none; color: var(--ink); line-height: 1.15; }
+.logo strong { display: block; font-family: var(--font-head); font-size: 1.1rem; }
+.logo span { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.site-nav a { text-decoration: none; color: var(--muted); font-size: .92rem; font-weight: 500; }
+.site-nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 40px 0 24px; }
+.eyebrow { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+h2 { font-size: 1.6rem; margin-top: 8px; }
+h3 { font-size: 1.15rem; }
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 720px; margin: 0 0 16px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tags li { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 600; }
+
+section { padding: 28px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.card p { margin: 0 0 8px; }
+.card ul { margin: 0; padding-left: 20px; }
+.moves-inline { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; }
+
+/* Board */
+.board-shell { width: 100%; max-width: 480px; }
+.board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; aspect-ratio: 1 / 1; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; user-select: none; }
+.sq { position: relative; border: 0; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(1.5rem, 8.2vw, 2.6rem); line-height: 1; cursor: pointer; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.sq.light { background: var(--sq-light); }
+.sq.dark { background: var(--sq-dark); }
+.sq.last::before { content: ""; position: absolute; inset: 0; background: var(--sq-last); }
+.sq.sel::before { content: ""; position: absolute; inset: 0; background: var(--sq-sel); opacity: .8; }
+.sq.hint::before { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 4px var(--sq-hint); background: rgba(47,125,79,.18); }
+.sq.target::after { content: ""; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(31,35,40,.28); }
+.sq.target.occ::after { width: 86%; height: 86%; background: transparent; border: 4px solid rgba(31,35,40,.3); }
+.sq .pc { position: relative; z-index: 1; }
+.sq .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.sq .pc.b { color: #111; }
+.sq .co { position: absolute; z-index: 1; font-family: var(--font-body); font-size: .62rem; font-weight: 600; pointer-events: none; }
+.sq .co.f { right: 3px; bottom: 1px; }
+.sq .co.r { left: 3px; top: 1px; }
+.sq.light .co { color: var(--sq-dark); }
+.sq.dark .co { color: var(--sq-light); }
+.board { touch-action: none; }
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; transform: translate(-50%, -50%); line-height: 1; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.drag-ghost .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.drag-ghost .pc.b { color: #111; }
+
+/* Trainer layout */
+.tool { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 24px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.panel h3 { margin-bottom: 6px; }
+.stage-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.stage-row[hidden] { display: none; }
+.stage-row .line-picker { margin: 0; }
+.line-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.btn { font: inherit; font-size: .92rem; font-weight: 600; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 14px; cursor: pointer; min-height: 40px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn.done::after { content: " \2713"; color: var(--good); }
+.btn:disabled { opacity: .5; cursor: default; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.feedback { border-radius: 8px; padding: 10px 14px; margin: 12px 0; background: var(--accent-soft); min-height: 48px; }
+.feedback.good { background: var(--good-soft); color: var(--good); }
+.feedback.bad { background: var(--bad-soft); color: var(--bad); }
+.movelist { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--bg); border-radius: 8px; padding: 10px 12px; min-height: 44px; word-wrap: break-word; }
+.movelist .cur { background: var(--sq-sel); border-radius: 4px; padding: 0 2px; }
+.small { font-size: .88rem; color: var(--muted); }
+.score { font-weight: 600; }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+.links a { display: inline-block; text-decoration: none; background: var(--accent); color: var(--accent-ink); padding: 10px 18px; border-radius: 8px; font-weight: 600; }
+.links a.alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+
+.site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; margin-top: 24px; font-size: .78rem; letter-spacing: .14em; color: var(--muted); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+@media (max-width: 820px) {
+  .tool { grid-template-columns: 1fr; padding: 14px; }
+  .board-shell { margin: 0 auto; }
+}
+</style>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/openings/london-system/" hreflang="en" lang="en">English</a><a href="/es/openings/london-system/" hreflang="es" lang="es">Español</a><a href="/fr/openings/london-system/" hreflang="fr" lang="fr">Français</a><a href="/el/openings/london-system/" hreflang="el" lang="el">Ελληνικά</a><b>Deutsch</b><span class="lm-note">Englische Notation: K = König, Q = Dame, R = Turm, B = Läufer, N = Springer</span></div></div><!-- LANG-MENU:END -->
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/de/" aria-label="Startseite von Ellis Knowledge Studio Schach"><strong>Ellis Knowledge Studio</strong><span>Schach</span></a>
+    <nav class="site-nav" aria-label="Hauptmenü">
+      <ul>
+        <li><a href="/de/">Start</a></li>
+        <li><a href="/de/analysis-board.html">Analysebrett</a></li>
+        <li><a href="/de/openings-trainer.html">Eröffnungstrainer</a></li>
+        <li><a href="/de/openings/" class="current">Eröffnungsratgeber</a></li>
+        <li><a href="/de/checkmate-academy.html">Mattakademie</a></li>
+        <li><a href="/de/endgames/">Endspiele</a></li>
+        <li><a href="/coach/">KI-Trainer</a></li>
+        <li><a href="/junior-coaching.html">Jugendtraining</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">Eröffnungsratgeber · Weiß-Repertoire</p>
+      <h1>Das Londoner System</h1>
+      <p class="lead">1.d4 und ein frühes Bf4, gefolgt von e3, Nf3, c3 und Nbd2. Derselbe robuste Aufbau funktioniert gegen fast alles, was Schwarz spielt, du lernst also Pläne statt Theorie auswendig. Diese Seite gibt dir ein System für Vereinsspieler und übt es Zug für Zug ein.</p>
+      <ul class="tags" aria-label="Eröffnungsdetails">
+        <li>ECO D02 · A46 · A48</li>
+        <li>Für Weiß</li>
+        <li>Vereinsniveau</li>
+        <li>...d5, ...g6 &amp; ...c5/...Qb6</li>
+      </ul>
+    </div>
+
+    <section id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Überblick</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Kernideen</h3>
+          <ul>
+            <li>Bring den schwarzfeldrigen Läufer nach <span class="moves-inline">Bf4</span>, <em>bevor</em> du e3 spielst, damit er nicht hinter deinen Bauern eingesperrt wird.</li>
+            <li>Baue das Dreieck <span class="moves-inline">d4</span>, <span class="moves-inline">e3</span>, <span class="moves-inline">c3</span>. Schwarz kann es nur sehr schwer knacken, und c3 hält außerdem einen Springer von b4 fern.</li>
+            <li>Der Damenspringer geht nach <span class="moves-inline">d2</span>, nicht nach c3, damit er e4 oder e5 unterstützt und der c-Bauer frei bleibt.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Typische Pläne</h3>
+          <ul>
+            <li>Spielt Schwarz ...Bd6, um die Läufer zu tauschen, ziehst du dich mit <span class="moves-inline">Bg3</span> zurück. Schlägt Schwarz, öffnet hxg3 die h-Linie für deinen Turm.</li>
+            <li>Gegen Aufbauten mit ...d5 bringt dir der Sprung <span class="moves-inline">Ne5</span> mit anschließendem <span class="moves-inline">f4</span> einen Königsangriff, wobei der Läufer auf d3 nach h7 zielt.</li>
+            <li>Ein ruhiges <span class="moves-inline">h3</span> gibt dem Läufer das sichere Feld h2, wenn Schwarz ihn mit ...Nh5 jagen will.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Pass auf bei</h3>
+          <ul>
+            <li><strong>...Qb6</strong> greift b2 an, sobald dein Läufer c1 verlassen hat. Begegne dem mit <span class="moves-inline">Qb3</span> oder sorge dafür, dass b2 gedeckt ist.</li>
+            <li><strong>...c5 und ...c4</strong>: Steht der c-Bauer auf c4, kann dein Läufer d3 nicht nutzen und geht stattdessen nach e2.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Warum das Londoner System?</h3>
+          <p>Es ist auf jedem Niveau beliebt, von der Vereinsliga bis zu Weltmeistern, weil es wenig Theorie verlangt und sich auch mit wenig Vorbereitungszeit gut spielen lässt. Die Mittelspiele sind solide, und du behältst die Chance auf einen Angriff am Königsflügel.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="trainer" aria-labelledby="trainer-h">
+      <h2 id="trainer-h">Variantentrainer</h2>
+      <p class="small">Du spielst Weiß. Klicke eine Figur an, dann ihr Zielfeld (oder geh mit der Tabulatortaste auf ein Feld und drück Enter). Schwarz antwortet automatisch.</p>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="trainBoard" class="board" role="grid" aria-label="Brett des Variantentrainers"></div>
+        </div>
+        <div class="panel">
+          <h3 id="lineName">Variante wählen</h3>
+          <ul class="line-picker" id="linePicker" aria-label="Varianten"></ul>
+          <div class="stage-row" id="stageRow" hidden>
+            <span class="small" id="stageLabel">Trainieren bis:</span>
+            <ul class="line-picker" id="stagePicker" aria-labelledby="stageLabel"></ul>
+          </div>
+          <p id="lineBlurb" class="small"></p>
+          <div id="trainFeedback" class="feedback" role="status" aria-live="polite">Wähle eine Variante, um zu beginnen.</div>
+          <div class="movelist" id="trainMoves" aria-label="Gespielte Züge"></div>
+          <div class="controls">
+            <button class="btn" id="hintBtn" type="button" aria-label="Tipp für den nächsten Zug zeigen">Tipp</button>
+            <button class="btn" id="resetBtn" type="button" aria-label="Diese Variante neu starten">Variante zurücksetzen</button>
+            <button class="btn" id="flipBtn" type="button" aria-label="Brett drehen">Brett drehen</button>
+            <button class="btn primary" id="nextLineBtn" type="button" aria-label="Zur nächsten Variante">Nächste Variante</button>
+          </div>
+          <p class="small" id="trainStats"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" aria-labelledby="quiz-h">
+      <h2 id="quiz-h">Kurzes Quiz</h2>
+      <p class="small">Ein Versuch pro Stellung. Spiel den Zug auf dem Brett.</p>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="quizBoard" class="board" role="grid" aria-label="Quizbrett"></div>
+        </div>
+        <div class="panel">
+          <h3 id="quizTitle">Frage 1</h3>
+          <p id="quizPrompt"></p>
+          <div id="quizFeedback" class="feedback" role="status" aria-live="polite">Du bist am Zug.</div>
+          <p class="score" id="quizScore">Punkte: 0 / 0</p>
+          <div class="controls">
+            <button class="btn primary" id="quizNext" type="button" aria-label="Nächste Frage" disabled>Nächste Frage</button>
+            <button class="btn" id="quizRestart" type="button" aria-label="Quiz neu starten">Quiz neu starten</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="next" aria-labelledby="next-h">
+      <h2 id="next-h">Weiter geht's</h2>
+      <p>Trainiere die Varianten mit verteilter Wiederholung im Eröffnungstrainer oder bau eine beliebige Stellung dieser Seite auf dem Analysebrett auf und prüfe sie mit Stockfish.</p>
+      <div class="links">
+        <a href="/de/openings-trainer.html">Eröffnungstrainer →</a> <a class="alt" href="/de/analysis-board.html">Analysebrett →</a> <a class="alt" href="/de/openings/">Alle Eröffnungsratgeber →</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">ELLIS KNOWLEDGE STUDIO · SCHACH · LONDONER SYSTEM</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var REPLY_DELAY = (typeof window.EKS_REPLY_DELAY === 'number') ? window.EKS_REPLY_DELAY : 450;
+  var FILES = 'abcdefgh';
+  var GLYPH = { w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' },
+                b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' } };
+  var NAME = { k: 'König', q: 'Dame', r: 'Turm', b: 'Läufer', n: 'Springer', p: 'Bauer' };
+
+  /* ---------- Repertoire data (all lines checked with chess.js) ---------- */
+  var LINES = [
+    { id: 'main', name: 'Hauptvariante: ...d5 und ...e6',
+      blurb: '1...d5 2.Bf4 Nf6 3.e3 e6 4.Nf3 c5 — die klassische Antwort. Baue c3 und Nbd2 auf, behalte deinen Läufer mit Bg3, wenn Schwarz einen Tausch anbietet, und ziele dann mit Ne5 und f4 auf den Königsflügel.',
+      moves: 'd4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 b6 Ne5 Bb7 f4 Ne7 O-O',
+      note: 'Das ist das Londoner System im Angriffsmodus: Der Springer auf e5 und der Bauer auf f4 bilden einen starken Griff, der Läufer auf d3 zielt nach h7, und deine Dame kann nach f3 oder h5 schwenken, mit Ideen wie Rf3–h3. Schlägt Schwarz irgendwann auf e5, nimm mit dem f-Bauern zurück, um die f-Linie zu öffnen.' },
+    { id: 'kid', name: "Königsindischer Aufbau",
+      blurb: '1...Nf6 und ...g6 — Schwarz fianchettiert. Behalte dieselbe Struktur, spiel h3, damit sich der Läufer nach h2 zurückziehen kann, und such mit a4 Raum am Damenflügel.',
+      moves: 'd4 Nf6 Bf4 g6 e3 Bg7 Nf3 O-O Be2 d6 h3 c5 c3 b6 O-O Bb7 Nbd2 Nbd7 a4',
+      note: 'Deine Figuren stehen sicher und dein König hat rochiert. Der Bauer a4 kann weiter nach a5 gehen, um den schwarzen Damenflügel zu lockern. Spielt Schwarz ...e5, bleib ruhig: Dein Läufer auf f4 (oder h2) und der Bauer d4 halten das Zentrum, und dxe5 öffnet Linien für deine Figuren.' },
+    { id: 'qb6', name: 'Frühes ...c5 und ...Qb6',
+      blurb: '1...d5 2.Bf4 c5 3.e3 Nc6 4.c3 Qb6 — Schwarz geht sofort auf deinen Bauern b2 los. Biete mit Qb3 den Damentausch an, und alles ist in Ordnung.',
+      moves: 'd4 d5 Bf4 c5 e3 Nc6 c3 Qb6 Qb3 c4 Qc2 Bf5 Qc1 e6 Nd2 Nf6 Ngf3 Be7 Be2 O-O O-O',
+      note: 'Deine Dame steht auf c1 etwas seltsam, aber sie deckt b2, und die Stellung ist solide. Nach ...c4 lautet dein Plan, mit b3 (oder e4) die schwarze Bauernkette aufzubrechen. Der Läufer ging nach e2, weil d3 vom Bauern c4 kontrolliert wird.' }
+  ];
+
+  var QUIZ = [
+    { pre: 'd4 d5', prompt: 'Schwarz hat mit 1...d5 geantwortet. Spiel den Zug, der das Londoner System ausmacht.', accept: ['Bf4'],
+      explain: '2.Bf4 entwickelt den Läufer, bevor e3 ihn einsperrt. Zugfolgen mit 2.Nf3 und 3.Bf4 führen zum selben Aufbau, aber dieses Repertoire spielt Bf4 sofort.' },
+    { pre: 'd4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6', prompt: 'Schwarz bietet mit 6...Bd6 den Tausch der schwarzfeldrigen Läufer an. Was ist die Antwort im Repertoire?', accept: ['Bg3'],
+      explain: '7.Bg3 behält den Läufer. Schlägt Schwarz, öffnet hxg3 die h-Linie für deinen Turm, und der neue Bauer auf g3 deckt f4.' },
+    { pre: 'd4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3 Nc6 Nbd2 Bd6 Bg3 O-O Bd3 b6', prompt: 'Alles ist entwickelt. Mit welchem Springerzug beginnt dein Plan am Königsflügel?', accept: ['Ne5'],
+      explain: '9.Ne5 postiert den Springer im Zentrum und bereitet f4 zu seiner Unterstützung vor. Rochieren ist auch in Ordnung, aber Ne5 ist der aktive Plan dieses Repertoires.' },
+    { pre: 'd4 d5 Bf4 c5 e3 Nc6 c3 Qb6', prompt: 'Die schwarze Dame greift b2 an. Wie gehst du damit um?', accept: ['Qb3'],
+      explain: '5.Qb3 deckt b2 und bietet den Damentausch an. Schlägt Schwarz auf b3, öffnet axb3 die a-Linie für deinen Turm.' },
+    { pre: 'd4 Nf6 Bf4 g6 e3 Bg7 Nf3 O-O Be2 d6', prompt: 'Schwarz plant ...Nh5, um deinen Läufer zu jagen. Welcher Bauernzug bereitet ein sicheres Rückzugsfeld vor?', accept: ['h3'],
+      explain: 'Nach 6.h3 kann dein Läufer auf ...Nh5 nach h2 zurückgehen und bleibt auf derselben Diagonale.' }
+  ];
+
+  function splitMoves(s) { return s ? s.split(' ') : []; }
+
+  /* ---------- Board component ---------- */
+  function Board(el, opts) {
+    this.el = el;
+    this.orientation = 'w';
+    this.game = null;
+    this.selected = null;
+    this.last = null;
+    this.hint = null;
+    this.interactive = false;
+    this.onMove = opts.onMove || null;
+    this.squares = {};
+    this.build();
+    this.initDrag();
+  }
+  Board.prototype.build = function () {
+    var self = this, r, f, sq, btn;
+    this.el.innerHTML = '';
+    this.squares = {};
+    for (r = 0; r < 8; r++) {
+      for (f = 0; f < 8; f++) {
+        var file = this.orientation === 'w' ? f : 7 - f;
+        var rank = this.orientation === 'w' ? 8 - r : r + 1;
+        sq = FILES.charAt(file) + rank;
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sq ' + (((file + rank) % 2 === 0) ? 'light' : 'dark');
+        btn.setAttribute('data-sq', sq);
+        btn.setAttribute('role', 'gridcell');
+        btn.tabIndex = (r === 7 && f === 0) ? 0 : -1;
+        btn.addEventListener('click', (function (s) { return function () { self.clickSquare(s); }; })(sq));
+        btn.addEventListener('keydown', (function (s) { return function (e) { self.keyNav(e, s); }; })(sq));
+        this.el.appendChild(btn);
+        this.squares[sq] = btn;
+      }
+    }
+  };
+  Board.prototype.initDrag = function () {
+    var self = this, drag = null;
+    function sqAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      while (el && el !== self.el && !(el.getAttribute && el.getAttribute('data-sq'))) el = el.parentNode;
+      return (el && el !== self.el) ? el.getAttribute('data-sq') : null;
+    }
+    this.el.addEventListener('pointerdown', function (e) {
+      if (!self.interactive || !self.game || e.button !== 0) return;
+      var sq = sqAt(e.clientX, e.clientY);
+      if (!sq) return;
+      var p = self.game.get(sq);
+      if (!p || p.color !== self.game.turn()) return;
+      drag = { from: sq, x: e.clientX, y: e.clientY, ghost: null, moved: false };
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (!drag.moved) {
+        if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return;
+        drag.moved = true;
+        self.selected = drag.from;
+        self.render();
+        var src = self.squares[drag.from], pc = src.querySelector('.pc');
+        var g = document.createElement('div');
+        g.className = 'drag-ghost';
+        g.innerHTML = pc.outerHTML;
+        g.style.fontSize = window.getComputedStyle(src).fontSize;
+        document.body.appendChild(g);
+        drag.ghost = g;
+        pc.style.opacity = '0.25';
+      }
+      e.preventDefault();
+      drag.ghost.style.left = e.clientX + 'px';
+      drag.ghost.style.top = e.clientY + 'px';
+    }, { passive: false });
+    function end(e) {
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      if (!d.moved) return;
+      if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+      var swallow = function (ev) { ev.stopPropagation(); self.el.removeEventListener('click', swallow, true); };
+      self.el.addEventListener('click', swallow, true);
+      setTimeout(function () { self.el.removeEventListener('click', swallow, true); }, 0);
+      var to = e.type === 'pointerup' ? sqAt(e.clientX, e.clientY) : null;
+      var ok = false, legal, i;
+      if (to && to !== d.from) {
+        legal = self.game.moves({ square: d.from, verbose: true });
+        for (i = 0; i < legal.length; i++) if (legal[i].to === to) ok = true;
+      }
+      self.selected = null;
+      self.render();
+      if (ok && self.onMove) self.onMove(d.from, to);
+    }
+    document.addEventListener('pointerup', end);
+    document.addEventListener('pointercancel', end);
+  };
+  Board.prototype.keyNav = function (e, sq) {
+    var dx = 0, dy = 0;
+    if (e.key === 'ArrowLeft') dx = -1; else if (e.key === 'ArrowRight') dx = 1;
+    else if (e.key === 'ArrowUp') dy = 1; else if (e.key === 'ArrowDown') dy = -1;
+    else return;
+    e.preventDefault();
+    if (this.orientation === 'b') { dx = -dx; dy = -dy; }
+    var f = FILES.indexOf(sq.charAt(0)) + dx, r = parseInt(sq.charAt(1), 10) + dy;
+    if (f < 0 || f > 7 || r < 1 || r > 8) return;
+    var next = this.squares[FILES.charAt(f) + r];
+    var k;
+    for (k in this.squares) { if (this.squares.hasOwnProperty(k)) this.squares[k].tabIndex = -1; }
+    next.tabIndex = 0;
+    next.focus();
+  };
+  Board.prototype.flip = function () {
+    this.orientation = this.orientation === 'w' ? 'b' : 'w';
+    this.build();
+    this.render();
+  };
+  Board.prototype.set = function (game, last) {
+    this.game = game;
+    this.last = last || null;
+    this.selected = null;
+    this.hint = null;
+    this.render();
+  };
+  Board.prototype.render = function () {
+    if (!this.game) return;
+    var targets = {}, k, i, moves;
+    if (this.selected) {
+      moves = this.game.moves({ square: this.selected, verbose: true });
+      for (i = 0; i < moves.length; i++) targets[moves[i].to] = true;
+    }
+    for (k in this.squares) {
+      if (!this.squares.hasOwnProperty(k)) continue;
+      var btn = this.squares[k];
+      var p = this.game.get(k);
+      var cls = btn.className.split(' ').slice(0, 2).join(' ');
+      if (this.last && (this.last.from === k || this.last.to === k)) cls += ' last';
+      if (this.selected === k) cls += ' sel';
+      if (this.hint && this.hint.indexOf(k) !== -1) cls += ' hint';
+      if (targets[k]) cls += ' target' + (p ? ' occ' : '');
+      btn.className = cls;
+      var html = '';
+      if (p) html += '<span class="pc ' + p.color + '" aria-hidden="true">' + GLYPH[p.color][p.type] + '</span>';
+      var file = k.charAt(0), rank = k.charAt(1);
+      var bottomRank = this.orientation === 'w' ? '1' : '8';
+      var leftFile = this.orientation === 'w' ? 'a' : 'h';
+      if (rank === bottomRank) html += '<span class="co f" aria-hidden="true">' + file + '</span>';
+      if (file === leftFile) html += '<span class="co r" aria-hidden="true">' + rank + '</span>';
+      btn.innerHTML = html;
+      btn.setAttribute('aria-label', k + (p ? ', ' + (p.color === 'w' ? 'Weiß: ' : 'Schwarz: ') + NAME[p.type] : ', leer') + (targets[k] ? ', legaler Zug' : ''));
+    }
+  };
+  Board.prototype.clickSquare = function (sq) {
+    if (!this.interactive || !this.game) return;
+    var p = this.game.get(sq);
+    if (this.selected) {
+      if (sq === this.selected) { this.selected = null; this.render(); return; }
+      var legal = this.game.moves({ square: this.selected, verbose: true });
+      var i, found = null;
+      for (i = 0; i < legal.length; i++) if (legal[i].to === sq) { found = legal[i]; break; }
+      if (found) {
+        var from = this.selected;
+        this.selected = null;
+        if (this.onMove) this.onMove(from, sq);
+        return;
+      }
+    }
+    if (p && p.color === this.game.turn()) { this.selected = sq; } else { this.selected = null; }
+    this.render();
+  };
+
+  function sanFor(game, from, to) {
+    var t = new Chess(game.fen());
+    var m = t.move({ from: from, to: to, promotion: 'q' });
+    return m ? m.san : null;
+  }
+  function movesText(list, upto, highlightIndex) {
+    var out = [], i;
+    for (i = 0; i < upto; i++) {
+      var txt = (i % 2 === 0 ? (i / 2 + 1) + '.' : '') + list[i];
+      if (i === highlightIndex) txt = '<span class="cur">' + txt + '</span>';
+      out.push(txt);
+    }
+    return out.join(' ');
+  }
+  function setFb(el, text, kind) {
+    el.className = 'feedback' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+  }
+
+  /* ---------- Line trainer ---------- */
+  var T = { line: null, idx: 0, ply: 0, game: new Chess(), mistakes: 0, hintStage: 0, busy: false, done: {}, timer: null, stage: 0 };
+
+  /* Stages: train a long line up to move 8, move 12, or in full (0). */
+  var STAGES = [8, 12, 0];
+  var TRAINEE_IS_WHITE = true;
+  function stagePlies(totalPlies, stage, traineeIsWhite) {
+    if (!stage) return totalPlies;
+    return Math.min(traineeIsWhite ? stage * 2 - 1 : stage * 2, totalPlies);
+  }
+  function availableStages(totalPlies, traineeIsWhite) {
+    var out = [], i;
+    for (i = 0; i < STAGES.length; i++) {
+      if (!STAGES[i] || stagePlies(totalPlies, STAGES[i], traineeIsWhite) < totalPlies) out.push(STAGES[i]);
+    }
+    return out;
+  }
+  function stageName(stage) { return stage ? 'Bis Zug ' + stage : 'Ganze Variante'; }
+  function doneKey(id) { return id + ':' + T.stage; }
+  var trainBoard = new Board(document.getElementById('trainBoard'), { onMove: trainerMove });
+  var picker = document.getElementById('linePicker');
+  var trainFb = document.getElementById('trainFeedback');
+
+  function buildPicker() {
+    var i;
+    picker.innerHTML = '';
+    for (i = 0; i < LINES.length; i++) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn' + (T.done[doneKey(LINES[i].id)] ? ' done' : '');
+      b.textContent = LINES[i].name;
+      b.setAttribute('aria-pressed', T.idx === i && T.line ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Train line: ' + LINES[i].name + (T.done[doneKey(LINES[i].id)] ? ' (abgeschlossen)' : ''));
+      b.addEventListener('click', (function (n) { return function () { startLine(n); }; })(i));
+      li.appendChild(b);
+      picker.appendChild(li);
+    }
+  }
+  function buildStagePicker() {
+    var sp = document.getElementById('stagePicker'), row = document.getElementById('stageRow'), stages, i;
+    sp.innerHTML = '';
+    if (!T.line) { row.hidden = true; return; }
+    stages = availableStages(splitMoves(T.line.moves).length, TRAINEE_IS_WHITE);
+    row.hidden = stages.length < 2;
+    if (stages.length < 2) return;
+    for (i = 0; i < stages.length; i++) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.textContent = stageName(stages[i]);
+      b.setAttribute('aria-pressed', T.stage === stages[i] ? 'true' : 'false');
+      b.addEventListener('click', (function (st) { return function () { chooseStage(st); }; })(stages[i]));
+      li.appendChild(b);
+      sp.appendChild(li);
+    }
+  }
+  function chooseStage(st) {
+    T.stage = st;
+    startLine(T.idx);
+    // The pickers are rebuilt, so put keyboard focus back on the chosen stage and announce it.
+    var pressed = document.querySelector('#stagePicker button[aria-pressed="true"]');
+    if (pressed) pressed.focus();
+    setFb(trainFb, (st ? 'Training bis Zug ' + st : 'Training der ganzen Variante') + '. Dein Zug als Weiß.', '');
+  }
+  function fullLineMoves() { return splitMoves(T.line.moves); }
+  function lineMoves() {
+    var all = fullLineMoves();
+    return all.slice(0, stagePlies(all.length, T.stage, TRAINEE_IS_WHITE));
+  }
+  function updateTrainUI() {
+    var mv = T.line ? lineMoves() : [];
+    document.getElementById('trainMoves').innerHTML = movesText(mv, T.ply, T.ply - 1) || '<span class="small">Ausgangsstellung<\/span>';
+    var count = 0, i;
+    for (i = 0; i < LINES.length; i++) if (T.done[doneKey(LINES[i].id)]) count++;
+    document.getElementById('trainStats').textContent = 'Abgeschlossene Varianten ' + (T.stage ? 'bis Zug ' + T.stage : 'komplett') + ': ' + count + ' / ' + LINES.length + (T.line ? ' · Fehler in dieser Variante: ' + T.mistakes : '');
+  }
+  function startLine(n) {
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    T.idx = n;
+    T.line = LINES[n];
+    if (availableStages(fullLineMoves().length, TRAINEE_IS_WHITE).indexOf(T.stage) === -1) T.stage = 0;
+    T.ply = 0;
+    T.mistakes = 0;
+    T.hintStage = 0;
+    T.busy = false;
+    T.game = new Chess();
+    document.getElementById('lineName').textContent = T.line.name;
+    document.getElementById('lineBlurb').textContent = T.line.blurb;
+    trainBoard.interactive = true;
+    trainBoard.set(T.game, null);
+    setFb(trainFb, 'Dein Zug als Weiß.', '');
+    buildPicker();
+    buildStagePicker();
+    updateTrainUI();
+  }
+  function trainerMove(from, to) {
+    if (!T.line || T.busy) return;
+    var mv = lineMoves();
+    var expected = mv[T.ply];
+    var san = sanFor(T.game, from, to);
+    if (san === expected) {
+      var m = T.game.move(expected);
+      T.ply++;
+      T.hintStage = 0;
+      trainBoard.set(T.game, m);
+      updateTrainUI();
+      afterUserMove();
+    } else {
+      T.mistakes++;
+      trainBoard.set(T.game, trainBoard.last);
+      setFb(trainFb, (san || 'Der Zug') + ' ist hier nicht der Repertoirezug. Versuch es noch einmal oder drück auf „Tipp“.', 'bad');
+      updateTrainUI();
+    }
+  }
+  function afterUserMove() {
+    var mv = lineMoves();
+    if (T.ply >= mv.length) { finishLine(); return; }
+    setFb(trainFb, 'Richtig. Schwarz denkt nach…', 'good');
+    T.busy = true;
+    var doReply = function () {
+      T.timer = null;
+      var m = T.game.move(mv[T.ply]);
+      T.ply++;
+      T.busy = false;
+      trainBoard.set(T.game, m);
+      updateTrainUI();
+      if (T.ply >= mv.length) { finishLine(); return; }
+      setFb(trainFb, 'Schwarz spielte ' + m.san + '. Du bist am Zug.', '');
+    };
+    if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
+  }
+  function finishLine() {
+    var partial = lineMoves().length < fullLineMoves().length;
+    T.done[doneKey(T.line.id)] = true;
+    trainBoard.interactive = false;
+    setFb(trainFb, (partial ? 'Etappe geschafft' : 'Variante geschafft') + (T.mistakes ? ' mit ' + T.mistakes + ' Fehler' + (T.mistakes === 1 ? '' : '') : ' ohne Fehler') + '. ' +
+      (partial ? 'Du kennst diese Variante bis Zug ' + T.stage + '. Wähle eine längere Etappe, um tiefer zu gehen.' : T.line.note), 'good');
+    buildPicker();
+    updateTrainUI();
+  }
+  document.getElementById('hintBtn').addEventListener('click', function () {
+    if (!T.line || T.busy || T.ply >= lineMoves().length) return;
+    var t = new Chess(T.game.fen());
+    var m = t.move(lineMoves()[T.ply]);
+    if (T.hintStage === 0) {
+      trainBoard.hint = [m.from];
+      setFb(trainFb, 'Tipp: Zieh diese Figur: ' + NAME[m.piece] + ' auf ' + m.from + '.', '');
+      T.hintStage = 1;
+    } else {
+      trainBoard.hint = [m.from, m.to];
+      setFb(trainFb, 'Der Zug ist ' + m.san + '.', '');
+    }
+    trainBoard.render();
+  });
+  document.getElementById('resetBtn').addEventListener('click', function () { if (T.line) startLine(T.idx); });
+  document.getElementById('flipBtn').addEventListener('click', function () { trainBoard.flip(); });
+  document.getElementById('nextLineBtn').addEventListener('click', function () { startLine(T.line ? (T.idx + 1) % LINES.length : 0); });
+
+  /* ---------- Quiz ---------- */
+  var Q = { i: 0, score: 0, answered: 0, game: null, locked: false };
+  var quizBoard = new Board(document.getElementById('quizBoard'), { onMove: quizMove });
+  var quizFb = document.getElementById('quizFeedback');
+  function loadQuestion() {
+    var item = QUIZ[Q.i], mv = splitMoves(item.pre), g = new Chess(), last = null, i;
+    for (i = 0; i < mv.length; i++) last = g.move(mv[i]);
+    Q.game = g;
+    Q.locked = false;
+    quizBoard.interactive = true;
+    quizBoard.set(g, last);
+    document.getElementById('quizTitle').textContent = 'Frage ' + (Q.i + 1) + ' von ' + QUIZ.length;
+    document.getElementById('quizPrompt').innerHTML = '<span class="small">Nach ' + movesText(mv, mv.length, -1) + '</span><br>' + item.prompt;
+    setFb(quizFb, 'Dein Zug (Weiß).', '');
+    document.getElementById('quizNext').disabled = true;
+    document.getElementById('quizNext').textContent = Q.i === QUIZ.length - 1 ? 'Ergebnis anzeigen' : 'Nächste Frage';
+    updateScore();
+  }
+  function updateScore() { document.getElementById('quizScore').textContent = 'Punkte: ' + Q.score + ' / ' + Q.answered; }
+  function quizMove(from, to) {
+    if (Q.locked) return;
+    var item = QUIZ[Q.i];
+    var san = sanFor(Q.game, from, to);
+    var ok = item.accept.indexOf(san) !== -1;
+    Q.locked = true;
+    Q.answered++;
+    if (ok) Q.score++;
+    var m = Q.game.move(ok ? san : item.accept[0]);
+    quizBoard.interactive = false;
+    quizBoard.set(Q.game, m);
+    setFb(quizFb, (ok ? 'Richtig! ' : 'Nicht ganz — dein Zug: ' + san + '. Die Lösung ist ' + item.accept[0] + '. ') + item.explain, ok ? 'good' : 'bad');
+    document.getElementById('quizNext').disabled = false;
+    updateScore();
+  }
+  document.getElementById('quizNext').addEventListener('click', function () {
+    if (Q.i < QUIZ.length - 1) { Q.i++; loadQuestion(); return; }
+    var pct = Math.round(100 * Q.score / QUIZ.length);
+    document.getElementById('quizTitle').textContent = 'Quiz beendet';
+    document.getElementById('quizPrompt').textContent = '';
+    setFb(quizFb, 'Deine Punktzahl: ' + Q.score + ' / ' + QUIZ.length + ' (' + pct + '%). ' + (pct === 100 ? 'Ausgezeichnet — du kennst dein Londoner System.' : 'Geh den Variantentrainer noch einmal durch und versuch es dann erneut.'), pct >= 70 ? 'good' : '');
+    document.getElementById('quizNext').disabled = true;
+  });
+  document.getElementById('quizRestart').addEventListener('click', function () { Q.i = 0; Q.score = 0; Q.answered = 0; loadQuestion(); });
+
+  /* ---------- Init ---------- */
+  buildPicker();
+  trainBoard.set(new Chess(), null);
+  updateTrainUI();
+  loadQuestion();
+
+  window.EKSLondon = { LINES: LINES, QUIZ: QUIZ, state: { T: T, Q: Q }, stagePlies: stagePlies, availableStages: availableStages };
+})();
+</script>
+</body>
+</html>
