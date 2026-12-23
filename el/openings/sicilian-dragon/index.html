@@ -2,7 +2,7 @@
 <html lang="el">
 <head>
 <meta charset="utf-8">
-<meta name="eks-i18n" content="el; source 479624fd5680">
+<meta name="eks-i18n" content="el; source 64bc25a3efdf">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Σικελική άμυνα: Δράκος — Ellis Knowledge Studio Σκάκι</title>
 <link rel="canonical" href="https://chess.ellisknowledgestudio.com/el/openings/sicilian-dragon/">
@@ -312,7 +312,7 @@ section { padding: 28px 0; }
       <h2 id="next-h">Συνεχίστε</h2>
       <p>Δουλέψτε τις βαριάντες με επανάληψη κατά διαστήματα στην εξάσκηση ανοιγμάτων, ή στήστε οποιαδήποτε θέση αυτής της σελίδας στη σκακιέρα ανάλυσης και ελέγξτε την με το Stockfish.</p>
       <div class="links">
-        <a href="/el/openings-trainer.html">Εξάσκηση ανοιγμάτων →</a> <a class="alt" href="/el/analysis-board.html">Σκακιέρα ανάλυσης →</a> <a class="alt" href="/el/openings/">Όλοι οι οδηγοί ανοιγμάτων →</a>
+        <a href="/el/openings-trainer.html">Εξάσκηση ανοιγμάτων →</a> <a class="alt" href="/el/analysis-board.html">Σκακιέρα ανάλυσης →</a> <a class="alt" href="/el/openings/">Όλοι οι οδηγοί ανοιγμάτων →</a> <a class="alt" href="/middlegame/opposite-side-castling/">Σχέδια μέσου παιχνιδιού: Ροκέ σε αντίθετες πτέρυγες →</a>
       </div>
     </section>
 
@@ -650,7 +650,7 @@ section { padding: 28px 0; }
     document.getElementById('trainMoves').innerHTML = movesText(mv, T.ply, T.ply - 1) || '<span class="small">Αρχική θέση<\/span>';
     var count = 0, i;
     for (i = 0; i < LINES.length; i++) if (T.done[doneKey(LINES[i].id)]) count++;
-    document.getElementById('trainStats').textContent = 'Ολοκληρωμένες βαριάντες ' + (T.stage ? 'έως την κίνηση ' + T.stage : 'ως το τέλος') + ': ' + count + ' / ' + LINES.length + (T.line ? ' · Λάθη σε αυτή τη βαριάντα: ' + T.mistakes : '');
+    document.getElementById('trainStats').textContent = 'Ολοκληρωμένες βαριάντες ' + (T.stage ? 'παίζουν ' + T.stage : 'ως το τέλος') + ': ' + count + ' / ' + LINES.length + (T.line ? ' · Λάθη σε αυτή τη βαριάντα: ' + T.mistakes : '');
   }
   function startLine(n) {
     if (T.timer) { clearTimeout(T.timer); T.timer = null; }
@@ -714,7 +714,7 @@ section { padding: 28px 0; }
     T.done[doneKey(T.line.id)] = true;
     trainBoard.interactive = false;
     setFb(trainFb, (partial ? 'Το στάδιο ολοκληρώθηκε' : 'Η βαριάντα ολοκληρώθηκε') + (T.mistakes ? ' — λάθη: ' + T.mistakes + ' συνολικά' + (T.mistakes === 1 ? '' : '') : ' χωρίς λάθη') + '. ' +
-      (partial ? 'Ξέρετε αυτή τη βαριάντα έως την κίνηση ' + T.stage + '. Διαλέξτε μεγαλύτερο στάδιο για να προχωρήσετε.' : T.line.note), 'good');
+      (partial ? 'Ξέρετε αυτή τη βαριάντα έως την κίνηση ' + T.stage + '. Επιλέξτε μεγαλύτερο στάδιο για να πάτε πιο βαθιά.' : T.line.note), 'good');
     buildPicker();
     updateTrainUI();
   }
@@ -748,7 +748,7 @@ section { padding: 28px 0; }
       var p = document.createElement('p'); p.textContent = TRAPS[i].text;
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'btn'; b.textContent = 'Δείτε στη σκακιέρα';
-      b.setAttribute('aria-label', 'Εμφάνιση: ' + TRAPS[i].title + ' στη σκακιέρα');
+      b.setAttribute('aria-label', 'Show ' + TRAPS[i].title + ' στη σκακιέρα');
       b.addEventListener('click', (function (n) { return function () { loadTrap(n); }; })(i));
       d.appendChild(h); d.appendChild(p); d.appendChild(b);
       list.appendChild(d);
