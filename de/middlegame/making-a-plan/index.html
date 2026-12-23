@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="eks-i18n" content="de; source 98cc7d50ef60">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Einen Plan jenseits der Eröffnung fassen — Ellis Knowledge Studio Schach</title>
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/de/middlegame/making-a-plan/">
+<link rel="alternate" hreflang="en" href="https://chess.ellisknowledgestudio.com/middlegame/making-a-plan/">
+<link rel="alternate" hreflang="es" href="https://chess.ellisknowledgestudio.com/es/middlegame/making-a-plan/">
+<link rel="alternate" hreflang="fr" href="https://chess.ellisknowledgestudio.com/fr/middlegame/making-a-plan/">
+<link rel="alternate" hreflang="el" href="https://chess.ellisknowledgestudio.com/el/middlegame/making-a-plan/">
+<link rel="alternate" hreflang="de" href="https://chess.ellisknowledgestudio.com/de/middlegame/making-a-plan/">
+<link rel="alternate" hreflang="x-default" href="https://chess.ellisknowledgestudio.com/middlegame/making-a-plan/">
+<meta name="description" content="Wie man im Mittelspiel einen Plan fasst, für Vereinsspieler: vier Fragen zu Königssicherheit, Bauernstruktur, deiner schlechtesten Figur und schwachen Feldern, und wie aus den Antworten ein Plan wird. Fünf Musterstellungen und zehn Aufgaben, alle mit Stockfish geprüft.">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f1e7;
+  --surface: #fffdf8;
+  --ink: #1f2328;
+  --muted: #5d6470;
+  --line: #e2d9c8;
+  --accent: #8a5a2b;
+  --accent-ink: #ffffff;
+  --accent-soft: #f1e4d2;
+  --good: #2f7d4f;
+  --good-soft: #e3f2e8;
+  --bad: #b3402e;
+  --bad-soft: #f7e3df;
+  --sq-light: #efd9b4;
+  --sq-dark: #b58863;
+  --sq-sel: #f4e46a;
+  --sq-last: rgba(214, 196, 60, 0.55);
+  --sq-hint: rgba(47, 125, 79, 0.55);
+  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+/* Header and nav */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
+.logo { text-decoration: none; color: var(--ink); line-height: 1.15; }
+.logo strong { display: block; font-family: var(--font-head); font-size: 1.1rem; }
+.logo span { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.site-nav a { text-decoration: none; color: var(--muted); font-size: .92rem; font-weight: 500; }
+.site-nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 40px 0 24px; }
+.eyebrow { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+h2 { font-size: 1.6rem; margin-top: 8px; }
+h3 { font-size: 1.15rem; }
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 720px; margin: 0 0 16px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tags li { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 600; }
+
+section { padding: 28px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.card p { margin: 0 0 8px; }
+.card ul { margin: 0; padding-left: 20px; }
+.moves-inline { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; }
+
+/* Board */
+.board-shell { width: 100%; max-width: 480px; }
+.board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; aspect-ratio: 1 / 1; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; user-select: none; }
+.sq { position: relative; border: 0; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(1.5rem, 8.2vw, 2.6rem); line-height: 1; cursor: pointer; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.sq.light { background: var(--sq-light); }
+.sq.dark { background: var(--sq-dark); }
+.sq.last::before { content: ""; position: absolute; inset: 0; background: var(--sq-last); }
+.sq.sel::before { content: ""; position: absolute; inset: 0; background: var(--sq-sel); opacity: .8; }
+.sq.hint::before { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 4px var(--sq-hint); background: rgba(47,125,79,.18); }
+.sq.target::after { content: ""; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(31,35,40,.28); }
+.sq.target.occ::after { width: 86%; height: 86%; background: transparent; border: 4px solid rgba(31,35,40,.3); }
+.sq .pc { position: relative; z-index: 1; }
+.sq .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.sq .pc.b { color: #111; }
+.sq .co { position: absolute; z-index: 1; font-family: var(--font-body); font-size: .62rem; font-weight: 600; pointer-events: none; }
+.sq .co.f { right: 3px; bottom: 1px; }
+.sq .co.r { left: 3px; top: 1px; }
+.sq.light .co { color: var(--sq-dark); }
+.sq.dark .co { color: var(--sq-light); }
+.board { touch-action: none; }
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; transform: translate(-50%, -50%); line-height: 1; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.drag-ghost .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.drag-ghost .pc.b { color: #111; }
+
+/* Trainer layout */
+.tool { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 24px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.panel h3 { margin-bottom: 6px; }
+.stage-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.stage-row[hidden] { display: none; }
+.stage-row .line-picker { margin: 0; }
+.line-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.btn { font: inherit; font-size: .92rem; font-weight: 600; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 14px; cursor: pointer; min-height: 40px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn.done::after { content: " \2713"; color: var(--good); }
+.btn:disabled { opacity: .5; cursor: default; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.feedback { border-radius: 8px; padding: 10px 14px; margin: 12px 0; background: var(--accent-soft); min-height: 48px; }
+.feedback.good { background: var(--good-soft); color: var(--good); }
+.feedback.bad { background: var(--bad-soft); color: var(--bad); }
+.movelist { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--bg); border-radius: 8px; padding: 10px 12px; min-height: 44px; word-wrap: break-word; }
+.movelist .cur { background: var(--sq-sel); border-radius: 4px; padding: 0 2px; }
+.small { font-size: .88rem; color: var(--muted); }
+.score { font-weight: 600; }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+.links a { display: inline-block; text-decoration: none; background: var(--accent); color: var(--accent-ink); padding: 10px 18px; border-radius: 8px; font-weight: 600; }
+.links a.alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+
+.site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; margin-top: 24px; font-size: .78rem; letter-spacing: .14em; color: var(--muted); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+@media (max-width: 820px) {
+  .tool { grid-template-columns: 1fr; padding: 14px; }
+  .board-shell { margin: 0 auto; }
+}
+/* Middlegame pages */
+.pos-picker .btn { min-width: 44px; padding: 8px 10px; }
+.quiz-card { max-width: 720px; }
+.opts[hidden] { display: none; }
+.opts { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.btn.opt { width: 100%; text-align: left; font-weight: 500; }
+.btn.opt:disabled { opacity: 1; }
+.btn.opt.right { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.btn.opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.card ul li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/middlegame/making-a-plan/" hreflang="en" lang="en">English</a><a href="/es/middlegame/making-a-plan/" hreflang="es" lang="es">Español</a><a href="/fr/middlegame/making-a-plan/" hreflang="fr" lang="fr">Français</a><a href="/el/middlegame/making-a-plan/" hreflang="el" lang="el">Ελληνικά</a><b>Deutsch</b><span class="lm-note">Englische Notation: K = König, Q = Dame, R = Turm, B = Läufer, N = Springer</span></div></div><!-- LANG-MENU:END -->
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/de/" aria-label="Startseite von Ellis Knowledge Studio Schach"><strong>Ellis Knowledge Studio</strong><span>Schach</span></a>
+    <nav class="site-nav" aria-label="Hauptmenü">
+      <ul>
+        <li><a href="/de/">Start</a></li>
+        <li><a href="/de/analysis-board.html">Analysebrett</a></li>
+        <li><a href="/de/openings-trainer.html">Eröffnungstrainer</a></li>
+        <li><a href="/de/openings/">Eröffnungsratgeber</a></li>
+        <li><a href="/de/middlegame/" class="current">Mittelspiel</a></li>
+        <li><a href="/de/checkmate-academy.html">Mattakademie</a></li>
+        <li><a href="/de/endgames/">Endspiele</a></li>
+        <li><a href="/coach/">KI-Trainer</a></li>
+        <li><a href="/junior-coaching.html">Jugendtraining</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">Mittelspiel · Strategie &amp; Pläne</p>
+      <h1>Einen Plan jenseits der Eröffnung fassen</h1>
+      <p class="lead">Deine Figuren sind entwickelt, dein König hat rochiert, und dein Eröffnungswissen ist zu Ende. Was nun? Ein Plan muss nicht tief sein. Stell dir vier Fragen zur Stellung vor dir: Wessen König steht unsicherer, was sagt die Bauernstruktur, welche deiner Figuren tut am wenigsten, und wo sind die schwachen Felder? Die Antworten sagen dir, auf welchem Teil des Bretts du spielen sollst und wozu deine nächsten Züge dienen.</p>
+      <ul class="tags" aria-label="Details zur Seite">
+        <li>Strategie</li>
+        <li>Vereinsniveau</li>
+        <li>5 Musterstellungen</li>
+        <li>10 Aufgaben</li>
+      </ul>
+    </div>
+
+    <section id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Überblick</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>1. Königssicherheit</h3>
+          <ul>
+            <li><strong>Ein König steckt im Zentrum fest?</strong> Öffne Linien gegen ihn, bevor er rochieren kann.</li>
+            <li><strong>Ungleichseitige Rochaden?</strong> Es ist ein Wettlauf. Lass die Bauern vor dem gegnerischen König vorrücken.</li>
+            <li><strong>Beide Könige sicher?</strong> Es eilt nicht. Geh zu den anderen drei Fragen über.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2. Bauernstruktur</h3>
+          <ul>
+            <li><strong>Bauernketten</strong> zeigen auf den Flügel, auf dem du Raum hast. Spiel dort.</li>
+            <li><strong>Greif die Basis an.</strong> Eine Kette ist nur so stark wie der hinterste Bauer.</li>
+            <li><strong>Schwache Bauern</strong>, die kein anderer Bauer decken kann, sind Ziele, die du immer wieder angreifen kannst.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>3. Deine schlechteste Figur</h3>
+          <ul>
+            <li><strong>Finde sie.</strong> Welche Figur hat die wenigsten nützlichen Felder oder steht den anderen im Weg?</li>
+            <li><strong>Zieh sie um.</strong> Zwei oder drei ruhige Züge, um ein gutes Feld zu erreichen, sind selten verschwendet.</li>
+            <li><strong>Beengt?</strong> Tausche Figuren, damit die übrigen Platz haben.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>4. Schwache Felder</h3>
+          <ul>
+            <li><strong>Ein Loch</strong> ist ein Feld, das kein gegnerischer Bauer je decken kann. Es ist ein Zuhause für einen Springer.</li>
+            <li><strong>Beseitige zuerst die Verteidiger</strong> des Feldes und besetze es dann.</li>
+            <li><strong>Fehlt ein Läufer?</strong> Die Felder seiner Farbe sind schwach, vor allem in der Nähe des Königs.</li>
+          </ul>
+        </div>
+      </div>
+
+
+    <section id="openings" aria-labelledby="openings-h">
+      <h2 id="openings-h">Welche Eröffnungen führen hierher?</h2>
+      <div class="card">
+        <p>Jede Eröffnung führt in ein Mittelspiel, das einen Plan braucht. Diese Ratgeber auf der Seite erreichen die Stellungen dieser Seite:</p>
+        <ul>
+          <li><a href="/de/openings/french-defence/">Französische Verteidigung</a> und <a href="/de/openings/kings-indian-defence/">Königsindische Verteidigung</a>: blockierte Zentren, in denen die Bauernketten jeder Seite zeigen, wo sie spielen soll.</li>
+          <li><a href="/de/openings/ruy-lopez/">Spanische Partie</a> und <a href="/de/openings/italian-game/">Italienische Partie</a>: langsames Manövrieren, mit der Springerreise von d2 über f1 nach g3.</li>
+          <li><a href="/de/openings/sicilian-sveshnikov/">Sizilianisch, Sweschnikow-Variante</a>: der Kampf um das Loch auf d5.</li>
+          <li><a href="/de/openings/sicilian-najdorf/">Sizilianisch, Najdorf-Variante</a>: ungleichseitige Rochaden und ein Bauernsturm auf jeder Seite.</li>
+          <li><a href="/de/openings/nimzo-indian-defence/">Nimzowitsch-Indische Verteidigung</a>: Schwarz spielt gegen die weißen Doppelbauern auf der c-Linie.</li>
+          <li><a href="/de/openings/queens-gambit-declined/">Abgelehntes Damengambit</a>: der Minoritätsangriff für Weiß und die Befreiung einer beengten Stellung für Schwarz.</li>
+        </ul>
+      </div>
+
+
+    <section id="learn" aria-labelledby="learn-h">
+      <h2 id="learn-h">Lernen: die Leitideen</h2>
+      <p class="small">Wähle eine Idee und geh die Züge mit „Weiter“ durch. Das erste Brett stellt alle vier Fragen zu einer Stellung, die anderen vier behandeln je eine Frage.</p>
+      <ul class="line-picker" id="learnTabs" aria-label="Idee"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="learnBoard" class="board" role="grid" aria-label="Brett mit Musterstellung"></div>
+        </div>
+        <div class="panel">
+          <h3 id="learnTitle"></h3>
+          <p class="small" id="learnFrom"></p>
+          <div class="feedback" id="learnText" role="status" aria-live="polite"></div>
+          <div class="movelist" id="learnMoves" aria-label="Bisher gezeigte Züge"></div>
+          <div class="controls">
+            <button class="btn" id="learnPrev" type="button" aria-label="Vorheriger Zug">← Zurück</button>
+            <button class="btn primary" id="learnNext" type="button" aria-label="Nächster Zug">Weiter →</button>
+            <button class="btn" id="learnFlip" type="button" aria-label="Brett drehen">Brett drehen</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="train" aria-labelledby="train-h">
+      <h2 id="train-h">Training: den Plan finden, den Zug finden</h2>
+      <p class="small">Zehn Stellungen. Bei <strong>Finde den Zug</strong> spielst du den Zug auf dem Brett: Klick eine Figur und dann ihr Zielfeld an oder zieh sie; die Antworten werden für dich gespielt. Bei <strong>Was ist der Plan?</strong> wählst du einen von drei Plänen. Jede Stellung wurde mit Stockfish geprüft.</p>
+      <ul class="line-picker pos-picker" id="posPicker" aria-label="Wähle eine Stellung"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="trainBoard" class="board" role="grid" aria-label="Trainingsbrett"></div>
+        </div>
+        <div class="panel">
+          <h3 id="trainTitle"></h3>
+          <p class="small" id="trainFrom"></p>
+          <p id="trainPrompt"></p>
+          <ul class="opts" id="planOpts" aria-label="Pläne zur Auswahl" hidden></ul>
+          <div class="feedback" id="trainFeedback" role="status" aria-live="polite"></div>
+          <div class="movelist" id="trainMoves" aria-label="Bisher gespielte Züge"></div>
+          <div class="controls">
+            <button class="btn" id="hintBtn" type="button" aria-label="Tipp anzeigen">Tipp</button>
+            <button class="btn" id="solveBtn" type="button" aria-label="Lösung anzeigen">Lösung zeigen</button>
+            <button class="btn" id="retryBtn" type="button" aria-label="Diese Stellung noch einmal versuchen">Nochmal</button>
+            <button class="btn" id="flipBtn" type="button" aria-label="Brett drehen">Brett drehen</button>
+            <button class="btn primary" id="nextPosBtn" type="button" aria-label="Zur nächsten Stellung">Nächste Stellung</button>
+          </div>
+          <p class="small score" id="trainStats" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" aria-labelledby="quiz-h">
+      <h2 id="quiz-h">Kurzes Quiz</h2>
+      <div class="card quiz-card">
+        <h3 id="quizTitle"></h3>
+        <p id="quizPrompt"></p>
+        <ul class="opts" id="quizOpts" aria-label="Antworten"></ul>
+        <div class="feedback" id="quizFeedback" role="status" aria-live="polite"></div>
+        <div class="controls">
+          <button class="btn primary" id="quizNext" type="button">Nächste Frage</button>
+          <button class="btn" id="quizRestart" type="button" aria-label="Quiz neu starten">Quiz neu starten</button>
+        </div>
+        <p class="small score" id="quizScore" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="next" aria-labelledby="next-h">
+      <h2 id="next-h">Weiter geht's</h2>
+      <p>Nimm eine Stellung aus einer deiner eigenen Partien, kurz nach der Eröffnung, und stell die vier Fragen, bevor du dir Züge ansiehst. Prüfe deinen Plan dann auf dem Analysebrett. Die Seite über den isolierten Damenbauern zeigt dieselbe Methode ausführlich an einer Struktur, und Pläne enden oft mit einer Taktik, also halte die Seite über Gabeln griffbereit.</p>
+      <div class="links">
+        <a href="/de/analysis-board.html">Analysebrett →</a> <a class="alt" href="/de/middlegame/">Mittelspiel-Übersicht →</a> <a class="alt" href="/de/middlegame/isolated-queens-pawn/">Der isolierte Damenbauer →</a> <a class="alt" href="/de/middlegame/forks/">Gabeln →</a> <a class="alt" href="/de/openings/">Eröffnungsratgeber →</a>
+      </div>
+
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">ELLIS KNOWLEDGE STUDIO · SCHACH · EINEN PLAN FASSEN</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var REPLY_DELAY = (typeof window.EKS_REPLY_DELAY === 'number') ? window.EKS_REPLY_DELAY : 450;
+  var FILES = 'abcdefgh';
+  var GLYPH = { w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' },
+                b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' } };
+  var NAME = { k: 'König', q: 'Dame', r: 'Turm', b: 'Läufer', n: 'Springer', p: 'Bauer' };
+
+  /* ---------- Positions (every FEN and move checked with chess.js; Train positions checked with Stockfish 16) ----------
+     set: 'learn' (model positions, one per tab) or 'train'.
+     type (train only): 'move' = find the move on the board; 'plan' = choose one of three plans (opts, answer).
+     pre: the moves that reach the FEN, where the position comes from a real line or game.
+     sol: the moves in SAN, starting with the side to move. In 'move' positions the user plays moves 1, 3, 5... and the replies are automatic.
+     In 'plan' positions sol holds the first move of the right plan. */
+  var POSITIONS = [
+    {id: "learn-questions",
+      set: "learn",
+      tab: "Die vier Fragen",
+      title: "Vier Fragen, ein Plan",
+      from: "Abgelehntes Damengambit, Abtauschvariante: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.cxd5 exd5 5.Bg5 c6 6.e3 Be7 7.Bd3 O-O 8.Qc2 Nbd7 9.Nf3 Re8 10.O-O Nf8",
+      pre: "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 e3 Be7 Bd3 O-O Qc2 Nbd7 Nf3 Re8 O-O Nf8",
+      fen: "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 w - - 9 11",
+      sol: ["Rab1", "a5", "a3", "Ne4", "Bxe7", "Qxe7", "b4"],
+      notes: ["Die Entwicklung ist abgeschlossen. Bevor du einen Zug wählst, stell vier Fragen. 1. Bauernstruktur: Weiß hat am Damenflügel zwei Bauern gegen drei schwarze und eine halboffene c-Linie. 2. Schlechteste Figur: Der Turm auf a1 tut nichts. 3. Schwache Felder: noch keine, aber der Bauer c6 würde zum Ziel, wenn der Bauer b7 verschwände. 4. Königssicherheit: Beide Könige stehen sicher, es eilt also nicht. Die Antworten zeigen in dieselbe Richtung: Spiel am Damenflügel.", "Der Turm verlässt seine Ecke und stellt sich hinter den b-Bauern. Ein Zug verbessert die schlechteste Figur und bereitet b4–b5 vor. Dieses Vorrücken von zwei Bauern gegen drei heißt Minoritätsangriff.", "Schwarz erschwert b4.", "Also unterstützt Weiß es zuerst. Ein Plan ist oft genau das: entscheiden, was man will, und es dann Zug für Zug vorbereiten.", "Auch Schwarz hat einen Plan. Der Springer geht auf das Zentrumsfeld e4 und bietet einen Läufertausch an, um die schwarze Stellung zu befreien.", "Weiß tauscht die Läufer.", "Die Dame schlägt zurück.", "Der Vorstoß kommt. Als Nächstes folgt b5, und werden die Bauern auf c6 getauscht, bleibt Schwarz ein schwacher Bauer auf der halboffenen c-Linie oder ein isolierter Bauer auf d5. Nichts davon wurde tief berechnet. Die Bauernstruktur hat Weiß gesagt, wo zu spielen ist, und die schlechteste Figur wurde unterwegs verbessert."] },
+    {id: "learn-structure",
+      set: "learn",
+      tab: "Bauernstruktur",
+      title: "Bauernketten zeigen dir, wo du spielen sollst",
+      from: "Französische Verteidigung, Vorstoßvariante: 1.e4 e6 2.d4 d5 3.e5 c5",
+      pre: "e4 e6 d4 d5 e5 c5",
+      fen: "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq c6 0 4",
+      sol: ["c3", "Nc6", "Nf3", "Qb6", "Be2", "cxd4", "cxd4", "Nh6", "Nc3", "Nf5"],
+      notes: ["Das Zentrum ist blockiert. Die weißen Bauern d4 und e5 bilden eine Kette, die auf den Königsflügel zeigt, die schwarzen Bauern e6 und d5 zeigen auf den Damenflügel. Jede Seite hat mehr Raum dort, wohin ihre Kette zeigt, und spielt deshalb dort. Schwarz hat schon mit ...c5 begonnen und greift d4 an, die Basis der weißen Kette.", "Weiß stützt die Basis. Fällt der Bauer d4, wird auch der Bauer e5 schwach.", "Ein zweiter Angreifer auf d4.", "Ein zweiter Verteidiger.", "Ein dritter Angreifer. Die Dame hat zugleich b2 im Blick, was den Läufer auf c1 an dessen Verteidigung bindet.", "Weiß entwickelt sich und bereitet die Rochade vor.", "Schwarz tauscht jetzt, damit der Bauer c3 die Kette nicht mehr zusammenhalten kann.", "Weiß schlägt zurück. Die Basis auf d4 wird jetzt nur noch von Figuren gedeckt.", "Der Springer will nach f5, von wo er d4 noch einmal angreift. Auf 8.Bxh6 spielt Schwarz 8...Qxb2, bevor er zurückschlägt.", "Weiß entwickelt sich.", "Dame, Springer c6 und Springer f5 greifen alle d4 an. Die ganze schwarze Eröffnung war ein einziger Plan: die Basis der Kette angreifen. Weiß muss sie vorerst verteidigen. Ist das Zentrum geschlossen, schau dir zuerst die Bauernketten an. Sie zeigen dir, welcher Flügel deiner ist und welchen Bauern du angreifen sollst."] },
+    {id: "learn-worst",
+      set: "learn",
+      tab: "Schlechteste Figur",
+      title: "Verbessere deine schlechteste Figur",
+      from: "Spanische Partie, Breyer-Variante: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3",
+      pre: "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3",
+      fen: "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1 b - - 0 9",
+      sol: ["Nb8", "d4", "Nbd7", "Nbd2", "Bb7", "Bc2", "Re8", "Nf1", "Bf8", "Ng3", "g6"],
+      notes: ["Nichts wird angegriffen, und nichts lässt sich gewinnen. In ruhigen Stellungen wie dieser such die Figur, die am wenigsten tut, und gib ihr eine bessere Aufgabe. Für Schwarz ist das der Springer auf c6: Er blockiert den c-Bauern und steht dem Läufer im Weg, der nach b7 will.", "Der Springer geht zurück, um ein besseres Feld zu erreichen. Er will nach d7.", "Weiß besetzt das Zentrum.", "Auf d7 stützt der Springer e5, gibt den c-Bauern frei und blockiert die lange Diagonale nicht mehr.", "Jetzt die schlechteste weiße Figur. Dieser Springer hat in der Nähe kein gutes Feld, also begibt er sich auf eine lange Reise.", "Der Läufer besetzt die Diagonale, die der Springer früher blockiert hat, und greift e4 an.", "Der weiße Läufer zieht sich zurück, um e4 zu decken. Er erwacht später wieder zum Leben, wenn sich das Zentrum öffnet.", "Der Turm verstärkt den Druck auf e4.", "Die zweite Etappe der Reise. Von f1 kann der Springer g3 oder e3 erreichen.", "Der schwarze Läufer geht nach Hause, nach f8, aus dem Weg des Turms und bereit für g7.", "Der Springer ist angekommen. Von g3 deckt er e4 und hat f5 und h5 im Blick, die Felder vor dem schwarzen König.", "Schwarz hält den Springer von f5 fern. Beide Seiten haben mehrere Züge darauf verwendet, eine oder zwei Figuren umzugruppieren, ohne eine einzige Drohung oder ein Schlagen, und beide Stellungen sind dadurch besser geworden. Das meinen starke Spieler, wenn sie davon sprechen, die schlechteste Figur zu verbessern."] },
+    {id: "learn-squares",
+      set: "learn",
+      tab: "Schwache Felder",
+      title: "Ein schwaches Feld ist ein Zuhause für eine Figur",
+      from: "Sizilianische Verteidigung, Sweschnikow-Variante: 1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 e5 6.Ndb5 d6",
+      pre: "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6",
+      fen: "r1bqkb1r/pp3ppp/2np1n2/1N2p3/4P3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 7",
+      sol: ["Bg5", "a6", "Na3", "b5", "Nd5", "Be7", "Bxf6", "Bxf6", "c3", "O-O", "Nc2"],
+      notes: ["Schwarz hat ...e5 gespielt, und der c-Bauer ist getauscht. Damit ist d5 ein Feld, das kein schwarzer Bauer je decken kann. Ein solches Feld nennt man ein Loch, und ein Loch im Zentrum ist ein ideales Zuhause für einen Springer. Dafür bekommt Schwarz aktive Figuren. Der Plan von Weiß ist, den Kampf um d5 zu gewinnen.", "Der Läufer fesselt den Springer auf f6, eine der Figuren, die d5 decken.", "Schwarz vertreibt den Springer von b5.", "Er muss vorerst an den Rand.", "Schwarz gewinnt Raum und nimmt dem Springer auf a3 das Feld c4.", "Der Springer landet im Loch. Kein Bauer kann ihn vertreiben.", "Schwarz löst die Fesselung.", "Weiß gibt den Läufer, um einen Verteidiger von d5 zu beseitigen. Ob ein Feld schwach ist, hängt davon ab, welche Figuren noch darum kämpfen können.", "Schwarz schlägt zurück und behält das Läuferpaar.", "Der Bauer nimmt dem schwarzen Springer d4 und b4 und öffnet einen Weg für den Springer auf a3.", "Schwarz rochiert.", "Die schlechteste weiße Figur, der Springer am Rand, ist unterwegs nach e3. Von dort unterstützt er seinen Partner auf d5, sodass der eine Springer den Platz des anderen einnimmt, falls dieser getauscht wird. Schwarz hat dafür das Läuferpaar und Spiel mit ...f5 oder ...a5, weshalb dies für beide Seiten eine Hauptvariante ist. Achte darauf, wie der Plan entstand: das Feld finden, seine Verteidiger beseitigen, die Figuren dorthin bringen."] },
+    {id: "learn-king",
+      set: "learn",
+      tab: "Königssicherheit",
+      title: "Ein König im Zentrum: Linien öffnen",
+      from: "Morphy – Herzog von Braunschweig und Graf Isouard, Paris 1858. Stellung nach 9.Bg5",
+      pre: "e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5",
+      fen: "rn2kb1r/pp2qppp/2p2n2/4p1B1/2B1P3/1QN5/PPP2PPP/R3K2R b KQkq - 1 9",
+      sol: ["b5", "Nxb5", "cxb5", "Bxb5+", "Nbd7", "O-O-O", "Rd8", "Rxd7", "Rxd7", "Rd1", "Qe6", "Bxd7+", "Nxd7", "Qb8+", "Nxb8", "Rd8#"],
+      notes: ["Die Königssicherheit kommt vor den anderen drei Fragen. Weiß hat vier Figuren entwickelt und kann auf beide Seiten rochieren. Der schwarze König steht noch auf e8, die Dame blockiert den Läufer auf f8, und die Türme schlafen. Wenn du in der Entwicklung voraus bist und der gegnerische König in der Mitte festsitzt, ist der Plan immer derselbe: Linien öffnen, bevor der König entkommen kann.", "Schwarz versucht, den Läufer zurückzudrängen. Ein Bauernzug, obwohl Schwarz sich entwickeln musste.", "Morphy gibt einen Springer für zwei Bauern, um die Linien zum König aufzureißen. Die Engine stimmt zu: Es ist mit mehr als zwei Bauern Abstand der beste Zug.", "Schwarz schlägt. Die Engine zieht 10...Qb4+ mit Damentausch vor, auch wenn Schwarz dann zwei Bauern weniger hat.", "Der Läufer kommt mit Schach herein.", "Die einzige Art, ohne sofortigen Materialverlust zu decken, aber jetzt ist dieser Springer an den König gefesselt.", "Die Rochade bringt den Turm mit Tempo auf die d-Linie: d7 ist dreimal angegriffen.", "Schwarz deckt erneut.", "Morphy schlägt trotzdem. Er gibt einen Turm für einen Springer, aber sein anderer Turm nimmt gleich dessen Platz ein. Der Angriff braucht Tempo, nicht Material.", "Schwarz schlägt zurück, und jetzt ist auch dieser Turm gefesselt.", "Die letzte weiße Figur greift ein. Jede weiße Figur ist am Angriff beteiligt, und der schwarze Läufer auf f8 und der Turm auf h8 haben sich immer noch nicht bewegt.", "Schwarz entfesselt den Springer auf f6 und bietet den Damentausch an.", "Schach. Der Läufer schlägt den gefesselten Turm.", "Der Springer muss zurückschlagen.", "Ein Damenopfer, um den Springer von der d-Linie wegzulenken.", "Erzwungen.", "Matt, mit den letzten beiden weißen Figuren. Zähl die Tempi: Schwarz hat Bauern- und Damenzüge gemacht, während Weiß sich entwickelte, und die Partie dauerte 17 Züge. Ist es dein König, der im Zentrum steht, ist der Plan das Spiegelbild: die Stellung geschlossen halten und rochieren."] },
+    {id: "plan-kid",
+      set: "train",
+      type: "plan",
+      kind: "Was ist der Plan?",
+      from: "Königsindische Verteidigung, Klassische Variante: 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5 7.O-O Nc6 8.d5 Ne7 9.Ne1 Nd7 10.Nd3 f5 11.Bd2 Nf6 12.f3 f4",
+      pre: "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Ne1 Nd7 Nd3 f5 Bd2 Nf6 f3 f4",
+      fen: "r1bq1rk1/ppp1n1bp/3p1np1/3Pp3/2P1Pp2/2NN1P2/PP1BB1PP/R2Q1RK1 w - - 0 13",
+      sol: ["c5"],
+      answer: 0,
+      prompt: "Weiß am Zug. Das Zentrum ist völlig blockiert, und Schwarz will mit ...g5 am Königsflügel vorrücken. Was ist der Plan von Weiß?",
+      hint: "Deine Bauern e4 und d5 bilden eine Kette. Auf welchen Flügel zeigt sie, und welcher schwarze Bauer hält die schwarze Kette?",
+      opts: [{"t": "13.c5: den Damenflügel aufbrechen", "move": "c5", "why": "Deine Kette e4–d5 zeigt auf den Damenflügel, also hast du dort Raum. 13.c5 greift d6 an, die Basis der schwarzen Kette, und nach einem Tausch auf d6 öffnet sich die c-Linie für deine Türme, mit c7 als Ziel. Schwarz stürmt gleichzeitig mit ...g5 und ...g4 am Königsflügel, es ist also ein Wettlauf, und du darfst keine Züge verschwenden. Die Vorbereitung mit 13.b4 oder mit 13.Be1, dem Zug der Engine, und danach c5 ist genauso gut."}, {"t": "13.h4: die schwarzen Bauern am Königsflügel aufhalten", "move": "h4", "why": "Es verhindert ...g5 für einen Moment, schwächt aber die Felder um deinen eigenen König. Nach 13...Nh5 strebt der Springer nach g3, und der schwarze Angriff ist schneller als vorher. Die Engine sieht es mehr als zwei Bauern schlechter als die besten Züge. Zieh keine Bauern auf dem Flügel, auf dem du angegriffen wirst, wenn du nicht musst."}, {"t": "13.Nxf4: einen Springer für zwei Bauern geben, um die schwarzen Bauern aufzubrechen", "move": "Nxf4", "why": "Nach 13...exf4 14.Bxf4 hast du zwei Bauern für die Figur und den Bauern f4 beseitigt, aber das reicht nicht: Der Läufer auf g7 hat jetzt eine offene Diagonale, und die schwarzen Springer springen mit ...Nh5 herein. Die Engine sieht es fast drei Bauern schlechter als die Pläne am Damenflügel. Einem Bauernsturm begegnet man, indem man auf dem anderen Flügel schneller ist, nicht mit einem Opfer."}],
+      explain: "Deine Kette e4–d5 zeigt auf den Damenflügel, also hast du dort Raum. 13.c5 greift d6 an, die Basis der schwarzen Kette, und nach einem Tausch auf d6 öffnet sich die c-Linie für deine Türme, mit c7 als Ziel. Schwarz stürmt gleichzeitig mit ...g5 und ...g4 am Königsflügel, es ist also ein Wettlauf, und du darfst keine Züge verschwenden. Die Vorbereitung mit 13.b4 oder mit 13.Be1, dem Zug der Engine, und danach c5 ist genauso gut." },
+    {id: "plan-qga",
+      set: "train",
+      type: "plan",
+      kind: "Was ist der Plan?",
+      from: "Angenommenes Damengambit: 1.d4 d5 2.c4 dxc4 3.e3 b5",
+      pre: "d4 d5 c4 dxc4 e3 b5",
+      fen: "rnbqkbnr/p1p1pppp/8/1p6/2pP4/4P3/PP3PPP/RNBQKBNR w KQkq b6 0 4",
+      sol: ["a4"],
+      answer: 1,
+      prompt: "Weiß am Zug. Schwarz versucht, den Mehrbauern mit einer Kette auf b5 und c4 zu behalten. Was ist der Plan?",
+      hint: "Der Bauer c4 wird vom Bauern b5 gehalten. Was hält den Bauern b5?",
+      opts: [{"t": "4.Qf3: den Turm auf a8 über die lange Diagonale angreifen", "move": "Qf3", "why": "Die richtige Idee in der falschen Reihenfolge. Nach 4...c6 ist die Diagonale zu, und die Dame steht deinem Springer im Weg. Zuerst muss die Kette gelockert werden."}, {"t": "4.a4: den Bauern angreifen, der die Kette zusammenhält", "move": "a4", "why": "Eine Bauernkette ist nur so stark wie der hinterste Bauer. 4.a4 greift b5 an, und Schwarz kann ihn nicht halten: 4...a6 verliert nach 5.axb5 axb5 6.Rxa8 den Turm, und nach 4...c6 5.axb5 cxb5 ist die lange Diagonale offen (siehe die nächste Stellung). Nach 4...b4 schlägt Weiß einfach auf c4 zurück und steht gut."}, {"t": "4.Nf3: zuerst entwickeln und den Bauern später zurückgewinnen", "move": "Nf3", "why": "Kein schlechter Zug, aber langsamer. Schwarz bekommt Zeit für ...c6 und ...e6, und die Kette ist schwerer aufzubrechen. Die Engine bewertet ihn etwa einen halben Bauern schlechter als 4.a4."}],
+      explain: "Eine Bauernkette ist nur so stark wie der hinterste Bauer. 4.a4 greift b5 an, und Schwarz kann ihn nicht halten: 4...a6 verliert nach 5.axb5 axb5 6.Rxa8 den Turm, und nach 4...c6 5.axb5 cxb5 ist die lange Diagonale offen (siehe die nächste Stellung). Nach 4...b4 schlägt Weiß einfach auf c4 zurück und steht gut." },
+    {id: "move-qga",
+      set: "train",
+      type: "move",
+      kind: "Finde den Zug",
+      from: "Angenommenes Damengambit: 1.d4 d5 2.c4 dxc4 3.e3 b5 4.a4 c6 5.axb5 cxb5",
+      pre: "d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5",
+      fen: "rnbqkbnr/p3pppp/8/1p6/2pP4/4P3/1P3PPP/RNBQKBNR w KQkq - 0 6",
+      sol: ["Qf3"],
+      prompt: "Weiß am Zug. Die schwarze Bauernkette ist auseinandergerissen. Was hat sich dadurch geöffnet?",
+      hint: "Sieh dir die lange weißfeldrige Diagonale von f3 nach a8 an.",
+      explain: "6.Qf3! Der Bauer c6 ist weg, also greift die Dame den Turm auf a8 an, und nichts kann gefahrlos dazwischenziehen: 6...Nc6 7.Qxc6+ und 6...Bb7 7.Qxb7 verlieren beide eine Figur. Das ist eine der ältesten Eröffnungsfallen, und sie folgt direkt aus dem Plan, die Basis der Kette anzugreifen." },
+    {id: "plan-italian",
+      set: "train",
+      type: "plan",
+      kind: "Was ist der Plan?",
+      from: "Italienische Partie, Giuoco Pianissimo: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 d6 6.O-O O-O 7.Re1 a6 8.Bb3 Ba7 9.h3 h6 10.Nbd2 Re8",
+      pre: "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7 h3 h6 Nbd2 Re8",
+      fen: "r1bqr1k1/bpp2pp1/p1np1n1p/4p3/4P3/1BPP1N1P/PP1N1PP1/R1BQR1K1 w - - 2 11",
+      sol: ["Nf1"],
+      answer: 2,
+      prompt: "Weiß am Zug. Eine ruhige Stellung ohne Angriffsziel. Was sollte Weiß tun?",
+      hint: "Welche weiße Figur hat am wenigsten zu tun, und wo möchte sie stehen?",
+      opts: [{"t": "11.d4: sofort das Zentrum öffnen", "move": "d4", "why": "Zu früh. Nach 11...exd4 12.cxd4 Nxd4! 13.Nxd4 Bxd4 hat Schwarz einen Bauern gewonnen, denn der Läufer auf a7 zielte die ganze Zeit auf d4. Der Durchbruch im Zentrum braucht mehr Vorbereitung."}, {"t": "11.g4: einen Bauernsturm gegen den König beginnen", "move": "g4", "why": "Hinter diesen Bauern wohnt dein eigener König. Schwarz antwortet 11...Na5, beseitigt deinen besten Läufer, und dann öffnet ...h5 deinen Königsflügel, nicht den schwarzen. Bauernstürme gehören in Stellungen mit ungleichseitigen Rochaden."}, {"t": "11.Nf1: den Springer nach g3 umleiten", "move": "Nf1", "why": "Der Springer auf d2 ist die schlechteste weiße Figur: Er hat keine Felder nach vorn und blockiert den Läufer auf c1. Über f1 erreicht er g3, wo er e4 deckt und f5 im Blick hat, und der Läufer ist wieder frei. Es ist dieselbe Reise, die der Springer in der Spanischen Partie macht, und hier die erste Wahl der Engine."}],
+      explain: "Der Springer auf d2 ist die schlechteste weiße Figur: Er hat keine Felder nach vorn und blockiert den Läufer auf c1. Über f1 erreicht er g3, wo er e4 deckt und f5 im Blick hat, und der Läufer ist wieder frei. Es ist dieselbe Reise, die der Springer in der Spanischen Partie macht, und hier die erste Wahl der Engine." },
+    {id: "plan-qgd",
+      set: "train",
+      type: "plan",
+      kind: "Was ist der Plan?",
+      from: "Abgelehntes Damengambit, Orthodoxe Verteidigung: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 Nbd7 7.Rc1 c6 8.Bd3",
+      pre: "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3",
+      fen: "r1bq1rk1/pp1nbppp/2p1pn2/3p2B1/2PP4/2NBPN2/PP3PPP/2RQK2R b K - 1 8",
+      sol: ["dxc4"],
+      answer: 0,
+      prompt: "Schwarz am Zug. Schwarz steht solide, aber beengt, und der Läufer auf c8 hat keine Züge. Was ist der Plan?",
+      hint: "Wenn dir Raum fehlt, gibt jeder Tausch den übrigen Figuren mehr Platz.",
+      opts: [{"t": "8...dxc4 und dann ...Nd5: Figuren tauschen, um die Stellung zu befreien", "move": "dxc4", "why": "Nach 8...dxc4 9.Bxc4 Nd5 bietet Schwarz einen Läufertausch an, und meist auch den Tausch der Springer auf c3. Mit weniger Figuren ist die beengte Stellung leicht zu behandeln, und ...e5 folgt, um den Läufer auf c8 herauszulassen. Das ist als Capablancas Befreiungsmanöver bekannt. Das Schlagen auf c4 wartet, bis der weiße Läufer gezogen hat, damit er zweimal ziehen muss."}, {"t": "8...Ne4: den Springer sofort auf das Zentrumsfeld stellen", "move": "Ne4", "why": "Hier verliert es einfach einen Bauern: 9.Nxe4 dxe4 10.Bxe7 Qxe7 11.Bxe4. Die Idee, Figuren zu tauschen, ist richtig, aber der Springer ist auf e4 nicht gestützt."}, {"t": "8...b6: den Läufer auf b7 entwickeln", "move": "b6", "why": "Spielbar, aber es löst das Problem nicht. Nach 9.cxd5 exd5 ist der Läufer auf b7 hinter seinem eigenen Bauern c6 eingesperrt, und dieser Bauer ist ein Ziel auf der halboffenen c-Linie. Die Engine zieht 8...dxc4 um etwa einen Viertelbauern vor."}],
+      explain: "Nach 8...dxc4 9.Bxc4 Nd5 bietet Schwarz einen Läufertausch an, und meist auch den Tausch der Springer auf c3. Mit weniger Figuren ist die beengte Stellung leicht zu behandeln, und ...e5 folgt, um den Läufer auf c8 herauszulassen. Das ist als Capablancas Befreiungsmanöver bekannt. Das Schlagen auf c4 wartet, bis der weiße Läufer gezogen hat, damit er zweimal ziehen muss." },
+    {id: "plan-smyslov",
+      set: "train",
+      type: "plan",
+      kind: "Was ist der Plan?",
+      from: "Smyslow – Rudakowski, UdSSR-Meisterschaft, Moskau 1945. Stellung nach 14...Qxc4",
+      pre: "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 d6 Be2 Be7 O-O O-O Be3 Nc6 f4 Qc7 Qe1 Nxd4 Bxd4 e5 Be3 Be6 f5 Bc4 Bxc4 Qxc4",
+      fen: "r4rk1/pp2bppp/3p1n2/4pP2/2q1P3/2N1B3/PPP3PP/R3QRK1 w - - 0 15",
+      sol: ["Bg5"],
+      answer: 1,
+      prompt: "Weiß am Zug. Schwarz hat ...e5 gespielt, und die weißfeldrigen Läufer sind getauscht. Was ist der Plan von Weiß?",
+      hint: "Finde das Feld in der schwarzen Hälfte, das kein schwarzer Bauer decken kann. Welche schwarze Figur schützt es noch?",
+      opts: [{"t": "15.Nd5: das Loch sofort besetzen", "move": "Nd5", "why": "Richtiges Feld, falscher Moment. Nach 15...Nxd5 16.exd5 steht ein weißer Bauer auf d5, das Loch ist weg, und der Bauer c2 ist schwach. Beseitige zuerst die Figur, die das Feld deckt."}, {"t": "15.Bg5 und Bxf6, dann Nd5: den Verteidiger von d5 beseitigen", "move": "Bg5", "why": "Das Feld d5 ist ein Loch, und der Springer auf f6 ist sein einziger Verteidiger, seit der weißfeldrige Läufer von Schwarz weg ist. Smyslow spielte 15.Bg5 Rfe8 16.Bxf6 Bxf6 17.Nd5. Der Springer konnte nie vertrieben oder getauscht werden, der verbliebene schwarze Läufer war von den eigenen Bauern blockiert, und Weiß gewann in 29 Zügen am Königsflügel."}, {"t": "15.g4: mit den Bauern den Königsflügel stürmen", "move": "g4", "why": "Das verliert nach 15...Nxe4 einen Bauern und schwächt deinen eigenen König, der auf demselben Flügel steht. Der Angriff kommt später, wenn der Springer auf d5 verankert ist."}],
+      explain: "Das Feld d5 ist ein Loch, und der Springer auf f6 ist sein einziger Verteidiger, seit der weißfeldrige Läufer von Schwarz weg ist. Smyslow spielte 15.Bg5 Rfe8 16.Bxf6 Bxf6 17.Nd5. Der Springer konnte nie vertrieben oder getauscht werden, der verbliebene schwarze Läufer war von den eigenen Bauern blockiert, und Weiß gewann in 29 Zügen am Königsflügel." },
+    {id: "plan-nimzo",
+      set: "train",
+      type: "plan",
+      kind: "Was ist der Plan?",
+      from: "Nimzowitsch-Indische Verteidigung, Sämisch-Variante: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.a3 Bxc3+ 5.bxc3 c5 6.e3 Nc6 7.Bd3 O-O 8.Ne2 b6 9.e4 Ne8 10.O-O",
+      pre: "d4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3 c5 e3 Nc6 Bd3 O-O Ne2 b6 e4 Ne8 O-O",
+      fen: "r1bqnrk1/p2p1ppp/1pn1p3/2p5/2PPP3/P1PB4/4NPPP/R1BQ1RK1 b - - 2 10",
+      sol: ["Ba6"],
+      answer: 2,
+      prompt: "Schwarz am Zug. Weiß hat das Läuferpaar und ein großes Zentrum. Was hat Schwarz, und wie sollte er es nutzen?",
+      hint: "Sieh dir die weißen Doppelbauern an. Welcher davon kann nicht mehr von einem anderen Bauern gedeckt werden?",
+      opts: [{"t": "10...f5: das Zentrum sofort herausfordern", "move": "f5", "why": "Das öffnet die Stellung für das weiße Läuferpaar: 11.exf5 exf5, und beide Läufer erwachen zum Leben. ...f5 ist in dieser Variante ein nützlicher Zug, aber als Bremse, nachdem Weiß f4 gespielt hat, nicht als Mittel, um das Spiel zu öffnen."}, {"t": "10...Bb7: den Läufer auf die lange Diagonale stellen", "move": "Bb7", "why": "Natürlich, aber er zielt auf e4, das gut gedeckt ist. Das Ziel liegt woanders. Die Engine sieht diesen Zug fast einen halben Bauern schlechter als den besten."}, {"t": "10...Ba6, dann ...Na5 und ...Rc8: gemeinsam gegen den Bauern c4 vorgehen", "move": "Ba6", "why": "Der Bauer c4 ist fixiert, kann von keinem anderen Bauern gedeckt werden und steht auf der Farbe deines Läufers. Läufer auf a6, Springer auf a5, Turm auf c8 und notfalls der andere Springer auf d6: vier Angreifer. Weiß muss sich am Königsflügel mit f4–f5 beeilen, bevor der Bauer fällt. Ein schwacher Bauer gibt dir genauso einen Plan wie ein schwaches Feld."}],
+      explain: "Der Bauer c4 ist fixiert, kann von keinem anderen Bauern gedeckt werden und steht auf der Farbe deines Läufers. Läufer auf a6, Springer auf a5, Turm auf c8 und notfalls der andere Springer auf d6: vier Angreifer. Weiß muss sich am Königsflügel mit f4–f5 beeilen, bevor der Bauer fällt. Ein schwacher Bauer gibt dir genauso einen Plan wie ein schwaches Feld." },
+    {id: "move-dark",
+      set: "train",
+      type: "move",
+      kind: "Finde den Zug",
+      from: "Eine konstruierte Stellung. Schwarz hat ...g6 gespielt, und der schwarzfeldrige Läufer ist getauscht.",
+      fen: "2r2rk1/ppqb1p1p/2n1p1p1/3pP1B1/8/5N2/PPPQ1PPP/1K1R3R w - - 0 1",
+      sol: ["Bf6"],
+      prompt: "Weiß am Zug. Die dunklen Felder um den schwarzen König haben keinen Verteidiger. Nutze sie.",
+      hint: "Deine Dame will nach h6, und eine deiner eigenen Figuren steht im Weg. Wohin kann diese Figur ziehen, um beim Angriff zu helfen?",
+      explain: "1.Bf6! Der Läufer setzt sich ins Loch auf f6 und macht den Weg frei für Qh6 und danach Qg7 matt. Schwarz kann das nur mit großem Materialverlust aufhalten: Nach 1...Qd8 2.Qh6 Qxf6 3.exf6 ist das Matt auf g7 immer noch nicht zu verhindern. Die Bauern f7, g6 und h7 sehen solide aus, aber ohne Läufer auf g7 gehören die Felder dazwischen Weiß." },
+    {id: "plan-najdorf",
+      set: "train",
+      type: "plan",
+      kind: "Was ist der Plan?",
+      from: "Sizilianisch, Najdorf-Variante, Englischer Angriff: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be3 e6 7.f3 b5 8.Qd2 Nbd7 9.O-O-O Bb7",
+      pre: "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e6 f3 b5 Qd2 Nbd7 O-O-O Bb7",
+      fen: "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3NP3/2N1BP2/PPPQ2PP/2KR1B1R w kq - 4 10",
+      sol: ["g4"],
+      answer: 1,
+      prompt: "Weiß am Zug. Weiß hat lang rochiert, und der schwarze König wird auf den Königsflügel gehen. Was ist der Plan?",
+      hint: "Dein König steht nicht mehr hinter dem g- und dem h-Bauern.",
+      opts: [{"t": "10.Be2: in Ruhe die Entwicklung abschließen", "move": "Be2", "why": "Entwicklung ist selten falsch, aber diese Stellung ist ein Wettlauf. Nach 10...b4 11.Na4 d5 hat Schwarz die Initiative ergriffen, und der Läufer auf e2 hat nichts für deinen Angriff getan. Die Engine zieht 10.g4 um fast einen Bauern vor."}, {"t": "10.g4: den Bauernsturm mit g4–g5 und h4 beginnen", "move": "g4", "why": "Bei ungleichseitigen Rochaden sind die Bauern vor dem gegnerischen König Ziele, und deine eigenen Bauern am Königsflügel können frei vorrücken. 10.g4 droht g5 und vertreibt den Springer, der den schwarzen Königsflügel und das Feld d5 deckt. Schwarz macht am Damenflügel mit ...b4 dasselbe, also zählt jeder Zug. Es ist die erste Wahl der Engine."}, {"t": "10.f4: e5 im Zentrum vorbereiten", "move": "f4", "why": "Du hast schon einen Zug für f3 verbraucht, also verliert das Zeit, und der Bauer e4 ist danach zu schwach gedeckt: Der Läufer auf b7 und die Springer können ihn mit ...Nc5 und ...b4 gemeinsam angreifen. Die Engine sieht es etwa zwei Bauern schlechter als 10.g4."}],
+      explain: "Bei ungleichseitigen Rochaden sind die Bauern vor dem gegnerischen König Ziele, und deine eigenen Bauern am Königsflügel können frei vorrücken. 10.g4 droht g5 und vertreibt den Springer, der den schwarzen Königsflügel und das Feld d5 deckt. Schwarz macht am Damenflügel mit ...b4 dasselbe, also zählt jeder Zug. Es ist die erste Wahl der Engine." },
+    {id: "move-reti",
+      set: "train",
+      type: "move",
+      kind: "Finde den Zug",
+      from: "Réti – Tartakower, Wien 1910. Stellung nach 8...Nxe4",
+      pre: "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Qd3 e5 dxe5 Qa5+ Bd2 Qxe5 O-O-O Nxe4",
+      fen: "rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9",
+      sol: ["Qd8+", "Kxd8", "Bg5+", "Kc7", "Bd8#"],
+      prompt: "Weiß am Zug. Schwarz hat gerade einen Springer gewonnen, aber der König steht noch auf e8, und der weiße Turm steht auf der offenen d-Linie. Beende die Partie.",
+      hint: "Zwing den König auf die d-Linie. Dann gibt ein Läuferzug den Turm frei.",
+      explain: "9.Qd8+! Kxd8 10.Bg5+ ist ein Doppelschach von Läufer und Turm, also muss der König ziehen: 10...Kc7 11.Bd8 matt oder 10...Ke8 11.Rd8 matt. Schwarz hat die Eröffnung mit Damenzügen und Materialraub verbracht, während Weiß rochierte. Offene Linie, unrochierter König, Entwicklungsvorsprung: dieselben drei Zeichen wie in Morphys Partie." }
+  ];
+
+  var QUIZ = [
+    {q: "Die Eröffnung ist vorbei, und es gibt nichts anzugreifen. Was davon solltest du dir zuerst ansehen?",
+      opts: ["Den letzten Zug deines Gegners, um zu sehen, ob du die gezogene Figur angreifen kannst", "Königssicherheit, Bauernstruktur, die am schlechtesten stehende Figur und die schwachen Felder", "Die Uhr"],
+      answer: 1,
+      explain: "Diese vier Merkmale ändern sich langsam, also hält ein darauf gebauter Plan. Die Königssicherheit kommt zuerst: Ist ein König in Gefahr, zählt alles andere wenig." },
+    {q: "Das Zentrum ist durch Bauernketten blockiert. Auf welchem Flügel solltest du in der Regel spielen?",
+      opts: ["Auf dem Flügel, auf den deine Bauernkette zeigt", "Auf dem Flügel, auf den die Bauernkette deines Gegners zeigt", "Immer am Königsflügel"],
+      answer: 0,
+      explain: "Deine Kette gibt dir zusätzlichen Raum auf dem Flügel, auf den sie zeigt. Der übliche Weg, dort voranzukommen, ist ein Bauernvorstoß gegen die Basis der gegnerischen Kette, etwa ...c5 in der Französischen oder ...f5 in der Königsindischen Verteidigung." },
+    {q: "Du hast ein Loch auf d5 gefunden und einen Springer, der dorthin kann. Was solltest du prüfen, bevor er hineinspringt?",
+      opts: ["Dass deine Dame gedeckt ist", "Dass er Schach gibt", "Welche gegnerischen Figuren das Feld noch streitig machen können und ob du sie zuerst tauschen kannst"],
+      answer: 2,
+      explain: "Kann der Springer einfach abgetauscht werden und musst du mit einem Bauern zurückschlagen, ist das Loch weg. Smyslow tauschte zuerst den Springer auf f6 und stellte erst dann seinen eigenen Springer nach d5." },
+    {q: "Beide Seiten haben kurz rochiert. Wann ist ein Bauernsturm vor deinem eigenen König ein guter Plan?",
+      opts: ["Immer wenn dein Gegner ...h6 gespielt hat", "Selten: meist nur, wenn das Zentrum geschlossen ist oder fest in deiner Hand", "Immer wenn dir langweilig ist"],
+      answer: 1,
+      explain: "Diese Bauern sind die Deckung deines Königs. Bei ungleichseitigen Rochaden können sie frei vorrücken. Auf demselben Flügel brauchst du zuerst ein geschlossenes oder sicheres Zentrum, denn die übliche Antwort auf einen Flügelangriff ist ein Gegenschlag im Zentrum." },
+    {q: "Deine Stellung ist solide, aber beengt. Welche Abtausche helfen dir?",
+      opts: ["Keine: alle Figuren auf dem Brett lassen", "Nur Damentausch", "Fast jeder Figurentausch, denn die übrigen Figuren haben mehr Platz"],
+      answer: 2,
+      explain: "Eine beengte Seite leidet, weil sich ihre Figuren gegenseitig im Weg stehen. Die Seite mit mehr Raum sollte Tausch aus demselben Grund vermeiden." }
+  ];
+
+  /* ---------- Board component ---------- */
+  function Board(el, opts) {
+    this.el = el;
+    this.orientation = 'w';
+    this.game = null;
+    this.selected = null;
+    this.last = null;
+    this.hint = null;
+    this.interactive = false;
+    this.onMove = opts.onMove || null;
+    this.squares = {};
+    this.build();
+    this.initDrag();
+  }
+  Board.prototype.build = function () {
+    var self = this, r, f, sq, btn;
+    this.el.innerHTML = '';
+    this.squares = {};
+    for (r = 0; r < 8; r++) {
+      for (f = 0; f < 8; f++) {
+        var file = this.orientation === 'w' ? f : 7 - f;
+        var rank = this.orientation === 'w' ? 8 - r : r + 1;
+        sq = FILES.charAt(file) + rank;
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sq ' + (((file + rank) % 2 === 0) ? 'light' : 'dark');
+        btn.setAttribute('data-sq', sq);
+        btn.setAttribute('role', 'gridcell');
+        btn.tabIndex = (r === 7 && f === 0) ? 0 : -1;
+        btn.addEventListener('click', (function (s) { return function () { self.clickSquare(s); }; })(sq));
+        btn.addEventListener('keydown', (function (s) { return function (e) { self.keyNav(e, s); }; })(sq));
+        this.el.appendChild(btn);
+        this.squares[sq] = btn;
+      }
+    }
+  };
+  Board.prototype.initDrag = function () {
+    var self = this, drag = null;
+    function sqAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      while (el && el !== self.el && !(el.getAttribute && el.getAttribute('data-sq'))) el = el.parentNode;
+      return (el && el !== self.el) ? el.getAttribute('data-sq') : null;
+    }
+    this.el.addEventListener('pointerdown', function (e) {
+      if (!self.interactive || !self.game || e.button !== 0) return;
+      var sq = sqAt(e.clientX, e.clientY);
+      if (!sq) return;
+      var p = self.game.get(sq);
+      if (!p || p.color !== self.game.turn()) return;
+      drag = { from: sq, x: e.clientX, y: e.clientY, ghost: null, moved: false };
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (!drag.moved) {
+        if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return;
+        drag.moved = true;
+        self.selected = drag.from;
+        self.render();
+        var src = self.squares[drag.from], pc = src.querySelector('.pc');
+        var g = document.createElement('div');
+        g.className = 'drag-ghost';
+        g.innerHTML = pc.outerHTML;
+        g.style.fontSize = window.getComputedStyle(src).fontSize;
+        document.body.appendChild(g);
+        drag.ghost = g;
+        pc.style.opacity = '0.25';
+      }
+      e.preventDefault();
+      drag.ghost.style.left = e.clientX + 'px';
+      drag.ghost.style.top = e.clientY + 'px';
+    }, { passive: false });
+    function end(e) {
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      if (!d.moved) return;
+      if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+      var swallow = function (ev) { ev.stopPropagation(); self.el.removeEventListener('click', swallow, true); };
+      self.el.addEventListener('click', swallow, true);
+      setTimeout(function () { self.el.removeEventListener('click', swallow, true); }, 0);
+      var to = e.type === 'pointerup' ? sqAt(e.clientX, e.clientY) : null;
+      var ok = false, legal, i;
+      if (to && to !== d.from) {
+        legal = self.game.moves({ square: d.from, verbose: true });
+        for (i = 0; i < legal.length; i++) if (legal[i].to === to) ok = true;
+      }
+      self.selected = null;
+      self.render();
+      if (ok && self.onMove) self.onMove(d.from, to);
+    }
+    document.addEventListener('pointerup', end);
+    document.addEventListener('pointercancel', end);
+  };
+  Board.prototype.keyNav = function (e, sq) {
+    var dx = 0, dy = 0;
+    if (e.key === 'ArrowLeft') dx = -1; else if (e.key === 'ArrowRight') dx = 1;
+    else if (e.key === 'ArrowUp') dy = 1; else if (e.key === 'ArrowDown') dy = -1;
+    else return;
+    e.preventDefault();
+    if (this.orientation === 'b') { dx = -dx; dy = -dy; }
+    var f = FILES.indexOf(sq.charAt(0)) + dx, r = parseInt(sq.charAt(1), 10) + dy;
+    if (f < 0 || f > 7 || r < 1 || r > 8) return;
+    var next = this.squares[FILES.charAt(f) + r];
+    var k;
+    for (k in this.squares) { if (this.squares.hasOwnProperty(k)) this.squares[k].tabIndex = -1; }
+    next.tabIndex = 0;
+    next.focus();
+  };
+  Board.prototype.flip = function () {
+    this.orientation = this.orientation === 'w' ? 'b' : 'w';
+    this.build();
+    this.render();
+  };
+  Board.prototype.set = function (game, last) {
+    this.game = game;
+    this.last = last || null;
+    this.selected = null;
+    this.hint = null;
+    this.render();
+  };
+  Board.prototype.render = function () {
+    if (!this.game) return;
+    var targets = {}, k, i, moves;
+    if (this.selected) {
+      moves = this.game.moves({ square: this.selected, verbose: true });
+      for (i = 0; i < moves.length; i++) targets[moves[i].to] = true;
+    }
+    for (k in this.squares) {
+      if (!this.squares.hasOwnProperty(k)) continue;
+      var btn = this.squares[k];
+      var p = this.game.get(k);
+      var cls = btn.className.split(' ').slice(0, 2).join(' ');
+      if (this.last && (this.last.from === k || this.last.to === k)) cls += ' last';
+      if (this.selected === k) cls += ' sel';
+      if (this.hint && this.hint.indexOf(k) !== -1) cls += ' hint';
+      if (targets[k]) cls += ' target' + (p ? ' occ' : '');
+      btn.className = cls;
+      var html = '';
+      if (p) html += '<span class="pc ' + p.color + '" aria-hidden="true">' + GLYPH[p.color][p.type] + '</span>';
+      var file = k.charAt(0), rank = k.charAt(1);
+      var bottomRank = this.orientation === 'w' ? '1' : '8';
+      var leftFile = this.orientation === 'w' ? 'a' : 'h';
+      if (rank === bottomRank) html += '<span class="co f" aria-hidden="true">' + file + '</span>';
+      if (file === leftFile) html += '<span class="co r" aria-hidden="true">' + rank + '</span>';
+      btn.innerHTML = html;
+      btn.setAttribute('aria-label', k + (p ? ', ' + (p.color === 'w' ? 'Weiß: ' : 'Schwarz: ') + NAME[p.type] : ', leer') + (targets[k] ? ', legaler Zug' : ''));
+    }
+  };
+  Board.prototype.clickSquare = function (sq) {
+    if (!this.interactive || !this.game) return;
+    var p = this.game.get(sq);
+    if (this.selected) {
+      if (sq === this.selected) { this.selected = null; this.render(); return; }
+      var legal = this.game.moves({ square: this.selected, verbose: true });
+      var i, found = null;
+      for (i = 0; i < legal.length; i++) if (legal[i].to === sq) { found = legal[i]; break; }
+      if (found) {
+        var from = this.selected;
+        this.selected = null;
+        if (this.onMove) this.onMove(from, sq);
+        return;
+      }
+    }
+    if (p && p.color === this.game.turn()) { this.selected = sq; } else { this.selected = null; }
+    this.render();
+  };
+
+  function sanFor(game, from, to) {
+    var t = new Chess(game.fen());
+    var m = t.move({ from: from, to: to, promotion: 'q' });
+    return m ? m.san : null;
+  }
+  function setFb(el, text, kind) {
+    el.className = 'feedback' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+  }
+
+  function byId(id) { return document.getElementById(id); }
+  function listFor(set) { var out = [], i; for (i = 0; i < POSITIONS.length; i++) if (POSITIONS[i].set === set) out.push(POSITIONS[i]); return out; }
+  var LEARN = listFor('learn'), TRAIN = listFor('train');
+  function sideOf(fen) { return fen.split(' ')[1]; }
+  function sideName(c) { return c === 'w' ? 'Weiß' : 'Schwarz'; }
+  /* Numbered move text starting from any position, e.g. "5...d5 6.Bd3". */
+  function numbered(fen, list, upto, highlightIndex) {
+    var parts = fen.split(' '), black = parts[1] === 'b', n = parseInt(parts[5], 10) || 1, out = [], i;
+    for (i = 0; i < upto; i++) {
+      var txt = (black ? (i === 0 ? n + '...' : '') : n + '.') + list[i];
+      if (i === highlightIndex) txt = '<span class="cur">' + txt + '</span>';
+      out.push(txt);
+      if (black) n++;
+      black = !black;
+    }
+    return out.join(' ');
+  }
+  function orient(board, color) {
+    if (board.orientation !== color) { board.orientation = color; board.build(); }
+  }
+
+  /* ---------- Learn ---------- */
+  var L = { idx: 0, step: 0, game: null };
+  var learnBoard = new Board(byId('learnBoard'), {});
+  function buildLearnTabs() {
+    var ul = byId('learnTabs'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < LEARN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.textContent = LEARN[i].tab;
+      b.setAttribute('aria-pressed', L.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Show: ' + LEARN[i].tab);
+      b.addEventListener('click', (function (n) { return function () { showLearn(n, true); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function renderLearn() {
+    var item = LEARN[L.idx], g = new Chess(item.fen), last = null, i;
+    for (i = 0; i < L.step; i++) last = g.move(item.sol[i]);
+    L.game = g;
+    learnBoard.set(g, last);
+    byId('learnTitle').textContent = item.title;
+    byId('learnFrom').textContent = item.from;
+    setFb(byId('learnText'), item.notes[L.step], L.step === item.sol.length ? 'good' : '');
+    byId('learnMoves').innerHTML = numbered(item.fen, item.sol, L.step, L.step - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' am Zug<\/span>';
+    byId('learnPrev').disabled = L.step === 0;
+    byId('learnNext').disabled = L.step >= item.sol.length;
+  }
+  function showLearn(n, focus) {
+    L.idx = n;
+    L.step = 0;
+    orient(learnBoard, sideOf(LEARN[n].fen));
+    buildLearnTabs();
+    renderLearn();
+    if (focus) { var pressed = document.querySelector('#learnTabs button[aria-pressed="true"]'); if (pressed) pressed.focus(); }
+  }
+  byId('learnPrev').addEventListener('click', function () { if (L.step > 0) { L.step--; renderLearn(); } });
+  byId('learnNext').addEventListener('click', function () { if (L.step < LEARN[L.idx].sol.length) { L.step++; renderLearn(); } });
+  byId('learnFlip').addEventListener('click', function () { learnBoard.flip(); });
+
+  /* ---------- Train: find the move ---------- */
+  var T = { idx: 0, ply: 0, game: null, mistakes: 0, hintStage: 0, busy: false, finished: false, solved: {}, shown: {}, timer: null };
+  var trainBoard = new Board(byId('trainBoard'), { onMove: trainMove });
+  var trainFb = byId('trainFeedback');
+  function buildPosPicker() {
+    var ul = byId('posPicker'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < TRAIN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn' + (T.solved[TRAIN[i].id] ? ' done' : '');
+      b.textContent = String(i + 1);
+      b.setAttribute('aria-pressed', T.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Position ' + (i + 1) + (T.solved[TRAIN[i].id] ? ' (gelöst)' : ''));
+      b.addEventListener('click', (function (n) { return function () { startPos(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function updateTrainUI() {
+    var item = TRAIN[T.idx], count = 0, i;
+    byId('trainMoves').innerHTML = numbered(item.fen, item.sol, T.ply, T.ply - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' am Zug<\/span>';
+    for (i = 0; i < TRAIN.length; i++) if (T.solved[TRAIN[i].id]) count++;
+    byId('trainStats').textContent = 'Gelöst: ' + count + ' / ' + TRAIN.length + ' · Fehlversuche hier: ' + T.mistakes;
+  }
+  function startPos(n) {
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[n];
+    T.idx = n;
+    T.ply = 0;
+    T.mistakes = 0;
+    T.hintStage = 0;
+    T.busy = false;
+    T.finished = false;
+    T.game = new Chess(item.fen);
+    orient(trainBoard, sideOf(item.fen));
+    trainBoard.interactive = item.type !== 'plan';
+    trainBoard.set(T.game, null);
+    byId('trainTitle').textContent = 'Stellung ' + (n + 1) + ' von ' + TRAIN.length + ': ' + item.kind;
+    byId('trainFrom').textContent = item.from;
+    byId('trainPrompt').textContent = item.prompt;
+    setFb(trainFb, item.type === 'plan' ? 'Wähle einen Plan für ' + sideName(sideOf(item.fen)) + '.' : 'Dein Zug als ' + sideName(sideOf(item.fen)) + '.', '');
+    buildPlanOpts();
+    buildPosPicker();
+    updateTrainUI();
+  }
+  /* "What's the plan?" positions: three buttons instead of a move on the board. */
+  function buildPlanOpts() {
+    var item = TRAIN[T.idx], ul = byId('planOpts'), i;
+    ul.innerHTML = '';
+    if (item.type !== 'plan') { ul.hidden = true; return; }
+    ul.hidden = false;
+    for (i = 0; i < item.opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn opt';
+      b.textContent = item.opts[i].t;
+      b.addEventListener('click', (function (n) { return function () { choosePlan(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function markPlan() {
+    var item = TRAIN[T.idx], btns = byId('planOpts').getElementsByTagName('button'), i;
+    if (item.type !== 'plan') return;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === item.answer && btns[i].className.indexOf(' right') < 0) btns[i].className += ' right';
+    }
+  }
+  function choosePlan(n) {
+    if (T.finished) return;
+    var item = TRAIN[T.idx], btns = byId('planOpts').getElementsByTagName('button');
+    if (n === item.answer) {
+      var m = T.game.move(item.sol[0]);
+      T.ply = 1;
+      trainBoard.set(T.game, m);
+      finishPos(false);
+    } else {
+      T.mistakes++;
+      btns[n].disabled = true;
+      btns[n].className += ' wrong';
+      setFb(trainFb, 'Nicht der beste Plan. ' + item.opts[n].why + ' Versuch einen anderen.', 'bad');
+      updateTrainUI();
+    }
+  }
+  function finishPos(shown) {
+    var item = TRAIN[T.idx];
+    markPlan();
+    T.finished = true;
+    T.busy = false;
+    trainBoard.interactive = false;
+    if (shown) { T.shown[item.id] = true; } else if (!T.shown[item.id]) { T.solved[item.id] = true; }
+    setFb(trainFb, (shown ? 'Lösung: ' : (T.mistakes ? 'Gelöst. ' : 'Auf Anhieb gelöst. ')) + (item.type === 'plan' ? numbered(item.fen, item.sol, 1, -1) + '. ' : '') + item.explain, 'good');
+    buildPosPicker();
+    updateTrainUI();
+  }
+  function trainMove(from, to) {
+    if (T.busy || T.finished || TRAIN[T.idx].type === 'plan') return;
+    var item = TRAIN[T.idx], expected = item.sol[T.ply], san = sanFor(T.game, from, to);
+    if (san === expected) {
+      var m = T.game.move(expected);
+      T.ply++;
+      T.hintStage = 0;
+      trainBoard.set(T.game, m);
+      updateTrainUI();
+      if (T.ply >= item.sol.length) { finishPos(false); return; }
+      setFb(trainFb, 'Richtig. ' + sideName(T.game.turn()) + ' antwortet…', 'good');
+      T.busy = true;
+      var doReply = function () {
+        T.timer = null;
+        var r = T.game.move(item.sol[T.ply]);
+        T.ply++;
+        T.busy = false;
+        trainBoard.set(T.game, r);
+        updateTrainUI();
+        if (T.ply >= item.sol.length) { finishPos(false); return; }
+        setFb(trainFb, sideName(r.color) + ' spielte ' + r.san + '. Jetzt bring es zu Ende.', '');
+      };
+      if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
+    } else {
+      T.mistakes++;
+      trainBoard.set(T.game, trainBoard.last);
+      setFb(trainFb, (san || 'Der Zug') + ' ist hier nicht der richtige Zug. Versuch es noch einmal oder drück auf „Tipp“.', 'bad');
+      updateTrainUI();
+    }
+  }
+  byId('hintBtn').addEventListener('click', function () {
+    if (T.busy || T.finished) return;
+    var item = TRAIN[T.idx], t = new Chess(T.game.fen()), m = t.move(item.sol[T.ply]);
+    if (item.type === 'plan') { setFb(trainFb, 'Tipp: ' + item.hint, ''); return; }
+    if (T.hintStage === 0) {
+      setFb(trainFb, 'Tipp: ' + (T.ply === 0 ? item.hint : 'Mach mit dem forciertesten Zug weiter.'), '');
+      T.hintStage = 1;
+    } else {
+      trainBoard.hint = [m.from];
+      trainBoard.render();
+      setFb(trainFb, 'Tipp: Zieh diese Figur: ' + NAME[m.piece] + ' auf ' + m.from + '.', '');
+    }
+  });
+  byId('solveBtn').addEventListener('click', function () {
+    if (T.finished) return;
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[T.idx], last = trainBoard.last;
+    while (T.ply < item.sol.length) { last = T.game.move(item.sol[T.ply]); T.ply++; }
+    trainBoard.set(T.game, last);
+    finishPos(true);
+  });
+  byId('retryBtn').addEventListener('click', function () { startPos(T.idx); });
+  byId('flipBtn').addEventListener('click', function () { trainBoard.flip(); });
+  byId('nextPosBtn').addEventListener('click', function () { startPos((T.idx + 1) % TRAIN.length); });
+
+  /* ---------- Quiz (multiple choice) ---------- */
+  var Q = { i: 0, score: 0, answered: 0, locked: false };
+  var quizFb = byId('quizFeedback');
+  function updateScore() { byId('quizScore').textContent = 'Punkte: ' + Q.score + ' / ' + Q.answered; }
+  function loadQuestion() {
+    var item = QUIZ[Q.i], ul = byId('quizOpts'), i;
+    Q.locked = false;
+    byId('quizTitle').textContent = 'Frage ' + (Q.i + 1) + ' von ' + QUIZ.length;
+    byId('quizPrompt').textContent = item.q;
+    ul.innerHTML = '';
+    for (i = 0; i < item.opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn opt';
+      b.textContent = item.opts[i];
+      b.addEventListener('click', (function (n) { return function () { answer(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+    setFb(quizFb, 'Wähle eine Antwort.', '');
+    byId('quizNext').disabled = true;
+    byId('quizNext').textContent = Q.i === QUIZ.length - 1 ? 'Ergebnis anzeigen' : 'Nächste Frage';
+    updateScore();
+  }
+  function answer(n) {
+    if (Q.locked) return;
+    var item = QUIZ[Q.i], btns = byId('quizOpts').getElementsByTagName('button'), ok = n === item.answer, i;
+    Q.locked = true;
+    Q.answered++;
+    if (ok) Q.score++;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === item.answer) btns[i].className += ' right';
+      else if (i === n) btns[i].className += ' wrong';
+    }
+    setFb(quizFb, (ok ? 'Richtig. ' : 'Nicht ganz. ') + item.explain, ok ? 'good' : 'bad');
+    byId('quizNext').disabled = false;
+    updateScore();
+  }
+  byId('quizNext').addEventListener('click', function () {
+    if (Q.i < QUIZ.length - 1) { Q.i++; loadQuestion(); return; }
+    var pct = Math.round(100 * Q.score / QUIZ.length);
+    byId('quizTitle').textContent = 'Quiz beendet';
+    byId('quizPrompt').textContent = '';
+    byId('quizOpts').innerHTML = '';
+    setFb(quizFb, 'Deine Punktzahl: ' + Q.score + ' / ' + QUIZ.length + ' (' + pct + '%). ' + (pct === 100 ? 'Ausgezeichnet. Probier jetzt beide Seiten der Struktur in deinen eigenen Partien aus.' : 'Sieh dir die Musterstellungen noch einmal an und versuch es dann erneut.'), pct >= 70 ? 'good' : '');
+    byId('quizNext').disabled = true;
+  });
+  byId('quizRestart').addEventListener('click', function () { Q.i = 0; Q.score = 0; Q.answered = 0; loadQuestion(); });
+
+  /* ---------- Init ---------- */
+  showLearn(0, false);
+  startPos(0);
+  loadQuestion();
+
+  window.EKSPlan = { POSITIONS: POSITIONS, QUIZ: QUIZ, state: { L: L, T: T, Q: Q } };
+})();
+</script>
+</body>
+</html>
