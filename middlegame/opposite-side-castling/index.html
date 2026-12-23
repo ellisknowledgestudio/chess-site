@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opposite-Side Castling — Ellis Knowledge Studio Chess</title>
+<meta name="description" content="Kings castled on opposite sides: the pawn-storm race, opening the h-file, the exchange sacrifice on c3, why Kb1 matters, the weak squares around a long-castled king and how to defend one. Five model positions and ten to solve, all checked with Stockfish.">
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/middlegame/opposite-side-castling/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f1e7;
+  --surface: #fffdf8;
+  --ink: #1f2328;
+  --muted: #5d6470;
+  --line: #e2d9c8;
+  --accent: #8a5a2b;
+  --accent-ink: #ffffff;
+  --accent-soft: #f1e4d2;
+  --good: #2f7d4f;
+  --good-soft: #e3f2e8;
+  --bad: #b3402e;
+  --bad-soft: #f7e3df;
+  --sq-light: #efd9b4;
+  --sq-dark: #b58863;
+  --sq-sel: #f4e46a;
+  --sq-last: rgba(214, 196, 60, 0.55);
+  --sq-hint: rgba(47, 125, 79, 0.55);
+  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+/* Header and nav */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
+.logo { text-decoration: none; color: var(--ink); line-height: 1.15; }
+.logo strong { display: block; font-family: var(--font-head); font-size: 1.1rem; }
+.logo span { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.site-nav a { text-decoration: none; color: var(--muted); font-size: .92rem; font-weight: 500; }
+.site-nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 40px 0 24px; }
+.eyebrow { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+h2 { font-size: 1.6rem; margin-top: 8px; }
+h3 { font-size: 1.15rem; }
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 720px; margin: 0 0 16px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tags li { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 600; }
+
+section { padding: 28px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.card p { margin: 0 0 8px; }
+.card ul { margin: 0; padding-left: 20px; }
+.moves-inline { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; }
+
+/* Board */
+.board-shell { width: 100%; max-width: 480px; }
+.board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; aspect-ratio: 1 / 1; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; user-select: none; }
+.sq { position: relative; border: 0; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(1.5rem, 8.2vw, 2.6rem); line-height: 1; cursor: pointer; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.sq.light { background: var(--sq-light); }
+.sq.dark { background: var(--sq-dark); }
+.sq.last::before { content: ""; position: absolute; inset: 0; background: var(--sq-last); }
+.sq.sel::before { content: ""; position: absolute; inset: 0; background: var(--sq-sel); opacity: .8; }
+.sq.hint::before { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 4px var(--sq-hint); background: rgba(47,125,79,.18); }
+.sq.target::after { content: ""; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(31,35,40,.28); }
+.sq.target.occ::after { width: 86%; height: 86%; background: transparent; border: 4px solid rgba(31,35,40,.3); }
+.sq .pc { position: relative; z-index: 1; }
+.sq .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.sq .pc.b { color: #111; }
+.sq .co { position: absolute; z-index: 1; font-family: var(--font-body); font-size: .62rem; font-weight: 600; pointer-events: none; }
+.sq .co.f { right: 3px; bottom: 1px; }
+.sq .co.r { left: 3px; top: 1px; }
+.sq.light .co { color: var(--sq-dark); }
+.sq.dark .co { color: var(--sq-light); }
+.board { touch-action: none; }
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; transform: translate(-50%, -50%); line-height: 1; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.drag-ghost .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.drag-ghost .pc.b { color: #111; }
+
+/* Trainer layout */
+.tool { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 24px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.panel h3 { margin-bottom: 6px; }
+.stage-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.stage-row[hidden] { display: none; }
+.stage-row .line-picker { margin: 0; }
+.line-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.btn { font: inherit; font-size: .92rem; font-weight: 600; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 14px; cursor: pointer; min-height: 40px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn.done::after { content: " \2713"; color: var(--good); }
+.btn:disabled { opacity: .5; cursor: default; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.feedback { border-radius: 8px; padding: 10px 14px; margin: 12px 0; background: var(--accent-soft); min-height: 48px; }
+.feedback.good { background: var(--good-soft); color: var(--good); }
+.feedback.bad { background: var(--bad-soft); color: var(--bad); }
+.movelist { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--bg); border-radius: 8px; padding: 10px 12px; min-height: 44px; word-wrap: break-word; }
+.movelist .cur { background: var(--sq-sel); border-radius: 4px; padding: 0 2px; }
+.small { font-size: .88rem; color: var(--muted); }
+.score { font-weight: 600; }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+.links a { display: inline-block; text-decoration: none; background: var(--accent); color: var(--accent-ink); padding: 10px 18px; border-radius: 8px; font-weight: 600; }
+.links a.alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+
+.site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; margin-top: 24px; font-size: .78rem; letter-spacing: .14em; color: var(--muted); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+@media (max-width: 820px) {
+  .tool { grid-template-columns: 1fr; padding: 14px; }
+  .board-shell { margin: 0 auto; }
+}
+/* Middlegame pages */
+.pos-picker .btn { min-width: 44px; padding: 8px 10px; }
+.quiz-card { max-width: 720px; }
+.opts[hidden] { display: none; }
+.opts { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.btn.opt { width: 100%; text-align: left; font-weight: 500; }
+.btn.opt:disabled { opacity: 1; }
+.btn.opt.right { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.btn.opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.card ul li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../../index.html" aria-label="Ellis Knowledge Studio Chess home"><strong>Ellis Knowledge Studio</strong><span>Chess</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../analysis-board.html">Analysis Board</a></li>
+        <li><a href="../../openings-trainer.html">Openings Trainer</a></li>
+        <li><a href="../../openings/">Opening Guides</a></li>
+        <li><a href="../" class="current">Middlegame</a></li>
+        <li><a href="../../checkmate-academy.html">Checkmate Academy</a></li>
+        <li><a href="../../endgames/">Endgames</a></li>
+        <li><a href="../../coach/">AI Coach</a></li>
+        <li><a href="../../junior-coaching.html">Junior Coaching</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">Middlegame · Pawn structure</p>
+      <h1>Opposite-Side Castling</h1>
+      <p class="lead">When one king goes long and the other goes short, the game changes character. Each player can throw pawns at the enemy king without weakening his own, so it becomes a race. This page covers both halves: how to storm a short-castled king from a long-castled position, and how to attack, and defend, a king that has castled on the queenside.</p>
+      <ul class="tags" aria-label="Page details">
+        <li>Structure &amp; strategy</li>
+        <li>Club level</li>
+        <li>5 model positions</li>
+        <li>10 to solve</li>
+      </ul>
+    </div>
+
+    <section id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Overview</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>1. It is a race</h3>
+          <ul>
+            <li><strong>Your pawns are free to run.</strong> Your own king is on the other wing, so advancing them costs you no cover.</li>
+            <li><strong>Time matters more than material.</strong> A pawn given up to open a file is usually well spent.</li>
+            <li><strong>Defend only when you must,</strong> and with as few moves as possible.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2. Storming a short-castled king</h3>
+          <ul>
+            <li><strong>Find the hook.</strong> Against a pawn on g6 push the h-pawn. Against a pawn on h6 push the g-pawn.</li>
+            <li><strong>Open the h-file or the g-file</strong> for the rook that is already behind the pawn.</li>
+            <li><strong>Exchange the defenders:</strong> Bh6 against a bishop on g7, then remove the knight on f6.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>3. Attacking a long-castled king</h3>
+          <ul>
+            <li><strong>It has less cover.</strong> The king on c1 does not protect a2 and stands on the c-file.</li>
+            <li><strong>Advance the a- and b-pawns</strong> with gain of time against the knights on c3 and b3.</li>
+            <li><strong>The targets are c3, c2, b2 and a2.</strong> Look for the exchange sacrifice on c3 and for Boden's mate.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>4. Defending either king</h3>
+          <ul>
+            <li><strong>Play Kb1</strong> after castling long. It protects a2 and leaves two dangerous lines.</li>
+            <li><strong>Keep the files closed.</strong> Leave your pawns where they are, and think before you capture an attacking pawn.</li>
+            <li><strong>Exchange pieces,</strong> the queens above all, and add one defender where the sacrifice is coming.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="openings" aria-labelledby="openings-h">
+      <h2 id="openings-h">Which openings lead here?</h2>
+      <div class="card">
+        <p>Any opening in which White castles long and Black short, or the other way round. These guides on the site reach the positions used on this page:</p>
+        <ul>
+          <li><a href="../../openings/sicilian-dragon/">Sicilian Dragon</a>: the Yugoslav Attack, with White's h-pawn against Black's play on the c-file.</li>
+          <li><a href="../../openings/sicilian-najdorf/">Sicilian Najdorf</a>: the English Attack, where the g-pawn races the b-pawn.</li>
+          <li><a href="../../openings/caro-kann/">Caro-Kann Defence</a>: in the Classical main line White castles long and Black often castles short.</li>
+          <li><a href="../../openings/scandinavian-defence/">Scandinavian Defence</a>: Black often castles long, and has to watch the squares around the king.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="learn" aria-labelledby="learn-h">
+      <h2 id="learn-h">Learn: the key ideas</h2>
+      <p class="small">Pick an idea, then step through the moves with Next. The first two boards show the attack on a short-castled king, the next two the long-castled king, and the last one is seen from the defender's side.</p>
+      <ul class="line-picker" id="learnTabs" aria-label="Idea"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="learnBoard" class="board" role="grid" aria-label="Model position board"></div>
+        </div>
+        <div class="panel">
+          <h3 id="learnTitle"></h3>
+          <p class="small" id="learnFrom"></p>
+          <div class="feedback" id="learnText" role="status" aria-live="polite"></div>
+          <div class="movelist" id="learnMoves" aria-label="Moves shown so far"></div>
+          <div class="controls">
+            <button class="btn" id="learnPrev" type="button" aria-label="Previous move">← Prev</button>
+            <button class="btn primary" id="learnNext" type="button" aria-label="Next move">Next →</button>
+            <button class="btn" id="learnFlip" type="button" aria-label="Flip the board">Flip board</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="train" aria-labelledby="train-h">
+      <h2 id="train-h">Train: find the plan, find the move</h2>
+      <p class="small">Ten positions. In <strong>Find the move</strong> play the move on the board: click a piece and then its square, or drag it; replies are played for you. In <strong>What's the plan?</strong> choose one of three plans. Every position was checked with Stockfish.</p>
+      <ul class="line-picker pos-picker" id="posPicker" aria-label="Choose a position"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="trainBoard" class="board" role="grid" aria-label="Training board"></div>
+        </div>
+        <div class="panel">
+          <h3 id="trainTitle"></h3>
+          <p class="small" id="trainFrom"></p>
+          <p id="trainPrompt"></p>
+          <ul class="opts" id="planOpts" aria-label="Plans to choose from" hidden></ul>
+          <div class="feedback" id="trainFeedback" role="status" aria-live="polite"></div>
+          <div class="movelist" id="trainMoves" aria-label="Moves played so far"></div>
+          <div class="controls">
+            <button class="btn" id="hintBtn" type="button" aria-label="Show a hint">Hint</button>
+            <button class="btn" id="solveBtn" type="button" aria-label="Show the solution">Show solution</button>
+            <button class="btn" id="retryBtn" type="button" aria-label="Try this position again">Retry</button>
+            <button class="btn" id="flipBtn" type="button" aria-label="Flip the board">Flip board</button>
+            <button class="btn primary" id="nextPosBtn" type="button" aria-label="Go to the next position">Next position</button>
+          </div>
+          <p class="small score" id="trainStats" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" aria-labelledby="quiz-h">
+      <h2 id="quiz-h">Quick quiz</h2>
+      <div class="card quiz-card">
+        <h3 id="quizTitle"></h3>
+        <p id="quizPrompt"></p>
+        <ul class="opts" id="quizOpts" aria-label="Answers"></ul>
+        <div class="feedback" id="quizFeedback" role="status" aria-live="polite"></div>
+        <div class="controls">
+          <button class="btn primary" id="quizNext" type="button">Next question</button>
+          <button class="btn" id="quizRestart" type="button" aria-label="Start the quiz again">Restart quiz</button>
+        </div>
+        <p class="small score" id="quizScore" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="next" aria-labelledby="next-h">
+      <h2 id="next-h">Keep going</h2>
+      <p>Next time the kings castle on opposite sides in one of your games, count how many moves each attack needs before you decide whether to push on or to spend one move on defence. Then test your idea on the Analysis Board. The page on attacking the short-castled king covers the same hooks and levers when both kings live on the same wing.</p>
+      <div class="links">
+        <a href="../../analysis-board.html">Analysis Board →</a>
+        <a class="alt" href="../">Middlegame hub →</a>
+        <a class="alt" href="../making-a-plan/">Making a plan →</a>
+        <a class="alt" href="../pins/">Pins →</a>
+        <a class="alt" href="../attacking-the-short-castled-king/">Attacking the short-castled king →</a>
+        <a class="alt" href="../../openings/">Opening guides →</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">ELLIS KNOWLEDGE STUDIO · CHESS · OPPOSITE-SIDE CASTLING</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var REPLY_DELAY = (typeof window.EKS_REPLY_DELAY === 'number') ? window.EKS_REPLY_DELAY : 450;
+  var FILES = 'abcdefgh';
+  var GLYPH = { w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' },
+                b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' } };
+  var NAME = { k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' };
+
+  /* ---------- Positions (every FEN and move checked with chess.js; Train positions checked with Stockfish 18) ----------
+     set: 'learn' (model positions, one per tab) or 'train'.
+     type (train only): 'move' = find the move on the board; 'plan' = choose one of three plans (opts, answer).
+     pre: the moves that reach the FEN, where the position comes from a real line or game.
+     sol: the moves in SAN, starting with the side to move. In 'move' positions the user plays moves 1, 3, 5... and the replies are automatic.
+     In 'plan' positions sol holds the first move of the right plan. */
+  var POSITIONS = [
+    {id: "learn-race",
+      set: "learn",
+      tab: "The race",
+      title: "The race: pawn storms on both wings",
+      from: "Sicilian Najdorf, English Attack: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be3 e5 7.Nb3 Be6 8.f3 Be7 9.Qd2 O-O 10.O-O-O Nbd7 11.g4 b5 12.g5",
+      pre: "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7 Qd2 O-O O-O-O Nbd7 g4 b5 g5",
+      fen: "r2q1rk1/3nbppp/p2pbn2/1p2p1P1/4P3/1NN1BP2/PPPQ3P/2KR1B1R b - - 0 12",
+      sol: ["b4","Ne2","Ne8","f4","a5","f5","a4","Nbd4","exd4","Nxd4","b3"],
+      notes: ["White has castled long and Black short, and both sides have started. White's g-pawn has reached g5 and attacks the knight on f6. Black's b-pawn has reached b5. With the kings on opposite wings, neither player endangers his own king by pushing these pawns, so the game becomes a race.","Black does not move the attacked knight yet. First the b-pawn hits the knight on c3, so that Black's attack gains a move as well.","The knight steps aside. Now the knight on f6 really does have to move.","Back to e8. Nothing has been lost, and each side has driven a knight away.","White brings up a second pawn. The idea is f5, to drive the bishop from e6.","Black ignores it and pushes a second pawn of his own. In a race you defend only when you must.","The bishop on e6 is attacked.","Black attacks a knight in return instead of retreating.","A well-known idea in this line. The knight has no good retreat, so White gives it up on a square where the recapture brings the other knight into the game. The bishop on e6 is still attacked by the f-pawn.","Black takes the knight.","Now e6 is attacked twice, and White will win the piece back.","Black lets the bishop go and uses the move to reach White's king. The pawn on b3 attacks a2 and c2, and Black wants a file opened before White has time to take on e6. What should White do about the pawn? That is the second position in the Train section. Look back over the moves: both sides spent every spare move on the attack. That is how positions with kings on opposite wings are played."] },
+    {id: "learn-hfile",
+      set: "learn",
+      tab: "Opening the h-file",
+      title: "Storming the short-castled king: the h-file and Bh6",
+      from: "Karpov – Korchnoi, Candidates Final, game 2, Moscow 1974. Sicilian Dragon, Yugoslav Attack: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 Nc6 8.Qd2 O-O 9.Bc4 Bd7 10.h4 Rc8 11.Bb3 Ne5 12.O-O-O Nc4 13.Bxc4 Rxc4",
+      pre: "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 Nc6 Qd2 O-O Bc4 Bd7 h4 Rc8 Bb3 Ne5 O-O-O Nc4 Bxc4 Rxc4",
+      fen: "3q1rk1/pp1bppbp/3p1np1/8/2rNP2P/2N1BP2/PPPQ2P1/2KR3R w - - 0 14",
+      sol: ["h5","Nxh5","g4","Nf6","Nde2","Qa5","Bh6","Bxh6","Qxh6","Rfc8"],
+      notes: ["White has castled long and Black short. The pawn on g6 is a hook for White's h-pawn, and the rook on h1 is already behind it. White's problem is time: Black's rook is on c4 and the queen is about to come to a5.","White gives up the h-pawn. A pawn is a small price for an open file towards the king.","Black takes it.","The knight is driven back, and the h-file is open for the rook.","The knight returns to its best defensive square, where it guards h7.","A quiet move in the middle of an attack. The knight gives extra protection to the knight on c3, because Black's standard counter in the Sicilian is to give up a rook on c3 and wreck the pawns around White's king.","The queen joins in, with an eye on a2 and c3.","The second standard idea: offer to exchange the bishop on g7. It is the best defender of Black's king, and Black's best attacking piece on the long diagonal.","Black exchanges.","The queen lands next to the king. With the h-file open, only the knight on f6 prevents Qxh7 mate.","Black doubles rooks on the c-file. Two rooks and a queen are aimed at c3 and c2. White's attack looks ready, but so does Black's. What would you play now? You will meet this position in the Train section. The method so far: a pawn sacrifice to open the h-file, g4 to drive the knight back, and Bh6 to exchange the bishop."] },
+    {id: "learn-c3",
+      set: "learn",
+      tab: "The sacrifice on c3",
+      title: "Attacking the long-castled king: the exchange sacrifice on c3",
+      from: "Analysis of Karpov – Korchnoi, 1974: the position from the previous tab, if White plays the hasty 19.g5",
+      pre: "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 Nc6 Qd2 O-O Bc4 Bd7 h4 Rc8 Bb3 Ne5 O-O-O Nc4 Bxc4 Rxc4 h5 Nxh5 g4 Nf6 Nde2 Qa5 Bh6 Bxh6 Qxh6 Rfc8 g5",
+      fen: "2r3k1/pp1bpp1p/3p1npQ/q5P1/2r1P3/2N2P2/PPP1N3/2KR3R b - - 0 19",
+      sol: ["Nh5","Ng3","Rxc3","bxc3","Qxc3","Rh2","Qa1+","Kd2","Rxc2+","Kxc2","Ba4+","Kd2","Qxd1+","Ke3","Qg1+"],
+      notes: ["This is the game from the previous tab with one change. Instead of the careful move Karpov chose, White has pushed 19.g5 at once to drive the knight away from f6. It looks decisive, because that knight guards h7.","The knight blocks the h-file instead.","The natural follow-up: attack the knight again. But this knight has left e2, where it was guarding c3. (White had to bail out with 20.Rxh5 gxh5 21.Nd5, which Stockfish rates as equal.)","The exchange sacrifice on c3, Black's main weapon against a long-castled king in the Sicilian. A rook is given for a knight in order to destroy the king's pawn cover.","Declining does not help: 21.Rh2 Rxc2+ also wins for Black.","The queen arrives where the pawns used to be. The threat is ...Qxc2 mate.","The only way to guard c2.","Check on a square the b-pawn no longer covers.","The only move.","The second rook goes as well, and the king is dragged into the open.","White takes it.","The bishop that has stood quietly on d7 joins in with check.","The king goes back.","Black wins a rook back with check.","The king has to come forward.","The knight on g3 falls next. Black will have a bishop and a knight for a rook, and White's king is still in the open. The lesson: around a long-castled king the targets are c3, c2, b2 and a2, and the knight on c3 is often all that holds them together."] },
+    {id: "learn-kb1",
+      set: "learn",
+      tab: "Kb1",
+      title: "Kb1: the most useful move after castling long",
+      from: "Sicilian Dragon, Yugoslav Attack: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 O-O 8.Qd2 Nc6 9.O-O-O Nxd4 10.Bxd4 Be6",
+      pre: "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 O-O-O Nxd4 Bxd4 Be6",
+      fen: "r2q1rk1/pp2ppbp/3pbnp1/8/3BP3/2N2P2/PPPQ2PP/2KR1B1R w - - 1 11",
+      sol: ["Kb1","Qa5","Nd5","Qxd2","Nxe7+","Kh8","Rxd2"],
+      notes: ["After castling long the king stands on c1, and the pawn on a2 is not protected. Compare castling short, where the king on g1 guards every pawn in front of it. The king on c1 also stands on the c-file, which is often half-open, and on the diagonal from c1 to h6. That is why players so often spend a move on Kb1.","The king guards a2 and steps off the c-file and the diagonal. Here it also sets a trap.","The natural attacking move, and with the king still on c1 it would be fine. Here it is a mistake. The usual move is 11...Qc7.","The point. White's queen is attacked, but it is defended, and the knight threatens to take on e7 with check.","With the king on c1 this capture would be check, and Black would have time to deal with the knight afterwards. With the king on b1 it is not check.","So White takes a pawn with check first.","The king steps into the corner.","Only now does White take the queen back. White has won a pawn for nothing. (Black should have retreated the queen to d8 on move 12, admitting the mistake.) One king move protected a2, left two open lines and won a pawn."] },
+    {id: "learn-defend",
+      set: "learn",
+      tab: "When you are the defender",
+      title: "Defending: exchange pieces, above all the queens",
+      from: "Caro-Kann Defence, Classical Variation: 1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Bf5 5.Ng3 Bg6 6.h4 h6 7.Nf3 Nd7 8.h5 Bh7 9.Bd3 Bxd3 10.Qxd3 e6 11.Bd2 Ngf6 12.O-O-O",
+      pre: "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bd2 Ngf6 O-O-O",
+      fen: "r2qkb1r/pp1n1pp1/2p1pn1p/7P/3P4/3Q1NN1/PPPB1PP1/2KR3R b kq - 3 12",
+      sol: ["Be7","Kb1","O-O","Ne4","Nxe4","Qxe4","Nf6","Qe2","Qd5","Ne5","Qe4","Qxe4","Nxe4","Be3"],
+      notes: ["Now you are the defender. White has castled long, and Black is about to castle short with a pawn on h6 that White's g-pawn can use as a hook (g4–g5). Black has no pawn storm of his own ready. How do you survive?","Develop first.","The usual precaution, as in the previous tab.","Black castles short all the same. The position is solid, and there is a plan.","White brings a knight to the centre.","The defender is happy to exchange pieces. Every exchange removes a possible attacker.","The queen recaptures.","The other knight comes to f6 with gain of time. It is the best defensive square for a knight.","The queen steps back.","The queen takes up a strong post in the centre. With the king on b1 the pawn on a2 is protected, so there is nothing to take there.","White clears the way for the f- and g-pawns. Taking on g2 now would be a mistake: after 17...Qxg2 18.Bxh6 Black has opened the g-file against his own king.","The key defensive idea: offer to exchange queens. Without queens there is no mating attack, and a pawn storm only leaves weak pawns behind.","White exchanges.","The knight recaptures and attacks the bishop.","The queens are off, and Stockfish gives White no more than a small edge. The defender's rules when the kings are on opposite wings: exchange pieces, the queens above all; keep the pawns in front of your king still; do not open files there by grabbing pawns; and keep a piece or two active in the centre."] },
+    {id: "plan-najdorf-b5",
+      set: "train",
+      type: "plan",
+      kind: "What's the plan?",
+      from: "Sicilian Najdorf, English Attack: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be3 e5 7.Nb3 Be6 8.f3 Be7 9.Qd2 O-O 10.O-O-O Nbd7 11.g4",
+      pre: "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7 Qd2 O-O O-O-O Nbd7 g4",
+      fen: "r2q1rk1/1p1nbppp/p2pbn2/4p3/4P1P1/1NN1BP2/PPPQ3P/2KR1B1R b - g3 0 11",
+      sol: ["b5"],
+      prompt: "Black to move. White has castled long and has just pushed 11.g4. What should Black do?",
+      hint: "Your king is on the other wing. Which of your pawns are free to run?",
+      answer: 1,
+      opts: [{"t":"11...h6: stop the g-pawn reaching g5","move":"h6","why":"It holds up g5 for a move or two, but it gives White a hook. After 12.h4 the g-pawn will advance anyway, and when it makes contact with h6 a file opens in front of Black's king. Stockfish rates this about three-quarters of a pawn worse than the best move."},{"t":"11...b5: start your own pawn storm","move":"b5","why":"Kings on opposite wings mean a race, and the b-pawn is free to run because Black's king is nowhere near it. After 12.g5 b4 Black hits the knight on c3 before moving his own knight, so no time is lost. This is the main line of theory and Stockfish's first choice. Do not spend moves on defence that you could spend on attack, and do not touch the pawns in front of your own king."},{"t":"11...Ne8: move the knight before g5 comes","move":"Ne8","why":"Too passive. The knight can go to e8 when it is attacked. Retreating in advance gives White a free move in the race, and Stockfish rates it about three-quarters of a pawn worse than 11...b5."}],
+      explain: "Kings on opposite wings mean a race, and the b-pawn is free to run because Black's king is nowhere near it. After 12.g5 b4 Black hits the knight on c3 before moving his own knight, so no time is lost. This is the main line of theory and Stockfish's first choice. Do not spend moves on defence that you could spend on attack, and do not touch the pawns in front of your own king." },
+    {id: "plan-najdorf-kb1",
+      set: "train",
+      type: "plan",
+      kind: "What's the plan?",
+      from: "Sicilian Najdorf, English Attack: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be3 e5 7.Nb3 Be6 8.f3 Be7 9.Qd2 O-O 10.O-O-O Nbd7 11.g4 b5 12.g5 b4 13.Ne2 Ne8 14.f4 a5 15.f5 a4 16.Nbd4 exd4 17.Nxd4 b3",
+      pre: "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7 Qd2 O-O O-O-O Nbd7 g4 b5 g5 b4 Ne2 Ne8 f4 a5 f5 a4 Nbd4 exd4 Nxd4 b3",
+      fen: "r2qnrk1/3nbppp/3pb3/5PP1/p2NP3/1p2B3/PPPQ3P/2KR1B1R w - - 0 18",
+      sol: ["Kb1"],
+      prompt: "White to move. This is the race from the first Learn tab. Black has just pushed 17...b3, attacking a2 and c2, and Black's bishop on e6 is still attacked twice. How should White deal with the pawn on b3?",
+      hint: "Each capture opens a file. Towards whose king?",
+      answer: 2,
+      opts: [{"t":"18.axb3: take with the a-pawn","move":"axb3","why":"It opens the a-file for Black's rook: after 18...axb3 19.cxb3 Bxb3 Black's pieces pour in. Stockfish rates it most of a pawn worse than the best move."},{"t":"18.cxb3: take with the c-pawn","move":"cxb3","why":"It loosens everything in front of the king. After 18...Bxb3 19.axb3 axb3 the a-file is open and the pawn on b3 is a thorn next to the king. Stockfish prefers Black."},{"t":"18.Kb1: step aside and keep the files closed","move":"Kb1","why":"The defender wants the files to stay closed, so White captures nothing. In the main line 18...bxc2+ 19.Nxc2 Bb3 20.axb3 axb3 21.Na3 the knight blocks the a-file, and Black's own pawn on b3 shelters White's king. This is theory and Stockfish's first choice, with a level game. When a pawn storm reaches your king, ask which files each capture would open before you take anything."}],
+      explain: "The defender wants the files to stay closed, so White captures nothing. In the main line 18...bxc2+ 19.Nxc2 Bb3 20.axb3 axb3 21.Na3 the knight blocks the a-file, and Black's own pawn on b3 shelters White's king. This is theory and Stockfish's first choice, with a level game. When a pawn storm reaches your king, ask which files each capture would open before you take anything." },
+    {id: "move-dragon-rxc3",
+      set: "train",
+      type: "move",
+      kind: "Find the move",
+      from: "Sicilian Dragon, Yugoslav Attack: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 O-O 8.Qd2 Nc6 9.Bc4 Bd7 10.O-O-O Qa5 11.Bb3 Rfc8 12.h4 Ne5 13.h5 Nxh5 14.Bh6 Bxh6 15.Qxh6",
+      pre: "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Qa5 Bb3 Rfc8 h4 Ne5 h5 Nxh5 Bh6 Bxh6 Qxh6",
+      fen: "r1r3k1/pp1bpp1p/3p2pQ/q3n2n/3NP3/1BN2P2/PPP3P1/2KR3R b - - 0 15",
+      sol: ["Rxc3"],
+      prompt: "Black to move. White has opened the h-file and exchanged the bishop on g7. The threat is g4 followed by Nd5, driving away everything that guards h7. Black has exactly one good move.",
+      hint: "The knight on c3 is on its way to d5. It is also what holds White's queenside together.",
+      explain: "15...Rxc3! The exchange sacrifice on c3, and here it is the only move: Stockfish rates everything else at least two pawns worse. It removes the knight before it can come to d5, and after 16.bxc3 the pawns in front of White's king are wrecked, so Black's queen will always have targets on c3 and a2. With best play the game is level. In a race, a move that creates a threat to the enemy king usually beats a move that only defends." },
+    {id: "plan-karpov-rd3",
+      set: "train",
+      type: "plan",
+      kind: "What's the plan?",
+      from: "Karpov – Korchnoi, Candidates Final, game 2, Moscow 1974. Sicilian Dragon, Yugoslav Attack: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 Nc6 8.Qd2 O-O 9.Bc4 Bd7 10.h4 Rc8 11.Bb3 Ne5 12.O-O-O Nc4 13.Bxc4 Rxc4 14.h5 Nxh5 15.g4 Nf6 16.Nde2 Qa5 17.Bh6 Bxh6 18.Qxh6 Rfc8",
+      pre: "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 Nc6 Qd2 O-O Bc4 Bd7 h4 Rc8 Bb3 Ne5 O-O-O Nc4 Bxc4 Rxc4 h5 Nxh5 g4 Nf6 Nde2 Qa5 Bh6 Bxh6 Qxh6 Rfc8",
+      fen: "2r3k1/pp1bpp1p/3p1npQ/q7/2r1P1P1/2N2P2/PPP1N3/2KR3R w - - 1 19",
+      sol: ["Rd3"],
+      prompt: "White to move. This is the end of the second Learn tab. White's queen is on h6 and the h-file is open, but all Black's heavy pieces are aimed at c3 and c2. What now?",
+      hint: "What does Black threaten to do on c3? And what is the knight on e2 doing there?",
+      answer: 0,
+      opts: [{"t":"19.Rd3: give c3 one more defender, then attack","move":"Rd3","why":"Karpov's move. The rook defends the knight on c3 a second time, so the sacrifice on c3 no longer works, and the knight on e2 is free to join the attack. Only then comes g5. One calm defensive move at the right moment won the race: Black's attack has nothing to bite on, and White's is still there. (Stockfish's own first choice is 19.Rd5, another rook move that blunts the c-file. It rates the two moves within a fraction of a pawn of each other.)"},{"t":"19.g5: drive the knight from f6 at once","move":"g5","why":"Too soon. After 19...Nh5 the natural 20.Ng3 loses to 20...Rxc3!, as the third Learn tab shows, so White has to bail out with 20.Rxh5. Stockfish says White's advantage has gone."},{"t":"19.Nd5: exchange the knight that guards h7","move":"Nd5","why":"It leaves c2 unguarded: after 19...Rxc2+ 20.Kb1 Qb5 Black's attack arrives first. Stockfish gives Black a winning advantage."}],
+      explain: "Karpov's move. The rook defends the knight on c3 a second time, so the sacrifice on c3 no longer works, and the knight on e2 is free to join the attack. Only then comes g5. One calm defensive move at the right moment won the race: Black's attack has nothing to bite on, and White's is still there. (Stockfish's own first choice is 19.Rd5, another rook move that blunts the c-file. It rates the two moves within a fraction of a pawn of each other.)" },
+    {id: "move-karpov-rd5",
+      set: "train",
+      type: "move",
+      kind: "Find the move",
+      from: "Karpov – Korchnoi, Candidates Final, game 2, Moscow 1974. Sicilian Dragon, Yugoslav Attack: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 Nc6 8.Qd2 O-O 9.Bc4 Bd7 10.h4 Rc8 11.Bb3 Ne5 12.O-O-O Nc4 13.Bxc4 Rxc4 14.h5 Nxh5 15.g4 Nf6 16.Nde2 Qa5 17.Bh6 Bxh6 18.Qxh6 Rfc8 19.Rd3 R4c5 20.g5 Rxg5",
+      pre: "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 Nc6 Qd2 O-O Bc4 Bd7 h4 Rc8 Bb3 Ne5 O-O-O Nc4 Bxc4 Rxc4 h5 Nxh5 g4 Nf6 Nde2 Qa5 Bh6 Bxh6 Qxh6 Rfc8 Rd3 R4c5 g5 Rxg5",
+      fen: "2r3k1/pp1bpp1p/3p1npQ/q5r1/4P3/2NR1P2/PPP1N3/2K4R w - - 0 21",
+      sol: ["Rd5","Rxd5","Nxd5"],
+      prompt: "White to move. The same game, two moves later. Black has just captured a pawn on g5 with the rook, which now guards d5 along the rank. White wants a knight on d5, to remove the defender of h7. How?",
+      hint: "Offer an exchange on the square you want.",
+      explain: "21.Rd5! Rxd5 22.Nxd5. The rook on g5 was keeping the knight out of d5, so White forces it to give way. Now the knight on f6 cannot take on d5 because of Qxh7+ and Qh8 mate, and White threatens both Nxf6+ and Nxe7+. Stockfish rates 21.Rd5 more than two pawns better than any other move. Most attacks down an open h-file are finished like this: exchange or drive off the last defender." },
+    {id: "move-karpov-e5",
+      set: "train",
+      type: "move",
+      kind: "Find the move",
+      from: "Karpov – Korchnoi, Candidates Final, game 2, Moscow 1974. Sicilian Dragon, Yugoslav Attack: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 Nc6 8.Qd2 O-O 9.Bc4 Bd7 10.h4 Rc8 11.Bb3 Ne5 12.O-O-O Nc4 13.Bxc4 Rxc4 14.h5 Nxh5 15.g4 Nf6 16.Nde2 Qa5 17.Bh6 Bxh6 18.Qxh6 Rfc8 19.Rd3 R4c5 20.g5 Rxg5 21.Rd5 Rxd5 22.Nxd5 Re8 23.Nef4 Bc6",
+      pre: "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 Nc6 Qd2 O-O Bc4 Bd7 h4 Rc8 Bb3 Ne5 O-O-O Nc4 Bxc4 Rxc4 h5 Nxh5 g4 Nf6 Nde2 Qa5 Bh6 Bxh6 Qxh6 Rfc8 Rd3 R4c5 g5 Rxg5 Rd5 Rxd5 Nxd5 Re8 Nef4 Bc6",
+      fen: "4r1k1/pp2pp1p/2bp1npQ/q2N4/4PN2/5P2/PPP5/2K4R w - - 3 24",
+      sol: ["e5","Bxd5","exf6","exf6","Qxh7+","Kf8","Qh8+"],
+      prompt: "White to move. Both knights have joined the attack, and the knight on f6 is all that stops mate on h7. Karpov found a pawn move that ends the game. Play it and the follow-up.",
+      hint: "After Nxf6+ and Nh5, Black's queen could come to g5 with check. Can you shut that door first?",
+      explain: "24.e5! The pawn cuts the queen on a5 off from g5. Without it, 24.Nxf6+ exf6 25.Nh5 would be met by 25...Qg5+, exchanging queens. After 24...Bxd5 25.exf6 exf6 26.Qxh7+ Kf8 27.Qh8+ Korchnoi resigned, because 27...Ke7 28.Nxd5+ Qxd5 29.Re1+ wins the house. Taking the pawn does not help: 24...dxe5 25.Nxf6+ exf6 26.Nh5 and mate follows. Three careful moves (Nde2, Rd3 and e5) made sure that Black's counterattack never landed." },
+    {id: "plan-fischer-rxh5",
+      set: "train",
+      type: "plan",
+      kind: "What's the plan?",
+      from: "Fischer – Larsen, Portorož Interzonal 1958. Sicilian Dragon, Yugoslav Attack: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 O-O 8.Qd2 Nc6 9.Bc4 Nxd4 10.Bxd4 Be6 11.Bb3 Qa5 12.O-O-O b5 13.Kb1 b4 14.Nd5 Bxd5 15.Bxd5 Rac8 16.Bb3 Rc7 17.h4 Qb5 18.h5 Rfc8 19.hxg6 hxg6 20.g4 a5 21.g5 Nh5",
+      pre: "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Nxd4 Bxd4 Be6 Bb3 Qa5 O-O-O b5 Kb1 b4 Nd5 Bxd5 Bxd5 Rac8 Bb3 Rc7 h4 Qb5 h5 Rfc8 hxg6 hxg6 g4 a5 g5 Nh5",
+      fen: "2r3k1/2r1ppb1/3p2p1/pq4Pn/1p1BP3/1B3P2/PPPQ4/1K1R3R w - - 1 22",
+      sol: ["Rxh5"],
+      prompt: "White to move. The h-file is open, but Black's knight has blocked it on h5, and Black's a-pawn is on its way to a4. How should White continue the attack?",
+      hint: "The knight on h5 shields the king on the h-file and holds the pawn on g6 together.",
+      answer: 1,
+      opts: [{"t":"22.Bxg7: exchange the defending bishop","move":"Bxg7","why":"A standard idea, but not here. After 22...Kxg7 the knight still blocks the h-file, and 23.Qd4+ is met by 23...Qe5, offering an exchange of queens. Stockfish calls it equal."},{"t":"22.Rxh5: give up the exchange to remove the blocker","move":"Rxh5","why":"Fischer's move. A rook for a knight is cheap when the knight is the king's last shield. After 22...gxh5 23.g6 the pawns in front of Black's king are torn apart: that is the next position. Stockfish's first choice by more than a pawn. Against a fianchetto with an open h-file, look at the sacrifice on h5 before anything else."},{"t":"22.Qd3: offer an exchange of queens","move":"Qd3","why":"The attacker should keep the queens on. After 22...Qxd3 23.Rxd3 Nf4 Black is better: without queens White has no attack, and Black's knight comes to life."}],
+      explain: "Fischer's move. A rook for a knight is cheap when the knight is the king's last shield. After 22...gxh5 23.g6 the pawns in front of Black's king are torn apart: that is the next position. Stockfish's first choice by more than a pawn. Against a fianchetto with an open h-file, look at the sacrifice on h5 before anything else." },
+    {id: "move-fischer-g6",
+      set: "train",
+      type: "move",
+      kind: "Find the move",
+      from: "Fischer – Larsen, Portorož Interzonal 1958. Sicilian Dragon, Yugoslav Attack: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Bg7 7.f3 O-O 8.Qd2 Nc6 9.Bc4 Nxd4 10.Bxd4 Be6 11.Bb3 Qa5 12.O-O-O b5 13.Kb1 b4 14.Nd5 Bxd5 15.Bxd5 Rac8 16.Bb3 Rc7 17.h4 Qb5 18.h5 Rfc8 19.hxg6 hxg6 20.g4 a5 21.g5 Nh5 22.Rxh5 gxh5",
+      pre: "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Nxd4 Bxd4 Be6 Bb3 Qa5 O-O-O b5 Kb1 b4 Nd5 Bxd5 Bxd5 Rac8 Bb3 Rc7 h4 Qb5 h5 Rfc8 hxg6 hxg6 g4 a5 g5 Nh5 Rxh5 gxh5",
+      fen: "2r3k1/2r1ppb1/3p4/pq4Pp/1p1BP3/1B3P2/PPPQ4/1K1R4 w - - 0 23",
+      sol: ["g6"],
+      prompt: "White to move. Fischer has given up the exchange and Larsen has taken on h5. Find the follow-up.",
+      hint: "The bishop on b3 pins the pawn on f7 against the king.",
+      explain: "23.g6! The f-pawn is pinned by the bishop on b3, so it cannot capture, and gxf7+ is threatened. The game went 23...e5 24.gxf7+ Kf8 25.Be3, and Larsen resigned on move 31. Stockfish's best defence is 23...Bxd4 24.Qxd4 e6, when White is still clearly better. Pawns are not only for opening files: a pawn that reaches the enemy king's own pawns is an attacking piece." },
+    {id: "move-boden",
+      set: "train",
+      type: "move",
+      kind: "Find the move",
+      from: "Schulder – Boden, London 1853. Philidor Defence: 1.e4 e5 2.Nf3 d6 3.c3 f5 4.Bc4 Nf6 5.d4 fxe4 6.dxe5 exf3 7.exf6 Qxf6 8.gxf3 Nc6 9.f4 Bd7 10.Be3 O-O-O 11.Nd2 Re8 12.Qf3 Bf5 13.O-O-O d5 14.Bxd5",
+      pre: "e4 e5 Nf3 d6 c3 f5 Bc4 Nf6 d4 fxe4 dxe5 exf3 exf6 Qxf6 gxf3 Nc6 f4 Bd7 Be3 O-O-O Nd2 Re8 Qf3 Bf5 O-O-O d5 Bxd5",
+      fen: "2k1rb1r/ppp3pp/2n2q2/3B1b2/5P2/2P1BQ2/PP1N1P1P/2KR3R b - - 0 14",
+      sol: ["Qxc3+","bxc3","Ba3#"],
+      prompt: "Black to move. Here both kings have castled long. White's king has only two pawns in front of it, and Black's bishops are pointing across the board. Find the mate.",
+      hint: "Two bishops on crossing diagonals. One pawn is in the way.",
+      explain: "14...Qxc3+! 15.bxc3 Ba3 mate. This is Boden's mate, named after this game. The bishop on a3 gives check and covers b2, the bishop on f5 covers b1 and c2, and White's own rook and knight block d1 and d2. It turns up against long-castled kings again and again, because a king on c1 has less cover than a king on g1. Watch the c3 square and the two diagonals that cross next to the king." },
+    {id: "move-canal",
+      set: "train",
+      type: "move",
+      kind: "Find the move",
+      from: "Canal – NN, simultaneous display, Budapest 1934 (the Peruvian Immortal). Scandinavian Defence: 1.e4 d5 2.exd5 Qxd5 3.Nc3 Qa5 4.d4 c6 5.Nf3 Bg4 6.Bf4 e6 7.h3 Bxf3 8.Qxf3 Bb4 9.Be2 Nd7 10.a3 O-O-O 11.axb4 Qxa1+ 12.Kd2 Qxh1",
+      pre: "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 c6 Nf3 Bg4 Bf4 e6 h3 Bxf3 Qxf3 Bb4 Be2 Nd7 a3 O-O-O axb4 Qxa1+ Kd2 Qxh1",
+      fen: "2kr2nr/pp1n1ppp/2p1p3/8/1P1P1B2/2N2Q1P/1PPKBPP1/7q w - - 0 13",
+      sol: ["Qxc6+","bxc6","Ba6#"],
+      prompt: "White to move. Black castled long and then captured both of White's rooks. White is two rooks down. You saw the idea in the last position.",
+      hint: "The bishop on f4 already covers b8 and c7.",
+      explain: "13.Qxc6+! bxc6 14.Ba6 mate. Boden's mate again, this time against Black's long-castled king. White gave up both rooks and the queen. Black's mistake was 10...O-O-O: on the queenside the king had only the pawns on b7 and c6 for cover, with White's queen and both bishops aimed at them. After 11.axb4 Black was lost whether or not he took the rooks." }
+  ];
+
+  var QUIZ = [
+    {q: "The kings have castled on opposite sides. What usually decides the game?",
+      opts: ["Who has more pawns","Who gets an attack going first: it is a race","Who controls the a-file"],
+      answer: 1,
+      explain: "With the kings on opposite wings both sides can throw pawns at the enemy king without weakening their own. Time matters more than material, which is why a pawn is so often given up to open a file." },
+    {q: "You have castled long. Why is Kb1 so often a useful move?",
+      opts: ["It protects a2 and takes the king off the c-file and the c1–h6 diagonal","It prepares to castle a second time","It attacks the enemy king"],
+      answer: 0,
+      explain: "After castling long the a-pawn is unprotected and the king stands on two lines that often open. Kb1 fixes all three problems in one move." },
+    {q: "In the Sicilian, what is Black's most typical sacrifice against a long-castled king?",
+      opts: ["A bishop on h3","A queen on h2","A rook for the knight on c3"],
+      answer: 2,
+      explain: "The exchange sacrifice ...Rxc3 removes the best defender and wrecks the pawns in front of the king. White often spends a move (Nde2, Rd3, Kb1) just to take the sting out of it." },
+    {q: "Your opponent's pawn storm has reached your king, and a pawn attacks two of your pawns. What should you think about first?",
+      opts: ["Capturing it at once, whichever way is legal","Which file each capture would open, and whether you can keep them all closed","Starting a pawn storm of your own on the same wing"],
+      answer: 1,
+      explain: "The attacker wants open files and the defender wants them closed. Sometimes the best answer is to capture nothing at all and step aside with the king." },
+    {q: "You are defending your castled king and can exchange queens on equal terms. Should you?",
+      opts: ["No: keep as many pieces on as possible","Only if you are ahead on material","Usually yes: without queens most attacks disappear"],
+      answer: 2,
+      explain: "Every exchange removes an attacker, and the queen is the most dangerous of them. For the same reason the attacker should avoid a queen exchange." }
+  ];
+
+  /* ---------- Board component ---------- */
+  function Board(el, opts) {
+    this.el = el;
+    this.orientation = 'w';
+    this.game = null;
+    this.selected = null;
+    this.last = null;
+    this.hint = null;
+    this.interactive = false;
+    this.onMove = opts.onMove || null;
+    this.squares = {};
+    this.build();
+    this.initDrag();
+  }
+  Board.prototype.build = function () {
+    var self = this, r, f, sq, btn;
+    this.el.innerHTML = '';
+    this.squares = {};
+    for (r = 0; r < 8; r++) {
+      for (f = 0; f < 8; f++) {
+        var file = this.orientation === 'w' ? f : 7 - f;
+        var rank = this.orientation === 'w' ? 8 - r : r + 1;
+        sq = FILES.charAt(file) + rank;
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sq ' + (((file + rank) % 2 === 0) ? 'light' : 'dark');
+        btn.setAttribute('data-sq', sq);
+        btn.setAttribute('role', 'gridcell');
+        btn.tabIndex = (r === 7 && f === 0) ? 0 : -1;
+        btn.addEventListener('click', (function (s) { return function () { self.clickSquare(s); }; })(sq));
+        btn.addEventListener('keydown', (function (s) { return function (e) { self.keyNav(e, s); }; })(sq));
+        this.el.appendChild(btn);
+        this.squares[sq] = btn;
+      }
+    }
+  };
+  Board.prototype.initDrag = function () {
+    var self = this, drag = null;
+    function sqAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      while (el && el !== self.el && !(el.getAttribute && el.getAttribute('data-sq'))) el = el.parentNode;
+      return (el && el !== self.el) ? el.getAttribute('data-sq') : null;
+    }
+    this.el.addEventListener('pointerdown', function (e) {
+      if (!self.interactive || !self.game || e.button !== 0) return;
+      var sq = sqAt(e.clientX, e.clientY);
+      if (!sq) return;
+      var p = self.game.get(sq);
+      if (!p || p.color !== self.game.turn()) return;
+      drag = { from: sq, x: e.clientX, y: e.clientY, ghost: null, moved: false };
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (!drag.moved) {
+        if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return;
+        drag.moved = true;
+        self.selected = drag.from;
+        self.render();
+        var src = self.squares[drag.from], pc = src.querySelector('.pc');
+        var g = document.createElement('div');
+        g.className = 'drag-ghost';
+        g.innerHTML = pc.outerHTML;
+        g.style.fontSize = window.getComputedStyle(src).fontSize;
+        document.body.appendChild(g);
+        drag.ghost = g;
+        pc.style.opacity = '0.25';
+      }
+      e.preventDefault();
+      drag.ghost.style.left = e.clientX + 'px';
+      drag.ghost.style.top = e.clientY + 'px';
+    }, { passive: false });
+    function end(e) {
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      if (!d.moved) return;
+      if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+      var swallow = function (ev) { ev.stopPropagation(); self.el.removeEventListener('click', swallow, true); };
+      self.el.addEventListener('click', swallow, true);
+      setTimeout(function () { self.el.removeEventListener('click', swallow, true); }, 0);
+      var to = e.type === 'pointerup' ? sqAt(e.clientX, e.clientY) : null;
+      var ok = false, legal, i;
+      if (to && to !== d.from) {
+        legal = self.game.moves({ square: d.from, verbose: true });
+        for (i = 0; i < legal.length; i++) if (legal[i].to === to) ok = true;
+      }
+      self.selected = null;
+      self.render();
+      if (ok && self.onMove) self.onMove(d.from, to);
+    }
+    document.addEventListener('pointerup', end);
+    document.addEventListener('pointercancel', end);
+  };
+  Board.prototype.keyNav = function (e, sq) {
+    var dx = 0, dy = 0;
+    if (e.key === 'ArrowLeft') dx = -1; else if (e.key === 'ArrowRight') dx = 1;
+    else if (e.key === 'ArrowUp') dy = 1; else if (e.key === 'ArrowDown') dy = -1;
+    else return;
+    e.preventDefault();
+    if (this.orientation === 'b') { dx = -dx; dy = -dy; }
+    var f = FILES.indexOf(sq.charAt(0)) + dx, r = parseInt(sq.charAt(1), 10) + dy;
+    if (f < 0 || f > 7 || r < 1 || r > 8) return;
+    var next = this.squares[FILES.charAt(f) + r];
+    var k;
+    for (k in this.squares) { if (this.squares.hasOwnProperty(k)) this.squares[k].tabIndex = -1; }
+    next.tabIndex = 0;
+    next.focus();
+  };
+  Board.prototype.flip = function () {
+    this.orientation = this.orientation === 'w' ? 'b' : 'w';
+    this.build();
+    this.render();
+  };
+  Board.prototype.set = function (game, last) {
+    this.game = game;
+    this.last = last || null;
+    this.selected = null;
+    this.hint = null;
+    this.render();
+  };
+  Board.prototype.render = function () {
+    if (!this.game) return;
+    var targets = {}, k, i, moves;
+    if (this.selected) {
+      moves = this.game.moves({ square: this.selected, verbose: true });
+      for (i = 0; i < moves.length; i++) targets[moves[i].to] = true;
+    }
+    for (k in this.squares) {
+      if (!this.squares.hasOwnProperty(k)) continue;
+      var btn = this.squares[k];
+      var p = this.game.get(k);
+      var cls = btn.className.split(' ').slice(0, 2).join(' ');
+      if (this.last && (this.last.from === k || this.last.to === k)) cls += ' last';
+      if (this.selected === k) cls += ' sel';
+      if (this.hint && this.hint.indexOf(k) !== -1) cls += ' hint';
+      if (targets[k]) cls += ' target' + (p ? ' occ' : '');
+      btn.className = cls;
+      var html = '';
+      if (p) html += '<span class="pc ' + p.color + '" aria-hidden="true">' + GLYPH[p.color][p.type] + '</span>';
+      var file = k.charAt(0), rank = k.charAt(1);
+      var bottomRank = this.orientation === 'w' ? '1' : '8';
+      var leftFile = this.orientation === 'w' ? 'a' : 'h';
+      if (rank === bottomRank) html += '<span class="co f" aria-hidden="true">' + file + '</span>';
+      if (file === leftFile) html += '<span class="co r" aria-hidden="true">' + rank + '</span>';
+      btn.innerHTML = html;
+      btn.setAttribute('aria-label', k + (p ? ', ' + (p.color === 'w' ? 'white ' : 'black ') + NAME[p.type] : ', empty') + (targets[k] ? ', legal move' : ''));
+    }
+  };
+  Board.prototype.clickSquare = function (sq) {
+    if (!this.interactive || !this.game) return;
+    var p = this.game.get(sq);
+    if (this.selected) {
+      if (sq === this.selected) { this.selected = null; this.render(); return; }
+      var legal = this.game.moves({ square: this.selected, verbose: true });
+      var i, found = null;
+      for (i = 0; i < legal.length; i++) if (legal[i].to === sq) { found = legal[i]; break; }
+      if (found) {
+        var from = this.selected;
+        this.selected = null;
+        if (this.onMove) this.onMove(from, sq);
+        return;
+      }
+    }
+    if (p && p.color === this.game.turn()) { this.selected = sq; } else { this.selected = null; }
+    this.render();
+  };
+
+  function sanFor(game, from, to) {
+    var t = new Chess(game.fen());
+    var m = t.move({ from: from, to: to, promotion: 'q' });
+    return m ? m.san : null;
+  }
+  function setFb(el, text, kind) {
+    el.className = 'feedback' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+  }
+
+  function byId(id) { return document.getElementById(id); }
+  function listFor(set) { var out = [], i; for (i = 0; i < POSITIONS.length; i++) if (POSITIONS[i].set === set) out.push(POSITIONS[i]); return out; }
+  var LEARN = listFor('learn'), TRAIN = listFor('train');
+  function sideOf(fen) { return fen.split(' ')[1]; }
+  function sideName(c) { return c === 'w' ? 'White' : 'Black'; }
+  /* Numbered move text starting from any position, e.g. "5...d5 6.Bd3". */
+  function numbered(fen, list, upto, highlightIndex) {
+    var parts = fen.split(' '), black = parts[1] === 'b', n = parseInt(parts[5], 10) || 1, out = [], i;
+    for (i = 0; i < upto; i++) {
+      var txt = (black ? (i === 0 ? n + '...' : '') : n + '.') + list[i];
+      if (i === highlightIndex) txt = '<span class="cur">' + txt + '</span>';
+      out.push(txt);
+      if (black) n++;
+      black = !black;
+    }
+    return out.join(' ');
+  }
+  function orient(board, color) {
+    if (board.orientation !== color) { board.orientation = color; board.build(); }
+  }
+
+  /* ---------- Learn ---------- */
+  var L = { idx: 0, step: 0, game: null };
+  var learnBoard = new Board(byId('learnBoard'), {});
+  function buildLearnTabs() {
+    var ul = byId('learnTabs'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < LEARN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.textContent = LEARN[i].tab;
+      b.setAttribute('aria-pressed', L.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Show: ' + LEARN[i].tab);
+      b.addEventListener('click', (function (n) { return function () { showLearn(n, true); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function renderLearn() {
+    var item = LEARN[L.idx], g = new Chess(item.fen), last = null, i;
+    for (i = 0; i < L.step; i++) last = g.move(item.sol[i]);
+    L.game = g;
+    learnBoard.set(g, last);
+    byId('learnTitle').textContent = item.title;
+    byId('learnFrom').textContent = item.from;
+    setFb(byId('learnText'), item.notes[L.step], L.step === item.sol.length ? 'good' : '');
+    byId('learnMoves').innerHTML = numbered(item.fen, item.sol, L.step, L.step - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' to move</span>';
+    byId('learnPrev').disabled = L.step === 0;
+    byId('learnNext').disabled = L.step >= item.sol.length;
+  }
+  function showLearn(n, focus) {
+    L.idx = n;
+    L.step = 0;
+    orient(learnBoard, sideOf(LEARN[n].fen));
+    buildLearnTabs();
+    renderLearn();
+    if (focus) { var pressed = document.querySelector('#learnTabs button[aria-pressed="true"]'); if (pressed) pressed.focus(); }
+  }
+  byId('learnPrev').addEventListener('click', function () { if (L.step > 0) { L.step--; renderLearn(); } });
+  byId('learnNext').addEventListener('click', function () { if (L.step < LEARN[L.idx].sol.length) { L.step++; renderLearn(); } });
+  byId('learnFlip').addEventListener('click', function () { learnBoard.flip(); });
+
+  /* ---------- Train: find the move ---------- */
+  var T = { idx: 0, ply: 0, game: null, mistakes: 0, hintStage: 0, busy: false, finished: false, solved: {}, shown: {}, timer: null };
+  var trainBoard = new Board(byId('trainBoard'), { onMove: trainMove });
+  var trainFb = byId('trainFeedback');
+  function buildPosPicker() {
+    var ul = byId('posPicker'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < TRAIN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn' + (T.solved[TRAIN[i].id] ? ' done' : '');
+      b.textContent = String(i + 1);
+      b.setAttribute('aria-pressed', T.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Position ' + (i + 1) + (T.solved[TRAIN[i].id] ? ' (solved)' : ''));
+      b.addEventListener('click', (function (n) { return function () { startPos(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function updateTrainUI() {
+    var item = TRAIN[T.idx], count = 0, i;
+    byId('trainMoves').innerHTML = numbered(item.fen, item.sol, T.ply, T.ply - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' to move</span>';
+    for (i = 0; i < TRAIN.length; i++) if (T.solved[TRAIN[i].id]) count++;
+    byId('trainStats').textContent = 'Solved: ' + count + ' / ' + TRAIN.length + ' · Wrong tries here: ' + T.mistakes;
+  }
+  function startPos(n) {
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[n];
+    T.idx = n;
+    T.ply = 0;
+    T.mistakes = 0;
+    T.hintStage = 0;
+    T.busy = false;
+    T.finished = false;
+    T.game = new Chess(item.fen);
+    orient(trainBoard, sideOf(item.fen));
+    trainBoard.interactive = item.type !== 'plan';
+    trainBoard.set(T.game, null);
+    byId('trainTitle').textContent = 'Position ' + (n + 1) + ' of ' + TRAIN.length + ': ' + item.kind;
+    byId('trainFrom').textContent = item.from;
+    byId('trainPrompt').textContent = item.prompt;
+    setFb(trainFb, item.type === 'plan' ? 'Choose a plan for ' + sideName(sideOf(item.fen)) + '.' : 'Your move as ' + sideName(sideOf(item.fen)) + '.', '');
+    buildPlanOpts();
+    buildPosPicker();
+    updateTrainUI();
+  }
+  /* "What's the plan?" positions: three buttons instead of a move on the board. */
+  function buildPlanOpts() {
+    var item = TRAIN[T.idx], ul = byId('planOpts'), i;
+    ul.innerHTML = '';
+    if (item.type !== 'plan') { ul.hidden = true; return; }
+    ul.hidden = false;
+    for (i = 0; i < item.opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn opt';
+      b.textContent = item.opts[i].t;
+      b.addEventListener('click', (function (n) { return function () { choosePlan(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function markPlan() {
+    var item = TRAIN[T.idx], btns = byId('planOpts').getElementsByTagName('button'), i;
+    if (item.type !== 'plan') return;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === item.answer && btns[i].className.indexOf(' right') < 0) btns[i].className += ' right';
+    }
+  }
+  function choosePlan(n) {
+    if (T.finished) return;
+    var item = TRAIN[T.idx], btns = byId('planOpts').getElementsByTagName('button');
+    if (n === item.answer) {
+      var m = T.game.move(item.sol[0]);
+      T.ply = 1;
+      trainBoard.set(T.game, m);
+      finishPos(false);
+    } else {
+      T.mistakes++;
+      btns[n].disabled = true;
+      btns[n].className += ' wrong';
+      setFb(trainFb, 'Not the best plan. ' + item.opts[n].why + ' Try another.', 'bad');
+      updateTrainUI();
+    }
+  }
+  function finishPos(shown) {
+    var item = TRAIN[T.idx];
+    markPlan();
+    T.finished = true;
+    T.busy = false;
+    trainBoard.interactive = false;
+    if (shown) { T.shown[item.id] = true; } else if (!T.shown[item.id]) { T.solved[item.id] = true; }
+    setFb(trainFb, (shown ? 'Solution: ' : (T.mistakes ? 'Solved. ' : 'Solved first time. ')) + (item.type === 'plan' ? numbered(item.fen, item.sol, 1, -1) + '. ' : '') + item.explain, 'good');
+    buildPosPicker();
+    updateTrainUI();
+  }
+  function trainMove(from, to) {
+    if (T.busy || T.finished || TRAIN[T.idx].type === 'plan') return;
+    var item = TRAIN[T.idx], expected = item.sol[T.ply], san = sanFor(T.game, from, to);
+    if (san === expected) {
+      var m = T.game.move(expected);
+      T.ply++;
+      T.hintStage = 0;
+      trainBoard.set(T.game, m);
+      updateTrainUI();
+      if (T.ply >= item.sol.length) { finishPos(false); return; }
+      setFb(trainFb, 'Correct. ' + sideName(T.game.turn()) + ' replies…', 'good');
+      T.busy = true;
+      var doReply = function () {
+        T.timer = null;
+        var r = T.game.move(item.sol[T.ply]);
+        T.ply++;
+        T.busy = false;
+        trainBoard.set(T.game, r);
+        updateTrainUI();
+        if (T.ply >= item.sol.length) { finishPos(false); return; }
+        setFb(trainFb, sideName(r.color) + ' played ' + r.san + '. Now finish it off.', '');
+      };
+      if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
+    } else {
+      T.mistakes++;
+      trainBoard.set(T.game, trainBoard.last);
+      setFb(trainFb, (san || 'That move') + ' is not the move here. Try again, or press Hint.', 'bad');
+      updateTrainUI();
+    }
+  }
+  byId('hintBtn').addEventListener('click', function () {
+    if (T.busy || T.finished) return;
+    var item = TRAIN[T.idx], t = new Chess(T.game.fen()), m = t.move(item.sol[T.ply]);
+    if (item.type === 'plan') { setFb(trainFb, 'Hint: ' + item.hint, ''); return; }
+    if (T.hintStage === 0) {
+      setFb(trainFb, 'Hint: ' + (T.ply === 0 ? item.hint : 'Carry on with the most forcing move.'), '');
+      T.hintStage = 1;
+    } else {
+      trainBoard.hint = [m.from];
+      trainBoard.render();
+      setFb(trainFb, 'Hint: move the ' + NAME[m.piece] + ' on ' + m.from + '.', '');
+    }
+  });
+  byId('solveBtn').addEventListener('click', function () {
+    if (T.finished) return;
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[T.idx], last = trainBoard.last;
+    while (T.ply < item.sol.length) { last = T.game.move(item.sol[T.ply]); T.ply++; }
+    trainBoard.set(T.game, last);
+    finishPos(true);
+  });
+  byId('retryBtn').addEventListener('click', function () { startPos(T.idx); });
+  byId('flipBtn').addEventListener('click', function () { trainBoard.flip(); });
+  byId('nextPosBtn').addEventListener('click', function () { startPos((T.idx + 1) % TRAIN.length); });
+
+  /* ---------- Quiz (multiple choice) ---------- */
+  var Q = { i: 0, score: 0, answered: 0, locked: false };
+  var quizFb = byId('quizFeedback');
+  function updateScore() { byId('quizScore').textContent = 'Score: ' + Q.score + ' / ' + Q.answered; }
+  function loadQuestion() {
+    var item = QUIZ[Q.i], ul = byId('quizOpts'), i;
+    Q.locked = false;
+    byId('quizTitle').textContent = 'Question ' + (Q.i + 1) + ' of ' + QUIZ.length;
+    byId('quizPrompt').textContent = item.q;
+    ul.innerHTML = '';
+    for (i = 0; i < item.opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn opt';
+      b.textContent = item.opts[i];
+      b.addEventListener('click', (function (n) { return function () { answer(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+    setFb(quizFb, 'Choose an answer.', '');
+    byId('quizNext').disabled = true;
+    byId('quizNext').textContent = Q.i === QUIZ.length - 1 ? 'See result' : 'Next question';
+    updateScore();
+  }
+  function answer(n) {
+    if (Q.locked) return;
+    var item = QUIZ[Q.i], btns = byId('quizOpts').getElementsByTagName('button'), ok = n === item.answer, i;
+    Q.locked = true;
+    Q.answered++;
+    if (ok) Q.score++;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === item.answer) btns[i].className += ' right';
+      else if (i === n) btns[i].className += ' wrong';
+    }
+    setFb(quizFb, (ok ? 'Correct. ' : 'Not quite. ') + item.explain, ok ? 'good' : 'bad');
+    byId('quizNext').disabled = false;
+    updateScore();
+  }
+  byId('quizNext').addEventListener('click', function () {
+    if (Q.i < QUIZ.length - 1) { Q.i++; loadQuestion(); return; }
+    var pct = Math.round(100 * Q.score / QUIZ.length);
+    byId('quizTitle').textContent = 'Quiz complete';
+    byId('quizPrompt').textContent = '';
+    byId('quizOpts').innerHTML = '';
+    setFb(quizFb, 'You scored ' + Q.score + ' / ' + QUIZ.length + ' (' + pct + '%). ' + (pct === 100 ? 'Excellent. Now count attackers and defenders in your own games.' : 'Have another look at the model positions, then retry.'), pct >= 70 ? 'good' : '');
+    byId('quizNext').disabled = true;
+  });
+  byId('quizRestart').addEventListener('click', function () { Q.i = 0; Q.score = 0; Q.answered = 0; loadQuestion(); });
+
+  /* ---------- Init ---------- */
+  showLearn(0, false);
+  startPos(0);
+  loadQuestion();
+
+  window.EKSAttack = { POSITIONS: POSITIONS, QUIZ: QUIZ, state: { L: L, T: T, Q: Q } };
+})();
+</script>
+</body>
+</html>
