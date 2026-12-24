@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="eks-i18n" content="nl; source 1c903981be84">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De kort gerokeerde koning aanvallen — Ellis Knowledge Studio Schaken</title>
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/nl/middlegame/attacking-the-short-castled-king/">
+<link rel="alternate" hreflang="en" href="https://chess.ellisknowledgestudio.com/middlegame/attacking-the-short-castled-king/">
+<link rel="alternate" hreflang="es" href="https://chess.ellisknowledgestudio.com/es/middlegame/attacking-the-short-castled-king/">
+<link rel="alternate" hreflang="fr" href="https://chess.ellisknowledgestudio.com/fr/middlegame/attacking-the-short-castled-king/">
+<link rel="alternate" hreflang="el" href="https://chess.ellisknowledgestudio.com/el/middlegame/attacking-the-short-castled-king/">
+<link rel="alternate" hreflang="de" href="https://chess.ellisknowledgestudio.com/de/middlegame/attacking-the-short-castled-king/">
+<link rel="alternate" hreflang="it" href="https://chess.ellisknowledgestudio.com/it/middlegame/attacking-the-short-castled-king/">
+<link rel="alternate" hreflang="nl" href="https://chess.ellisknowledgestudio.com/nl/middlegame/attacking-the-short-castled-king/">
+<link rel="alternate" hreflang="x-default" href="https://chess.ellisknowledgestudio.com/middlegame/attacking-the-short-castled-king/">
+<meta name="description" content="Hoe je een kort gerokeerde koning aanvalt en hoe je je eigen koning verdedigt: het Griekse geschenk Bxh7+, de hefbomen met de h- en g-pion, wanneer een pionnenstorm werkt, aanvallen met stukken en torenliften. Vijf modelstellingen en tien om op te lossen, allemaal gecontroleerd met Stockfish.">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f1e7;
+  --surface: #fffdf8;
+  --ink: #1f2328;
+  --muted: #5d6470;
+  --line: #e2d9c8;
+  --accent: #8a5a2b;
+  --accent-ink: #ffffff;
+  --accent-soft: #f1e4d2;
+  --good: #2f7d4f;
+  --good-soft: #e3f2e8;
+  --bad: #b3402e;
+  --bad-soft: #f7e3df;
+  --sq-light: #efd9b4;
+  --sq-dark: #b58863;
+  --sq-sel: #f4e46a;
+  --sq-last: rgba(214, 196, 60, 0.55);
+  --sq-hint: rgba(47, 125, 79, 0.55);
+  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+/* Header and nav */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
+.logo { text-decoration: none; color: var(--ink); line-height: 1.15; }
+.logo strong { display: block; font-family: var(--font-head); font-size: 1.1rem; }
+.logo span { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.site-nav a { text-decoration: none; color: var(--muted); font-size: .92rem; font-weight: 500; }
+.site-nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 40px 0 24px; }
+.eyebrow { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+h2 { font-size: 1.6rem; margin-top: 8px; }
+h3 { font-size: 1.15rem; }
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 720px; margin: 0 0 16px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tags li { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 600; }
+
+section { padding: 28px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.card p { margin: 0 0 8px; }
+.card ul { margin: 0; padding-left: 20px; }
+.moves-inline { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; }
+
+/* Board */
+.board-shell { width: 100%; max-width: 480px; }
+.board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; aspect-ratio: 1 / 1; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; user-select: none; }
+.sq { position: relative; border: 0; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(1.5rem, 8.2vw, 2.6rem); line-height: 1; cursor: pointer; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.sq.light { background: var(--sq-light); }
+.sq.dark { background: var(--sq-dark); }
+.sq.last::before { content: ""; position: absolute; inset: 0; background: var(--sq-last); }
+.sq.sel::before { content: ""; position: absolute; inset: 0; background: var(--sq-sel); opacity: .8; }
+.sq.hint::before { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 4px var(--sq-hint); background: rgba(47,125,79,.18); }
+.sq.target::after { content: ""; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(31,35,40,.28); }
+.sq.target.occ::after { width: 86%; height: 86%; background: transparent; border: 4px solid rgba(31,35,40,.3); }
+.sq .pc { position: relative; z-index: 1; }
+.sq .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.sq .pc.b { color: #111; }
+.sq .co { position: absolute; z-index: 1; font-family: var(--font-body); font-size: .62rem; font-weight: 600; pointer-events: none; }
+.sq .co.f { right: 3px; bottom: 1px; }
+.sq .co.r { left: 3px; top: 1px; }
+.sq.light .co { color: var(--sq-dark); }
+.sq.dark .co { color: var(--sq-light); }
+.board { touch-action: none; }
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; transform: translate(-50%, -50%); line-height: 1; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.drag-ghost .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.drag-ghost .pc.b { color: #111; }
+
+/* Trainer layout */
+.tool { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 24px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.panel h3 { margin-bottom: 6px; }
+.stage-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.stage-row[hidden] { display: none; }
+.stage-row .line-picker { margin: 0; }
+.line-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.btn { font: inherit; font-size: .92rem; font-weight: 600; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 14px; cursor: pointer; min-height: 40px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn.done::after { content: " \2713"; color: var(--good); }
+.btn:disabled { opacity: .5; cursor: default; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.feedback { border-radius: 8px; padding: 10px 14px; margin: 12px 0; background: var(--accent-soft); min-height: 48px; }
+.feedback.good { background: var(--good-soft); color: var(--good); }
+.feedback.bad { background: var(--bad-soft); color: var(--bad); }
+.movelist { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--bg); border-radius: 8px; padding: 10px 12px; min-height: 44px; word-wrap: break-word; }
+.movelist .cur { background: var(--sq-sel); border-radius: 4px; padding: 0 2px; }
+.small { font-size: .88rem; color: var(--muted); }
+.score { font-weight: 600; }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+.links a { display: inline-block; text-decoration: none; background: var(--accent); color: var(--accent-ink); padding: 10px 18px; border-radius: 8px; font-weight: 600; }
+.links a.alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+
+.site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; margin-top: 24px; font-size: .78rem; letter-spacing: .14em; color: var(--muted); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+@media (max-width: 820px) {
+  .tool { grid-template-columns: 1fr; padding: 14px; }
+  .board-shell { margin: 0 auto; }
+}
+/* Middlegame pages */
+.pos-picker .btn { min-width: 44px; padding: 8px 10px; }
+.quiz-card { max-width: 720px; }
+.opts[hidden] { display: none; }
+.opts { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.btn.opt { width: 100%; text-align: left; font-weight: 500; }
+.btn.opt:disabled { opacity: 1; }
+.btn.opt.right { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.btn.opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.card ul li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/middlegame/attacking-the-short-castled-king/" hreflang="en" lang="en">English</a><a href="/es/middlegame/attacking-the-short-castled-king/" hreflang="es" lang="es">Español</a><a href="/fr/middlegame/attacking-the-short-castled-king/" hreflang="fr" lang="fr">Français</a><a href="/el/middlegame/attacking-the-short-castled-king/" hreflang="el" lang="el">Ελληνικά</a><a href="/de/middlegame/attacking-the-short-castled-king/" hreflang="de" lang="de">Deutsch</a><a href="/it/middlegame/attacking-the-short-castled-king/" hreflang="it" lang="it">Italiano</a><b>Nederlands</b><span class="lm-note">Engelse notatie: K = koning, Q = dame, R = toren, B = loper, N = paard</span></div></div><!-- LANG-MENU:END -->
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/nl/" aria-label="Ellis Knowledge Studio Schaken home"><strong>Ellis Knowledge Studio</strong><span>Schaken</span></a>
+    <nav class="site-nav" aria-label="Hoofdmenu">
+      <ul>
+        <li><a href="/nl/">Home</a></li>
+        <li><a href="/nl/analysis-board.html">Analysebord</a></li>
+        <li><a href="/nl/openings-trainer.html">Openingstrainer</a></li>
+        <li><a href="/nl/openings/">Openingsgidsen</a></li>
+        <li><a href="/nl/middlegame/" class="current">Middenspel</a></li>
+        <li><a href="/nl/checkmate-academy.html">Matacademie</a></li>
+        <li><a href="/nl/endgames/">Eindspelen</a></li>
+        <li><a href="/coach/">AI Coach</a></li>
+        <li><a href="/junior-coaching.html">Junior Coaching</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">Middenspel · Pionstructuur</p>
+      <h1>De kort gerokeerde koning aanvallen</h1>
+      <p class="lead">In de meeste clubpartijen rokeren beide spelers kort. Deze pagina gaat over het aanvallen van een koning op g1 of g8 terwijl je eigen koning aan dezelfde kant van het bord woont: het offer op h7 dat bekendstaat als het Griekse geschenk, de hefbomen met de h- en g-pion, wanneer je het je kunt veroorloven de pionnen voor je eigen koning op te duwen, hoe je alleen met stukken aanvalt, en wat je doet als jouw koning onder vuur ligt.</p>
+      <ul class="tags" aria-label="Details van de pagina">
+        <li>Structuur &amp; strategie</li>
+        <li>Clubniveau</li>
+        <li>5 modelstellingen</li>
+        <li>10 om op te lossen</li>
+      </ul>
+    </div>
+
+    <section id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Overzicht</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>1. Tel aanvallers en verdedigers</h3>
+          <ul>
+            <li><strong>Je hebt daar meer stukken nodig dan de verdediger.</strong> Eén of twee aanvallers zijn nog geen aanval.</li>
+            <li><strong>Het paard op f6 (of f3)</strong> is de beste verdediger van de koning. Ruil het af, pen het of verjaag het.</li>
+            <li><strong>Het Griekse geschenk, Bxh7+,</strong> werkt als een paard kan volgen naar g5 en een dame naar h5, en niets h7 dekt.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2. Pionhefbomen en haken</h3>
+          <ul>
+            <li><strong>Een opgerukte pion is een haak.</strong> Tegen ...h6 is g4–g5 de hefboom. Tegen ...g6 is het h4–h5.</li>
+            <li><strong>Het doel is een open lijn</strong> voor je torens en dame, meestal de g-lijn of de h-lijn.</li>
+            <li><strong>Een toren die nog op h1 staat</strong> maakt de h-pion dubbel zo gevaarlijk.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>3. Pionnen of stukken?</h3>
+          <ul>
+            <li><strong>Centrum gesloten?</strong> Dan kun je stormen met pionnen, zelfs voor je eigen koning.</li>
+            <li><strong>Centrum open?</strong> Houd die pionnen thuis en val aan met stukken: een torenlift, een batterij, een offer.</li>
+            <li><strong>Nog niet gerokeerd?</strong> Dan mogen de g- en h-pion vrij oprukken. Denk na voordat je erachter rokeert.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>4. Als het om jouw koning gaat</h3>
+          <ul>
+            <li><strong>Laat de pionnen staan.</strong> Elke pionzet voor de koning schept een haak of een gat.</li>
+            <li><strong>Sla terug in het centrum.</strong> Dat is het standaardantwoord op een aanval op de vleugel.</li>
+            <li><strong>Ruil aanvallers af</strong> en houd je eigen verdedigers, vooral het paard op f6.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="openings" aria-labelledby="openings-h">
+      <h2 id="openings-h">Welke openingen leiden hierheen?</h2>
+      <div class="card">
+        <p>Elke opening waarin beide partijen kort rokeren. Deze gidsen op de site komen uit in de stellingen die op deze pagina worden gebruikt:</p>
+        <ul>
+          <li><a href="/nl/openings/french-defence/">Franse verdediging</a>: de pion op e5 verjaagt het paard van f6, en het Griekse geschenk hangt altijd in de lucht.</li>
+          <li><a href="/nl/openings/kings-indian-defence/">Koningsindische verdediging</a>: een geblokkeerd centrum, dus zwart stormt met pionnen op de koningsvleugel, hoewel zijn eigen koning daar woont.</li>
+          <li><a href="/nl/openings/italian-game/">Italiaanse opening</a>: rustig spel met beide koningen kort gerokeerd, waarbij een vroeg h3, ...h6 of g4 de andere partij een haak geeft.</li>
+          <li><a href="/nl/openings/ruy-lopez/">Spaanse opening</a>: de Berlijnse zettenvolgorde maakt de Fishing Pole-val op de h-lijn mogelijk.</li>
+          <li><a href="/nl/openings/sicilian-scheveningen/">Siciliaans, Scheveningse variant</a>: wit rukt op met de f- en g-pion, en zwart antwoordt in het centrum.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="learn" aria-labelledby="learn-h">
+      <h2 id="learn-h">Leren: de kernideeën</h2>
+      <p class="small">Kies een idee en loop de zetten door met Volgende. De eerste vier borden tonen de belangrijkste wapens van de aanvaller. Het laatste is gezien vanuit de verdediger.</p>
+      <ul class="line-picker" id="learnTabs" aria-label="Idee"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="learnBoard" class="board" role="grid" aria-label="Bord met modelstelling"></div>
+        </div>
+        <div class="panel">
+          <h3 id="learnTitle"></h3>
+          <p class="small" id="learnFrom"></p>
+          <div class="feedback" id="learnText" role="status" aria-live="polite"></div>
+          <div class="movelist" id="learnMoves" aria-label="Tot nu toe getoonde zetten"></div>
+          <div class="controls">
+            <button class="btn" id="learnPrev" type="button" aria-label="Vorige zet">← Vorige</button>
+            <button class="btn primary" id="learnNext" type="button" aria-label="Volgende zet">Volgende →</button>
+            <button class="btn" id="learnFlip" type="button" aria-label="Bord omdraaien">Bord omdraaien</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="train" aria-labelledby="train-h">
+      <h2 id="train-h">Trainen: vind het plan, vind de zet</h2>
+      <p class="small">Tien stellingen. Speel bij <strong>Vind de zet</strong> de zet op het bord: klik op een stuk en dan op het veld, of sleep het; antwoorden worden voor je gespeeld. Kies bij <strong>Wat is het plan?</strong> een van drie plannen. Elke stelling is gecontroleerd met Stockfish.</p>
+      <ul class="line-picker pos-picker" id="posPicker" aria-label="Kies een stelling"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="trainBoard" class="board" role="grid" aria-label="Trainingsbord"></div>
+        </div>
+        <div class="panel">
+          <h3 id="trainTitle"></h3>
+          <p class="small" id="trainFrom"></p>
+          <p id="trainPrompt"></p>
+          <ul class="opts" id="planOpts" aria-label="Plannen om uit te kiezen" hidden></ul>
+          <div class="feedback" id="trainFeedback" role="status" aria-live="polite"></div>
+          <div class="movelist" id="trainMoves" aria-label="Tot nu toe gespeelde zetten"></div>
+          <div class="controls">
+            <button class="btn" id="hintBtn" type="button" aria-label="Toon een hint">Hint</button>
+            <button class="btn" id="solveBtn" type="button" aria-label="Toon de oplossing">Toon oplossing</button>
+            <button class="btn" id="retryBtn" type="button" aria-label="Probeer deze stelling opnieuw">Opnieuw</button>
+            <button class="btn" id="flipBtn" type="button" aria-label="Bord omdraaien">Bord omdraaien</button>
+            <button class="btn primary" id="nextPosBtn" type="button" aria-label="Naar de volgende stelling">Volgende stelling</button>
+          </div>
+          <p class="small score" id="trainStats" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" aria-labelledby="quiz-h">
+      <h2 id="quiz-h">Korte quiz</h2>
+      <div class="card quiz-card">
+        <h3 id="quizTitle"></h3>
+        <p id="quizPrompt"></p>
+        <ul class="opts" id="quizOpts" aria-label="Antwoorden"></ul>
+        <div class="feedback" id="quizFeedback" role="status" aria-live="polite"></div>
+        <div class="controls">
+          <button class="btn primary" id="quizNext" type="button">Volgende vraag</button>
+          <button class="btn" id="quizRestart" type="button" aria-label="Begin de quiz opnieuw">Quiz opnieuw</button>
+        </div>
+        <p class="small score" id="quizScore" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="next" aria-labelledby="next-h">
+      <h2 id="next-h">Ga verder</h2>
+      <p>Als in een van je partijen beide koningen weer kort rokeren, tel dan de aanvallers en verdedigers op de koningsvleugel voordat je een plan kiest, en kijk naar het centrum voordat je de pionnen voor je koning aanraakt. Test je idee daarna op het analysebord. Veel van deze aanvallen beginnen met een gepend paard op f6, en de algemene methode om een kant van het bord te kiezen staat op de pagina Een plan maken.</p>
+      <div class="links">
+        <a href="/nl/analysis-board.html">Analysebord →</a> <a class="alt" href="/nl/middlegame/">Middenspel-overzicht →</a> <a class="alt" href="/middlegame/making-a-plan/">Een plan maken →</a> <a class="alt" href="/middlegame/pins/">Penningen →</a> <a class="alt" href="/middlegame/isolated-queens-pawn/">De geïsoleerde damepion →</a> <a class="alt" href="/nl/openings/">Openingsgidsen →</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">ELLIS KNOWLEDGE STUDIO · SCHAKEN · DE KORT GEROKEERDE KONING AANVALLEN</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var REPLY_DELAY = (typeof window.EKS_REPLY_DELAY === 'number') ? window.EKS_REPLY_DELAY : 450;
+  var FILES = 'abcdefgh';
+  var GLYPH = { w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' },
+                b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' } };
+  var NAME = { k: 'koning', q: 'dame', r: 'toren', b: 'loper', n: 'paard', p: 'pion' };
+
+  /* ---------- Positions (every FEN and move checked with chess.js; Train positions checked with Stockfish 18) ----------
+     set: 'learn' (model positions, one per tab) or 'train'.
+     type (train only): 'move' = find the move on the board; 'plan' = choose one of three plans (opts, answer).
+     pre: the moves that reach the FEN, where the position comes from a real line or game.
+     sol: the moves in SAN, starting with the side to move. In 'move' positions the user plays moves 1, 3, 5... and the replies are automatic.
+     In 'plan' positions sol holds the first move of the right plan. */
+  var POSITIONS = [
+    {id: "learn-gift",
+      set: "learn",
+      tab: "Het Griekse geschenk",
+      title: "Het Griekse geschenk: Bxh7+",
+      from: "Franse verdediging, Winawer-variant: 1.e4 e6 2.d4 d5 3.Nc3 Bb4 4.e5 c5 5.a3 Bxc3+ 6.bxc3 Ne7 7.Nf3 O-O 8.Bd3 Nbc6",
+      pre: "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Nf3 O-O Bd3 Nbc6",
+      fen: "r1bq1rk1/pp2nppp/2n1p3/2ppP3/3P4/P1PB1N2/2P2PPP/R1BQK2R w KQ - 5 9",
+      sol: ["Bxh7+","Kxh7","Ng5+","Kg8","Qh5","Re8","Qh7+","Kf8","Qh8+","Ng8","Nh7+","Ke7","Bg5+"],
+      notes: ["Zwart heeft vroeg gerokeerd en heeft net het paard naar c6 gebracht. Kijk wat er ontbreekt: er staat geen paard op f6, omdat de pion op e5 dat veld heeft afgepakt. De loper op d3 wijst naar h7, het paard op f3 kan naar g5 springen en de dame kan in één zet h5 bereiken. Dat zijn de voorwaarden voor het oudste offer uit het boek.","Het Griekse geschenk. De loper wordt gegeven om de koning naar buiten te sleuren. Weigeren met 9...Kh8 laat zwart gewoon een pion achter met een geruïneerde koningsstelling.","Zwart neemt aan.","Het paard komt binnen met schaak, en de koning heeft drie velden. 10...Kh6 loopt in een aftrekschaak van de loper op c1: 11.Nxf7+ wint de dame. 10...Kg6 is het taaiste, en dat kom je tegen in het onderdeel Trainen. Hier volgen we de natuurlijke terugtocht.","Terug naar g8.","De dame komt eraan en dreigt Qh7 mat. Zwart heeft geen paard dat naar f6 kan en geen stuk dat h7 kan dekken, dus de enige manier om door te spelen is ruimte maken voor de koning.","De toren geeft de koning het veld f8.","Schaak. De koning wordt uit zijn hoek gedreven.","Gedwongen.","Nog een schaak. Het paard moet ertussen.","Gedwongen.","Het paard doet mee met schaak, en de koning heeft nog maar één veld.","Gedwongen.","De loper die de hele partij nog niet heeft bewogen, deelt de genadeklap uit. Zwart verliest de dame, en 15...f6 zou zelfs 16.Qxg7 mat toelaten. Loop voordat je Bxh7+ speelt de checklist na: een loper op de diagonaal b1–h7, een paard dat veilig g5 kan bereiken, een dame die h5 kan bereiken, en geen verdediger die h7 kan dekken. Bereken daarna alle drie de koningszetten: naar g8, naar g6 en naar h6."] },
+    {id: "learn-storm",
+      set: "learn",
+      tab: "Pionnenstorm",
+      title: "Wanneer een pionnenstorm werkt: het gesloten centrum",
+      from: "Koningsindische verdediging, Mar del Plata-variant: 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5 7.O-O Nc6 8.d5 Ne7 9.Ne1 Nd7 10.Nd3 f5 11.Bd2 Nf6 12.f3 f4 13.c5",
+      pre: "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Ne1 Nd7 Nd3 f5 Bd2 Nf6 f3 f4 c5",
+      fen: "r1bq1rk1/ppp1n1bp/3p1np1/2PPp3/4Pp2/2NN1P2/PP1BB1PP/R2Q1RK1 b - - 0 13",
+      sol: ["g5","Rc1","Ng6","cxd6","cxd6","Nb5","Rf7","Qc2","Ne8","a4","h5","Nf2","Bf8","h3","Rg7"],
+      notes: ["Beide koningen hebben kort gerokeerd, en toch gaat zwart de pionnen voor zijn eigen koning opduwen. Normaal vraag je daarmee om problemen. Hier werkt het omdat het centrum volledig geblokkeerd is: wit kan geen lijn of diagonaal richting g8 openen. De zwarte pionketen van d6 tot f4 wijst naar de witte koning, dus daar speelt zwart. De witte keten wijst naar de damevleugel, en daar valt wit aan.","De storm begint. De g-pion gaat naar g4, waar hij f3 zal aanvallen: de basis van de witte pionketen en de hoeksteen van de koningsdekking.","Wit gaat verder met de aanval op de damevleugel en zet een toren op de c-lijn.","Het paard maakt ruimte op e7 en gaat naar h4, waar het druk zet op g2 en f3. Een pionnenstorm is nooit alleen pionnen: de stukken volgen.","Wit opent de c-lijn.","Zwart slaat terug.","Het paard valt a7 aan en kijkt naar de invalsvelden c7 en d6.","Een typische zet met twee doelen. De toren dekt c7 langs de zevende rij, en later zwaait hij naar g7 achter de g-pion.","Wit verdubbelt op de c-lijn en mikt op c7.","Het paard dekt c7 en d6. Zwart verdedigt met zo weinig mogelijk stukken, zodat de rest kan aanvallen.","Meer ruimte op de damevleugel.","De tweede hefboom. De h-pion steunt ...g4.","Wit brengt een paard terug om g4 in de gaten te houden.","De loper dekt d6 en maakt g7 vrij voor de toren.","Wit houdt ...g4 even tegen. Maar de pion op h3 is nu een haak: als ...g4 toch komt, gaan er lijnen open.","Alles staat achter de g-pion. Daarna volgen ...Nh4 en ...g4, waarmee de g-lijn tegen de witte koning opengaat. Deze race is een van de bekendste in het schaak, en beide partijen hebben hun kansen. Onthoud de voorwaarde, niet alleen de zetten: zwart kon de pionnen voor zijn eigen koning alleen opduwen omdat het centrum gesloten was."] },
+    {id: "learn-hfile",
+      set: "learn",
+      tab: "De open h-lijn",
+      title: "Een haak op h3 en de open h-lijn",
+      from: "Spaanse opening, Berlijnse zettenvolgorde: 1.e4 e5 2.Nf3 Nc6 3.Bb5 Nf6 4.O-O Ng4 5.h3. De val die bekendstaat als de Fishing Pole (hengel)",
+      pre: "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Ng4 h3",
+      fen: "r1bqkb1r/pppp1ppp/2n5/1B2p3/4P1n1/5N1P/PPPP1PP1/RNBQ1RK1 b kq - 0 5",
+      sol: ["h5","hxg4","hxg4","Ne1","Qh4","f3","g3"],
+      notes: ["Wit heeft gerokeerd. Zwart niet, en de zwarte toren staat nog op h8. Wit heeft net h3 gespeeld om het paard te verjagen. Een pion die voor de gerokeerde koning is opgerukt, is een haak: iets waar de pionnen van de aanvaller contact mee kunnen maken om een lijn te openen.","Zwart laat het paard staan en steunt het met de h-pion. Dit is een val, geen gezonde speelwijze: na het rustige 6.d4 of 6.c3 staat wit gewoon beter. Maar het laat het mechanisme perfect zien.","Wit hapt toe. Het paard was gratis, maar door de slagzet kan zwart de h-lijn openen.","Nu kijkt de toren op h8 recht over de h-lijn naar de witte koning, en ook het paard op f3 wordt aangevallen. Wit staat al veel slechter.","Het paard trekt terug, en dat verliest meteen.","Dame en toren staan op één lijn op de open lijn. De dreiging is mat op h2 of h1.","Wit maakt een vluchtveld op f2.","En de pion pakt het weer af. Mat op h2 of h1 is niet meer te stoppen. Drie dingen maakten dit mogelijk: een haak op h3, een toren die al op de h-lijn stond, en een dame die zich in één zet bij de aanval kon voegen. Let er ook op dat de zwarte koning geen gevaar liep door het oprukken van de h-pion, omdat hij er niet achter had gerokeerd."] },
+    {id: "learn-pieces",
+      set: "learn",
+      tab: "Aanval met stukken",
+      title: "Alleen stukken: haal de verdediger weg en offer dan",
+      from: "Lasker – Bauer, Amsterdam 1889. Birdopening: 1.f4 d5 2.e3 Nf6 3.b3 e6 4.Bb2 Be7 5.Bd3 b6 6.Nf3 Bb7 7.Nc3 Nbd7 8.O-O O-O 9.Ne2 c5 10.Ng3 Qc7 11.Ne5 Nxe5 12.Bxe5 Qc6 13.Qe2 a6",
+      pre: "f4 d5 e3 Nf6 b3 e6 Bb2 Be7 Bd3 b6 Nf3 Bb7 Nc3 Nbd7 O-O O-O Ne2 c5 Ng3 Qc7 Ne5 Nxe5 Bxe5 Qc6 Qe2 a6",
+      fen: "r4rk1/1b2bppp/ppq1pn2/2ppB3/5P2/1P1BP1N1/P1PPQ1PP/R4RK1 w - - 0 14",
+      sol: ["Nh5","Nxh5","Bxh7+","Kxh7","Qxh5+","Kg8","Bxg7","Kxg7","Qg4+","Kh7","Rf3","e5","Rh3+","Qh6","Rxh6+","Kxh6","Qd7"],
+      notes: ["Het centrum is niet gesloten, dus wit houdt de pionnen voor zijn koning thuis en valt in plaats daarvan aan met stukken. Tel ze: beide lopers zijn op de zwarte koning gericht, de dame is één zet van de koningsvleugel en de toren op f1 kan via de f-lijn meedoen. De zwarte koning heeft één echte verdediger, het paard op f6.","Haal eerst de verdediger weg. Wit biedt aan het paard op f6 af te ruilen.","Zwart slaat. Stockfish geeft hier de voorkeur aan 14...d4, al houdt wit ook dan een sterke aanval.","Nu dekt niets h7. In plaats van op h5 terug te slaan offert wit de eerste loper.","Zwart moet slaan: na 15...Kh8 slaat de dame op h5 en volgt snel mat.","De dame komt met schaak binnen en wint het paard terug.","Het enige veld.","Ook de tweede loper gaat eraf. De dreiging is Qh8 mat, en weigeren met 17...f6 of 17...f5 verliest ook geforceerd.","De zwarte pionnendekking is volledig verdwenen.","Een precies schaak. De koning wordt naar de h-lijn gedreven voordat de toren komt. Op 18...Kf6 volgt 19.Qg5 mat.","De enige zet.","De torenlift. Nu de pionnen weg zijn, beslist nog één aanvaller de partij: de dreiging is Rh3 mat.","De enige manier om mat te voorkomen. De dame op c6 kan nu naar h6.","Schaak.","Zwart moet de dame geven.","Wit slaat haar.","Zwart heeft een toren en twee lopers voor de dame, wat normaal genoeg zou zijn. Maar de combinatie heeft een angel in de staart.","De dame vorkt de twee lopers en wint er een van, en Lasker won de partij. Dit was het eerste beroemde dubbele loperoffer. Let op de volgorde: ruil de verdediger af, offer om de pionnen weg te slaan, geef schaak om de koning het open veld in te drijven, en pas dan de torenlift."] },
+    {id: "learn-defend",
+      set: "learn",
+      tab: "Als het om jouw koning gaat",
+      title: "Verdedigen: beantwoord een vleugelaanval in het centrum",
+      from: "Siciliaanse verdediging, Scheveningse variant: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 e6 6.Be2 Be7 7.O-O O-O 8.f4 Nc6 9.g4",
+      pre: "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Be2 Be7 O-O O-O f4 Nc6 g4",
+      fen: "r1bq1rk1/pp2bppp/2nppn2/8/3NPPP1/2N5/PPP1B2P/R1BQ1RK1 b - g3 0 9",
+      sol: ["d5","e5","Nxd4","Qxd4","Nd7","Be3","Bc5","Qd2","Qb6"],
+      notes: ["Nu ben jij degene die kort heeft gerokeerd. Wit heeft de g-pion opgeduwd voordat de ontwikkeling af is, in de hoop g5 te spelen en je paard van f6 te verjagen. Maar het centrum is nog beweeglijk, en de witte koning staat zelf achter de oprukkende pionnen. Antwoord niet op de vleugel met ...h6, want dat geeft de g-pion alleen een haak om in te bijten.","Het klassieke antwoord op een vleugelaanval is een klap in het centrum. Zwart valt meteen e4 aan, en elke lijn die nu opengaat, leidt naar de tochtige witte koning.","Wit sluit het centrum en valt het paard aan. Slaan op d5 zou de e-lijn en de lange diagonaal openen, en dan is juist de witte koning de blootgestelde.","Ruil stukken als je wordt aangevallen: elke ruil haalt een mogelijke aanvaller weg. Deze wint ook een tempo, want de dame moet terugslaan.","De dame slaat terug. Het paard op f6 wordt nog steeds aangevallen.","Het paard stapt terug, klaar om e5 aan te vallen of naar c5 te gaan. Kijk nu naar de diagonaal van a7 naar g1. Door f4 en g4 te spelen heeft wit die wijd open gelaten.","Wit dekt de diagonaal af.","Zwart bestrijdt hem meteen, met tempowinst omdat de dame wordt aangevallen.","De dame stapt opzij.","Zwart stapelt druk op e3 en kijkt ook naar b2. De aanval op g8 is nooit begonnen, de witte koning is de meest blootgestelde van de twee, en Stockfish geeft al een kleine voorkeur aan zwart. De regels voor de verdediger: laat de pionnen voor je koning staan, tenzij je ze moet verzetten, houd het paard op f6 zo lang mogelijk, ruil aanvallende stukken af en sla terug in het centrum."] },
+    {id: "plan-french-castle",
+      set: "train",
+      type: "plan",
+      kind: "Wat is het plan?",
+      from: "Franse verdediging, klassieke variant: 1.e4 e6 2.d4 d5 3.Nc3 Nf6 4.e5 Nfd7 5.Nf3 c5 6.dxc5 Nc6 7.Bf4 Bxc5 8.Bd3",
+      pre: "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 Nf3 c5 dxc5 Nc6 Bf4 Bxc5 Bd3",
+      fen: "r1bqk2r/pp1n1ppp/2n1p3/2bpP3/5B2/2NB1N2/PPP2PPP/R2QK2R b KQkq - 1 8",
+      sol: ["Be7"],
+      prompt: "Zwart aan zet. De ontwikkeling is bijna af en rokeren ligt voor de hand. Wat moet zwart eerst doen?",
+      hint: "Waar wijst de loper op d3 naar, en welk zwart stuk zou dat veld normaal dekken?",
+      answer: 1,
+      opts: [{"t":"8...O-O: rokeer en breng de koning in veiligheid","move":"O-O","why":"Hiermee rokeer je recht in het Griekse geschenk. Er staat geen paard op f6, en 9.Bxh7+! sleurt de koning naar buiten: de volgende stelling laat zien hoe."},{"t":"8...Be7: breng de loper terug om g5 te dekken en rokeer dan","move":"Be7","why":"Het offer op h7 werkt alleen met Ng5+ als vervolg. Met de loper terug op e7 is dat veld gedekt, dus kan zwart de volgende zet veilig rokeren. Ook 8...h6 en 8...a6 zijn prima. De enige zet die je moet vermijden is 8...O-O, die tegen 9.Bxh7+ aanloopt. Controleer voordat je kort rokeert drie dingen: de diagonaal b1–h7, het veld g5 en de route van de vijandelijke dame naar h5."},{"t":"8...Nb4: verjaag de loper van de diagonaal","move":"Nb4","why":"Het kost tijd om een ontwikkeld stuk weg te halen uit het centrum, en wit heeft geen haast om de loper op te geven. Stockfish waardeert het bijna een halve pion lager dan de beste zetten."}],
+      explain: "Het offer op h7 werkt alleen met Ng5+ als vervolg. Met de loper terug op e7 is dat veld gedekt, dus kan zwart de volgende zet veilig rokeren. Ook 8...h6 en 8...a6 zijn prima. De enige zet die je moet vermijden is 8...O-O, die tegen 9.Bxh7+ aanloopt. Controleer voordat je kort rokeert drie dingen: de diagonaal b1–h7, het veld g5 en de route van de vijandelijke dame naar h5." },
+    {id: "move-french-gift",
+      set: "train",
+      type: "move",
+      kind: "Vind de zet",
+      from: "Franse verdediging, klassieke variant: 1.e4 e6 2.d4 d5 3.Nc3 Nf6 4.e5 Nfd7 5.Nf3 c5 6.dxc5 Nc6 7.Bf4 Bxc5 8.Bd3 O-O",
+      pre: "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 Nf3 c5 dxc5 Nc6 Bf4 Bxc5 Bd3 O-O",
+      fen: "r1bq1rk1/pp1n1ppp/2n1p3/2bpP3/5B2/2NB1N2/PPP2PPP/R2QK2R w KQ - 2 9",
+      sol: ["Bxh7+","Kxh7","Ng5+"],
+      prompt: "Wit aan zet. Zwart is erin gerokeerd. Speel het offer en het vervolg.",
+      hint: "Loper op d3, paard op f3, dame op d1, en geen zwart paard op f6.",
+      explain: "9.Bxh7+! Kxh7 10.Ng5+. De loper op f4 dekt e5, dus het paard kan vrij naar binnen springen. Na 10...Kg8 dreigt 11.Qh5 mat op h7, en het beste voor zwart is de dame te geven voor het paard met 11...Qxg5. De taaiste verdediging is 10...Kg6, waarna 11.Qd3+ f5 12.exf6+ Kxf6 de koning gestrand midden op het bord achterlaat, terwijl de aanval doorgaat. Stockfish geeft wit ongeveer twee pionnen voordeel." },
+    {id: "plan-winawer-kg6",
+      set: "train",
+      type: "plan",
+      kind: "Wat is het plan?",
+      from: "Franse verdediging, Winawer-variant: 1.e4 e6 2.d4 d5 3.Nc3 Bb4 4.e5 c5 5.a3 Bxc3+ 6.bxc3 Ne7 7.Nf3 O-O 8.Bd3 Nbc6 9.Bxh7+ Kxh7 10.Ng5+ Kg6",
+      pre: "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Nf3 O-O Bd3 Nbc6 Bxh7+ Kxh7 Ng5+ Kg6",
+      fen: "r1bq1r2/pp2npp1/2n1p1k1/2ppP1N1/3P4/P1P5/2P2PPP/R1BQK2R w KQ - 2 11",
+      sol: ["h4"],
+      prompt: "Wit aan zet. Dit is het Griekse geschenk uit het onderdeel Leren, maar deze keer is de koning naar voren gekomen, naar g6. Wit staat een stuk achter. Hoe zet je de aanval voort?",
+      hint: "Je hebt nog één aanvaller nodig, en die moet met een dreiging komen. Het paard op g5 moet blijven staan.",
+      answer: 0,
+      opts: [{"t":"11.h4: breng de h-pion op en dreig h5+","move":"h4","why":"De h-pion steunt het paard en dreigt 12.h5+, wat de koning naar h6 drijft, recht in een aftrekschaak van de loper op c1. Zwart heeft geen goed antwoord. Als de koning naar g6 komt, kijk dan naar de h-pion: op h4 doet hij het werk van een extra stuk. Qd3+ en Qg4 zijn de andere standaardideeën, en je moet ze altijd alle drie vergelijken."},{"t":"11.Qg4: zet de dame tegenover de koning","move":"Qg4","why":"De gebruikelijke zet in veel stellingen met het Griekse geschenk, en ook hier goed voor wit. Maar zwart kan zich verweren met 11...f5, en Stockfish waardeert het oprukken van de h-pion ongeveer twee pionnen sterker."},{"t":"11.Nxe6: win met het paard een pion terug","move":"Nxe6","why":"Het paard op g5 is het hart van de aanval. Zodra het is afgeruild, laat 11...Bxe6 zwart een stuk voor staan en loopt de koning terug in veiligheid."}],
+      explain: "De h-pion steunt het paard en dreigt 12.h5+, wat de koning naar h6 drijft, recht in een aftrekschaak van de loper op c1. Zwart heeft geen goed antwoord. Als de koning naar g6 komt, kijk dan naar de h-pion: op h4 doet hij het werk van een extra stuk. Qd3+ en Qg4 zijn de andere standaardideeën, en je moet ze altijd alle drie vergelijken." },
+    {id: "move-greco",
+      set: "train",
+      type: "move",
+      kind: "Vind de zet",
+      from: "Uit de analyse van Gioachino Greco, rond 1620: 1.e4 e6 2.d4 Nf6 3.Bd3 Nc6 4.Nf3 Be7 5.h4 O-O 6.e5 Nd5 7.Bxh7+ Kxh7 8.Ng5+ Bxg5",
+      pre: "e4 e6 d4 Nf6 Bd3 Nc6 Nf3 Be7 h4 O-O e5 Nd5 Bxh7+ Kxh7 Ng5+ Bxg5",
+      fen: "r1bq1r2/pppp1ppk/2n1p3/3nP1b1/3P3P/8/PPP2PP1/RNBQK2R w KQ - 0 9",
+      sol: ["hxg5+","Kg8","Qh5","f5","g6"],
+      prompt: "Wit aan zet. Zwart heeft het paard op g5 met de loper geslagen. Laat zien waarom de pion op h4 zo nuttig was.",
+      hint: "Sla zo terug dat er een lijn opengaat voor de toren op h1.",
+      explain: "9.hxg5+! opent de h-lijn met schaak. Na 9...Kg8 10.Qh5 dreigen dame en toren mat op de h-lijn. 10...f5 maakt ruimte op f7, maar 11.g6! pakt dat veld weer af, en mat op h7 of h8 is niet meer te stoppen. Dit is een van de oudst bekende voorbeelden van het Griekse geschenk. Met een pion op h4 achter het paard opent slaan op g5 alleen de h-lijn voor de toren." },
+    {id: "move-wedge",
+      set: "train",
+      type: "move",
+      kind: "Vind de zet",
+      from: "Geconstrueerde stelling. Wit heeft een stuk gegeven om de f-pion helemaal naar f6 te duwen",
+      fen: "r4rk1/pb3p1p/1pnp1Pp1/q7/4P3/2N2R2/PPPQ2PP/R5K1 w - - 0 1",
+      sol: ["Qh6"],
+      prompt: "Wit aan zet. De pion op f6 is een doorn in het oog van zwart. Gebruik hem.",
+      hint: "Welk veld naast de koning valt de pion op f6 aan?",
+      explain: "1.Qh6! en Qg7 mat is niet te stoppen: zwart heeft alleen nog een paar spijtschaakjes. Een pion die als wig op f6 staat, pakt g7 af van de koning en steunt een dame die daar landt. Zodra de zwartveldige loper van zwart weg is, zijn de velden f6, g7 en h6 van de aanvaller." },
+    {id: "move-rook-lift",
+      set: "train",
+      type: "move",
+      kind: "Vind de zet",
+      from: "Geconstrueerde stelling. Zwart heeft g7 verdedigd met ...Kh8 en ...Rg8",
+      fen: "r5rk/pb3p1p/1p1p1PpQ/q3n3/4P3/2N2R2/PPP3PP/R5K1 w - - 0 1",
+      sol: ["Qxh7+","Kxh7","Rh3#"],
+      prompt: "Wit aan zet. Zwart heeft g7 op tijd gedekt. Maar de toren op f3 is al naar de derde rij gelift. Maak de aanval af.",
+      hint: "De toren op g8 pakt zijn eigen koning een veld af.",
+      explain: "1.Qxh7+! Kxh7 2.Rh3 mat. De toren op g8 blokkeert de terugweg van de koning en de pion op f6 dekt g7. Daarom is een torenlift zo gevaarlijk: een toren op de derde rij bereikt de h-lijn in één zet, en dan kan zelfs de dame worden geofferd om die lijn te openen." },
+    {id: "plan-kid-f4",
+      set: "train",
+      type: "plan",
+      kind: "Wat is het plan?",
+      from: "Koningsindische verdediging, Mar del Plata-variant: 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5 7.O-O Nc6 8.d5 Ne7 9.Ne1 Nd7 10.Nd3 f5 11.Bd2 Nf6 12.f3",
+      pre: "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Ne1 Nd7 Nd3 f5 Bd2 Nf6 f3",
+      fen: "r1bq1rk1/ppp1n1bp/3p1np1/3Ppp2/2P1P3/2NN1P2/PP1BB1PP/R2Q1RK1 b - - 0 12",
+      sol: ["f4"],
+      prompt: "Zwart aan zet. Beide koningen hebben kort gerokeerd en het centrum is geblokkeerd. Wat moet zwart op de koningsvleugel doen?",
+      hint: "Het openen van de f-lijn helpt de torens van beide partijen evenveel. Wat houdt de koningsvleugel dicht tot de zwarte pionnen er zijn?",
+      answer: 1,
+      opts: [{"t":"12...fxe4: open de f-lijn voor de toren","move":"fxe4","why":"Het geeft de spanning op voor heel weinig. Na 13.fxe4 betwist de witte toren de f-lijn net zo goed als de zwarte, de pionnenstorm heeft zijn speerpunt verloren en wit gaat verder met c5 op de damevleugel."},{"t":"12...f4: sluit de koningsvleugel en bereid ...g5 en ...g4 voor","move":"f4","why":"Een pionketen van d6 tot f4 wijst nu naar de witte koning. Daarachter kan zwart zonder angst ...g5, ...Ng6, ...h5 en ...g4 spelen, want het centrum is gesloten en niets kan bij de koning op g8 komen. Dit is de hoofdvariant van de theorie, en het tabblad Pionnenstorm in het onderdeel Leren laat zien wat er daarna gebeurt. Stockfish is sceptisch over de hele zwarte opstelling (zijn eigen eerste keus is het rustige 12...a5), maar het zet 12...f4 nog steeds vóór beide andere plannen."},{"t":"12...Nh5: zet het paard op de rand, met het oog op f4","move":"Nh5","why":"Het paard bereikt weinig op h5 zolang de f-pion nog niet heeft gekozen, en 13.c5 zet wit voor in de race."}],
+      explain: "Een pionketen van d6 tot f4 wijst nu naar de witte koning. Daarachter kan zwart zonder angst ...g5, ...Ng6, ...h5 en ...g4 spelen, want het centrum is gesloten en niets kan bij de koning op g8 komen. Dit is de hoofdvariant van de theorie, en het tabblad Pionnenstorm in het onderdeel Leren laat zien wat er daarna gebeurt. Stockfish is sceptisch over de hele zwarte opstelling (zijn eigen eerste keus is het rustige 12...a5), maar het zet 12...f4 nog steeds vóór beide andere plannen." },
+    {id: "move-italian-hfile",
+      set: "train",
+      type: "move",
+      kind: "Vind de zet",
+      from: "Italiaanse opening, een bekende valvariant: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.O-O Nf6 5.d3 d6 6.Bg5 h6 7.Bh4 g5 8.Bg3 h5 9.Nxg5 h4 10.Nxf7 hxg3 11.Nxd8 Bg4 12.Qd2 Nd4 13.Nc3",
+      pre: "e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6 Bg5 h6 Bh4 g5 Bg3 h5 Nxg5 h4 Nxf7 hxg3 Nxd8 Bg4 Qd2 Nd4 Nc3",
+      fen: "r2Nk2r/ppp5/3p1n2/2b1p3/2BnP1b1/2NP2p1/PPPQ1PPP/R4RK1 b kq - 4 13",
+      sol: ["Nf3+","gxf3","Bxf3"],
+      prompt: "Zwart aan zet. Zwart heeft de dame gegeven om de h-lijn te openen, en wit heeft net het paard naar c3 ontwikkeld. Maak de aanval af.",
+      hint: "De toren op h8 en de pion op g3 mikken allebei op h2. Sla de pion op g2 weg, zodat de loper zich op f3 kan nestelen.",
+      explain: "13...Nf3+! 14.gxf3 Bxf3 en er is geen goed antwoord op ...gxh2 mat: 15.hxg3 staat 15...Rh1 mat toe. Wit rokeerde vroeg en zwart, die niet had gerokeerd, gebruikte de g- en h-pion als stormrammen, eerst tegen de loper op g3 en daarna tegen h2. Wit had het kunnen houden met 13.h3 in plaats van 13.Nc3. De pionnen voor een niet-gerokeerde koning mogen vrij aanvallen." },
+    {id: "plan-italian-g4",
+      set: "train",
+      type: "plan",
+      kind: "Wat is het plan?",
+      from: "Italiaanse opening: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.d3 Nf6 5.O-O O-O 6.h3 d6 7.g4",
+      pre: "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 O-O O-O h3 d6 g4",
+      fen: "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P1P1/3P1N1P/PPP2P2/RNBQ1RK1 b - g3 0 7",
+      sol: ["Nxg4"],
+      prompt: "Zwart aan zet. Wit heeft al kort gerokeerd en heeft net de g-pion twee velden opgeduwd, terwijl het centrum nog open is. Hoe moet zwart reageren?",
+      hint: "De pionnen op h3 en g4 waren de dekking van de koning. Hoeveel daarvan kun je in één keer weghalen?",
+      answer: 2,
+      opts: [{"t":"7...h6: verhinder g5 en blijf solide","move":"h6","why":"Solide, en zwart staat nog steeds comfortabel, maar het laat wit ermee wegkomen. Wit krijgt tijd om stukken over te brengen om de koning te dekken."},{"t":"7...Be6: ruil de lopers en speel rustig","move":"Be6","why":"Dit geeft wit wat hij wil. Na 8.Bxe6 fxe6 is de partij gelijk en heeft de opgerukte g-pion wit niets gekost."},{"t":"7...Nxg4: geef het paard voor de twee pionnen voor de koning","move":"Nxg4","why":"8.hxg4 Bxg4. Zwart heeft twee pionnen voor het paard, de witte koning is zijn dekking voorgoed kwijt, en het paard op f3 is gepend tegen de dame. Stockfish geeft zwart ongeveer een pion voordeel (het rustigere 7...Na5 is net zo goed). De g-pion opduwen voor je eigen gerokeerde koning, met een open centrum, is het soort zet dat bestraft verdient te worden. Als het om jouw koning gaat, denk dan aan deze stelling voordat je opduwt."}],
+      explain: "8.hxg4 Bxg4. Zwart heeft twee pionnen voor het paard, de witte koning is zijn dekking voorgoed kwijt, en het paard op f3 is gepend tegen de dame. Stockfish geeft zwart ongeveer een pion voordeel (het rustigere 7...Na5 is net zo goed). De g-pion opduwen voor je eigen gerokeerde koning, met een open centrum, is het soort zet dat bestraft verdient te worden. Als het om jouw koning gaat, denk dan aan deze stelling voordat je opduwt." },
+    {id: "move-morphy",
+      set: "train",
+      type: "move",
+      kind: "Vind de zet",
+      from: "Paulsen – Morphy, New York 1857. Vierpaardenspel: 1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bb5 Bc5 5.O-O O-O 6.Nxe5 Re8 7.Nxc6 dxc6 8.Bc4 b5 9.Be2 Nxe4 10.Nxe4 Rxe4 11.Bf3 Re6 12.c3 Qd3 13.b4 Bb6 14.a4 bxa4 15.Qxa4 Bd7 16.Ra2 Rae8 17.Qa6",
+      pre: "e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 O-O O-O Nxe5 Re8 Nxc6 dxc6 Bc4 b5 Be2 Nxe4 Nxe4 Rxe4 Bf3 Re6 c3 Qd3 b4 Bb6 a4 bxa4 Qxa4 Bd7 Ra2 Rae8 Qa6",
+      fen: "4r1k1/p1pb1ppp/Qbp1r3/8/1P6/2Pq1B2/R2P1PPP/2B2RK1 b - - 4 17",
+      sol: ["Qxf3","gxf3","Rg6+","Kh1","Bh3"],
+      prompt: "Zwart aan zet. De zwarte stukken zijn op de koningsvleugel gericht, terwijl de witte dame en toren ver weg staan op de a-lijn. Morphy vond een beroemde klap.",
+      hint: "De loper op f3 houdt de witte koningsvleugel bij elkaar. De toren op e6 kan de g-lijn bereiken.",
+      explain: "17...Qxf3!! 18.gxf3 Rg6+ 19.Kh1 Bh3. De dame wordt gegeven om de pionnendekking kapot te slaan, de toren zwaait met schaak naar g6, en de loper dreigt ...Bg2+ gevolgd door ...Bxf3 mat. Zelfs de beste verdediging, 20.Qd3, laat zwart ruim voor staan. Tel de stukken: zwart valt aan met een toren en twee lopers, met een tweede toren klaar op de e-lijn, en de enige verdediger van wit is de toren op f1. Als je de verdedigers zo in aantal overtreft, zoek dan naar een offer." }
+  ];
+
+  var QUIZ = [
+    {q: "Welke van deze maakt het het meest waarschijnlijk dat het offer Bxh7+ werkt?",
+      opts: ["De tegenstander heeft ...h6 gespeeld","Je loper staat op de diagonaal b1–h7, je paard kan g5 bereiken, je dame kan h5 bereiken, en er staat geen paard op f6","Je hebt lang gerokeerd"],
+      answer: 1,
+      explain: "De loper is de prijs, en het paard en de dame richten de schade aan. Als een paard op f6 (of een loper op de diagonaal b1–h7) h7 kan dekken, of als g5 gedekt is, mislukt het offer meestal." },
+    {q: "Beide koningen hebben kort gerokeerd en het centrum is open. Hoe moet je aanvallen?",
+      opts: ["Met stukken: de pionnen voor je eigen koning blijven thuis","Met de g- en h-pion, zo snel mogelijk","Je kunt helemaal niet aanvallen"],
+      answer: 0,
+      explain: "Een pionnenstorm voor je eigen koning is alleen veilig als het centrum gesloten is of stevig onder controle staat, zoals in het Koningsindisch. Breng bij een open centrum stukken: een torenlift, een batterij van dame en loper, een paard naar g5 of f5." },
+    {q: "Je tegenstander heeft ...h6 gespeeld voor de gerokeerde koning. Welke van je pionnen kan die als haak gebruiken?",
+      opts: ["De a-pion","De d-pion","De g-pion: g4–g5 forceert een open lijn"],
+      answer: 2,
+      explain: "Een pion op h6 kan worden aangevallen met g4–g5, en een pion op g6 met h4–h5. Elke pionzet voor de koning geeft de aanvaller iets om contact mee te maken, en daarom moet de verdediger ze niet zonder reden doen." },
+    {q: "Na Bxh7+ Kxh7 Ng5+ komt de koning naar voren, naar g6. Waar moet de aanvaller als eerste aan denken?",
+      opts: ["Het paard terugtrekken naar f3","Met tempo nog een aanvaller erbij halen: h4, Qg4 of Qd3+","Remise aanbieden"],
+      answer: 1,
+      explain: "De koning op g6 staat bloot maar is nog niet mat, en de aanvaller staat een stuk achter, dus elke zet moet een dreiging bevatten. De h-pion, de dame op g4 en het schaak op d3 zijn de drie standaardvervolgen." },
+    {q: "Je hebt kort gerokeerd en je tegenstander begint pionnen op je koning af te sturen terwijl het centrum nog open is. Wat is meestal de beste reactie?",
+      opts: ["Je eigen pionnen op dezelfde vleugel opduwen om ze te blokkeren","De koning naar de hoek zetten en afwachten","Een tegenaanval in het centrum"],
+      answer: 2,
+      explain: "Een vleugelaanval heeft een stabiel centrum nodig. Open het centrum, en dan loopt de koning van de aanvaller, die achter de oprukkende pionnen staat, zelf gevaar." }
+  ];
+
+  /* ---------- Board component ---------- */
+  function Board(el, opts) {
+    this.el = el;
+    this.orientation = 'w';
+    this.game = null;
+    this.selected = null;
+    this.last = null;
+    this.hint = null;
+    this.interactive = false;
+    this.onMove = opts.onMove || null;
+    this.squares = {};
+    this.build();
+    this.initDrag();
+  }
+  Board.prototype.build = function () {
+    var self = this, r, f, sq, btn;
+    this.el.innerHTML = '';
+    this.squares = {};
+    for (r = 0; r < 8; r++) {
+      for (f = 0; f < 8; f++) {
+        var file = this.orientation === 'w' ? f : 7 - f;
+        var rank = this.orientation === 'w' ? 8 - r : r + 1;
+        sq = FILES.charAt(file) + rank;
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sq ' + (((file + rank) % 2 === 0) ? 'light' : 'dark');
+        btn.setAttribute('data-sq', sq);
+        btn.setAttribute('role', 'gridcell');
+        btn.tabIndex = (r === 7 && f === 0) ? 0 : -1;
+        btn.addEventListener('click', (function (s) { return function () { self.clickSquare(s); }; })(sq));
+        btn.addEventListener('keydown', (function (s) { return function (e) { self.keyNav(e, s); }; })(sq));
+        this.el.appendChild(btn);
+        this.squares[sq] = btn;
+      }
+    }
+  };
+  Board.prototype.initDrag = function () {
+    var self = this, drag = null;
+    function sqAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      while (el && el !== self.el && !(el.getAttribute && el.getAttribute('data-sq'))) el = el.parentNode;
+      return (el && el !== self.el) ? el.getAttribute('data-sq') : null;
+    }
+    this.el.addEventListener('pointerdown', function (e) {
+      if (!self.interactive || !self.game || e.button !== 0) return;
+      var sq = sqAt(e.clientX, e.clientY);
+      if (!sq) return;
+      var p = self.game.get(sq);
+      if (!p || p.color !== self.game.turn()) return;
+      drag = { from: sq, x: e.clientX, y: e.clientY, ghost: null, moved: false };
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (!drag.moved) {
+        if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return;
+        drag.moved = true;
+        self.selected = drag.from;
+        self.render();
+        var src = self.squares[drag.from], pc = src.querySelector('.pc');
+        var g = document.createElement('div');
+        g.className = 'drag-ghost';
+        g.innerHTML = pc.outerHTML;
+        g.style.fontSize = window.getComputedStyle(src).fontSize;
+        document.body.appendChild(g);
+        drag.ghost = g;
+        pc.style.opacity = '0.25';
+      }
+      e.preventDefault();
+      drag.ghost.style.left = e.clientX + 'px';
+      drag.ghost.style.top = e.clientY + 'px';
+    }, { passive: false });
+    function end(e) {
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      if (!d.moved) return;
+      if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+      var swallow = function (ev) { ev.stopPropagation(); self.el.removeEventListener('click', swallow, true); };
+      self.el.addEventListener('click', swallow, true);
+      setTimeout(function () { self.el.removeEventListener('click', swallow, true); }, 0);
+      var to = e.type === 'pointerup' ? sqAt(e.clientX, e.clientY) : null;
+      var ok = false, legal, i;
+      if (to && to !== d.from) {
+        legal = self.game.moves({ square: d.from, verbose: true });
+        for (i = 0; i < legal.length; i++) if (legal[i].to === to) ok = true;
+      }
+      self.selected = null;
+      self.render();
+      if (ok && self.onMove) self.onMove(d.from, to);
+    }
+    document.addEventListener('pointerup', end);
+    document.addEventListener('pointercancel', end);
+  };
+  Board.prototype.keyNav = function (e, sq) {
+    var dx = 0, dy = 0;
+    if (e.key === 'ArrowLeft') dx = -1; else if (e.key === 'ArrowRight') dx = 1;
+    else if (e.key === 'ArrowUp') dy = 1; else if (e.key === 'ArrowDown') dy = -1;
+    else return;
+    e.preventDefault();
+    if (this.orientation === 'b') { dx = -dx; dy = -dy; }
+    var f = FILES.indexOf(sq.charAt(0)) + dx, r = parseInt(sq.charAt(1), 10) + dy;
+    if (f < 0 || f > 7 || r < 1 || r > 8) return;
+    var next = this.squares[FILES.charAt(f) + r];
+    var k;
+    for (k in this.squares) { if (this.squares.hasOwnProperty(k)) this.squares[k].tabIndex = -1; }
+    next.tabIndex = 0;
+    next.focus();
+  };
+  Board.prototype.flip = function () {
+    this.orientation = this.orientation === 'w' ? 'b' : 'w';
+    this.build();
+    this.render();
+  };
+  Board.prototype.set = function (game, last) {
+    this.game = game;
+    this.last = last || null;
+    this.selected = null;
+    this.hint = null;
+    this.render();
+  };
+  Board.prototype.render = function () {
+    if (!this.game) return;
+    var targets = {}, k, i, moves;
+    if (this.selected) {
+      moves = this.game.moves({ square: this.selected, verbose: true });
+      for (i = 0; i < moves.length; i++) targets[moves[i].to] = true;
+    }
+    for (k in this.squares) {
+      if (!this.squares.hasOwnProperty(k)) continue;
+      var btn = this.squares[k];
+      var p = this.game.get(k);
+      var cls = btn.className.split(' ').slice(0, 2).join(' ');
+      if (this.last && (this.last.from === k || this.last.to === k)) cls += ' last';
+      if (this.selected === k) cls += ' sel';
+      if (this.hint && this.hint.indexOf(k) !== -1) cls += ' hint';
+      if (targets[k]) cls += ' target' + (p ? ' occ' : '');
+      btn.className = cls;
+      var html = '';
+      if (p) html += '<span class="pc ' + p.color + '" aria-hidden="true">' + GLYPH[p.color][p.type] + '</span>';
+      var file = k.charAt(0), rank = k.charAt(1);
+      var bottomRank = this.orientation === 'w' ? '1' : '8';
+      var leftFile = this.orientation === 'w' ? 'a' : 'h';
+      if (rank === bottomRank) html += '<span class="co f" aria-hidden="true">' + file + '</span>';
+      if (file === leftFile) html += '<span class="co r" aria-hidden="true">' + rank + '</span>';
+      btn.innerHTML = html;
+      btn.setAttribute('aria-label', k + (p ? ', ' + (p.color === 'w' ? 'witte ' : 'zwarte ') + NAME[p.type] : ', leeg') + (targets[k] ? ', legale zet' : ''));
+    }
+  };
+  Board.prototype.clickSquare = function (sq) {
+    if (!this.interactive || !this.game) return;
+    var p = this.game.get(sq);
+    if (this.selected) {
+      if (sq === this.selected) { this.selected = null; this.render(); return; }
+      var legal = this.game.moves({ square: this.selected, verbose: true });
+      var i, found = null;
+      for (i = 0; i < legal.length; i++) if (legal[i].to === sq) { found = legal[i]; break; }
+      if (found) {
+        var from = this.selected;
+        this.selected = null;
+        if (this.onMove) this.onMove(from, sq);
+        return;
+      }
+    }
+    if (p && p.color === this.game.turn()) { this.selected = sq; } else { this.selected = null; }
+    this.render();
+  };
+
+  function sanFor(game, from, to) {
+    var t = new Chess(game.fen());
+    var m = t.move({ from: from, to: to, promotion: 'q' });
+    return m ? m.san : null;
+  }
+  function setFb(el, text, kind) {
+    el.className = 'feedback' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+  }
+
+  function byId(id) { return document.getElementById(id); }
+  function listFor(set) { var out = [], i; for (i = 0; i < POSITIONS.length; i++) if (POSITIONS[i].set === set) out.push(POSITIONS[i]); return out; }
+  var LEARN = listFor('learn'), TRAIN = listFor('train');
+  function sideOf(fen) { return fen.split(' ')[1]; }
+  function sideName(c) { return c === 'w' ? 'Wit' : 'Zwart'; }
+  /* Numbered move text starting from any position, e.g. "5...d5 6.Bd3". */
+  function numbered(fen, list, upto, highlightIndex) {
+    var parts = fen.split(' '), black = parts[1] === 'b', n = parseInt(parts[5], 10) || 1, out = [], i;
+    for (i = 0; i < upto; i++) {
+      var txt = (black ? (i === 0 ? n + '...' : '') : n + '.') + list[i];
+      if (i === highlightIndex) txt = '<span class="cur">' + txt + '</span>';
+      out.push(txt);
+      if (black) n++;
+      black = !black;
+    }
+    return out.join(' ');
+  }
+  function orient(board, color) {
+    if (board.orientation !== color) { board.orientation = color; board.build(); }
+  }
+
+  /* ---------- Learn ---------- */
+  var L = { idx: 0, step: 0, game: null };
+  var learnBoard = new Board(byId('learnBoard'), {});
+  function buildLearnTabs() {
+    var ul = byId('learnTabs'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < LEARN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.textContent = LEARN[i].tab;
+      b.setAttribute('aria-pressed', L.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Show: ' + LEARN[i].tab);
+      b.addEventListener('click', (function (n) { return function () { showLearn(n, true); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function renderLearn() {
+    var item = LEARN[L.idx], g = new Chess(item.fen), last = null, i;
+    for (i = 0; i < L.step; i++) last = g.move(item.sol[i]);
+    L.game = g;
+    learnBoard.set(g, last);
+    byId('learnTitle').textContent = item.title;
+    byId('learnFrom').textContent = item.from;
+    setFb(byId('learnText'), item.notes[L.step], L.step === item.sol.length ? 'good' : '');
+    byId('learnMoves').innerHTML = numbered(item.fen, item.sol, L.step, L.step - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' aan zet<\/span>';
+    byId('learnPrev').disabled = L.step === 0;
+    byId('learnNext').disabled = L.step >= item.sol.length;
+  }
+  function showLearn(n, focus) {
+    L.idx = n;
+    L.step = 0;
+    orient(learnBoard, sideOf(LEARN[n].fen));
+    buildLearnTabs();
+    renderLearn();
+    if (focus) { var pressed = document.querySelector('#learnTabs button[aria-pressed="true"]'); if (pressed) pressed.focus(); }
+  }
+  byId('learnPrev').addEventListener('click', function () { if (L.step > 0) { L.step--; renderLearn(); } });
+  byId('learnNext').addEventListener('click', function () { if (L.step < LEARN[L.idx].sol.length) { L.step++; renderLearn(); } });
+  byId('learnFlip').addEventListener('click', function () { learnBoard.flip(); });
+
+  /* ---------- Train: find the move ---------- */
+  var T = { idx: 0, ply: 0, game: null, mistakes: 0, hintStage: 0, busy: false, finished: false, solved: {}, shown: {}, timer: null };
+  var trainBoard = new Board(byId('trainBoard'), { onMove: trainMove });
+  var trainFb = byId('trainFeedback');
+  function buildPosPicker() {
+    var ul = byId('posPicker'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < TRAIN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn' + (T.solved[TRAIN[i].id] ? ' done' : '');
+      b.textContent = String(i + 1);
+      b.setAttribute('aria-pressed', T.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Position ' + (i + 1) + (T.solved[TRAIN[i].id] ? ' (opgelost)' : ''));
+      b.addEventListener('click', (function (n) { return function () { startPos(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function updateTrainUI() {
+    var item = TRAIN[T.idx], count = 0, i;
+    byId('trainMoves').innerHTML = numbered(item.fen, item.sol, T.ply, T.ply - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' aan zet<\/span>';
+    for (i = 0; i < TRAIN.length; i++) if (T.solved[TRAIN[i].id]) count++;
+    byId('trainStats').textContent = 'Opgelost: ' + count + ' / ' + TRAIN.length + ' · Foute pogingen hier: ' + T.mistakes;
+  }
+  function startPos(n) {
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[n];
+    T.idx = n;
+    T.ply = 0;
+    T.mistakes = 0;
+    T.hintStage = 0;
+    T.busy = false;
+    T.finished = false;
+    T.game = new Chess(item.fen);
+    orient(trainBoard, sideOf(item.fen));
+    trainBoard.interactive = item.type !== 'plan';
+    trainBoard.set(T.game, null);
+    byId('trainTitle').textContent = 'Stelling ' + (n + 1) + ' van ' + TRAIN.length + ': ' + item.kind;
+    byId('trainFrom').textContent = item.from;
+    byId('trainPrompt').textContent = item.prompt;
+    setFb(trainFb, item.type === 'plan' ? 'Kies een plan voor ' + sideName(sideOf(item.fen)) + '.' : 'Jouw zet als ' + sideName(sideOf(item.fen)) + '.', '');
+    buildPlanOpts();
+    buildPosPicker();
+    updateTrainUI();
+  }
+  /* "What's the plan?" positions: three buttons instead of a move on the board. */
+  function buildPlanOpts() {
+    var item = TRAIN[T.idx], ul = byId('planOpts'), i;
+    ul.innerHTML = '';
+    if (item.type !== 'plan') { ul.hidden = true; return; }
+    ul.hidden = false;
+    for (i = 0; i < item.opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn opt';
+      b.textContent = item.opts[i].t;
+      b.addEventListener('click', (function (n) { return function () { choosePlan(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function markPlan() {
+    var item = TRAIN[T.idx], btns = byId('planOpts').getElementsByTagName('button'), i;
+    if (item.type !== 'plan') return;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === item.answer && btns[i].className.indexOf(' right') < 0) btns[i].className += ' right';
+    }
+  }
+  function choosePlan(n) {
+    if (T.finished) return;
+    var item = TRAIN[T.idx], btns = byId('planOpts').getElementsByTagName('button');
+    if (n === item.answer) {
+      var m = T.game.move(item.sol[0]);
+      T.ply = 1;
+      trainBoard.set(T.game, m);
+      finishPos(false);
+    } else {
+      T.mistakes++;
+      btns[n].disabled = true;
+      btns[n].className += ' wrong';
+      setFb(trainFb, 'Niet het beste plan. ' + item.opts[n].why + ' Probeer een ander.', 'bad');
+      updateTrainUI();
+    }
+  }
+  function finishPos(shown) {
+    var item = TRAIN[T.idx];
+    markPlan();
+    T.finished = true;
+    T.busy = false;
+    trainBoard.interactive = false;
+    if (shown) { T.shown[item.id] = true; } else if (!T.shown[item.id]) { T.solved[item.id] = true; }
+    setFb(trainFb, (shown ? 'Oplossing: ' : (T.mistakes ? 'Opgelost. ' : 'In één keer opgelost. ')) + (item.type === 'plan' ? numbered(item.fen, item.sol, 1, -1) + '. ' : '') + item.explain, 'good');
+    buildPosPicker();
+    updateTrainUI();
+  }
+  function trainMove(from, to) {
+    if (T.busy || T.finished || TRAIN[T.idx].type === 'plan') return;
+    var item = TRAIN[T.idx], expected = item.sol[T.ply], san = sanFor(T.game, from, to);
+    if (san === expected) {
+      var m = T.game.move(expected);
+      T.ply++;
+      T.hintStage = 0;
+      trainBoard.set(T.game, m);
+      updateTrainUI();
+      if (T.ply >= item.sol.length) { finishPos(false); return; }
+      setFb(trainFb, 'Goed. ' + sideName(T.game.turn()) + ' antwoordt…', 'good');
+      T.busy = true;
+      var doReply = function () {
+        T.timer = null;
+        var r = T.game.move(item.sol[T.ply]);
+        T.ply++;
+        T.busy = false;
+        trainBoard.set(T.game, r);
+        updateTrainUI();
+        if (T.ply >= item.sol.length) { finishPos(false); return; }
+        setFb(trainFb, sideName(r.color) + ' speelde ' + r.san + '. Maak het nu af.', '');
+      };
+      if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
+    } else {
+      T.mistakes++;
+      trainBoard.set(T.game, trainBoard.last);
+      setFb(trainFb, (san || 'Die zet') + ' is hier niet de zet. Probeer het opnieuw, of druk op Hint.', 'bad');
+      updateTrainUI();
+    }
+  }
+  byId('hintBtn').addEventListener('click', function () {
+    if (T.busy || T.finished) return;
+    var item = TRAIN[T.idx], t = new Chess(T.game.fen()), m = t.move(item.sol[T.ply]);
+    if (item.type === 'plan') { setFb(trainFb, 'Hint: ' + item.hint, ''); return; }
+    if (T.hintStage === 0) {
+      setFb(trainFb, 'Hint: ' + (T.ply === 0 ? item.hint : 'Ga door met de meest forcerende zet.'), '');
+      T.hintStage = 1;
+    } else {
+      trainBoard.hint = [m.from];
+      trainBoard.render();
+      setFb(trainFb, 'Hint: verplaats de ' + NAME[m.piece] + ' op ' + m.from + '.', '');
+    }
+  });
+  byId('solveBtn').addEventListener('click', function () {
+    if (T.finished) return;
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[T.idx], last = trainBoard.last;
+    while (T.ply < item.sol.length) { last = T.game.move(item.sol[T.ply]); T.ply++; }
+    trainBoard.set(T.game, last);
+    finishPos(true);
+  });
+  byId('retryBtn').addEventListener('click', function () { startPos(T.idx); });
+  byId('flipBtn').addEventListener('click', function () { trainBoard.flip(); });
+  byId('nextPosBtn').addEventListener('click', function () { startPos((T.idx + 1) % TRAIN.length); });
+
+  /* ---------- Quiz (multiple choice) ---------- */
+  var Q = { i: 0, score: 0, answered: 0, locked: false };
+  var quizFb = byId('quizFeedback');
+  function updateScore() { byId('quizScore').textContent = 'Score: ' + Q.score + ' / ' + Q.answered; }
+  function loadQuestion() {
+    var item = QUIZ[Q.i], ul = byId('quizOpts'), i;
+    Q.locked = false;
+    byId('quizTitle').textContent = 'Vraag ' + (Q.i + 1) + ' van ' + QUIZ.length;
+    byId('quizPrompt').textContent = item.q;
+    ul.innerHTML = '';
+    for (i = 0; i < item.opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn opt';
+      b.textContent = item.opts[i];
+      b.addEventListener('click', (function (n) { return function () { answer(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+    setFb(quizFb, 'Kies een antwoord.', '');
+    byId('quizNext').disabled = true;
+    byId('quizNext').textContent = Q.i === QUIZ.length - 1 ? 'Bekijk het resultaat' : 'Volgende vraag';
+    updateScore();
+  }
+  function answer(n) {
+    if (Q.locked) return;
+    var item = QUIZ[Q.i], btns = byId('quizOpts').getElementsByTagName('button'), ok = n === item.answer, i;
+    Q.locked = true;
+    Q.answered++;
+    if (ok) Q.score++;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === item.answer) btns[i].className += ' right';
+      else if (i === n) btns[i].className += ' wrong';
+    }
+    setFb(quizFb, (ok ? 'Goed. ' : 'Niet helemaal. ') + item.explain, ok ? 'good' : 'bad');
+    byId('quizNext').disabled = false;
+    updateScore();
+  }
+  byId('quizNext').addEventListener('click', function () {
+    if (Q.i < QUIZ.length - 1) { Q.i++; loadQuestion(); return; }
+    var pct = Math.round(100 * Q.score / QUIZ.length);
+    byId('quizTitle').textContent = 'Quiz voltooid';
+    byId('quizPrompt').textContent = '';
+    byId('quizOpts').innerHTML = '';
+    setFb(quizFb, 'Je scoorde ' + Q.score + ' / ' + QUIZ.length + ' (' + pct + '%). ' + (pct === 100 ? 'Uitstekend. Tel nu aanvallers en verdedigers in je eigen partijen.' : 'Bekijk de modelstellingen nog eens en probeer het dan opnieuw.'), pct >= 70 ? 'good' : '');
+    byId('quizNext').disabled = true;
+  });
+  byId('quizRestart').addEventListener('click', function () { Q.i = 0; Q.score = 0; Q.answered = 0; loadQuestion(); });
+
+  /* ---------- Init ---------- */
+  showLearn(0, false);
+  startPos(0);
+  loadQuestion();
+
+  window.EKSAttack = { POSITIONS: POSITIONS, QUIZ: QUIZ, state: { L: L, T: T, Q: Q } };
+})();
+</script>
+</body>
+</html>
