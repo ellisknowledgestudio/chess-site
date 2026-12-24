@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="eks-i18n" content="nl; source 64bc25a3efdf">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siciliaanse verdediging: Draak — Ellis Knowledge Studio Schaken</title>
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/nl/openings/sicilian-dragon/">
+<link rel="alternate" hreflang="en" href="https://chess.ellisknowledgestudio.com/openings/sicilian-dragon/">
+<link rel="alternate" hreflang="es" href="https://chess.ellisknowledgestudio.com/es/openings/sicilian-dragon/">
+<link rel="alternate" hreflang="fr" href="https://chess.ellisknowledgestudio.com/fr/openings/sicilian-dragon/">
+<link rel="alternate" hreflang="el" href="https://chess.ellisknowledgestudio.com/el/openings/sicilian-dragon/">
+<link rel="alternate" hreflang="de" href="https://chess.ellisknowledgestudio.com/de/openings/sicilian-dragon/">
+<link rel="alternate" hreflang="it" href="https://chess.ellisknowledgestudio.com/it/openings/sicilian-dragon/">
+<link rel="alternate" hreflang="nl" href="https://chess.ellisknowledgestudio.com/nl/openings/sicilian-dragon/">
+<link rel="alternate" hreflang="x-default" href="https://chess.ellisknowledgestudio.com/openings/sicilian-dragon/">
+<meta name="description" content="Leer de Siciliaanse Draak met zwart: kernideeën en plannen, een varianttrainer zet voor zet tegen de Joegoslavische aanval, de klassieke variant, de Levenfisj, g3 en Bc4, een valkuil om te vermijden en een korte quiz. Gratis, in je browser.">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f1e7;
+  --surface: #fffdf8;
+  --ink: #1f2328;
+  --muted: #5d6470;
+  --line: #e2d9c8;
+  --accent: #8a5a2b;
+  --accent-ink: #ffffff;
+  --accent-soft: #f1e4d2;
+  --good: #2f7d4f;
+  --good-soft: #e3f2e8;
+  --bad: #b3402e;
+  --bad-soft: #f7e3df;
+  --sq-light: #efd9b4;
+  --sq-dark: #b58863;
+  --sq-sel: #f4e46a;
+  --sq-last: rgba(214, 196, 60, 0.55);
+  --sq-hint: rgba(47, 125, 79, 0.55);
+  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+/* Header and nav */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
+.logo { text-decoration: none; color: var(--ink); line-height: 1.15; }
+.logo strong { display: block; font-family: var(--font-head); font-size: 1.1rem; }
+.logo span { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.site-nav a { text-decoration: none; color: var(--muted); font-size: .92rem; font-weight: 500; }
+.site-nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 40px 0 24px; }
+.eyebrow { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+h2 { font-size: 1.6rem; margin-top: 8px; }
+h3 { font-size: 1.15rem; }
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 720px; margin: 0 0 16px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tags li { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 600; }
+
+section { padding: 28px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.card p { margin: 0 0 8px; }
+.card ul { margin: 0; padding-left: 20px; }
+.moves-inline { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; }
+
+/* Board */
+.board-shell { width: 100%; max-width: 480px; }
+.board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; aspect-ratio: 1 / 1; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; user-select: none; }
+.sq { position: relative; border: 0; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(1.5rem, 8.2vw, 2.6rem); line-height: 1; cursor: pointer; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.sq.light { background: var(--sq-light); }
+.sq.dark { background: var(--sq-dark); }
+.sq.last::before { content: ""; position: absolute; inset: 0; background: var(--sq-last); }
+.sq.sel::before { content: ""; position: absolute; inset: 0; background: var(--sq-sel); opacity: .8; }
+.sq.hint::before { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 4px var(--sq-hint); background: rgba(47,125,79,.18); }
+.sq.target::after { content: ""; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(31,35,40,.28); }
+.sq.target.occ::after { width: 86%; height: 86%; background: transparent; border: 4px solid rgba(31,35,40,.3); }
+.sq .pc { position: relative; z-index: 1; }
+.sq .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.sq .pc.b { color: #111; }
+.sq .co { position: absolute; z-index: 1; font-family: var(--font-body); font-size: .62rem; font-weight: 600; pointer-events: none; }
+.sq .co.f { right: 3px; bottom: 1px; }
+.sq .co.r { left: 3px; top: 1px; }
+.sq.light .co { color: var(--sq-dark); }
+.sq.dark .co { color: var(--sq-light); }
+.board { touch-action: none; }
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; transform: translate(-50%, -50%); line-height: 1; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.drag-ghost .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.drag-ghost .pc.b { color: #111; }
+
+/* Trainer layout */
+.tool { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 24px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.panel h3 { margin-bottom: 6px; }
+.stage-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.stage-row[hidden] { display: none; }
+.stage-row .line-picker { margin: 0; }
+.line-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.btn { font: inherit; font-size: .92rem; font-weight: 600; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 14px; cursor: pointer; min-height: 40px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn.done::after { content: " \2713"; color: var(--good); }
+.btn:disabled { opacity: .5; cursor: default; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.feedback { border-radius: 8px; padding: 10px 14px; margin: 12px 0; background: var(--accent-soft); min-height: 48px; }
+.feedback.good { background: var(--good-soft); color: var(--good); }
+.feedback.bad { background: var(--bad-soft); color: var(--bad); }
+.movelist { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--bg); border-radius: 8px; padding: 10px 12px; min-height: 44px; word-wrap: break-word; }
+.movelist .cur { background: var(--sq-sel); border-radius: 4px; padding: 0 2px; }
+.small { font-size: .88rem; color: var(--muted); }
+.score { font-weight: 600; }
+
+/* Traps */
+.trap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px; }
+.trap .btn { margin-top: 6px; }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+.links a { display: inline-block; text-decoration: none; background: var(--accent); color: var(--accent-ink); padding: 10px 18px; border-radius: 8px; font-weight: 600; }
+.links a.alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+
+.site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; margin-top: 24px; font-size: .78rem; letter-spacing: .14em; color: var(--muted); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+@media (max-width: 820px) {
+  .tool { grid-template-columns: 1fr; padding: 14px; }
+  .board-shell { margin: 0 auto; }
+}
+</style>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/openings/sicilian-dragon/" hreflang="en" lang="en">English</a><a href="/es/openings/sicilian-dragon/" hreflang="es" lang="es">Español</a><a href="/fr/openings/sicilian-dragon/" hreflang="fr" lang="fr">Français</a><a href="/el/openings/sicilian-dragon/" hreflang="el" lang="el">Ελληνικά</a><a href="/de/openings/sicilian-dragon/" hreflang="de" lang="de">Deutsch</a><a href="/it/openings/sicilian-dragon/" hreflang="it" lang="it">Italiano</a><b>Nederlands</b><span class="lm-note">Engelse notatie: K = koning, Q = dame, R = toren, B = loper, N = paard</span></div></div><!-- LANG-MENU:END -->
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/nl/" aria-label="Ellis Knowledge Studio Schaken home"><strong>Ellis Knowledge Studio</strong><span>Schaken</span></a>
+    <nav class="site-nav" aria-label="Hoofdmenu">
+      <ul>
+        <li><a href="/nl/">Home</a></li>
+        <li><a href="/nl/analysis-board.html">Analysebord</a></li>
+        <li><a href="/nl/openings-trainer.html">Openingstrainer</a></li>
+        <li><a href="/nl/openings/" class="current">Openingsgidsen</a></li>
+        <li><a href="/nl/checkmate-academy.html">Matacademie</a></li>
+        <li><a href="/nl/endgames/">Eindspelen</a></li>
+        <li><a href="/coach/">AI Coach</a></li>
+        <li><a href="/junior-coaching.html">Junior Coaching</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">Openingsgids · repertoire voor zwart</p>
+      <h1>Het Siciliaans: Draak</h1>
+      <p class="lead">1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6. Zwart zet de loper op g7, waar hij over de lange diagonaal naar de damevleugel van wit kijkt. Tegen de Joegoslavische aanval rokeren beide partijen naar verschillende kanten en vallen ze op volle snelheid aan, en daarom zijn clubspelers er dol op.</p>
+      <ul class="tags" aria-label="Details van de opening">
+        <li>ECO B70–B79</li>
+        <li>Voor zwart</li>
+        <li>Clubniveau</li>
+        <li>6 systemen van wit behandeld</li>
+      </ul>
+    </div>
+
+    <section id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Overzicht</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Kernideeën</h3>
+          <ul>
+            <li>De loper op <span class="moves-inline">g7</span> is je beste stuk. Ruil hem nooit zomaar, en wees op je hoede voor <span class="moves-inline">Bh6</span>.</li>
+            <li>De halfopen c-lijn is van jou: een toren op c8, een paard dat naar c4 komt, en het kwaliteitsoffer op c3.</li>
+            <li>De bevrijdende doorbraak is <span class="moves-inline">...d5</span>. Als je die veilig kunt spelen, heb je meestal gelijkgemaakt.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Typische plannen</h3>
+          <ul>
+            <li>Tegen de Joegoslavische aanval: <span class="moves-inline">...Bd7</span>, <span class="moves-inline">...Rc8</span>, <span class="moves-inline">...Ne5</span>–c4, en beantwoord h4 met <span class="moves-inline">...h5</span>.</li>
+            <li><span class="moves-inline">...Rxc3</span>, een toren voor een paard geven om de pionnen voor de koning van wit kapot te maken, is vaak juist.</li>
+            <li>Tegen rustige varianten: <span class="moves-inline">...Nc6</span>, <span class="moves-inline">...Be6</span>, en ...d5 of spel op de damevleugel met ...a6 en ...b5.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Pionstructuren</h3>
+          <ul>
+            <li><strong>Draakstructuur</strong> (d6, e7, g6): solide en flexibel, zonder zwakten zolang je de e-pion niet verzet.</li>
+            <li><strong>Na ...d5 en ruilen</strong>: een open centrum waarin je lopers sterk zijn.</li>
+            <li><strong>Tegengestelde rokade</strong>: pionnenstormen op beide vleugels. Wie het eerst een lijn opent, wint meestal.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Waarom de Draak?</h3>
+          <p>Je stukken gaan bijna elke partij naar dezelfde velden, en de aanvalsideeën zijn makkelijk te onthouden. De hoofdvarianten zijn scherp, dus de trainer hieronder telt: ken de eerste twaalf zetten op je duimpje.</p>
+        </div>
+        <div class="card">
+          <h3>Als ze iets vreemds spelen</h3>
+          <p>Speel tegen andere zesde zetten <span class="moves-inline">...Bg7</span>, rokeer en ontwikkel met <span class="moves-inline">...Nc6</span>. Het plan met ...d5, of ...a6 en ...b5, werkt tegen bijna alles.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="trainer" aria-labelledby="trainer-h">
+      <h2 id="trainer-h">Varianttrainer</h2>
+      <p class="small">Jij speelt met zwart. Wit zet automatisch. Klik of sleep een stuk naar zijn bestemming (of tab naar een veld en druk op Enter; met de pijltjestoetsen beweeg je over het bord).</p>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="trainBoard" class="board" role="grid" aria-label="Bord van de varianttrainer"></div>
+        </div>
+        <div class="panel">
+          <h3 id="lineName">Kies een variant</h3>
+          <ul class="line-picker" id="linePicker" aria-label="Varianten"></ul>
+          <div class="stage-row" id="stageRow" hidden>
+            <span class="small" id="stageLabel">Trainen tot:</span>
+            <ul class="line-picker" id="stagePicker" aria-labelledby="stageLabel"></ul>
+          </div>
+          <p id="lineBlurb" class="small"></p>
+          <div id="trainFeedback" class="feedback" role="status" aria-live="polite">Kies een variant om te beginnen.</div>
+          <div class="movelist" id="trainMoves" aria-label="Gespeelde zetten"></div>
+          <div class="controls">
+            <button class="btn" id="hintBtn" type="button" aria-label="Toon een hint voor de volgende zet">Hint</button>
+            <button class="btn" id="resetBtn" type="button" aria-label="Deze variant opnieuw beginnen">Variant resetten</button>
+            <button class="btn" id="flipBtn" type="button" aria-label="Bord omdraaien">Bord omdraaien</button>
+            <button class="btn primary" id="nextLineBtn" type="button" aria-label="Naar de volgende variant">Volgende variant</button>
+          </div>
+          <p class="small" id="trainStats"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="traps" aria-labelledby="traps-h">
+      <h2 id="traps-h">Valstrik om te kennen</h2>
+      <p class="small">Dit is een valkuil die zwart moet vermijden. In de Levenfisj-aanval laat het natuurlijke 6...Bg7 e5 toe, en nog één natuurlijke zet kost dan de dame. Loop hem door op het bord hieronder.</p>
+      <div id="trapList"></div>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="trapBoard" class="board" role="grid" aria-label="Bord van de valstrikviewer"></div>
+        </div>
+        <div class="panel">
+          <h3 id="trapTitle">Kies hierboven een valstrik</h3>
+          <div class="movelist" id="trapMoves" aria-label="Zetten van de valstrik"></div>
+          <div id="trapNote" class="feedback" role="status" aria-live="polite">Gebruik de knoppen om de zetten door te lopen.</div>
+          <div class="controls">
+            <button class="btn" id="trapStart" type="button" aria-label="Naar het begin">⏮ Begin</button>
+            <button class="btn" id="trapBack" type="button" aria-label="Eén zet terug">◀ Terug</button>
+            <button class="btn" id="trapFwd" type="button" aria-label="Eén zet vooruit">Vooruit ▶</button>
+            <button class="btn" id="trapEnd" type="button" aria-label="Naar de eindstelling">Einde ⏭</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" aria-labelledby="quiz-h">
+      <h2 id="quiz-h">Korte quiz</h2>
+      <p class="small">Eén poging per stelling. Speel de zet op het bord.</p>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="quizBoard" class="board" role="grid" aria-label="Quizbord"></div>
+        </div>
+        <div class="panel">
+          <h3 id="quizTitle">Vraag 1</h3>
+          <p id="quizPrompt"></p>
+          <div id="quizFeedback" class="feedback" role="status" aria-live="polite">Jij bent aan zet.</div>
+          <p class="score" id="quizScore">Score: 0 / 0</p>
+          <div class="controls">
+            <button class="btn primary" id="quizNext" type="button" aria-label="Volgende vraag" disabled>Volgende vraag</button>
+            <button class="btn" id="quizRestart" type="button" aria-label="Quiz opnieuw beginnen">Quiz opnieuw</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="next" aria-labelledby="next-h">
+      <h2 id="next-h">Ga verder</h2>
+      <p>Train de varianten met gespreide herhaling in de Openingstrainer, of zet een stelling van deze pagina op het Analysebord en controleer haar met Stockfish.</p>
+      <div class="links">
+        <a href="/nl/openings-trainer.html">Openingstrainer →</a> <a class="alt" href="/nl/analysis-board.html">Analysebord →</a> <a class="alt" href="/nl/openings/">Alle openingsgidsen →</a> <a class="alt" href="/middlegame/opposite-side-castling/">Middenspelplannen: tegengestelde rokades →</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">ELLIS KNOWLEDGE STUDIO · SCHAKEN · SICILIAANS: DRAAK</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var REPLY_DELAY = (typeof window.EKS_REPLY_DELAY === 'number') ? window.EKS_REPLY_DELAY : 450;
+  var FILES = 'abcdefgh';
+  var GLYPH = { w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' },
+                b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' } };
+  var NAME = { k: 'koning', q: 'dame', r: 'toren', b: 'loper', n: 'paard', p: 'pion' };
+
+  /* ---------- Repertoire data (all lines checked with chess.js) ---------- */
+  var SIDE = 'b';
+  var LINES = [
+    { id: 'yugobc4', name: 'Joegoslavische aanval: 9.Bc4',
+      blurb: 'De hoofdvariant. Wit rokeert lang en gooit de h-pion naar voren. Ontwikkel, zet de toren op c8, breng het paard naar e5 en stop de h-pion met ...h5.',
+      moves: 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8 Bb3 Ne5 h4 h5 Bg5 Rc5 Kb1 b5 g4 a5 gxh5 a4',
+      note: 'De race is op volle snelheid. Je a-pion staat op het punt de loper op b3 aan te vallen, en ...Rxc3 hangt in de lucht. Sla op h5 terug met het paard als je de h-lijn dicht moet houden.' },
+    { id: 'yugod5', name: 'Joegoslavische aanval: 9.O-O-O',
+      blurb: 'Zonder Bc4 kun je meteen in het centrum toeslaan met ...d5, zelfs als pionoffer.',
+      moves: 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 O-O-O d5 exd5 Nxd5 Nxc6 bxc6 Bd4 e5 Bc5 Be6 Ne4 Re8 h4 h6 g4 Qc7 g5 h5 Bc4 Red8',
+      note: 'De koningsvleugel zit voorlopig dicht. Je hebt een sterk centrum en de open b-lijn: speel ...Rab8 en ...Nf4, en denk aan ...a5–a4.' },
+    { id: 'classical', name: 'Klassiek: 6.Be2',
+      blurb: 'Wit rokeert kort. Ontwikkel natuurlijk en zet de loper op e6, waar hij ...d5 steunt.',
+      moves: 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be2 Bg7 O-O O-O Be3 Nc6 Nb3 Be6 f4 Qc8 Kh1 Rd8 Bg1 d5 e5 Ne4',
+      note: 'Je hebt ...d5 doorgedrukt en je paard staat op e4. Ondermijn de pion op e5 met ...f6 en je loper op g7 komt tot leven.' },
+    { id: 'levenfish', name: 'Levenfisj: 6.f4',
+      blurb: 'Een verraderlijke variant die e5 dreigt. Speel eerst ...Nc6; speel geen 6...Bg7.',
+      moves: 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 f4 Nc6 Nxc6 bxc6 e5 Nd7 exd6 exd6 Be3 Be7',
+      note: 'Het gevaar is geweken. Je hebt een open b-lijn en een pionmeerderheid in het centrum. Rokeer, en daarna geven ...d5 en ...Nf6 of ...Nb6 je een goede partij.' },
+    { id: 'g3', name: 'Fianchetto: 6.g3',
+      blurb: 'Een rustig systeem. Ontwikkel, rokeer en begin het spel op de damevleugel met ...Rb8 en ...b5.',
+      moves: 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 g3 Nc6 Nde2 Bg7 Bg2 O-O O-O Rb8 a4 a6 Nd5 b5 axb5 axb5 Bg5 Nd7',
+      note: 'De a-lijn is open. Daag het paard op d5 uit met ...e6, en gebruik ...b4 en ...Nc5 om de damevleugel over te nemen.' },
+    { id: 'bc4', name: '6.Bc4 met korte rokade',
+      blurb: 'Wit ontwikkelt de loper actief, maar rokeert kort. Speel dezelfde Draakzetten.',
+      moves: 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Bc4 Bg7 O-O O-O Bb3 Nc6 Be3 Bd7 h3 Rc8 f4 a6',
+      note: 'Alles is ontwikkeld. Typische voortzettingen zijn ...b5 en ...Na5 om de loper op b3 weg te ruilen, of ...Nxd4 gevolgd door ...Bc6.' }
+  ];
+
+  var TRAPS = [
+    { id: 'levenfish', title: 'Levenfisj-aanval: speel geen 6...Bg7',
+      text: 'Na 6.f4 laat het automatische 6...Bg7 7.e5 toe. Ruil je dan op e5 en zet je het paard op g4, dan wint een loperschaak je dame.',
+      moves: 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 f4 Bg7 e5 dxe5 fxe5 Ng4 Bb5+ Kf8 Ne6+ fxe6 Qxd8+',
+      bad: 15,
+      notes: { 10: '6.f4 — de Levenfisj-aanval.', 11: '6...Bg7?! Natuurlijk, maar het laat de e-pion oprukken. 6...Nc6 is de veilige zet.', 12: '7.e5! valt het paard aan.', 13: '7...dxe5 opent de d-lijn richting je dame. 7...Nh5 was beter.', 15: '8...Ng4?? — de fout.', 16: '9.Bb5+! Wie met de loper of het paard tussenzet, verliest het paard op g4 aan Qxg4.', 17: '9...Kf8 stapt uit het schaak...', 18: '10.Ne6+! Een vork op koning en dame, en de f-pion moet wel slaan.', 20: '11.Qxd8+. Wit heeft de dame gewonnen.' } }
+  ];
+
+  var QUIZ = [
+    { pre: 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3', prompt: 'Speel de zet die er een Draak van maakt.', accept: ['g6'],
+      explain: '5...g6 bereidt ...Bg7 voor, de Draakloper.' },
+    { pre: 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 f4', prompt: 'Dit is de Levenfisj-aanval, en e5 is een dreiging. Wat is de veilige zet?', accept: ['Nc6'],
+      explain: '6...Nc6 zet druk op d4, waardoor de kracht uit e5 verdwijnt. 6...Bg7 laat 7.e5 toe, met echt gevaar.' },
+    { pre: 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 O-O-O', prompt: 'Wit heeft lang gerokeerd zonder Bc4 te spelen. Sla toe in het centrum.', accept: ['d5'],
+      explain: '9...d5! is de thematische doorbraak. Het werkt tactisch, ook al kan de d-pion geslagen worden.' },
+    { pre: 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O', prompt: 'Breng een toren naar zijn beste lijn.', accept: ['Rc8'],
+      explain: '10...Rc8 komt tegenover de loper op c4 en het paard op c3 te staan. Op de c-lijn speelt je aanval zich af.' },
+    { pre: 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8 Bb3 Ne5 h4', prompt: 'Wit staat op het punt de h-lijn te openen met h5. Voorkom het.', accept: ['h5'],
+      explain: '12...h5 is de Soltis-variant. Het kost wit een aantal zetten om door te breken, tijd die jij op de c-lijn gebruikt.' },
+    { pre: 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be2 Bg7 O-O O-O Be3 Nc6 Nb3', prompt: 'Waar hoort de loper van c8?', accept: ['Be6'],
+      explain: '9...Be6 controleert c4 en d5 en bereidt de doorbraak ...d5 voor.' }
+  ];
+
+  function splitMoves(s) { return s ? s.split(' ') : []; }
+
+  /* ---------- Board component ---------- */
+  function Board(el, opts) {
+    this.el = el;
+    this.orientation = 'w';
+    this.game = null;
+    this.selected = null;
+    this.last = null;
+    this.hint = null;
+    this.interactive = false;
+    this.onMove = opts.onMove || null;
+    this.squares = {};
+    this.build();
+    this.initDrag();
+  }
+  Board.prototype.build = function () {
+    var self = this, r, f, sq, btn;
+    this.el.innerHTML = '';
+    this.squares = {};
+    for (r = 0; r < 8; r++) {
+      for (f = 0; f < 8; f++) {
+        var file = this.orientation === 'w' ? f : 7 - f;
+        var rank = this.orientation === 'w' ? 8 - r : r + 1;
+        sq = FILES.charAt(file) + rank;
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sq ' + (((file + rank) % 2 === 0) ? 'light' : 'dark');
+        btn.setAttribute('data-sq', sq);
+        btn.setAttribute('role', 'gridcell');
+        btn.tabIndex = (r === 7 && f === 0) ? 0 : -1;
+        btn.addEventListener('click', (function (s) { return function () { self.clickSquare(s); }; })(sq));
+        btn.addEventListener('keydown', (function (s) { return function (e) { self.keyNav(e, s); }; })(sq));
+        this.el.appendChild(btn);
+        this.squares[sq] = btn;
+      }
+    }
+  };
+  Board.prototype.initDrag = function () {
+    var self = this, drag = null;
+    function sqAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      while (el && el !== self.el && !(el.getAttribute && el.getAttribute('data-sq'))) el = el.parentNode;
+      return (el && el !== self.el) ? el.getAttribute('data-sq') : null;
+    }
+    this.el.addEventListener('pointerdown', function (e) {
+      if (!self.interactive || !self.game || e.button !== 0) return;
+      var sq = sqAt(e.clientX, e.clientY);
+      if (!sq) return;
+      var p = self.game.get(sq);
+      if (!p || p.color !== self.game.turn()) return;
+      drag = { from: sq, x: e.clientX, y: e.clientY, ghost: null, moved: false };
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (!drag.moved) {
+        if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return;
+        drag.moved = true;
+        self.selected = drag.from;
+        self.render();
+        var src = self.squares[drag.from], pc = src.querySelector('.pc');
+        var g = document.createElement('div');
+        g.className = 'drag-ghost';
+        g.innerHTML = pc.outerHTML;
+        g.style.fontSize = window.getComputedStyle(src).fontSize;
+        document.body.appendChild(g);
+        drag.ghost = g;
+        pc.style.opacity = '0.25';
+      }
+      e.preventDefault();
+      drag.ghost.style.left = e.clientX + 'px';
+      drag.ghost.style.top = e.clientY + 'px';
+    }, { passive: false });
+    function end(e) {
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      if (!d.moved) return;
+      if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+      var swallow = function (ev) { ev.stopPropagation(); self.el.removeEventListener('click', swallow, true); };
+      self.el.addEventListener('click', swallow, true);
+      setTimeout(function () { self.el.removeEventListener('click', swallow, true); }, 0);
+      var to = e.type === 'pointerup' ? sqAt(e.clientX, e.clientY) : null;
+      var ok = false, legal, i;
+      if (to && to !== d.from) {
+        legal = self.game.moves({ square: d.from, verbose: true });
+        for (i = 0; i < legal.length; i++) if (legal[i].to === to) ok = true;
+      }
+      self.selected = null;
+      self.render();
+      if (ok && self.onMove) self.onMove(d.from, to);
+    }
+    document.addEventListener('pointerup', end);
+    document.addEventListener('pointercancel', end);
+  };
+  Board.prototype.keyNav = function (e, sq) {
+    var dx = 0, dy = 0;
+    if (e.key === 'ArrowLeft') dx = -1; else if (e.key === 'ArrowRight') dx = 1;
+    else if (e.key === 'ArrowUp') dy = 1; else if (e.key === 'ArrowDown') dy = -1;
+    else return;
+    e.preventDefault();
+    if (this.orientation === 'b') { dx = -dx; dy = -dy; }
+    var f = FILES.indexOf(sq.charAt(0)) + dx, r = parseInt(sq.charAt(1), 10) + dy;
+    if (f < 0 || f > 7 || r < 1 || r > 8) return;
+    var next = this.squares[FILES.charAt(f) + r];
+    var k;
+    for (k in this.squares) { if (this.squares.hasOwnProperty(k)) this.squares[k].tabIndex = -1; }
+    next.tabIndex = 0;
+    next.focus();
+  };
+  Board.prototype.flip = function () {
+    this.orientation = this.orientation === 'w' ? 'b' : 'w';
+    this.build();
+    this.render();
+  };
+  Board.prototype.set = function (game, last) {
+    this.game = game;
+    this.last = last || null;
+    this.selected = null;
+    this.hint = null;
+    this.render();
+  };
+  Board.prototype.render = function () {
+    if (!this.game) return;
+    var targets = {}, k, i, moves;
+    if (this.selected) {
+      moves = this.game.moves({ square: this.selected, verbose: true });
+      for (i = 0; i < moves.length; i++) targets[moves[i].to] = true;
+    }
+    for (k in this.squares) {
+      if (!this.squares.hasOwnProperty(k)) continue;
+      var btn = this.squares[k];
+      var p = this.game.get(k);
+      var cls = btn.className.split(' ').slice(0, 2).join(' ');
+      if (this.last && (this.last.from === k || this.last.to === k)) cls += ' last';
+      if (this.selected === k) cls += ' sel';
+      if (this.hint && this.hint.indexOf(k) !== -1) cls += ' hint';
+      if (targets[k]) cls += ' target' + (p ? ' occ' : '');
+      btn.className = cls;
+      var html = '';
+      if (p) html += '<span class="pc ' + p.color + '" aria-hidden="true">' + GLYPH[p.color][p.type] + '</span>';
+      var file = k.charAt(0), rank = k.charAt(1);
+      var bottomRank = this.orientation === 'w' ? '1' : '8';
+      var leftFile = this.orientation === 'w' ? 'a' : 'h';
+      if (rank === bottomRank) html += '<span class="co f" aria-hidden="true">' + file + '</span>';
+      if (file === leftFile) html += '<span class="co r" aria-hidden="true">' + rank + '</span>';
+      btn.innerHTML = html;
+      btn.setAttribute('aria-label', k + (p ? ', ' + (p.color === 'w' ? 'witte ' : 'zwarte ') + NAME[p.type] : ', leeg') + (targets[k] ? ', legale zet' : ''));
+    }
+  };
+  Board.prototype.clickSquare = function (sq) {
+    if (!this.interactive || !this.game) return;
+    var p = this.game.get(sq);
+    if (this.selected) {
+      if (sq === this.selected) { this.selected = null; this.render(); return; }
+      var legal = this.game.moves({ square: this.selected, verbose: true });
+      var i, found = null;
+      for (i = 0; i < legal.length; i++) if (legal[i].to === sq) { found = legal[i]; break; }
+      if (found) {
+        var from = this.selected;
+        this.selected = null;
+        if (this.onMove) this.onMove(from, sq);
+        return;
+      }
+    }
+    if (p && p.color === this.game.turn()) { this.selected = sq; } else { this.selected = null; }
+    this.render();
+  };
+
+  function sanFor(game, from, to) {
+    var t = new Chess(game.fen());
+    var m = t.move({ from: from, to: to, promotion: 'q' });
+    return m ? m.san : null;
+  }
+  function movesText(list, upto, highlightIndex) {
+    var out = [], i;
+    for (i = 0; i < upto; i++) {
+      var txt = (i % 2 === 0 ? (i / 2 + 1) + '.' : '') + list[i];
+      if (i === highlightIndex) txt = '<span class="cur">' + txt + '</span>';
+      out.push(txt);
+    }
+    return out.join(' ');
+  }
+  function setFb(el, text, kind) {
+    el.className = 'feedback' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+  }
+
+  /* ---------- Line trainer ---------- */
+  var T = { line: null, idx: 0, ply: 0, game: new Chess(), mistakes: 0, hintStage: 0, busy: false, done: {}, timer: null, stage: 0 };
+
+  /* Stages: train a long line up to move 8, move 12, or in full (0). */
+  var STAGES = [8, 12, 0];
+  var TRAINEE_IS_WHITE = false;
+  function stagePlies(totalPlies, stage, traineeIsWhite) {
+    if (!stage) return totalPlies;
+    return Math.min(traineeIsWhite ? stage * 2 - 1 : stage * 2, totalPlies);
+  }
+  function availableStages(totalPlies, traineeIsWhite) {
+    var out = [], i;
+    for (i = 0; i < STAGES.length; i++) {
+      if (!STAGES[i] || stagePlies(totalPlies, STAGES[i], traineeIsWhite) < totalPlies) out.push(STAGES[i]);
+    }
+    return out;
+  }
+  function stageName(stage) { return stage ? 'Tot zet ' + stage : 'Hele variant'; }
+  function doneKey(id) { return id + ':' + T.stage; }
+  var trainBoard = new Board(document.getElementById('trainBoard'), { onMove: trainerMove });
+  var picker = document.getElementById('linePicker');
+  var trainFb = document.getElementById('trainFeedback');
+
+  function buildPicker() {
+    var i;
+    picker.innerHTML = '';
+    for (i = 0; i < LINES.length; i++) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn' + (T.done[doneKey(LINES[i].id)] ? ' done' : '');
+      b.textContent = LINES[i].name;
+      b.setAttribute('aria-pressed', T.idx === i && T.line ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Train line: ' + LINES[i].name + (T.done[doneKey(LINES[i].id)] ? ' (voltooid)' : ''));
+      b.addEventListener('click', (function (n) { return function () { startLine(n); }; })(i));
+      li.appendChild(b);
+      picker.appendChild(li);
+    }
+  }
+  function buildStagePicker() {
+    var sp = document.getElementById('stagePicker'), row = document.getElementById('stageRow'), stages, i;
+    sp.innerHTML = '';
+    if (!T.line) { row.hidden = true; return; }
+    stages = availableStages(splitMoves(T.line.moves).length, TRAINEE_IS_WHITE);
+    row.hidden = stages.length < 2;
+    if (stages.length < 2) return;
+    for (i = 0; i < stages.length; i++) {
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.textContent = stageName(stages[i]);
+      b.setAttribute('aria-pressed', T.stage === stages[i] ? 'true' : 'false');
+      b.addEventListener('click', (function (st) { return function () { chooseStage(st); }; })(stages[i]));
+      li.appendChild(b);
+      sp.appendChild(li);
+    }
+  }
+  function chooseStage(st) {
+    T.stage = st;
+    startLine(T.idx);
+    // The pickers are rebuilt, so put keyboard focus back on the chosen stage and announce it.
+    var pressed = document.querySelector('#stagePicker button[aria-pressed="true"]');
+    if (pressed) pressed.focus();
+    setFb(trainFb, (st ? 'Training tot zet ' + st : 'Training van de hele variant') + '. ' + trainFb.textContent, '');
+  }
+  function fullLineMoves() { return splitMoves(T.line.moves); }
+  function lineMoves() {
+    var all = fullLineMoves();
+    return all.slice(0, stagePlies(all.length, T.stage, TRAINEE_IS_WHITE));
+  }
+  function updateTrainUI() {
+    var mv = T.line ? lineMoves() : [];
+    document.getElementById('trainMoves').innerHTML = movesText(mv, T.ply, T.ply - 1) || '<span class="small">Beginstelling<\/span>';
+    var count = 0, i;
+    for (i = 0; i < LINES.length; i++) if (T.done[doneKey(LINES[i].id)]) count++;
+    document.getElementById('trainStats').textContent = 'Varianten voltooid ' + (T.stage ? 'tot zet ' + T.stage : 'volledig') + ': ' + count + ' / ' + LINES.length + (T.line ? ' · Fouten in deze variant: ' + T.mistakes : '');
+  }
+  function startLine(n) {
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    T.idx = n;
+    T.line = LINES[n];
+    if (availableStages(fullLineMoves().length, TRAINEE_IS_WHITE).indexOf(T.stage) === -1) T.stage = 0;
+    T.ply = 0;
+    T.mistakes = 0;
+    T.hintStage = 0;
+    T.busy = false;
+    T.game = new Chess();
+    document.getElementById('lineName').textContent = T.line.name;
+    document.getElementById('lineBlurb').textContent = T.line.blurb;
+    if (trainBoard.orientation !== SIDE) trainBoard.flip();
+    trainBoard.interactive = true;
+    trainBoard.set(T.game, null);
+    buildPicker();
+    buildStagePicker();
+    updateTrainUI();
+    opponentTurn(true);
+  }
+  function trainerMove(from, to) {
+    if (!T.line || T.busy) return;
+    var mv = lineMoves();
+    var expected = mv[T.ply];
+    var san = sanFor(T.game, from, to);
+    if (san === expected) {
+      var m = T.game.move(expected);
+      T.ply++;
+      T.hintStage = 0;
+      trainBoard.set(T.game, m);
+      updateTrainUI();
+      afterUserMove();
+    } else {
+      T.mistakes++;
+      trainBoard.set(T.game, trainBoard.last);
+      setFb(trainFb, (san || 'Die zet') + ' is hier niet de repertoirezet. Probeer het opnieuw, of druk op Hint.', 'bad');
+      updateTrainUI();
+    }
+  }
+  function afterUserMove() { opponentTurn(false); }
+  function opponentTurn(first) {
+    var mv = lineMoves();
+    if (T.ply >= mv.length) { finishLine(); return; }
+    setFb(trainFb, first ? 'Wit opent…' : 'Goed. Wit denkt na…', first ? '' : 'good');
+    T.busy = true;
+    var doReply = function () {
+      T.timer = null;
+      var m = T.game.move(mv[T.ply]);
+      T.ply++;
+      T.busy = false;
+      trainBoard.set(T.game, m);
+      updateTrainUI();
+      if (T.ply >= mv.length) { finishLine(); return; }
+      setFb(trainFb, 'Wit speelde ' + m.san + '. Jij bent aan zet.', '');
+    };
+    if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
+  }
+  function finishLine() {
+    var partial = lineMoves().length < fullLineMoves().length;
+    T.done[doneKey(T.line.id)] = true;
+    trainBoard.interactive = false;
+    setFb(trainFb, (partial ? 'Fase voltooid' : 'Variant voltooid') + (T.mistakes ? ' met ' + T.mistakes + ' fout(en)' + (T.mistakes === 1 ? '' : '') : ' zonder fouten') + '. ' +
+      (partial ? 'Je kent deze variant tot zet ' + T.stage + '. Kies een langere fase om dieper te gaan.' : T.line.note), 'good');
+    buildPicker();
+    updateTrainUI();
+  }
+  document.getElementById('hintBtn').addEventListener('click', function () {
+    if (!T.line || T.busy || T.ply >= lineMoves().length) return;
+    var t = new Chess(T.game.fen());
+    var m = t.move(lineMoves()[T.ply]);
+    if (T.hintStage === 0) {
+      trainBoard.hint = [m.from];
+      setFb(trainFb, 'Hint: verplaats de ' + NAME[m.piece] + ' op ' + m.from + '.', '');
+      T.hintStage = 1;
+    } else {
+      trainBoard.hint = [m.from, m.to];
+      setFb(trainFb, 'De zet is ' + m.san + '.', '');
+    }
+    trainBoard.render();
+  });
+  document.getElementById('resetBtn').addEventListener('click', function () { if (T.line) startLine(T.idx); });
+  document.getElementById('flipBtn').addEventListener('click', function () { trainBoard.flip(); });
+  document.getElementById('nextLineBtn').addEventListener('click', function () { startLine(T.line ? (T.idx + 1) % LINES.length : 0); });
+
+  /* ---------- Trap viewer ---------- */
+  var V = { trap: null, ply: 0 };
+  var trapBoard = new Board(document.getElementById('trapBoard'), {});
+  function buildTraps() {
+    var list = document.getElementById('trapList'), i;
+    for (i = 0; i < TRAPS.length; i++) {
+      var d = document.createElement('div');
+      d.className = 'trap';
+      var h = document.createElement('h3'); h.textContent = TRAPS[i].title;
+      var p = document.createElement('p'); p.textContent = TRAPS[i].text;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn'; b.textContent = 'Toon op het bord';
+      b.setAttribute('aria-label', 'Show ' + TRAPS[i].title + ' op het bord');
+      b.addEventListener('click', (function (n) { return function () { loadTrap(n); }; })(i));
+      d.appendChild(h); d.appendChild(p); d.appendChild(b);
+      list.appendChild(d);
+    }
+  }
+  function loadTrap(n) {
+    V.trap = TRAPS[n];
+    document.getElementById('trapTitle').textContent = V.trap.title;
+    gotoTrap(V.trap.bad);
+  }
+  function gotoTrap(ply) {
+    if (!V.trap) return;
+    var mv = splitMoves(V.trap.moves);
+    if (ply < 0) ply = 0;
+    if (ply > mv.length) ply = mv.length;
+    V.ply = ply;
+    var g = new Chess(), last = null, i;
+    for (i = 0; i < ply; i++) last = g.move(mv[i]);
+    trapBoard.set(g, last);
+    document.getElementById('trapMoves').innerHTML = movesText(mv, mv.length, ply - 1);
+    var note = V.trap.notes[ply - 1];
+    setFb(document.getElementById('trapNote'), note || (ply === 0 ? 'Beginstelling.' : 'Zet ' + Math.ceil(ply / 2) + '. Ga vooruit om verder te gaan.'), '');
+  }
+  document.getElementById('trapStart').addEventListener('click', function () { gotoTrap(0); });
+  document.getElementById('trapBack').addEventListener('click', function () { gotoTrap(V.ply - 1); });
+  document.getElementById('trapFwd').addEventListener('click', function () { gotoTrap(V.ply + 1); });
+  document.getElementById('trapEnd').addEventListener('click', function () { if (V.trap) gotoTrap(splitMoves(V.trap.moves).length); });
+
+  /* ---------- Quiz ---------- */
+  var Q = { i: 0, score: 0, answered: 0, game: null, locked: false };
+  var quizBoard = new Board(document.getElementById('quizBoard'), { onMove: quizMove });
+  var quizFb = document.getElementById('quizFeedback');
+  function loadQuestion() {
+    var item = QUIZ[Q.i], mv = splitMoves(item.pre), g = new Chess(), last = null, i;
+    for (i = 0; i < mv.length; i++) last = g.move(mv[i]);
+    Q.game = g;
+    Q.locked = false;
+    quizBoard.interactive = true;
+    quizBoard.set(g, last);
+    document.getElementById('quizTitle').textContent = 'Vraag ' + (Q.i + 1) + ' van ' + QUIZ.length;
+    document.getElementById('quizPrompt').innerHTML = '<span class="small">Na ' + movesText(mv, mv.length, -1) + '</span><br>' + item.prompt;
+    setFb(quizFb, 'Jij bent aan zet (zwart).', '');
+    document.getElementById('quizNext').disabled = true;
+    document.getElementById('quizNext').textContent = Q.i === QUIZ.length - 1 ? 'Bekijk het resultaat' : 'Volgende vraag';
+    updateScore();
+  }
+  function updateScore() { document.getElementById('quizScore').textContent = 'Score: ' + Q.score + ' / ' + Q.answered; }
+  function quizMove(from, to) {
+    if (Q.locked) return;
+    var item = QUIZ[Q.i];
+    var san = sanFor(Q.game, from, to);
+    var ok = item.accept.indexOf(san) !== -1;
+    Q.locked = true;
+    Q.answered++;
+    if (ok) Q.score++;
+    var m = Q.game.move(ok ? san : item.accept[0]);
+    quizBoard.interactive = false;
+    quizBoard.set(Q.game, m);
+    setFb(quizFb, (ok ? 'Goed! ' : 'Niet helemaal — je speelde ' + san + '. Het antwoord is ' + item.accept[0] + '. ') + item.explain, ok ? 'good' : 'bad');
+    document.getElementById('quizNext').disabled = false;
+    updateScore();
+  }
+  document.getElementById('quizNext').addEventListener('click', function () {
+    if (Q.i < QUIZ.length - 1) { Q.i++; loadQuestion(); return; }
+    var pct = Math.round(100 * Q.score / QUIZ.length);
+    document.getElementById('quizTitle').textContent = 'Quiz voltooid';
+    document.getElementById('quizPrompt').textContent = '';
+    setFb(quizFb, 'Je scoorde ' + Q.score + ' / ' + QUIZ.length + ' (' + pct + '%). ' + (pct === 100 ? 'Uitstekend — je kent je Draak.' : 'Doe de varianttrainer nog een keer en probeer het dan opnieuw.'), pct >= 70 ? 'good' : '');
+    document.getElementById('quizNext').disabled = true;
+  });
+  document.getElementById('quizRestart').addEventListener('click', function () { Q.i = 0; Q.score = 0; Q.answered = 0; loadQuestion(); });
+
+  /* ---------- Init ---------- */
+  trainBoard.flip();
+  trapBoard.flip();
+  quizBoard.flip();
+  buildPicker();
+  trainBoard.set(new Chess(), null);
+  updateTrainUI();
+  buildTraps();
+  trapBoard.set(new Chess(), null);
+  loadQuestion();
+
+  window.EKSDragon = { LINES: LINES, TRAPS: TRAPS, QUIZ: QUIZ, state: { T: T, Q: Q, V: V }, stagePlies: stagePlies, availableStages: availableStages };
+})();
+</script>
+</body>
+</html>
