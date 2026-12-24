@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="eks-i18n" content="it; source 32561e0a50da">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forchette — Ellis Knowledge Studio Scacchi</title>
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/it/middlegame/forks/">
+<link rel="alternate" hreflang="en" href="https://chess.ellisknowledgestudio.com/middlegame/forks/">
+<link rel="alternate" hreflang="es" href="https://chess.ellisknowledgestudio.com/es/middlegame/forks/">
+<link rel="alternate" hreflang="fr" href="https://chess.ellisknowledgestudio.com/fr/middlegame/forks/">
+<link rel="alternate" hreflang="el" href="https://chess.ellisknowledgestudio.com/el/middlegame/forks/">
+<link rel="alternate" hreflang="de" href="https://chess.ellisknowledgestudio.com/de/middlegame/forks/">
+<link rel="alternate" hreflang="it" href="https://chess.ellisknowledgestudio.com/it/middlegame/forks/">
+<link rel="alternate" hreflang="x-default" href="https://chess.ellisknowledgestudio.com/middlegame/forks/">
+<meta name="description" content="Impara ogni tipo di forchetta negli scacchi: di cavallo, di pedone, di donna, di alfiere, di torre e di re, più la forchetta reale e la forchetta di famiglia. Sette posizioni modello, dodici esercizi «trova la mossa» verificati con Stockfish e un breve quiz. Gratis, nel tuo browser.">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f1e7;
+  --surface: #fffdf8;
+  --ink: #1f2328;
+  --muted: #5d6470;
+  --line: #e2d9c8;
+  --accent: #8a5a2b;
+  --accent-ink: #ffffff;
+  --accent-soft: #f1e4d2;
+  --good: #2f7d4f;
+  --good-soft: #e3f2e8;
+  --bad: #b3402e;
+  --bad-soft: #f7e3df;
+  --sq-light: #efd9b4;
+  --sq-dark: #b58863;
+  --sq-sel: #f4e46a;
+  --sq-last: rgba(214, 196, 60, 0.55);
+  --sq-hint: rgba(47, 125, 79, 0.55);
+  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+/* Header and nav */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
+.logo { text-decoration: none; color: var(--ink); line-height: 1.15; }
+.logo strong { display: block; font-family: var(--font-head); font-size: 1.1rem; }
+.logo span { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.site-nav a { text-decoration: none; color: var(--muted); font-size: .92rem; font-weight: 500; }
+.site-nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 40px 0 24px; }
+.eyebrow { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+h2 { font-size: 1.6rem; margin-top: 8px; }
+h3 { font-size: 1.15rem; }
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 720px; margin: 0 0 16px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tags li { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 600; }
+
+section { padding: 28px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.card p { margin: 0 0 8px; }
+.card ul { margin: 0; padding-left: 20px; }
+.moves-inline { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; }
+
+/* Board */
+.board-shell { width: 100%; max-width: 480px; }
+.board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; aspect-ratio: 1 / 1; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; user-select: none; }
+.sq { position: relative; border: 0; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(1.5rem, 8.2vw, 2.6rem); line-height: 1; cursor: pointer; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.sq.light { background: var(--sq-light); }
+.sq.dark { background: var(--sq-dark); }
+.sq.last::before { content: ""; position: absolute; inset: 0; background: var(--sq-last); }
+.sq.sel::before { content: ""; position: absolute; inset: 0; background: var(--sq-sel); opacity: .8; }
+.sq.hint::before { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 4px var(--sq-hint); background: rgba(47,125,79,.18); }
+.sq.target::after { content: ""; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(31,35,40,.28); }
+.sq.target.occ::after { width: 86%; height: 86%; background: transparent; border: 4px solid rgba(31,35,40,.3); }
+.sq .pc { position: relative; z-index: 1; }
+.sq .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.sq .pc.b { color: #111; }
+.sq .co { position: absolute; z-index: 1; font-family: var(--font-body); font-size: .62rem; font-weight: 600; pointer-events: none; }
+.sq .co.f { right: 3px; bottom: 1px; }
+.sq .co.r { left: 3px; top: 1px; }
+.sq.light .co { color: var(--sq-dark); }
+.sq.dark .co { color: var(--sq-light); }
+.board { touch-action: none; }
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; transform: translate(-50%, -50%); line-height: 1; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.drag-ghost .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.drag-ghost .pc.b { color: #111; }
+
+/* Trainer layout */
+.tool { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 24px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.panel h3 { margin-bottom: 6px; }
+.stage-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.stage-row[hidden] { display: none; }
+.stage-row .line-picker { margin: 0; }
+.line-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.btn { font: inherit; font-size: .92rem; font-weight: 600; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 14px; cursor: pointer; min-height: 40px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn.done::after { content: " \2713"; color: var(--good); }
+.btn:disabled { opacity: .5; cursor: default; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.feedback { border-radius: 8px; padding: 10px 14px; margin: 12px 0; background: var(--accent-soft); min-height: 48px; }
+.feedback.good { background: var(--good-soft); color: var(--good); }
+.feedback.bad { background: var(--bad-soft); color: var(--bad); }
+.movelist { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--bg); border-radius: 8px; padding: 10px 12px; min-height: 44px; word-wrap: break-word; }
+.movelist .cur { background: var(--sq-sel); border-radius: 4px; padding: 0 2px; }
+.small { font-size: .88rem; color: var(--muted); }
+.score { font-weight: 600; }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+.links a { display: inline-block; text-decoration: none; background: var(--accent); color: var(--accent-ink); padding: 10px 18px; border-radius: 8px; font-weight: 600; }
+.links a.alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+
+.site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; margin-top: 24px; font-size: .78rem; letter-spacing: .14em; color: var(--muted); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+@media (max-width: 820px) {
+  .tool { grid-template-columns: 1fr; padding: 14px; }
+  .board-shell { margin: 0 auto; }
+}
+/* Middlegame pages */
+.pos-picker .btn { min-width: 44px; padding: 8px 10px; }
+.quiz-card { max-width: 720px; }
+.opts { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.btn.opt { width: 100%; text-align: left; font-weight: 500; }
+.btn.opt:disabled { opacity: 1; }
+.btn.opt.right { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.btn.opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.card ul li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/middlegame/forks/" hreflang="en" lang="en">English</a><a href="/es/middlegame/forks/" hreflang="es" lang="es">Español</a><a href="/fr/middlegame/forks/" hreflang="fr" lang="fr">Français</a><a href="/el/middlegame/forks/" hreflang="el" lang="el">Ελληνικά</a><a href="/de/middlegame/forks/" hreflang="de" lang="de">Deutsch</a><b>Italiano</b><span class="lm-note">Notazione inglese: K = re, Q = donna, R = torre, B = alfiere, N = cavallo</span></div></div><!-- LANG-MENU:END -->
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/it/" aria-label="Home di Ellis Knowledge Studio Scacchi"><strong>Ellis Knowledge Studio</strong><span>Scacchi</span></a>
+    <nav class="site-nav" aria-label="Principale">
+      <ul>
+        <li><a href="/it/">Home</a></li>
+        <li><a href="/it/analysis-board.html">Scacchiera di analisi</a></li>
+        <li><a href="/it/openings-trainer.html">Allenamento aperture</a></li>
+        <li><a href="/it/openings/">Guide alle aperture</a></li>
+        <li><a href="/it/middlegame/" class="current">Mediogioco</a></li>
+        <li><a href="/it/checkmate-academy.html">Accademia dello scacco matto</a></li>
+        <li><a href="/it/endgames/">Finali</a></li>
+        <li><a href="/coach/">Allenatore IA</a></li>
+        <li><a href="/junior-coaching.html">Corsi per ragazzi</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">Mediogioco · Tattica</p>
+      <h1>Forchette</h1>
+      <p class="lead">Una forchetta è una sola mossa che attacca due o più bersagli contemporaneamente. L'avversario può rispondere a una sola minaccia, quindi tu vinci l'altro. È la tattica più comune negli scacchi di circolo, e ogni pezzo può farla: cavalli, pedoni, donne, alfieri, torri e perfino il re. Questa pagina mostra ogni tipo e poi ti fa trovare da solo dodici forchette.</p>
+      <ul class="tags" aria-label="Dettagli della pagina">
+        <li>Tattica</li>
+        <li>Livello circolo</li>
+        <li>7 posizioni modello</li>
+        <li>12 da risolvere</li>
+      </ul>
+    </div>
+
+    <section id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Panoramica</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Che cos'è</h3>
+          <p>Un pezzo va su una casa da cui attacca due pezzi nemici (oppure un pezzo e una casa di matto). La forchetta è un attacco doppio portato da un solo pezzo. Compare in ogni fase della partita, dalla quinta mossa all'ultimo finale di pedoni.</p>
+        </div>
+        <div class="card">
+          <h3>Che cosa fa funzionare una forchetta</h3>
+          <ul>
+            <li><strong>Uno scacco.</strong> Se uno dei bersagli è il re, l'avversario non può scegliere a quale minaccia rispondere.</li>
+            <li><strong>Pezzi scoperti.</strong> Un pezzo senza difensori è un bersaglio. Due sono un invito.</li>
+            <li><strong>Bersagli di valore maggiore.</strong> Un pedone o un cavallo che attacca una torre o una donna vince materiale anche se il bersaglio è difeso.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Come individuarla</h3>
+          <ul>
+            <li>Esamina ogni scacco e ogni cattura prima di scegliere una mossa.</li>
+            <li>Un cavallo attacca case del colore opposto a quella su cui si trova, quindi i pezzi a cui può fare forchetta stanno sempre su case dello stesso colore tra loro.</li>
+            <li>I pezzi sulla stessa traversa, colonna o diagonale possono subire una forchetta da una donna, una torre o un alfiere che arriva tra loro o accanto a loro.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Come evitarla</h3>
+          <ul>
+            <li>Tieni i pezzi difesi, soprattutto quando lasciano la tua metà della scacchiera.</li>
+            <li>Fai attenzione ai cavalli nemici a due mosse dal tuo re, dalla tua donna e dalle tue torri.</li>
+            <li>Prima di prendere un pedone, chiediti quali scacchi avrà poi l'avversario.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="learn" aria-labelledby="learn-h">
+      <h2 id="learn-h">Impara: le forchette</h2>
+      <p class="small">Scegli un tipo, poi scorri le mosse con Avanti. Ogni scacchiera mostra una posizione modello.</p>
+      <ul class="line-picker" id="learnTabs" aria-label="Tipo di forchetta"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="learnBoard" class="board" role="grid" aria-label="Scacchiera della posizione modello"></div>
+        </div>
+        <div class="panel">
+          <h3 id="learnTitle"></h3>
+          <p class="small" id="learnFrom"></p>
+          <div class="feedback" id="learnText" role="status" aria-live="polite"></div>
+          <div class="movelist" id="learnMoves" aria-label="Mosse mostrate finora"></div>
+          <div class="controls">
+            <button class="btn" id="learnPrev" type="button" aria-label="Mossa precedente">← Indietro</button>
+            <button class="btn primary" id="learnNext" type="button" aria-label="Mossa successiva">Avanti →</button>
+            <button class="btn" id="learnFlip" type="button" aria-label="Gira la scacchiera">Gira la scacchiera</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="train" aria-labelledby="train-h">
+      <h2 id="train-h">Allenati: trova la forchetta</h2>
+      <p class="small">Dodici posizioni. Gioca la mossa sulla scacchiera: clicca un pezzo e poi la sua casa, oppure trascinalo. Se la soluzione è lunga più di una mossa, la risposta viene giocata per te. Ogni posizione è stata verificata con Stockfish.</p>
+      <ul class="line-picker pos-picker" id="posPicker" aria-label="Scegli una posizione"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="trainBoard" class="board" role="grid" aria-label="Scacchiera di allenamento"></div>
+        </div>
+        <div class="panel">
+          <h3 id="trainTitle"></h3>
+          <p class="small" id="trainFrom"></p>
+          <p id="trainPrompt"></p>
+          <div class="feedback" id="trainFeedback" role="status" aria-live="polite"></div>
+          <div class="movelist" id="trainMoves" aria-label="Mosse giocate finora"></div>
+          <div class="controls">
+            <button class="btn" id="hintBtn" type="button" aria-label="Mostra un suggerimento">Suggerimento</button>
+            <button class="btn" id="solveBtn" type="button" aria-label="Mostra la soluzione">Mostra la soluzione</button>
+            <button class="btn" id="retryBtn" type="button" aria-label="Riprova questa posizione">Riprova</button>
+            <button class="btn" id="flipBtn" type="button" aria-label="Gira la scacchiera">Gira la scacchiera</button>
+            <button class="btn primary" id="nextPosBtn" type="button" aria-label="Vai alla posizione successiva">Posizione successiva</button>
+          </div>
+          <p class="small score" id="trainStats" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" aria-labelledby="quiz-h">
+      <h2 id="quiz-h">Quiz rapido</h2>
+      <div class="card quiz-card">
+        <h3 id="quizTitle"></h3>
+        <p id="quizPrompt"></p>
+        <ul class="opts" id="quizOpts" aria-label="Risposte"></ul>
+        <div class="feedback" id="quizFeedback" role="status" aria-live="polite"></div>
+        <div class="controls">
+          <button class="btn primary" id="quizNext" type="button">Domanda successiva</button>
+          <button class="btn" id="quizRestart" type="button" aria-label="Ricomincia il quiz">Ricomincia il quiz</button>
+        </div>
+        <p class="small score" id="quizScore" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="next" aria-labelledby="next-h">
+      <h2 id="next-h">Continua</h2>
+      <p>Imposta una qualsiasi posizione di questa pagina sulla Scacchiera di analisi e prova da solo le altre mosse, oppure torna alla sezione mediogioco. Inchiodature, e poi infilate e raggi X, sono i prossimi temi tattici della lista.</p>
+      <div class="links">
+        <a href="/it/analysis-board.html">Scacchiera di analisi →</a> <a class="alt" href="/it/middlegame/">Sezione mediogioco →</a> <a class="alt" href="/it/openings/">Guide alle aperture →</a> <a class="alt" href="/it/checkmate-academy.html">Accademia dello scacco matto →</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">ELLIS KNOWLEDGE STUDIO · SCACCHI · FORCHETTE</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var REPLY_DELAY = (typeof window.EKS_REPLY_DELAY === 'number') ? window.EKS_REPLY_DELAY : 450;
+  var FILES = 'abcdefgh';
+  var GLYPH = { w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' },
+                b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' } };
+  var NAME = { k: 're', q: 'donna', r: 'torre', b: 'alfiere', n: 'cavallo', p: 'pedone' };
+
+  /* ---------- Positions (every FEN and move checked with chess.js; Train positions checked with Stockfish 16) ----------
+     set: 'learn' (model positions, one per tab) or 'train' (find the move).
+     pre: the opening moves that reach the FEN, where the position comes from a real line.
+     sol: the moves in SAN, starting with the side to move. In Train the user plays moves 1, 3, 5... and the replies are automatic. */
+  var POSITIONS = [
+    { id: 'learn-knight', set: 'learn', tab: 'Cavallo', title: 'La forchetta di cavallo',
+      from: 'Difesa dei Due Cavalli: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 h6?',
+      pre: 'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 h6',
+      fen: 'r1bqkb1r/pppp1pp1/2n2n1p/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 5',
+      sol: ['Nxf7', 'Qe7', 'Nxh8'],
+      notes: ['Il Nero ha appena giocato 4...h6? per scacciare il cavallo. Ma f7 è difeso solo dal re, e il cavallo può andare avanti oltre che indietro.',
+              'Il cavallo prende in f7 e attacca contemporaneamente la donna in d8 e la torre in h8. Il re non può prenderlo, perché l\'alfiere in c4 protegge f7. I cavalli sono i migliori pezzi da forchetta: il loro attacco non si può interporre, e una donna o una torre non possono contrattaccarli.',
+              'Il Nero salva il pezzo di maggior valore.',
+              'Il Bianco prende la torre. Anche se poi il cavallo viene catturato nell\'angolo, il Bianco ha vinto torre e pedone in cambio.'] },
+    { id: 'learn-pawn', set: 'learn', tab: 'Pedone', title: 'La forchetta di pedone',
+      from: 'Partita dei Quattro Cavalli, Variante italiana: 1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bc4 Nxe4! 5.Nxe4',
+      pre: 'e4 e5 Nf3 Nc6 Nc3 Nf6 Bc4 Nxe4 Nxe4',
+      fen: 'r1bqkb1r/pppp1ppp/2n5/4p3/2B1N3/5N2/PPPP1PPP/R1BQK2R b KQkq - 0 5',
+      sol: ['d5', 'Bd3', 'dxe4', 'Bxe4'],
+      notes: ['Il Nero ha appena dato un cavallo per un pedone in e4, e il Bianco l\'ha preso. Sembra una svista finché non vedi la mossa successiva.',
+              'Il pedone attacca l\'alfiere in c4 e il cavallo in e4. Il pedone è il pezzo meno prezioso sulla scacchiera, quindi qualsiasi cosa attacchi deve spostarsi, e due pezzi non possono muoversi entrambi.',
+              'Il Bianco salva l\'alfiere e lo usa per difendere il cavallo.',
+              'Il Nero prende il cavallo e recupera il pezzo.',
+              'Il materiale è di nuovo pari, e il Nero ha eliminato il pedone centrale del Bianco. Questa idea si chiama trucco della forchetta centrale. Vale la pena conoscerla da entrambe le parti.'] },
+    { id: 'learn-queen', set: 'learn', tab: 'Donna', title: 'La forchetta di donna',
+      from: 'Difesa Siciliana: 1.e4 c5 2.Nf3 d6 3.c3 Nf6 4.Be2 Nxe4??',
+      pre: 'e4 c5 Nf3 d6 c3 Nf6 Be2 Nxe4',
+      fen: 'rnbqkb1r/pp2pppp/3p4/2p5/4n3/2P2N2/PP1PBPPP/RNBQK2R w KQkq - 0 5',
+      sol: ['Qa4+', 'Nc6', 'Qxe4'],
+      notes: ['Il Nero ha appena preso il pedone e4, che sembrava gratis. Ora il cavallo in e4 non ha difensori, e il re nero è ancora al centro.',
+              'Scacco sulla diagonale a4-e8 e, nello stesso momento, la donna attacca il cavallo lungo la quarta traversa. La donna si muove in otto direzioni, quindi fa forchetta più spesso di qualsiasi altro pezzo. I suoi bersagli preferiti sono il re e un pezzo scoperto.',
+              'Il Nero deve prima occuparsi dello scacco.',
+              'Il Bianco ha vinto un cavallo per un pedone. Prima di prendere un pedone, chiediti sempre quali scacchi avrà poi l\'avversario.'] },
+    { id: 'learn-bishop', set: 'learn', tab: 'Alfiere', title: 'La forchetta di alfiere',
+      from: 'Posizione di studio. Muove il Nero.',
+      fen: '5rk1/R4pbp/4p1p1/8/5P2/1P6/4B1PP/6K1 b - - 0 1',
+      sol: ['Bd4+', 'Kf1', 'Bxa7'],
+      notes: ['La torre bianca è andata a caccia di pedoni in a7, e il pedone f è avanzato, quindi la diagonale da g1 ad a7 è aperta.',
+              'L\'alfiere dà scacco al re in g1 e attacca la torre in a7 lungo la stessa diagonale. La forchetta di alfiere corre lungo una diagonale che passa per la casa d\'arrivo, quindi cerca un re e un pezzo scoperto sulla stessa diagonale con una casa libera tra loro.',
+              'Il re esce dallo scacco.',
+              'Il Nero ha vinto una torre.'] },
+    { id: 'learn-rook', set: 'learn', tab: 'Torre', title: 'La forchetta di torre',
+      from: 'Posizione di studio. Muove il Bianco.',
+      fen: '8/2p2ppk/1p5p/8/Pn4b1/1P4P1/5P1P/3R2K1 w - - 0 1',
+      sol: ['Rd4', 'Be6', 'Rxb4'],
+      notes: ['Il Nero ha alfiere e cavallo per la torre, ma entrambi stanno sulla quarta traversa e nessuno dei due è difeso.',
+              'La torre attacca il cavallo in b4 e l\'alfiere in g4 lungo la traversa. Le torri fanno forchetta lungo traverse e colonne, il più delle volte su una traversa aperta dove i pezzi nemici si sono spinti in avanti senza sostegno.',
+              'Il Nero salva l\'alfiere.',
+              'Il Bianco prende il cavallo. I pezzi scoperti cadono.'] },
+    { id: 'learn-king', set: 'learn', tab: 'Re', title: 'La forchetta di re',
+      from: 'Posizione di studio. Muove il Nero.',
+      fen: '7r/p5p1/1p3k1p/8/P2NB2P/1P4P1/6K1/8 b - - 0 1',
+      sol: ['Ke5', 'Nb5', 'Kxe4'],
+      notes: ['Un finale: il Bianco ha alfiere e cavallo contro la torre del Nero. I due pezzi stanno uno accanto all\'altro, e nessuno protegge l\'altro.',
+              'Il re li attacca entrambi. L\'alfiere si muove sulle case chiare e il cavallo sta su una casa scura, quindi l\'alfiere non potrà mai difenderlo, e il cavallo non ha mosse che coprano e4. Nel finale il re è un pezzo combattente e fa forchetta come qualsiasi altro.',
+              'Il cavallo scappa e va a prendere il pedone a7.',
+              'Il Nero vince l\'alfiere e resta con torre contro cavallo.'] },
+    { id: 'learn-family', set: 'learn', tab: 'Reale e di famiglia', title: 'Forchetta reale e forchetta di famiglia',
+      from: 'Posizione di studio. Muove il Nero.',
+      fen: 'r1bq1rk1/ppp1bppp/3p1n2/8/1nPQ4/4PN2/PP3PPP/RNB1KB1R b KQ - 0 1',
+      sol: ['Nc2+', 'Kd1', 'Nxd4'],
+      notes: ['La donna bianca è uscita presto in d4, il re è ancora in e1 e la torre in a1 non si è mossa. Nessuno protegge c2.',
+              'Il cavallo dà scacco al re e attacca la donna in d4 e la torre in a1. Una forchetta a re e donna si chiama forchetta reale. Quando è attaccata anche una torre, è una forchetta di famiglia. Poiché è scacco, il Bianco non può salvare la donna.',
+              'Il re deve muoversi.',
+              'Il Nero prende la donna, il premio più grande. Il Bianco può riprendere il cavallo, ma ha perso la donna in cambio.'] },
+
+    { id: 'train-pawn-ruy', set: 'train', kind: 'Forchetta di pedone',
+      from: 'Partita Spagnola, Difesa Berlinese: 1.e4 e5 2.Nf3 Nc6 3.Bb5 Nf6 4.O-O Bc5 5.Nxe5 Nxe5',
+      pre: 'e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Bc5 Nxe5 Nxe5',
+      fen: 'r1bqk2r/pppp1ppp/5n2/1Bb1n3/4P3/8/PPPP1PPP/RNBQ1RK1 w kq - 0 6',
+      sol: ['d4'],
+      prompt: 'Muove il Bianco. Hai appena dato un cavallo in e5. Recupera il pezzo.',
+      hint: 'Cerca una mossa di pedone che attacchi due pezzi.',
+      explain: '6.d4! fa forchetta all\'alfiere in c5 e al cavallo in e5. Il Nero può salvarne solo uno, quindi il Bianco recupera il pezzo e in più ottiene un forte centro di pedoni. È il trucco della forchetta centrale a colori invertiti.' },
+    { id: 'train-queen-tromp', set: 'train', kind: 'Forchetta di donna',
+      from: 'Attacco Trompowsky: 1.d4 Nf6 2.Bg5 c6 3.e3??',
+      pre: 'd4 Nf6 Bg5 c6 e3',
+      fen: 'rnbqkb1r/pp1ppppp/2p2n2/6B1/3P4/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3',
+      sol: ['Qa5+'],
+      prompt: 'Muove il Nero. L\'alfiere in g5 non ha difensori. Vincilo.',
+      hint: 'Trova uno scacco di donna che guardi anche lungo la quinta traversa.',
+      explain: '3...Qa5+! dà scacco al re e attacca l\'alfiere in g5 lungo la quinta traversa. Il Bianco deve parare lo scacco, e 4...Qxg5 vince un pezzo. È proprio questo il senso di 2...c6.' },
+    { id: 'train-knight-jobava', set: 'train', kind: 'Forchetta di cavallo',
+      from: 'Londra Jobava: 1.d4 d5 2.Nc3 Nf6 3.Bf4 c5 4.e3 Nc6 5.Nb5 a6?',
+      pre: 'd4 d5 Nc3 Nf6 Bf4 c5 e3 Nc6 Nb5 a6',
+      fen: 'r1bqkb1r/1p2pppp/p1n2n2/1Npp4/3P1B2/4P3/PPP2PPP/R2QKBNR w KQkq - 0 6',
+      sol: ['Nc7+', 'Kd7', 'Nxa8'],
+      prompt: 'Muove il Bianco. Il Nero ha appena giocato ...a6 per scacciare il cavallo. Puniscilo.',
+      hint: 'Il cavallo ha uno scacco. Quale pezzo lo sostiene?',
+      explain: '6.Nc7+! fa forchetta al re e alla torre in a8. La donna non può prendere, perché l\'alfiere in f4 protegge il cavallo (6...Qxc7 7.Bxc7 perde la donna). Quindi il re si sposta e 7.Nxa8 vince la torre.' },
+    { id: 'train-bishop', set: 'train', kind: 'Forchetta di alfiere',
+      from: 'Posizione di studio.',
+      fen: '6k1/4b1pp/8/1p2pp2/1P6/4P1P1/r4PBP/4R1K1 w - - 0 1',
+      sol: ['Bd5+', 'Kf8', 'Bxa2'],
+      prompt: 'Muove il Bianco. La torre nera ha preso un pedone in a2. Vinci la torre.',
+      hint: 'Uno scacco di alfiere sulla diagonale che va da a2 a g8.',
+      explain: '1.Bd5+! dà scacco al re in g8 e attacca la torre in a2 lungo la stessa diagonale. Il re deve muoversi, e 2.Bxa2 vince una torre.' },
+    { id: 'train-queen-kgd', set: 'train', kind: 'Forchetta di donna',
+      from: 'Gambetto di Re rifiutato: 1.e4 e5 2.f4 Bc5 3.fxe5?? Qh4+ 4.g3',
+      pre: 'e4 e5 f4 Bc5 fxe5 Qh4+ g3',
+      fen: 'rnb1k1nr/pppp1ppp/8/2b1P3/4P2q/6P1/PPPP3P/RNBQKBNR b KQkq - 0 4',
+      sol: ['Qxe4+', 'Qe2', 'Qxh1'],
+      prompt: 'Muove il Nero. Il Bianco ha parato lo scacco con g3. E adesso?',
+      hint: 'La donna può prendere un pedone con scacco e guardare in un angolo.',
+      explain: '4...Qxe4+! fa forchetta al re e alla torre in h1. Dopo 5.Qe2 Qxh1 il Nero ha vinto una torre. Ecco perché 3.fxe5 è una svista; il Bianco dovrebbe prima giocare 3.Nf3.' },
+    { id: 'train-knight-royal', set: 'train', kind: 'Forchetta reale',
+      from: 'Posizione di studio.',
+      fen: 'r4rk1/pb1n1ppp/1pqp4/5N2/8/1BP5/PP1Q1PPP/3RR1K1 w - - 0 1',
+      sol: ['Ne7+', 'Kh8', 'Nxc6'],
+      prompt: 'Muove il Bianco. Il Nero minaccia ...Qxg2 matto. Colpisci per primo.',
+      hint: 'Uno scacco di cavallo che attacca anche la donna.',
+      explain: '1.Ne7+! è una forchetta reale: scacco al re in g8 e attacco alla donna in c6. Nessun pezzo può prendere il cavallo, quindi dopo 1...Kh8 2.Nxc6 il Bianco vince la donna per un cavallo, e anche la minaccia di matto è sparita.' },
+    { id: 'train-pawn-colle', set: 'train', kind: 'Forchetta di pedone',
+      from: 'Sistema Colle: 1.d4 d5 2.Nf3 Nf6 3.e3 e6 4.Bd3 Bd6 5.O-O O-O 6.Nbd2 Nbd7 7.e4 b6?',
+      pre: 'd4 d5 Nf3 Nf6 e3 e6 Bd3 Bd6 O-O O-O Nbd2 Nbd7 e4 b6',
+      fen: 'r1bq1rk1/p1pn1ppp/1p1bpn2/3p4/3PP3/3B1N2/PPPN1PPP/R1BQ1RK1 w - - 0 8',
+      sol: ['e5'],
+      prompt: 'Muove il Bianco. Il Nero ha lasciato l\'alfiere in d6 e il cavallo in f6 sulla stessa traversa, a una casa di distanza.',
+      hint: 'Un pedone può attaccarli entrambi.',
+      explain: '8.e5! fa forchetta all\'alfiere e al cavallo. Il Nero non può spostarli entrambi: per esempio 8...Be7 9.exf6, e il Bianco ha vinto un pezzo per un pedone. Alla settima mossa il Nero doveva prendere in e4.' },
+    { id: 'train-rook', set: 'train', kind: 'Forchetta di torre',
+      from: 'Posizione di studio.',
+      fen: '2r3k1/pb2nppp/1p2p3/8/4P3/2N2P1P/PP2B1P1/3R2K1 w - - 0 1',
+      sol: ['Rd7'],
+      prompt: 'Muove il Bianco. L\'alfiere nero in b7 e il cavallo in e7 non hanno difensori.',
+      hint: 'Porta la torre in settima traversa.',
+      explain: '1.Rd7! attacca entrambi i pezzi lungo la traversa. Se 1...Bc6, 2.Rxe7. Se 1...Nc6, 2.Rxb7. E 1...Rc7 perde semplicemente la torre per 2.Rxc7. Il Bianco vince un pezzo.' },
+    { id: 'train-knight-royal-black', set: 'train', kind: 'Forchetta reale',
+      from: 'Posizione di studio.',
+      fen: '4rrk1/pp2qppp/8/4p3/2Pn4/1PQ5/PB3PPP/3R1RK1 b - - 0 1',
+      sol: ['Ne2+', 'Kh1', 'Nxc3'],
+      prompt: 'Muove il Nero. Il Bianco ha allineato donna e alfiere sulla grande diagonale e attacca il tuo cavallo. Anticipalo.',
+      hint: 'Il cavallo ha uno scacco che attacca anche la donna.',
+      explain: '1...Ne2+! fa forchetta al re e alla donna in c3. Dopo 2.Kh1 Nxc3 3.Bxc3 il Nero ha vinto la donna per un cavallo.' },
+    { id: 'train-king', set: 'train', kind: 'Forchetta di re',
+      from: 'Posizione di studio.',
+      fen: '8/6k1/1p4p1/p2nb2p/P7/1P3K1P/6P1/7R w - - 0 1',
+      sol: ['Ke4'],
+      prompt: 'Muove il Bianco. Il Nero ha alfiere e cavallo per la torre, ma sono scoperti al centro.',
+      hint: 'Nel finale il tuo re è un pezzo combattente.',
+      explain: '1.Ke4! attacca il cavallo in d5 e l\'alfiere in e5. L\'alfiere si muove sulle case scure e il cavallo sta su una chiara, quindi l\'alfiere non può proteggerlo, e uno scacco di cavallo peggiora solo le cose: 1...Nf6+ 2.Kxe5 oppure 1...Nc3+ 2.Kxe5. Il Bianco vince un pezzo.' },
+    { id: 'train-knight-family', set: 'train', kind: 'Forchetta di famiglia',
+      from: 'Posizione di studio.',
+      fen: 'r3kb1r/ppp2ppp/2n1pn2/1N1q4/3P2b1/5N2/PPP1BPPP/R1BQ1RK1 w kq - 0 1',
+      sol: ['Nxc7+', 'Kd8', 'Nxd5'],
+      prompt: 'Muove il Bianco. La donna nera è in d5 e il re è ancora in e8.',
+      hint: 'Una cattura di cavallo con scacco.',
+      explain: '1.Nxc7+! è una forchetta di famiglia: re, donna e torre sono tutti attaccati, e nessuno protegge c7. Dopo 1...Kd8 2.Nxd5 il Bianco ha vinto la donna. Prendi la donna, non la torre.' },
+    { id: 'train-decoy', set: 'train', kind: 'Adescamento, poi forchetta reale',
+      from: 'Posizione di studio.',
+      fen: 'r5k1/3n1pp1/p2qp3/1p1p2N1/5PP1/4B3/PPP5/1K1R3R w - - 0 1',
+      sol: ['Rh8+', 'Kxh8', 'Nxf7+', 'Kg8', 'Nxd6'],
+      prompt: 'Muove il Bianco. Sei leggermente sotto di materiale, ma c\'è un modo forzato per vincere la donna.',
+      hint: 'Sacrifica una torre per attirare il re su una casa dove può subire una forchetta.',
+      explain: '1.Rh8+! Kxh8 2.Nxf7+. Con il re attirato in h8, il cavallo fa forchetta a re e donna. Dopo 2...Kg8 3.Nxd6 il Bianco ha vinto donna e pedone per una torre ed è in vantaggio di un pezzo. Quando una forchetta è quasi pronta, cerca un sacrificio che porti un pezzo sulla casa giusta.' }
+  ];
+
+  var QUIZ = [
+    { q: 'Che cos\'è una forchetta?',
+      opts: ['Un pezzo attacca contemporaneamente due o più pezzi nemici', 'Due pezzi attaccano lo stesso pezzo nemico', 'Un pezzo non può muoversi perché dietro c\'è il re'],
+      answer: 0,
+      explain: 'La forchetta è un attacco doppio portato da un solo pezzo. La seconda risposta descrive solo un accumulo di attacchi su un bersaglio, e la terza descrive un\'inchiodatura.' },
+    { q: 'Perché il cavallo è un pezzo da forchetta così pericoloso?',
+      opts: ['Vale più di un alfiere', 'Il suo attacco non si può interporre, e una donna o una torre che attacca non può attaccarlo a sua volta', 'Può essere catturato solo da un pedone'],
+      answer: 1,
+      explain: 'Nulla può bloccare la mossa di un cavallo, e i pezzi a cui fa forchetta più spesso (re, donna e torre) non si muovono come un cavallo, quindi non possono contrattaccare.' },
+    { q: 'Un cavallo dà scacco al re e attacca contemporaneamente la donna. Come si chiama?',
+      opts: ['Una forchetta di famiglia', 'Un\'infilata', 'Una forchetta reale'],
+      answer: 2,
+      explain: 'Re e donna è una forchetta reale. Se è attaccata anche una torre, diventa una forchetta di famiglia.' },
+    { q: 'Dopo 1.e4 e5 2.Nf3 Nc6 3.Nc3 Nf6 4.Bc4, perché il Nero può giocare 4...Nxe4?',
+      opts: ['Perché 5.Nxe4 d5 fa forchetta ad alfiere e cavallo e recupera il pezzo', 'Perché il cavallo in e4 non può essere preso', 'Perché minaccia matto in f2'],
+      answer: 0,
+      explain: 'È il trucco della forchetta centrale. Dopo 5.Nxe4 d5 il pedone attacca entrambi i pezzi, quindi il Nero recupera il pezzo con un gioco facile.' },
+    { q: 'Quale abitudine ti protegge di più dalle forchette?',
+      opts: ['Arroccare lungo ogni volta che puoi', 'Cambiare presto le donne', 'Tenere i pezzi difesi e controllare gli scacchi dell\'avversario prima di prendere un pedone'],
+      answer: 2,
+      explain: 'La maggior parte delle forchette colpisce un pezzo indifeso o arriva con uno scacco. Pezzi protetti e una rapida occhiata agli scacchi dell\'avversario le eliminano quasi tutte.' }
+  ];
+
+  /* ---------- Board component ---------- */
+  function Board(el, opts) {
+    this.el = el;
+    this.orientation = 'w';
+    this.game = null;
+    this.selected = null;
+    this.last = null;
+    this.hint = null;
+    this.interactive = false;
+    this.onMove = opts.onMove || null;
+    this.squares = {};
+    this.build();
+    this.initDrag();
+  }
+  Board.prototype.build = function () {
+    var self = this, r, f, sq, btn;
+    this.el.innerHTML = '';
+    this.squares = {};
+    for (r = 0; r < 8; r++) {
+      for (f = 0; f < 8; f++) {
+        var file = this.orientation === 'w' ? f : 7 - f;
+        var rank = this.orientation === 'w' ? 8 - r : r + 1;
+        sq = FILES.charAt(file) + rank;
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sq ' + (((file + rank) % 2 === 0) ? 'light' : 'dark');
+        btn.setAttribute('data-sq', sq);
+        btn.setAttribute('role', 'gridcell');
+        btn.tabIndex = (r === 7 && f === 0) ? 0 : -1;
+        btn.addEventListener('click', (function (s) { return function () { self.clickSquare(s); }; })(sq));
+        btn.addEventListener('keydown', (function (s) { return function (e) { self.keyNav(e, s); }; })(sq));
+        this.el.appendChild(btn);
+        this.squares[sq] = btn;
+      }
+    }
+  };
+  Board.prototype.initDrag = function () {
+    var self = this, drag = null;
+    function sqAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      while (el && el !== self.el && !(el.getAttribute && el.getAttribute('data-sq'))) el = el.parentNode;
+      return (el && el !== self.el) ? el.getAttribute('data-sq') : null;
+    }
+    this.el.addEventListener('pointerdown', function (e) {
+      if (!self.interactive || !self.game || e.button !== 0) return;
+      var sq = sqAt(e.clientX, e.clientY);
+      if (!sq) return;
+      var p = self.game.get(sq);
+      if (!p || p.color !== self.game.turn()) return;
+      drag = { from: sq, x: e.clientX, y: e.clientY, ghost: null, moved: false };
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (!drag.moved) {
+        if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return;
+        drag.moved = true;
+        self.selected = drag.from;
+        self.render();
+        var src = self.squares[drag.from], pc = src.querySelector('.pc');
+        var g = document.createElement('div');
+        g.className = 'drag-ghost';
+        g.innerHTML = pc.outerHTML;
+        g.style.fontSize = window.getComputedStyle(src).fontSize;
+        document.body.appendChild(g);
+        drag.ghost = g;
+        pc.style.opacity = '0.25';
+      }
+      e.preventDefault();
+      drag.ghost.style.left = e.clientX + 'px';
+      drag.ghost.style.top = e.clientY + 'px';
+    }, { passive: false });
+    function end(e) {
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      if (!d.moved) return;
+      if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+      var swallow = function (ev) { ev.stopPropagation(); self.el.removeEventListener('click', swallow, true); };
+      self.el.addEventListener('click', swallow, true);
+      setTimeout(function () { self.el.removeEventListener('click', swallow, true); }, 0);
+      var to = e.type === 'pointerup' ? sqAt(e.clientX, e.clientY) : null;
+      var ok = false, legal, i;
+      if (to && to !== d.from) {
+        legal = self.game.moves({ square: d.from, verbose: true });
+        for (i = 0; i < legal.length; i++) if (legal[i].to === to) ok = true;
+      }
+      self.selected = null;
+      self.render();
+      if (ok && self.onMove) self.onMove(d.from, to);
+    }
+    document.addEventListener('pointerup', end);
+    document.addEventListener('pointercancel', end);
+  };
+  Board.prototype.keyNav = function (e, sq) {
+    var dx = 0, dy = 0;
+    if (e.key === 'ArrowLeft') dx = -1; else if (e.key === 'ArrowRight') dx = 1;
+    else if (e.key === 'ArrowUp') dy = 1; else if (e.key === 'ArrowDown') dy = -1;
+    else return;
+    e.preventDefault();
+    if (this.orientation === 'b') { dx = -dx; dy = -dy; }
+    var f = FILES.indexOf(sq.charAt(0)) + dx, r = parseInt(sq.charAt(1), 10) + dy;
+    if (f < 0 || f > 7 || r < 1 || r > 8) return;
+    var next = this.squares[FILES.charAt(f) + r];
+    var k;
+    for (k in this.squares) { if (this.squares.hasOwnProperty(k)) this.squares[k].tabIndex = -1; }
+    next.tabIndex = 0;
+    next.focus();
+  };
+  Board.prototype.flip = function () {
+    this.orientation = this.orientation === 'w' ? 'b' : 'w';
+    this.build();
+    this.render();
+  };
+  Board.prototype.set = function (game, last) {
+    this.game = game;
+    this.last = last || null;
+    this.selected = null;
+    this.hint = null;
+    this.render();
+  };
+  Board.prototype.render = function () {
+    if (!this.game) return;
+    var targets = {}, k, i, moves;
+    if (this.selected) {
+      moves = this.game.moves({ square: this.selected, verbose: true });
+      for (i = 0; i < moves.length; i++) targets[moves[i].to] = true;
+    }
+    for (k in this.squares) {
+      if (!this.squares.hasOwnProperty(k)) continue;
+      var btn = this.squares[k];
+      var p = this.game.get(k);
+      var cls = btn.className.split(' ').slice(0, 2).join(' ');
+      if (this.last && (this.last.from === k || this.last.to === k)) cls += ' last';
+      if (this.selected === k) cls += ' sel';
+      if (this.hint && this.hint.indexOf(k) !== -1) cls += ' hint';
+      if (targets[k]) cls += ' target' + (p ? ' occ' : '');
+      btn.className = cls;
+      var html = '';
+      if (p) html += '<span class="pc ' + p.color + '" aria-hidden="true">' + GLYPH[p.color][p.type] + '</span>';
+      var file = k.charAt(0), rank = k.charAt(1);
+      var bottomRank = this.orientation === 'w' ? '1' : '8';
+      var leftFile = this.orientation === 'w' ? 'a' : 'h';
+      if (rank === bottomRank) html += '<span class="co f" aria-hidden="true">' + file + '</span>';
+      if (file === leftFile) html += '<span class="co r" aria-hidden="true">' + rank + '</span>';
+      btn.innerHTML = html;
+      btn.setAttribute('aria-label', k + (p ? ', ' + (p.color === 'w' ? 'bianco ' : 'nero ') + NAME[p.type] : ', vuota') + (targets[k] ? ', mossa legale' : ''));
+    }
+  };
+  Board.prototype.clickSquare = function (sq) {
+    if (!this.interactive || !this.game) return;
+    var p = this.game.get(sq);
+    if (this.selected) {
+      if (sq === this.selected) { this.selected = null; this.render(); return; }
+      var legal = this.game.moves({ square: this.selected, verbose: true });
+      var i, found = null;
+      for (i = 0; i < legal.length; i++) if (legal[i].to === sq) { found = legal[i]; break; }
+      if (found) {
+        var from = this.selected;
+        this.selected = null;
+        if (this.onMove) this.onMove(from, sq);
+        return;
+      }
+    }
+    if (p && p.color === this.game.turn()) { this.selected = sq; } else { this.selected = null; }
+    this.render();
+  };
+
+  function sanFor(game, from, to) {
+    var t = new Chess(game.fen());
+    var m = t.move({ from: from, to: to, promotion: 'q' });
+    return m ? m.san : null;
+  }
+  function setFb(el, text, kind) {
+    el.className = 'feedback' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+  }
+
+  function byId(id) { return document.getElementById(id); }
+  function listFor(set) { var out = [], i; for (i = 0; i < POSITIONS.length; i++) if (POSITIONS[i].set === set) out.push(POSITIONS[i]); return out; }
+  var LEARN = listFor('learn'), TRAIN = listFor('train');
+  function sideOf(fen) { return fen.split(' ')[1]; }
+  function sideName(c) { return c === 'w' ? 'Bianco' : 'Nero'; }
+  /* Numbered move text starting from any position, e.g. "5...d5 6.Bd3". */
+  function numbered(fen, list, upto, highlightIndex) {
+    var parts = fen.split(' '), black = parts[1] === 'b', n = parseInt(parts[5], 10) || 1, out = [], i;
+    for (i = 0; i < upto; i++) {
+      var txt = (black ? (i === 0 ? n + '...' : '') : n + '.') + list[i];
+      if (i === highlightIndex) txt = '<span class="cur">' + txt + '</span>';
+      out.push(txt);
+      if (black) n++;
+      black = !black;
+    }
+    return out.join(' ');
+  }
+  function orient(board, color) {
+    if (board.orientation !== color) { board.orientation = color; board.build(); }
+  }
+
+  /* ---------- Learn ---------- */
+  var L = { idx: 0, step: 0, game: null };
+  var learnBoard = new Board(byId('learnBoard'), {});
+  function buildLearnTabs() {
+    var ul = byId('learnTabs'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < LEARN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.textContent = LEARN[i].tab;
+      b.setAttribute('aria-pressed', L.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Show the ' + LEARN[i].tab + ' (forchetta)');
+      b.addEventListener('click', (function (n) { return function () { showLearn(n, true); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function renderLearn() {
+    var item = LEARN[L.idx], g = new Chess(item.fen), last = null, i;
+    for (i = 0; i < L.step; i++) last = g.move(item.sol[i]);
+    L.game = g;
+    learnBoard.set(g, last);
+    byId('learnTitle').textContent = item.title;
+    byId('learnFrom').textContent = item.from;
+    setFb(byId('learnText'), item.notes[L.step], L.step === item.sol.length ? 'good' : '');
+    byId('learnMoves').innerHTML = numbered(item.fen, item.sol, L.step, L.step - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' muove<\/span>';
+    byId('learnPrev').disabled = L.step === 0;
+    byId('learnNext').disabled = L.step >= item.sol.length;
+  }
+  function showLearn(n, focus) {
+    L.idx = n;
+    L.step = 0;
+    orient(learnBoard, sideOf(LEARN[n].fen));
+    buildLearnTabs();
+    renderLearn();
+    if (focus) { var pressed = document.querySelector('#learnTabs button[aria-pressed="true"]'); if (pressed) pressed.focus(); }
+  }
+  byId('learnPrev').addEventListener('click', function () { if (L.step > 0) { L.step--; renderLearn(); } });
+  byId('learnNext').addEventListener('click', function () { if (L.step < LEARN[L.idx].sol.length) { L.step++; renderLearn(); } });
+  byId('learnFlip').addEventListener('click', function () { learnBoard.flip(); });
+
+  /* ---------- Train: find the move ---------- */
+  var T = { idx: 0, ply: 0, game: null, mistakes: 0, hintStage: 0, busy: false, finished: false, solved: {}, shown: {}, timer: null };
+  var trainBoard = new Board(byId('trainBoard'), { onMove: trainMove });
+  var trainFb = byId('trainFeedback');
+  function buildPosPicker() {
+    var ul = byId('posPicker'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < TRAIN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn' + (T.solved[TRAIN[i].id] ? ' done' : '');
+      b.textContent = String(i + 1);
+      b.setAttribute('aria-pressed', T.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Position ' + (i + 1) + (T.solved[TRAIN[i].id] ? ' (risolta)' : ''));
+      b.addEventListener('click', (function (n) { return function () { startPos(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function updateTrainUI() {
+    var item = TRAIN[T.idx], count = 0, i;
+    byId('trainMoves').innerHTML = numbered(item.fen, item.sol, T.ply, T.ply - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' muove<\/span>';
+    for (i = 0; i < TRAIN.length; i++) if (T.solved[TRAIN[i].id]) count++;
+    byId('trainStats').textContent = 'Risolte: ' + count + ' / ' + TRAIN.length + ' · Tentativi errati qui: ' + T.mistakes;
+  }
+  function startPos(n) {
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[n];
+    T.idx = n;
+    T.ply = 0;
+    T.mistakes = 0;
+    T.hintStage = 0;
+    T.busy = false;
+    T.finished = false;
+    T.game = new Chess(item.fen);
+    orient(trainBoard, sideOf(item.fen));
+    trainBoard.interactive = true;
+    trainBoard.set(T.game, null);
+    byId('trainTitle').textContent = 'Posizione ' + (n + 1) + ' su ' + TRAIN.length;
+    byId('trainFrom').textContent = item.from;
+    byId('trainPrompt').textContent = item.prompt;
+    setFb(trainFb, 'Tocca a te, giochi col ' + sideName(sideOf(item.fen)) + '.', '');
+    buildPosPicker();
+    updateTrainUI();
+  }
+  function finishPos(shown) {
+    var item = TRAIN[T.idx];
+    T.finished = true;
+    T.busy = false;
+    trainBoard.interactive = false;
+    if (shown) { T.shown[item.id] = true; } else if (!T.shown[item.id]) { T.solved[item.id] = true; }
+    setFb(trainFb, (shown ? 'Soluzione: ' : (T.mistakes ? 'Risolta. ' : 'Risolta al primo tentativo. ')) + item.explain, 'good');
+    buildPosPicker();
+    updateTrainUI();
+  }
+  function trainMove(from, to) {
+    if (T.busy || T.finished) return;
+    var item = TRAIN[T.idx], expected = item.sol[T.ply], san = sanFor(T.game, from, to);
+    if (san === expected) {
+      var m = T.game.move(expected);
+      T.ply++;
+      T.hintStage = 0;
+      trainBoard.set(T.game, m);
+      updateTrainUI();
+      if (T.ply >= item.sol.length) { finishPos(false); return; }
+      setFb(trainFb, 'Corretto. ' + sideName(T.game.turn()) + ' risponde…', 'good');
+      T.busy = true;
+      var doReply = function () {
+        T.timer = null;
+        var r = T.game.move(item.sol[T.ply]);
+        T.ply++;
+        T.busy = false;
+        trainBoard.set(T.game, r);
+        updateTrainUI();
+        if (T.ply >= item.sol.length) { finishPos(false); return; }
+        setFb(trainFb, sideName(r.color) + ' ha giocato ' + r.san + '. Ora porta a termine la combinazione.', '');
+      };
+      if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
+    } else {
+      T.mistakes++;
+      trainBoard.set(T.game, trainBoard.last);
+      setFb(trainFb, (san || 'La mossa') + ' non è la mossa giusta qui. Riprova, oppure premi Suggerimento.', 'bad');
+      updateTrainUI();
+    }
+  }
+  byId('hintBtn').addEventListener('click', function () {
+    if (T.busy || T.finished) return;
+    var item = TRAIN[T.idx], t = new Chess(T.game.fen()), m = t.move(item.sol[T.ply]);
+    if (T.hintStage === 0) {
+      setFb(trainFb, 'Suggerimento: ' + (T.ply === 0 ? item.hint : 'Continua: incassa ciò che la forchetta ha vinto.'), '');
+      T.hintStage = 1;
+    } else {
+      trainBoard.hint = [m.from];
+      trainBoard.render();
+      setFb(trainFb, 'Suggerimento: muovi il pezzo — ' + NAME[m.piece] + ' in ' + m.from + '.', '');
+    }
+  });
+  byId('solveBtn').addEventListener('click', function () {
+    if (T.finished) return;
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[T.idx], last = trainBoard.last;
+    while (T.ply < item.sol.length) { last = T.game.move(item.sol[T.ply]); T.ply++; }
+    trainBoard.set(T.game, last);
+    finishPos(true);
+  });
+  byId('retryBtn').addEventListener('click', function () { startPos(T.idx); });
+  byId('flipBtn').addEventListener('click', function () { trainBoard.flip(); });
+  byId('nextPosBtn').addEventListener('click', function () { startPos((T.idx + 1) % TRAIN.length); });
+
+  /* ---------- Quiz (multiple choice) ---------- */
+  var Q = { i: 0, score: 0, answered: 0, locked: false };
+  var quizFb = byId('quizFeedback');
+  function updateScore() { byId('quizScore').textContent = 'Punteggio: ' + Q.score + ' / ' + Q.answered; }
+  function loadQuestion() {
+    var item = QUIZ[Q.i], ul = byId('quizOpts'), i;
+    Q.locked = false;
+    byId('quizTitle').textContent = 'Domanda ' + (Q.i + 1) + ' su ' + QUIZ.length;
+    byId('quizPrompt').textContent = item.q;
+    ul.innerHTML = '';
+    for (i = 0; i < item.opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn opt';
+      b.textContent = item.opts[i];
+      b.addEventListener('click', (function (n) { return function () { answer(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+    setFb(quizFb, 'Scegli una risposta.', '');
+    byId('quizNext').disabled = true;
+    byId('quizNext').textContent = Q.i === QUIZ.length - 1 ? 'Vedi il risultato' : 'Domanda successiva';
+    updateScore();
+  }
+  function answer(n) {
+    if (Q.locked) return;
+    var item = QUIZ[Q.i], btns = byId('quizOpts').getElementsByTagName('button'), ok = n === item.answer, i;
+    Q.locked = true;
+    Q.answered++;
+    if (ok) Q.score++;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === item.answer) btns[i].className += ' right';
+      else if (i === n) btns[i].className += ' wrong';
+    }
+    setFb(quizFb, (ok ? 'Corretto. ' : 'Non proprio. ') + item.explain, ok ? 'good' : 'bad');
+    byId('quizNext').disabled = false;
+    updateScore();
+  }
+  byId('quizNext').addEventListener('click', function () {
+    if (Q.i < QUIZ.length - 1) { Q.i++; loadQuestion(); return; }
+    var pct = Math.round(100 * Q.score / QUIZ.length);
+    byId('quizTitle').textContent = 'Quiz completato';
+    byId('quizPrompt').textContent = '';
+    byId('quizOpts').innerHTML = '';
+    setFb(quizFb, 'Hai totalizzato ' + Q.score + ' / ' + QUIZ.length + ' (' + pct + '%). ' + (pct === 100 ? 'Eccellente. Ora vai a cercare qualche forchetta nelle tue partite.' : 'Dai un\'altra occhiata alle posizioni modello, poi riprova.'), pct >= 70 ? 'good' : '');
+    byId('quizNext').disabled = true;
+  });
+  byId('quizRestart').addEventListener('click', function () { Q.i = 0; Q.score = 0; Q.answered = 0; loadQuestion(); });
+
+  /* ---------- Init ---------- */
+  showLearn(0, false);
+  startPos(0);
+  loadQuestion();
+
+  window.EKSForks = { POSITIONS: POSITIONS, QUIZ: QUIZ, state: { L: L, T: T, Q: Q } };
+})();
+</script>
+</body>
+</html>
