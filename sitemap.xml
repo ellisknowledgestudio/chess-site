@@ -65,6 +65,7 @@
   <url><loc>https://chess.ellisknowledgestudio.com/el/checkmate-academy.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/de/checkmate-academy.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/it/checkmate-academy.html</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/nl/checkmate-academy.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/chess-clock.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/chess-clock.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/chess-clock.html</loc></url>
@@ -80,6 +81,7 @@
   <url><loc>https://chess.ellisknowledgestudio.com/el/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/de/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/it/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/nl/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/knights-tour.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/knights-tour.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/knights-tour.html</loc></url>
@@ -89,6 +91,7 @@
   <url><loc>https://chess.ellisknowledgestudio.com/fr/notation-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/notation-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/de/notation-trainer.html</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/it/notation-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/openings-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/openings-trainer.html</loc></url>
@@ -98,20 +101,24 @@
   <url><loc>https://chess.ellisknowledgestudio.com/fr/rating-calculator.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/rating-calculator.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/de/rating-calculator.html</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/it/rating-calculator.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/scoresheet.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/scoresheet.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/scoresheet.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/de/scoresheet.html</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/it/scoresheet.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/endgames/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/endgames/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/endgames/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/de/endgames/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/it/endgames/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/nl/endgames/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/middlegame/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/middlegame/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/middlegame/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/de/middlegame/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/it/middlegame/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/nl/middlegame/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/middlegame/attacking-the-short-castled-king/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/middlegame/attacking-the-short-castled-king/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/middlegame/attacking-the-short-castled-king/</loc></url>
@@ -147,6 +154,7 @@
   <url><loc>https://chess.ellisknowledgestudio.com/el/openings/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/de/openings/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/it/openings/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/nl/openings/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/bogo-indian-defence/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/bogo-indian-defence/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/openings/bogo-indian-defence/</loc></url>
