@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="eks-i18n" content="it; source 98cc7d50ef60">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fare un piano dopo l'apertura — Ellis Knowledge Studio Scacchi</title>
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/it/middlegame/making-a-plan/">
+<link rel="alternate" hreflang="en" href="https://chess.ellisknowledgestudio.com/middlegame/making-a-plan/">
+<link rel="alternate" hreflang="es" href="https://chess.ellisknowledgestudio.com/es/middlegame/making-a-plan/">
+<link rel="alternate" hreflang="fr" href="https://chess.ellisknowledgestudio.com/fr/middlegame/making-a-plan/">
+<link rel="alternate" hreflang="el" href="https://chess.ellisknowledgestudio.com/el/middlegame/making-a-plan/">
+<link rel="alternate" hreflang="de" href="https://chess.ellisknowledgestudio.com/de/middlegame/making-a-plan/">
+<link rel="alternate" hreflang="it" href="https://chess.ellisknowledgestudio.com/it/middlegame/making-a-plan/">
+<link rel="alternate" hreflang="x-default" href="https://chess.ellisknowledgestudio.com/middlegame/making-a-plan/">
+<meta name="description" content="Come fare un piano nel mediogioco, per giocatori di circolo: quattro domande su sicurezza del re, struttura pedonale, il tuo pezzo peggiore e le case deboli, e come le risposte diventano un piano. Cinque posizioni modello e dieci da risolvere, tutte verificate con Stockfish.">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f1e7;
+  --surface: #fffdf8;
+  --ink: #1f2328;
+  --muted: #5d6470;
+  --line: #e2d9c8;
+  --accent: #8a5a2b;
+  --accent-ink: #ffffff;
+  --accent-soft: #f1e4d2;
+  --good: #2f7d4f;
+  --good-soft: #e3f2e8;
+  --bad: #b3402e;
+  --bad-soft: #f7e3df;
+  --sq-light: #efd9b4;
+  --sq-dark: #b58863;
+  --sq-sel: #f4e46a;
+  --sq-last: rgba(214, 196, 60, 0.55);
+  --sq-hint: rgba(47, 125, 79, 0.55);
+  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+/* Header and nav */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
+.logo { text-decoration: none; color: var(--ink); line-height: 1.15; }
+.logo strong { display: block; font-family: var(--font-head); font-size: 1.1rem; }
+.logo span { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.site-nav a { text-decoration: none; color: var(--muted); font-size: .92rem; font-weight: 500; }
+.site-nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 40px 0 24px; }
+.eyebrow { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+h2 { font-size: 1.6rem; margin-top: 8px; }
+h3 { font-size: 1.15rem; }
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 720px; margin: 0 0 16px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tags li { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 600; }
+
+section { padding: 28px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.card p { margin: 0 0 8px; }
+.card ul { margin: 0; padding-left: 20px; }
+.moves-inline { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; }
+
+/* Board */
+.board-shell { width: 100%; max-width: 480px; }
+.board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; aspect-ratio: 1 / 1; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; user-select: none; }
+.sq { position: relative; border: 0; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(1.5rem, 8.2vw, 2.6rem); line-height: 1; cursor: pointer; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.sq.light { background: var(--sq-light); }
+.sq.dark { background: var(--sq-dark); }
+.sq.last::before { content: ""; position: absolute; inset: 0; background: var(--sq-last); }
+.sq.sel::before { content: ""; position: absolute; inset: 0; background: var(--sq-sel); opacity: .8; }
+.sq.hint::before { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 4px var(--sq-hint); background: rgba(47,125,79,.18); }
+.sq.target::after { content: ""; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(31,35,40,.28); }
+.sq.target.occ::after { width: 86%; height: 86%; background: transparent; border: 4px solid rgba(31,35,40,.3); }
+.sq .pc { position: relative; z-index: 1; }
+.sq .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.sq .pc.b { color: #111; }
+.sq .co { position: absolute; z-index: 1; font-family: var(--font-body); font-size: .62rem; font-weight: 600; pointer-events: none; }
+.sq .co.f { right: 3px; bottom: 1px; }
+.sq .co.r { left: 3px; top: 1px; }
+.sq.light .co { color: var(--sq-dark); }
+.sq.dark .co { color: var(--sq-light); }
+.board { touch-action: none; }
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; transform: translate(-50%, -50%); line-height: 1; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.drag-ghost .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.drag-ghost .pc.b { color: #111; }
+
+/* Trainer layout */
+.tool { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 24px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.panel h3 { margin-bottom: 6px; }
+.stage-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.stage-row[hidden] { display: none; }
+.stage-row .line-picker { margin: 0; }
+.line-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.btn { font: inherit; font-size: .92rem; font-weight: 600; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 14px; cursor: pointer; min-height: 40px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn.done::after { content: " \2713"; color: var(--good); }
+.btn:disabled { opacity: .5; cursor: default; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.feedback { border-radius: 8px; padding: 10px 14px; margin: 12px 0; background: var(--accent-soft); min-height: 48px; }
+.feedback.good { background: var(--good-soft); color: var(--good); }
+.feedback.bad { background: var(--bad-soft); color: var(--bad); }
+.movelist { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--bg); border-radius: 8px; padding: 10px 12px; min-height: 44px; word-wrap: break-word; }
+.movelist .cur { background: var(--sq-sel); border-radius: 4px; padding: 0 2px; }
+.small { font-size: .88rem; color: var(--muted); }
+.score { font-weight: 600; }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+.links a { display: inline-block; text-decoration: none; background: var(--accent); color: var(--accent-ink); padding: 10px 18px; border-radius: 8px; font-weight: 600; }
+.links a.alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+
+.site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; margin-top: 24px; font-size: .78rem; letter-spacing: .14em; color: var(--muted); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+@media (max-width: 820px) {
+  .tool { grid-template-columns: 1fr; padding: 14px; }
+  .board-shell { margin: 0 auto; }
+}
+/* Middlegame pages */
+.pos-picker .btn { min-width: 44px; padding: 8px 10px; }
+.quiz-card { max-width: 720px; }
+.opts[hidden] { display: none; }
+.opts { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.btn.opt { width: 100%; text-align: left; font-weight: 500; }
+.btn.opt:disabled { opacity: 1; }
+.btn.opt.right { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.btn.opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.card ul li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/middlegame/making-a-plan/" hreflang="en" lang="en">English</a><a href="/es/middlegame/making-a-plan/" hreflang="es" lang="es">Español</a><a href="/fr/middlegame/making-a-plan/" hreflang="fr" lang="fr">Français</a><a href="/el/middlegame/making-a-plan/" hreflang="el" lang="el">Ελληνικά</a><a href="/de/middlegame/making-a-plan/" hreflang="de" lang="de">Deutsch</a><b>Italiano</b><span class="lm-note">Notazione inglese: K = re, Q = donna, R = torre, B = alfiere, N = cavallo</span></div></div><!-- LANG-MENU:END -->
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/it/" aria-label="Home di Ellis Knowledge Studio Scacchi"><strong>Ellis Knowledge Studio</strong><span>Scacchi</span></a>
+    <nav class="site-nav" aria-label="Principale">
+      <ul>
+        <li><a href="/it/">Home</a></li>
+        <li><a href="/it/analysis-board.html">Scacchiera di analisi</a></li>
+        <li><a href="/it/openings-trainer.html">Allenamento aperture</a></li>
+        <li><a href="/it/openings/">Guide alle aperture</a></li>
+        <li><a href="/it/middlegame/" class="current">Mediogioco</a></li>
+        <li><a href="/it/checkmate-academy.html">Accademia dello scacco matto</a></li>
+        <li><a href="/it/endgames/">Finali</a></li>
+        <li><a href="/coach/">Allenatore IA</a></li>
+        <li><a href="/junior-coaching.html">Corsi per ragazzi</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">Mediogioco · Strategia e piani</p>
+      <h1>Fare un piano dopo l'apertura</h1>
+      <p class="lead">I tuoi pezzi sono sviluppati, il re è arroccato e la tua conoscenza dell'apertura è finita. E adesso? Un piano non deve essere profondo. Fatti quattro domande sulla posizione che hai davanti: quale re è meno sicuro, cosa dice la struttura pedonale, quale dei tuoi pezzi fa meno, e dove sono le case deboli. Le risposte ti dicono su quale lato della scacchiera giocare e a cosa servono le tue prossime mosse.</p>
+      <ul class="tags" aria-label="Dettagli della pagina">
+        <li>Strategia</li>
+        <li>Livello circolo</li>
+        <li>5 posizioni modello</li>
+        <li>10 da risolvere</li>
+      </ul>
+    </div>
+
+    <section id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Panoramica</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>1. Sicurezza del re</h3>
+          <ul>
+            <li><strong>Un re bloccato al centro?</strong> Apri linee contro di lui prima che possa arroccare.</li>
+            <li><strong>Arrocchi opposti?</strong> È una corsa. Avanza i pedoni davanti al re avversario.</li>
+            <li><strong>Entrambi i re al sicuro?</strong> Non c'è fretta. Passa alle altre tre domande.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2. Struttura pedonale</h3>
+          <ul>
+            <li><strong>Le catene di pedoni</strong> puntano verso il lato dove hai spazio. Gioca lì.</li>
+            <li><strong>Attacca la base.</strong> Una catena è forte solo quanto il pedone che le sta dietro.</li>
+            <li><strong>I pedoni deboli</strong> che nessun altro pedone può difendere sono bersagli da attaccare più e più volte.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>3. Il tuo pezzo peggiore</h3>
+          <ul>
+            <li><strong>Trovalo.</strong> Quale pezzo ha meno case utili, o intralcia gli altri?</li>
+            <li><strong>Spostalo.</strong> Due o tre mosse tranquille per raggiungere una buona casa raramente sono sprecate.</li>
+            <li><strong>Sei allo stretto?</strong> Cambia i pezzi, così quelli rimasti hanno spazio.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>4. Case deboli</h3>
+          <ul>
+            <li><strong>Un buco</strong> è una casa che nessun pedone avversario potrà mai controllare. È una casa per un cavallo.</li>
+            <li><strong>Elimina prima i difensori</strong> della casa, poi occupala.</li>
+            <li><strong>Manca un alfiere?</strong> Le case del suo colore sono deboli, soprattutto vicino al re.</li>
+          </ul>
+        </div>
+      </div>
+
+
+    <section id="openings" aria-labelledby="openings-h">
+      <h2 id="openings-h">Quali aperture portano qui?</h2>
+      <div class="card">
+        <p>Ogni apertura porta a un mediogioco che richiede un piano. Queste guide del sito arrivano alle posizioni usate in questa pagina:</p>
+        <ul>
+          <li><a href="/it/openings/french-defence/">Difesa Francese</a> e <a href="/it/openings/kings-indian-defence/">Difesa Est-indiana</a>: centri bloccati, dove le catene di pedoni mostrano a ciascun lato dove giocare.</li>
+          <li><a href="/it/openings/ruy-lopez/">Partita Spagnola</a> e <a href="/it/openings/italian-game/">Partita Italiana</a>: manovre lente, con il viaggio del cavallo da d2 a f1 e g3.</li>
+          <li><a href="/it/openings/sicilian-sveshnikov/">Siciliana Sveshnikov</a>: la lotta per il buco in d5.</li>
+          <li><a href="/it/openings/sicilian-najdorf/">Siciliana Najdorf</a>: arrocchi opposti e un attacco di pedoni per parte.</li>
+          <li><a href="/it/openings/nimzo-indian-defence/">Difesa Nimzo-indiana</a>: il Nero gioca contro i pedoni c doppiati.</li>
+          <li><a href="/it/openings/queens-gambit-declined/">Gambetto di Donna rifiutato</a>: l'attacco di minoranza per il Bianco, e la liberazione di una posizione ristretta per il Nero.</li>
+        </ul>
+      </div>
+
+
+    <section id="learn" aria-labelledby="learn-h">
+      <h2 id="learn-h">Impara: le idee chiave</h2>
+      <p class="small">Scegli un'idea, poi scorri le mosse con Avanti. La prima scacchiera pone tutte e quattro le domande su una sola posizione. Le altre quattro ne affrontano una ciascuna.</p>
+      <ul class="line-picker" id="learnTabs" aria-label="Idea"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="learnBoard" class="board" role="grid" aria-label="Scacchiera della posizione modello"></div>
+        </div>
+        <div class="panel">
+          <h3 id="learnTitle"></h3>
+          <p class="small" id="learnFrom"></p>
+          <div class="feedback" id="learnText" role="status" aria-live="polite"></div>
+          <div class="movelist" id="learnMoves" aria-label="Mosse mostrate finora"></div>
+          <div class="controls">
+            <button class="btn" id="learnPrev" type="button" aria-label="Mossa precedente">← Indietro</button>
+            <button class="btn primary" id="learnNext" type="button" aria-label="Mossa successiva">Avanti →</button>
+            <button class="btn" id="learnFlip" type="button" aria-label="Gira la scacchiera">Gira la scacchiera</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="train" aria-labelledby="train-h">
+      <h2 id="train-h">Allenati: trova il piano, trova la mossa</h2>
+      <p class="small">Dieci posizioni. In <strong>Trova la mossa</strong> gioca la mossa sulla scacchiera: clicca un pezzo e poi la sua casa, oppure trascinalo; le risposte vengono giocate per te. In <strong>Qual è il piano?</strong> scegli uno di tre piani. Ogni posizione è stata verificata con Stockfish.</p>
+      <ul class="line-picker pos-picker" id="posPicker" aria-label="Scegli una posizione"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="trainBoard" class="board" role="grid" aria-label="Scacchiera di allenamento"></div>
+        </div>
+        <div class="panel">
+          <h3 id="trainTitle"></h3>
+          <p class="small" id="trainFrom"></p>
+          <p id="trainPrompt"></p>
+          <ul class="opts" id="planOpts" aria-label="Piani tra cui scegliere" hidden></ul>
+          <div class="feedback" id="trainFeedback" role="status" aria-live="polite"></div>
+          <div class="movelist" id="trainMoves" aria-label="Mosse giocate finora"></div>
+          <div class="controls">
+            <button class="btn" id="hintBtn" type="button" aria-label="Mostra un suggerimento">Suggerimento</button>
+            <button class="btn" id="solveBtn" type="button" aria-label="Mostra la soluzione">Mostra la soluzione</button>
+            <button class="btn" id="retryBtn" type="button" aria-label="Riprova questa posizione">Riprova</button>
+            <button class="btn" id="flipBtn" type="button" aria-label="Gira la scacchiera">Gira la scacchiera</button>
+            <button class="btn primary" id="nextPosBtn" type="button" aria-label="Vai alla posizione successiva">Posizione successiva</button>
+          </div>
+          <p class="small score" id="trainStats" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" aria-labelledby="quiz-h">
+      <h2 id="quiz-h">Quiz rapido</h2>
+      <div class="card quiz-card">
+        <h3 id="quizTitle"></h3>
+        <p id="quizPrompt"></p>
+        <ul class="opts" id="quizOpts" aria-label="Risposte"></ul>
+        <div class="feedback" id="quizFeedback" role="status" aria-live="polite"></div>
+        <div class="controls">
+          <button class="btn primary" id="quizNext" type="button">Domanda successiva</button>
+          <button class="btn" id="quizRestart" type="button" aria-label="Ricomincia il quiz">Ricomincia il quiz</button>
+        </div>
+        <p class="small score" id="quizScore" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="next" aria-labelledby="next-h">
+      <h2 id="next-h">Continua</h2>
+      <p>Prendi una posizione da una delle tue partite, subito dopo l'apertura, e fatti le quattro domande prima di guardare qualsiasi mossa. Poi verifica il tuo piano sulla Scacchiera di analisi. La pagina sul pedone di donna isolato mostra lo stesso metodo applicato a fondo a una sola struttura, e spesso i piani finiscono con una tattica, quindi tieni a portata di mano la pagina sulle forchette.</p>
+      <div class="links">
+        <a href="/it/analysis-board.html">Scacchiera di analisi →</a> <a class="alt" href="/it/middlegame/">Sezione mediogioco →</a> <a class="alt" href="/it/middlegame/isolated-queens-pawn/">Il pedone di donna isolato →</a> <a class="alt" href="/it/middlegame/forks/">Forchette →</a> <a class="alt" href="/it/openings/">Guide alle aperture →</a>
+      </div>
+
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">ELLIS KNOWLEDGE STUDIO · SCACCHI · FARE UN PIANO</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var REPLY_DELAY = (typeof window.EKS_REPLY_DELAY === 'number') ? window.EKS_REPLY_DELAY : 450;
+  var FILES = 'abcdefgh';
+  var GLYPH = { w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' },
+                b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' } };
+  var NAME = { k: 're', q: 'donna', r: 'torre', b: 'alfiere', n: 'cavallo', p: 'pedone' };
+
+  /* ---------- Positions (every FEN and move checked with chess.js; Train positions checked with Stockfish 16) ----------
+     set: 'learn' (model positions, one per tab) or 'train'.
+     type (train only): 'move' = find the move on the board; 'plan' = choose one of three plans (opts, answer).
+     pre: the moves that reach the FEN, where the position comes from a real line or game.
+     sol: the moves in SAN, starting with the side to move. In 'move' positions the user plays moves 1, 3, 5... and the replies are automatic.
+     In 'plan' positions sol holds the first move of the right plan. */
+  var POSITIONS = [
+    {id: "learn-questions",
+      set: "learn",
+      tab: "Le quattro domande",
+      title: "Quattro domande, un piano",
+      from: "Gambetto di Donna rifiutato, Variante di cambio: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.cxd5 exd5 5.Bg5 c6 6.e3 Be7 7.Bd3 O-O 8.Qc2 Nbd7 9.Nf3 Re8 10.O-O Nf8",
+      pre: "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 e3 Be7 Bd3 O-O Qc2 Nbd7 Nf3 Re8 O-O Nf8",
+      fen: "r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 w - - 9 11",
+      sol: ["Rab1", "a5", "a3", "Ne4", "Bxe7", "Qxe7", "b4"],
+      notes: ["Lo sviluppo è completo. Prima di scegliere una mossa, fatti quattro domande. 1. Struttura pedonale: il Bianco ha due pedoni sul lato di donna contro i tre del Nero, e una colonna c semiaperta. 2. Pezzo peggiore: la torre in a1 non fa nulla. 3. Case deboli: ancora nessuna, ma il pedone in c6 diventerebbe un bersaglio se il pedone b7 sparisse. 4. Sicurezza del re: entrambi i re sono al sicuro, quindi non c'è fretta. Le risposte indicano la stessa direzione: gioca sul lato di donna.", "La torre lascia l'angolo per mettersi dietro il pedone b. Una sola mossa migliora il pezzo peggiore e prepara b4–b5. Questa avanzata di due pedoni contro tre si chiama attacco di minoranza.", "Il Nero rende più difficile giocare b4.", "Quindi il Bianco prima la sostiene. Spesso un piano è proprio questo: decidi cosa vuoi, poi preparalo mossa dopo mossa.", "Anche il Nero ha un piano. Il cavallo va sulla casa centrale e4 e offre il cambio degli alfieri per liberare la posizione del Nero.", "Il Bianco cambia gli alfieri.", "La donna riprende.", "Arriva l'avanzata. Segue b5, e se i pedoni si cambiano in c6 al Nero resta un pedone debole sulla colonna c semiaperta oppure un pedone isolato in d5. Qui niente è stato calcolato a fondo. La struttura pedonale ha detto al Bianco dove giocare, e strada facendo il pezzo peggiore è stato migliorato."] },
+    {id: "learn-structure",
+      set: "learn",
+      tab: "Struttura pedonale",
+      title: "Le catene di pedoni ti dicono dove giocare",
+      from: "Difesa Francese, Variante di spinta: 1.e4 e6 2.d4 d5 3.e5 c5",
+      pre: "e4 e6 d4 d5 e5 c5",
+      fen: "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq c6 0 4",
+      sol: ["c3", "Nc6", "Nf3", "Qb6", "Be2", "cxd4", "cxd4", "Nh6", "Nc3", "Nf5"],
+      notes: ["Il centro è bloccato. I pedoni bianchi in d4 ed e5 formano una catena che punta verso l'ala di re, e i pedoni neri in e6 e d5 puntano verso il lato di donna. Ogni lato ha più spazio dove punta la sua catena, ed è lì che gioca. Il Nero ha già iniziato con ...c5, colpendo d4, la base della catena bianca.", "Il Bianco puntella la base. Se il pedone d4 cade, anche il pedone e5 diventa debole.", "Un secondo attaccante su d4.", "Un secondo difensore.", "Un terzo attaccante. La donna guarda anche b2, il che lega l'alfiere in c1 alla sua difesa.", "Il Bianco sviluppa e si prepara ad arroccare.", "Il Nero cambia adesso, così il pedone c3 non può più tenere insieme la catena.", "Il Bianco riprende. La base in d4 ora è difesa solo dai pezzi.", "Il cavallo è diretto in f5, da dove attaccherà d4 ancora una volta. Se 8.Bxh6, il Nero gioca 8...Qxb2 prima di riprendere.", "Il Bianco sviluppa.", "Donna, cavallo in c6 e cavallo in f5 attaccano tutti d4. L'intera apertura del Nero è stata un unico piano: attaccare la base della catena. Per il momento il Bianco deve difenderla. Quando il centro è chiuso, guarda prima le catene di pedoni. Ti mostrano quale lato della scacchiera è tuo e quale pedone attaccare."] },
+    {id: "learn-worst",
+      set: "learn",
+      tab: "Pezzo peggiore",
+      title: "Migliora il tuo pezzo peggiore",
+      from: "Partita Spagnola, Variante Breyer: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3",
+      pre: "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3",
+      fen: "r1bq1rk1/2p1bppp/p1np1n2/1p2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1 b - - 0 9",
+      sol: ["Nb8", "d4", "Nbd7", "Nbd2", "Bb7", "Bc2", "Re8", "Nf1", "Bf8", "Ng3", "g6"],
+      notes: ["Niente è attaccato e niente si può vincere. In posizioni tranquille come questa, trova il pezzo che fa meno e dagli un compito migliore. Per il Nero è il cavallo in c6: blocca il pedone c e intralcia l'alfiere che vuole andare in b7.", "Il cavallo torna indietro per raggiungere una casa migliore. È diretto in d7.", "Il Bianco occupa il centro.", "In d7 il cavallo sostiene e5, lascia libero il pedone c e non blocca più la grande diagonale.", "Ora il pezzo peggiore del Bianco. Questo cavallo non ha buone case vicine, quindi parte per un lungo viaggio.", "L'alfiere occupa la diagonale che il cavallo bloccava, e attacca e4.", "L'alfiere bianco si ritira per difendere e4. Tornerà in vita più tardi, quando il centro si aprirà.", "La torre aumenta la pressione su e4.", "La seconda tappa del viaggio. Da f1 il cavallo può raggiungere g3 o e3.", "L'alfiere nero torna a casa in f8, fuori dalla strada della torre e pronto ad andare in g7.", "Il cavallo arriva. Da g3 difende e4 e guarda f5 e h5, le case davanti al re nero.", "Il Nero tiene il cavallo lontano da f5. Ogni lato ha speso diverse mosse per ricollocare uno o due pezzi senza una sola minaccia o cattura, ed entrambe le posizioni ne hanno guadagnato. È questo che i giocatori forti intendono per migliorare il pezzo peggiore."] },
+    {id: "learn-squares",
+      set: "learn",
+      tab: "Case deboli",
+      title: "Una casa debole è una casa per un pezzo",
+      from: "Difesa Siciliana, Variante Sveshnikov: 1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 e5 6.Ndb5 d6",
+      pre: "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6",
+      fen: "r1bqkb1r/pp3ppp/2np1n2/1N2p3/4P3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 7",
+      sol: ["Bg5", "a6", "Na3", "b5", "Nd5", "Be7", "Bxf6", "Bxf6", "c3", "O-O", "Nc2"],
+      notes: ["Il Nero ha giocato ...e5, e il pedone c è stato cambiato. Così d5 diventa una casa che nessun pedone nero potrà mai controllare. Una casa così si chiama buco, e un buco al centro è la casa ideale per un cavallo. In cambio il Nero ottiene pezzi attivi. Il piano del Bianco è vincere la lotta per d5.", "L'alfiere inchioda il cavallo in f6, uno dei pezzi che controllano d5.", "Il Nero scaccia il cavallo da b5.", "Per ora deve andare sul bordo.", "Il Nero guadagna spazio e toglie c4 al cavallo in a3.", "Il cavallo atterra sul buco. Nessun pedone può scacciarlo.", "Il Nero rompe l'inchiodatura.", "Il Bianco dà l'alfiere per eliminare un difensore di d5. Se una casa sia debole dipende da quali pezzi restano a contendersela.", "Il Nero riprende e conserva la coppia degli alfieri.", "Il pedone toglie d4 e b4 al cavallo nero e apre una strada per il cavallo in a3.", "Il Nero arrocca.", "Il pezzo peggiore del Bianco, il cavallo sul bordo, è in viaggio verso e3. Da lì sostiene il compagno in d5, così se un cavallo viene cambiato l'altro prende il suo posto. In cambio il Nero ha la coppia degli alfieri e gioco con ...f5 o ...a5, ed è per questo che è una linea principale per entrambi i lati. Nota come è stato costruito il piano: trova la casa, elimina i suoi difensori, porta lì i pezzi."] },
+    {id: "learn-king",
+      set: "learn",
+      tab: "Sicurezza del re",
+      title: "Un re al centro: apri le linee",
+      from: "Morphy – Duca di Brunswick e Conte Isouard, Parigi 1858. Posizione dopo 9.Bg5",
+      pre: "e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5",
+      fen: "rn2kb1r/pp2qppp/2p2n2/4p1B1/2B1P3/1QN5/PPP2PPP/R3K2R b KQkq - 1 9",
+      sol: ["b5", "Nxb5", "cxb5", "Bxb5+", "Nbd7", "O-O-O", "Rd8", "Rxd7", "Rxd7", "Rd1", "Qe6", "Bxd7+", "Nxd7", "Qb8+", "Nxb8", "Rd8#"],
+      notes: ["La sicurezza del re viene prima delle altre tre domande. Il Bianco ha quattro pezzi sviluppati e può arroccare da entrambe le parti. Il re nero è ancora in e8, la donna blocca l'alfiere in f8 e le torri dormono. Quando sei avanti nello sviluppo e il re avversario è bloccato al centro, il piano è sempre lo stesso: apri le linee prima che il re possa scappare.", "Il Nero cerca di respingere l'alfiere. Una mossa di pedone, quando il Nero aveva bisogno di sviluppare.", "Morphy dà un cavallo per due pedoni per spalancare le linee verso il re. Il motore è d'accordo: è la mossa migliore di oltre due pedoni.", "Il Nero prende. Il motore preferisce 10...Qb4+ per cambiare le donne, anche se così il Nero resta con due pedoni in meno.", "L'alfiere entra con scacco.", "L'unico modo di parare senza perdere subito materiale, ma ora questo cavallo è inchiodato al re.", "L'arrocco porta la torre sulla colonna d guadagnando un tempo: d7 è attaccato tre volte.", "Il Nero lo difende di nuovo.", "Morphy prende lo stesso. Dà una torre per un cavallo, ma l'altra torre sta per prenderne il posto. L'attacco ha bisogno di velocità, non di materiale.", "Il Nero riprende, e ora anche questa torre è inchiodata.", "Entra in gioco l'ultimo pezzo bianco. Ogni pezzo bianco partecipa all'attacco, e l'alfiere nero in f8 e la torre in h8 non si sono ancora mossi.", "Il Nero schioda il cavallo in f6 e offre il cambio delle donne.", "Scacco. L'alfiere prende la torre inchiodata.", "Il cavallo deve riprendere.", "Un sacrificio di donna per allontanare il cavallo dalla colonna d.", "Forzata.", "Matto, con gli ultimi due pezzi del Bianco. Conta i tempi: il Nero ha fatto mosse di pedone e di donna mentre il Bianco sviluppava, e la partita è durata 17 mosse. Se il re al centro è il tuo, il piano è l'immagine speculare: tieni la posizione chiusa e arrocca."] },
+    {id: "plan-kid",
+      set: "train",
+      type: "plan",
+      kind: "Qual è il piano?",
+      from: "Difesa Est-indiana, Variante classica: 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5 7.O-O Nc6 8.d5 Ne7 9.Ne1 Nd7 10.Nd3 f5 11.Bd2 Nf6 12.f3 f4",
+      pre: "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Ne1 Nd7 Nd3 f5 Bd2 Nf6 f3 f4",
+      fen: "r1bq1rk1/ppp1n1bp/3p1np1/3Pp3/2P1Pp2/2NN1P2/PP1BB1PP/R2Q1RK1 w - - 0 13",
+      sol: ["c5"],
+      answer: 0,
+      prompt: "Muove il Bianco. Il centro è completamente bloccato e il Nero sta per avanzare sull'ala di re con ...g5. Qual è il piano del Bianco?",
+      hint: "I tuoi pedoni in e4 e d5 formano una catena. Verso quale lato della scacchiera punta, e quale pedone nero regge la catena del Nero?",
+      opts: [{"t": "13.c5: sfonda sul lato di donna", "move": "c5", "why": "La tua catena e4–d5 punta verso il lato di donna, quindi è lì che hai spazio. 13.c5 attacca d6, la base della catena nera, e dopo un cambio in d6 la colonna c si apre per le tue torri con c7 come bersaglio. Nello stesso tempo il Nero attaccherà l'ala di re con ...g5 e ...g4, quindi è una corsa e non devi sprecare mosse. Prepararla con 13.b4, o con il 13.Be1 del motore seguito da c5, va altrettanto bene."}, {"t": "13.h4: frena i pedoni neri sull'ala di re", "move": "h4", "why": "Ferma ...g5 per un momento, ma indebolisce le case intorno al tuo re. Dopo 13...Nh5 il cavallo è diretto in g3 e l'attacco del Nero è più veloce di prima. Il motore la valuta più di due pedoni sotto le mosse migliori. Non muovere i pedoni sul lato dove vieni attaccato, se non sei costretto."}, {"t": "13.Nxf4: dai un cavallo per due pedoni per spezzare i pedoni neri", "move": "Nxf4", "why": "Dopo 13...exf4 14.Bxf4 hai due pedoni per il pezzo e hai eliminato il pedone f4, ma non basta: l'alfiere in g7 ora ha una diagonale aperta e i cavalli neri entrano con ...Nh5. Il motore la valuta quasi tre pedoni sotto i piani sul lato di donna. All'attacco di pedoni del Nero si risponde essendo più veloci sull'altra ala, non sacrificando."}],
+      explain: "La tua catena e4–d5 punta verso il lato di donna, quindi è lì che hai spazio. 13.c5 attacca d6, la base della catena nera, e dopo un cambio in d6 la colonna c si apre per le tue torri con c7 come bersaglio. Nello stesso tempo il Nero attaccherà l'ala di re con ...g5 e ...g4, quindi è una corsa e non devi sprecare mosse. Prepararla con 13.b4, o con il 13.Be1 del motore seguito da c5, va altrettanto bene." },
+    {id: "plan-qga",
+      set: "train",
+      type: "plan",
+      kind: "Qual è il piano?",
+      from: "Gambetto di Donna accettato: 1.d4 d5 2.c4 dxc4 3.e3 b5",
+      pre: "d4 d5 c4 dxc4 e3 b5",
+      fen: "rnbqkbnr/p1p1pppp/8/1p6/2pP4/4P3/PP3PPP/RNBQKBNR w KQkq b6 0 4",
+      sol: ["a4"],
+      answer: 1,
+      prompt: "Muove il Bianco. Il Nero cerca di tenersi il pedone in più con una catena in b5 e c4. Qual è il piano?",
+      hint: "Il pedone in c4 è sostenuto dal pedone in b5. Chi sostiene il pedone in b5?",
+      opts: [{"t": "4.Qf3: attacca la torre in a8 lungo la grande diagonale", "move": "Qf3", "why": "L'idea giusta nell'ordine sbagliato. Dopo 4...c6 la diagonale è chiusa e la donna intralcia il tuo cavallo. Prima bisogna allentare la catena."}, {"t": "4.a4: attacca il pedone che tiene insieme la catena", "move": "a4", "why": "Una catena di pedoni è forte solo quanto il pedone che le sta dietro. 4.a4 attacca b5, e il Nero non può tenerlo: 4...a6 perde la torre dopo 5.axb5 axb5 6.Rxa8, e dopo 4...c6 5.axb5 cxb5 la grande diagonale è aperta (vedi la posizione successiva). Dopo 4...b4 il Bianco riprende semplicemente in c4 con un'ottima partita."}, {"t": "4.Nf3: prima sviluppa e recupera il pedone più tardi", "move": "Nf3", "why": "Non è una brutta mossa, ma è più lenta. Il Nero ha il tempo per ...c6 ed ...e6, e la catena è più difficile da spezzare. Il motore la valuta circa mezzo pedone sotto 4.a4."}],
+      explain: "Una catena di pedoni è forte solo quanto il pedone che le sta dietro. 4.a4 attacca b5, e il Nero non può tenerlo: 4...a6 perde la torre dopo 5.axb5 axb5 6.Rxa8, e dopo 4...c6 5.axb5 cxb5 la grande diagonale è aperta (vedi la posizione successiva). Dopo 4...b4 il Bianco riprende semplicemente in c4 con un'ottima partita." },
+    {id: "move-qga",
+      set: "train",
+      type: "move",
+      kind: "Trova la mossa",
+      from: "Gambetto di Donna accettato: 1.d4 d5 2.c4 dxc4 3.e3 b5 4.a4 c6 5.axb5 cxb5",
+      pre: "d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5",
+      fen: "rnbqkbnr/p3pppp/8/1p6/2pP4/4P3/1P3PPP/RNBQKBNR w KQkq - 0 6",
+      sol: ["Qf3"],
+      prompt: "Muove il Bianco. La catena di pedoni nera è stata smembrata. Cosa si è aperto?",
+      hint: "Guarda la grande diagonale chiara da f3 ad a8.",
+      explain: "6.Qf3! Il pedone c6 non c'è più, quindi la donna attacca la torre in a8 e niente può interporsi senza danni: 6...Nc6 7.Qxc6+ e 6...Bb7 7.Qxb7 perdono entrambe un pezzo. È una delle trappole d'apertura più antiche, e discende direttamente dal piano di attaccare la base della catena." },
+    {id: "plan-italian",
+      set: "train",
+      type: "plan",
+      kind: "Qual è il piano?",
+      from: "Partita Italiana, Giuoco Pianissimo: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 Nf6 5.d3 d6 6.O-O O-O 7.Re1 a6 8.Bb3 Ba7 9.h3 h6 10.Nbd2 Re8",
+      pre: "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7 h3 h6 Nbd2 Re8",
+      fen: "r1bqr1k1/bpp2pp1/p1np1n1p/4p3/4P3/1BPP1N1P/PP1N1PP1/R1BQR1K1 w - - 2 11",
+      sol: ["Nf1"],
+      answer: 2,
+      prompt: "Muove il Bianco. Una posizione tranquilla senza niente da attaccare. Cosa deve fare il Bianco?",
+      hint: "Quale pezzo bianco ha meno da fare, e dove vorrebbe stare?",
+      opts: [{"t": "11.d4: apri subito il centro", "move": "d4", "why": "Troppo presto. Dopo 11...exd4 12.cxd4 Nxd4! 13.Nxd4 Bxd4 il Nero ha vinto un pedone, perché l'alfiere in a7 puntava su d4 fin dall'inizio. La rottura centrale richiede più preparazione."}, {"t": "11.g4: inizia un attacco di pedoni contro il re", "move": "g4", "why": "Il tuo stesso re vive dietro quei pedoni. Il Nero risponde 11...Na5, eliminando il tuo alfiere migliore, e poi ...h5 apre la tua ala di re, non quella del Nero. Gli attacchi di pedoni appartengono alle posizioni con arrocchi opposti."}, {"t": "11.Nf1: porta il cavallo in g3", "move": "Nf1", "why": "Il cavallo in d2 è il pezzo peggiore del Bianco: non ha case in avanti e blocca l'alfiere in c1. Passando per f1 raggiunge g3, dove difende e4 e guarda f5, e l'alfiere è di nuovo libero. È lo stesso viaggio che il cavallo fa nella Partita Spagnola, e qui è la prima scelta del motore."}],
+      explain: "Il cavallo in d2 è il pezzo peggiore del Bianco: non ha case in avanti e blocca l'alfiere in c1. Passando per f1 raggiunge g3, dove difende e4 e guarda f5, e l'alfiere è di nuovo libero. È lo stesso viaggio che il cavallo fa nella Partita Spagnola, e qui è la prima scelta del motore." },
+    {id: "plan-qgd",
+      set: "train",
+      type: "plan",
+      kind: "Qual è il piano?",
+      from: "Gambetto di Donna rifiutato, Difesa ortodossa: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 Nbd7 7.Rc1 c6 8.Bd3",
+      pre: "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Rc1 c6 Bd3",
+      fen: "r1bq1rk1/pp1nbppp/2p1pn2/3p2B1/2PP4/2NBPN2/PP3PPP/2RQK2R b K - 1 8",
+      sol: ["dxc4"],
+      answer: 0,
+      prompt: "Muove il Nero. Il Nero è solido ma ristretto, e l'alfiere in c8 non ha mosse. Qual è il piano?",
+      hint: "Quando sei a corto di spazio, ogni cambio dà più spazio ai pezzi che restano.",
+      opts: [{"t": "8...dxc4 e poi ...Nd5: cambia i pezzi per liberare la posizione", "move": "dxc4", "why": "Dopo 8...dxc4 9.Bxc4 Nd5 il Nero offre il cambio degli alfieri, e di solito anche di una coppia di cavalli in c3. Con meno pezzi la posizione ristretta è facile da gestire, e seguirà ...e5 per far uscire l'alfiere in c8. È nota come la manovra liberatoria di Capablanca. La presa in c4 aspetta che l'alfiere bianco si sia mosso, così deve muoversi due volte."}, {"t": "8...Ne4: metti subito il cavallo sulla casa centrale", "move": "Ne4", "why": "Qui perde semplicemente un pedone: 9.Nxe4 dxe4 10.Bxe7 Qxe7 11.Bxe4. L'idea di cambiare i pezzi è giusta, ma il cavallo in e4 non è sostenuto."}, {"t": "8...b6: sviluppa l'alfiere in b7", "move": "b6", "why": "Giocabile, ma non risolve il problema. Dopo 9.cxd5 exd5 l'alfiere in b7 è chiuso dietro il suo stesso pedone in c6, e quel pedone è un bersaglio sulla colonna c semiaperta. Il motore preferisce 8...dxc4 di circa un quarto di pedone."}],
+      explain: "Dopo 8...dxc4 9.Bxc4 Nd5 il Nero offre il cambio degli alfieri, e di solito anche di una coppia di cavalli in c3. Con meno pezzi la posizione ristretta è facile da gestire, e seguirà ...e5 per far uscire l'alfiere in c8. È nota come la manovra liberatoria di Capablanca. La presa in c4 aspetta che l'alfiere bianco si sia mosso, così deve muoversi due volte." },
+    {id: "plan-smyslov",
+      set: "train",
+      type: "plan",
+      kind: "Qual è il piano?",
+      from: "Smyslov – Rudakovsky, Campionato dell'URSS, Mosca 1945. Posizione dopo 14...Qxc4",
+      pre: "e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 d6 Be2 Be7 O-O O-O Be3 Nc6 f4 Qc7 Qe1 Nxd4 Bxd4 e5 Be3 Be6 f5 Bc4 Bxc4 Qxc4",
+      fen: "r4rk1/pp2bppp/3p1n2/4pP2/2q1P3/2N1B3/PPP3PP/R3QRK1 w - - 0 15",
+      sol: ["Bg5"],
+      answer: 1,
+      prompt: "Muove il Bianco. Il Nero ha giocato ...e5 e gli alfieri campochiaro sono stati cambiati. Qual è il piano del Bianco?",
+      hint: "Trova la casa nella metà del Nero che nessun pedone nero può controllare. Quale pezzo nero la protegge ancora?",
+      opts: [{"t": "15.Nd5: occupa subito il buco", "move": "Nd5", "why": "Casa giusta, momento sbagliato. Dopo 15...Nxd5 16.exd5 in d5 c'è un pedone bianco, il buco è sparito e il pedone c2 è debole. Prima elimina il pezzo che controlla la casa."}, {"t": "15.Bg5 e Bxf6, poi Nd5: elimina il difensore di d5", "move": "Bg5", "why": "La casa d5 è un buco, e il cavallo in f6 è il suo unico difensore ora che l'alfiere campochiaro nero non c'è più. Smyslov giocò 15.Bg5 Rfe8 16.Bxf6 Bxf6 17.Nd5. Il cavallo non poté mai essere scacciato né cambiato, l'alfiere nero rimasto era bloccato dai suoi stessi pedoni, e il Bianco vinse sull'ala di re in 29 mosse."}, {"t": "15.g4: attacca l'ala di re con i pedoni", "move": "g4", "why": "Lascia un pedone dopo 15...Nxe4, e indebolisce il tuo stesso re, che sta sullo stesso lato. L'attacco verrà più tardi, quando il cavallo si sarà stabilito in d5."}],
+      explain: "La casa d5 è un buco, e il cavallo in f6 è il suo unico difensore ora che l'alfiere campochiaro nero non c'è più. Smyslov giocò 15.Bg5 Rfe8 16.Bxf6 Bxf6 17.Nd5. Il cavallo non poté mai essere scacciato né cambiato, l'alfiere nero rimasto era bloccato dai suoi stessi pedoni, e il Bianco vinse sull'ala di re in 29 mosse." },
+    {id: "plan-nimzo",
+      set: "train",
+      type: "plan",
+      kind: "Qual è il piano?",
+      from: "Difesa Nimzo-indiana, Variante Sämisch: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.a3 Bxc3+ 5.bxc3 c5 6.e3 Nc6 7.Bd3 O-O 8.Ne2 b6 9.e4 Ne8 10.O-O",
+      pre: "d4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3 c5 e3 Nc6 Bd3 O-O Ne2 b6 e4 Ne8 O-O",
+      fen: "r1bqnrk1/p2p1ppp/1pn1p3/2p5/2PPP3/P1PB4/4NPPP/R1BQ1RK1 b - - 2 10",
+      sol: ["Ba6"],
+      answer: 2,
+      prompt: "Muove il Nero. Il Bianco ha la coppia degli alfieri e un grande centro. Cosa ha il Nero, e come deve sfruttarlo?",
+      hint: "Guarda i pedoni doppiati del Bianco. Quale di loro non può più essere difeso da un altro pedone?",
+      opts: [{"t": "10...f5: contesta subito il centro", "move": "f5", "why": "Apre la posizione per i due alfieri del Bianco: 11.exf5 exf5 ed entrambi prendono vita. ...f5 è una mossa utile in questa linea, ma come blocco dopo che il Bianco ha giocato f4, non come modo per aprire il gioco."}, {"t": "10...Bb7: metti l'alfiere sulla grande diagonale", "move": "Bb7", "why": "Naturale, ma punta su e4, che è ben difeso. Il bersaglio è altrove. Il motore la valuta quasi mezzo pedone sotto la mossa migliore."}, {"t": "10...Ba6, poi ...Na5 e ...Rc8: concentra i pezzi sul pedone c4", "move": "Ba6", "why": "Il pedone in c4 è fisso, non può essere difeso da un altro pedone e sta sul colore del tuo alfiere. Alfiere in a6, cavallo in a5, torre in c8 e, se serve, l'altro cavallo in d6: quattro attaccanti. Il Bianco deve sbrigarsi con f4–f5 sull'ala di re prima che il pedone cada. Un pedone debole ti dà un piano proprio come una casa debole."}],
+      explain: "Il pedone in c4 è fisso, non può essere difeso da un altro pedone e sta sul colore del tuo alfiere. Alfiere in a6, cavallo in a5, torre in c8 e, se serve, l'altro cavallo in d6: quattro attaccanti. Il Bianco deve sbrigarsi con f4–f5 sull'ala di re prima che il pedone cada. Un pedone debole ti dà un piano proprio come una casa debole." },
+    {id: "move-dark",
+      set: "train",
+      type: "move",
+      kind: "Trova la mossa",
+      from: "Una posizione costruita. Il Nero ha giocato ...g6 e l'alfiere camposcuro è stato cambiato.",
+      fen: "2r2rk1/ppqb1p1p/2n1p1p1/3pP1B1/8/5N2/PPPQ1PPP/1K1R3R w - - 0 1",
+      sol: ["Bf6"],
+      prompt: "Muove il Bianco. Le case scure intorno al re nero non hanno difensori. Sfruttale.",
+      hint: "La tua donna vuole arrivare in h6, e uno dei tuoi pezzi è d'intralcio. Dove può andare quel pezzo per aiutare l'attacco?",
+      explain: "1.Bf6! L'alfiere si piazza sul buco in f6 e libera la strada per Qh6 seguito da Qg7 matto. Il Nero può fermarlo solo cedendo molto materiale: dopo 1...Qd8 2.Qh6 Qxf6 3.exf6 il matto in g7 resta comunque imparabile. I pedoni in f7, g6 e h7 sembrano solidi, ma senza un alfiere in g7 le case tra di loro appartengono al Bianco." },
+    {id: "plan-najdorf",
+      set: "train",
+      type: "plan",
+      kind: "Qual è il piano?",
+      from: "Siciliana Najdorf, Attacco inglese: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be3 e6 7.f3 b5 8.Qd2 Nbd7 9.O-O-O Bb7",
+      pre: "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e6 f3 b5 Qd2 Nbd7 O-O-O Bb7",
+      fen: "r2qkb1r/1b1n1ppp/p2ppn2/1p6/3NP3/2N1BP2/PPPQ2PP/2KR1B1R w kq - 4 10",
+      sol: ["g4"],
+      answer: 1,
+      prompt: "Muove il Bianco. Il Bianco ha arroccato lungo e il re nero andrà sull'ala di re. Qual è il piano?",
+      hint: "Il tuo re non sta più dietro il pedone g e il pedone h.",
+      opts: [{"t": "10.Be2: completa lo sviluppo con calma", "move": "Be2", "why": "Sviluppare raramente è sbagliato, ma questa posizione è una corsa. Dopo 10...b4 11.Na4 d5 il Nero ha preso l'iniziativa, e l'alfiere in e2 non ha fatto nulla per aiutare il tuo attacco. Il motore preferisce 10.g4 di quasi un pedone."}, {"t": "10.g4: inizia l'attacco di pedoni con g4–g5 e h4", "move": "g4", "why": "Con gli arrocchi opposti, i pedoni davanti al re avversario sono bersagli e i tuoi pedoni dell'ala di re sono liberi di avanzare. 10.g4 minaccia g5, scacciando il cavallo che difende l'ala di re nera e la casa d5. Il Nero farà lo stesso sul lato di donna con ...b4, quindi ogni mossa conta. È la prima scelta del motore."}, {"t": "10.f4: prepara e5 al centro", "move": "f4", "why": "Hai già speso una mossa per f3, quindi questa perde tempo, e lascia il pedone e4 poco protetto: l'alfiere in b7 e i cavalli possono concentrarsi su di lui con ...Nc5 e ...b4. Il motore la valuta circa due pedoni sotto 10.g4."}],
+      explain: "Con gli arrocchi opposti, i pedoni davanti al re avversario sono bersagli e i tuoi pedoni dell'ala di re sono liberi di avanzare. 10.g4 minaccia g5, scacciando il cavallo che difende l'ala di re nera e la casa d5. Il Nero farà lo stesso sul lato di donna con ...b4, quindi ogni mossa conta. È la prima scelta del motore." },
+    {id: "move-reti",
+      set: "train",
+      type: "move",
+      kind: "Trova la mossa",
+      from: "Réti – Tartakower, Vienna 1910. Posizione dopo 8...Nxe4",
+      pre: "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Qd3 e5 dxe5 Qa5+ Bd2 Qxe5 O-O-O Nxe4",
+      fen: "rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9",
+      sol: ["Qd8+", "Kxd8", "Bg5+", "Kc7", "Bd8#"],
+      prompt: "Muove il Bianco. Il Nero ha appena vinto un cavallo, ma il re è ancora in e8 e la torre bianca è sulla colonna d aperta. Chiudi la partita.",
+      hint: "Costringi il re sulla colonna d. Poi una mossa d'alfiere scopre la torre.",
+      explain: "9.Qd8+! Kxd8 10.Bg5+ è uno scacco doppio di alfiere e torre, quindi il re deve muoversi: 10...Kc7 11.Bd8 matto, oppure 10...Ke8 11.Rd8 matto. Il Nero ha passato l'apertura a muovere la donna e a prendere materiale mentre il Bianco arroccava. Colonna aperta, re non arroccato, vantaggio di sviluppo: gli stessi tre segnali della partita di Morphy." }
+  ];
+
+  var QUIZ = [
+    {q: "L'apertura è finita e non c'è niente da attaccare. Cosa dovresti guardare per primo?",
+      opts: ["L'ultima mossa dell'avversario, per vedere se puoi attaccare il pezzo che si è mosso", "Sicurezza del re, struttura pedonale, il pezzo peggio piazzato e le case deboli", "L'orologio"],
+      answer: 1,
+      explain: "Queste quattro caratteristiche cambiano lentamente, quindi un piano costruito su di esse dura. La sicurezza del re viene per prima: se un re è in pericolo, il resto conta poco." },
+    {q: "Il centro è bloccato da catene di pedoni. Su quale lato della scacchiera dovresti giocare di solito?",
+      opts: ["Il lato verso cui punta la tua catena di pedoni", "Il lato verso cui punta la catena di pedoni dell'avversario", "Sempre sull'ala di re"],
+      answer: 0,
+      explain: "La tua catena ti dà spazio in più sul lato verso cui punta. Il modo abituale di fare progressi lì è un'avanzata di pedone contro la base della catena avversaria, come ...c5 nella Francese o ...f5 nell'Est-indiana." },
+    {q: "Hai trovato un buco in d5 e hai un cavallo pronto ad andarci. Cosa devi controllare prima che salti dentro?",
+      opts: ["Che la tua donna sia difesa", "Che dia scacco", "Quali pezzi avversari possono ancora contendere la casa, e se puoi cambiarli prima"],
+      answer: 2,
+      explain: "Se il cavallo può essere semplicemente cambiato e devi riprendere con un pedone, il buco sparisce. Smyslov prima cambiò il cavallo in f6 e solo dopo mise il suo cavallo in d5." },
+    {q: "Entrambi i lati hanno arroccato sull'ala di re. Quando è un buon piano un attacco di pedoni davanti al tuo stesso re?",
+      opts: ["Ogni volta che l'avversario ha giocato ...h6", "Raramente: di solito solo quando il centro è chiuso o saldamente sotto il tuo controllo", "Ogni volta che ti annoi"],
+      answer: 1,
+      explain: "Quei pedoni sono la protezione del tuo re. Con gli arrocchi opposti sono liberi di avanzare. Sullo stesso lato, prima ti serve un centro chiuso o sicuro, perché la risposta standard a un attacco sull'ala è un contrattacco al centro." },
+    {q: "La tua posizione è solida ma ristretta. Quali cambi ti aiutano?",
+      opts: ["Nessuno: tieni tutti i pezzi", "Solo il cambio delle donne", "Quasi ogni cambio di pezzi, perché quelli che restano hanno più spazio"],
+      answer: 2,
+      explain: "Il lato ristretto soffre perché i suoi pezzi si intralciano a vicenda. Per lo stesso motivo il lato con più spazio dovrebbe evitare i cambi." }
+  ];
+
+  /* ---------- Board component ---------- */
+  function Board(el, opts) {
+    this.el = el;
+    this.orientation = 'w';
+    this.game = null;
+    this.selected = null;
+    this.last = null;
+    this.hint = null;
+    this.interactive = false;
+    this.onMove = opts.onMove || null;
+    this.squares = {};
+    this.build();
+    this.initDrag();
+  }
+  Board.prototype.build = function () {
+    var self = this, r, f, sq, btn;
+    this.el.innerHTML = '';
+    this.squares = {};
+    for (r = 0; r < 8; r++) {
+      for (f = 0; f < 8; f++) {
+        var file = this.orientation === 'w' ? f : 7 - f;
+        var rank = this.orientation === 'w' ? 8 - r : r + 1;
+        sq = FILES.charAt(file) + rank;
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sq ' + (((file + rank) % 2 === 0) ? 'light' : 'dark');
+        btn.setAttribute('data-sq', sq);
+        btn.setAttribute('role', 'gridcell');
+        btn.tabIndex = (r === 7 && f === 0) ? 0 : -1;
+        btn.addEventListener('click', (function (s) { return function () { self.clickSquare(s); }; })(sq));
+        btn.addEventListener('keydown', (function (s) { return function (e) { self.keyNav(e, s); }; })(sq));
+        this.el.appendChild(btn);
+        this.squares[sq] = btn;
+      }
+    }
+  };
+  Board.prototype.initDrag = function () {
+    var self = this, drag = null;
+    function sqAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      while (el && el !== self.el && !(el.getAttribute && el.getAttribute('data-sq'))) el = el.parentNode;
+      return (el && el !== self.el) ? el.getAttribute('data-sq') : null;
+    }
+    this.el.addEventListener('pointerdown', function (e) {
+      if (!self.interactive || !self.game || e.button !== 0) return;
+      var sq = sqAt(e.clientX, e.clientY);
+      if (!sq) return;
+      var p = self.game.get(sq);
+      if (!p || p.color !== self.game.turn()) return;
+      drag = { from: sq, x: e.clientX, y: e.clientY, ghost: null, moved: false };
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (!drag.moved) {
+        if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return;
+        drag.moved = true;
+        self.selected = drag.from;
+        self.render();
+        var src = self.squares[drag.from], pc = src.querySelector('.pc');
+        var g = document.createElement('div');
+        g.className = 'drag-ghost';
+        g.innerHTML = pc.outerHTML;
+        g.style.fontSize = window.getComputedStyle(src).fontSize;
+        document.body.appendChild(g);
+        drag.ghost = g;
+        pc.style.opacity = '0.25';
+      }
+      e.preventDefault();
+      drag.ghost.style.left = e.clientX + 'px';
+      drag.ghost.style.top = e.clientY + 'px';
+    }, { passive: false });
+    function end(e) {
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      if (!d.moved) return;
+      if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+      var swallow = function (ev) { ev.stopPropagation(); self.el.removeEventListener('click', swallow, true); };
+      self.el.addEventListener('click', swallow, true);
+      setTimeout(function () { self.el.removeEventListener('click', swallow, true); }, 0);
+      var to = e.type === 'pointerup' ? sqAt(e.clientX, e.clientY) : null;
+      var ok = false, legal, i;
+      if (to && to !== d.from) {
+        legal = self.game.moves({ square: d.from, verbose: true });
+        for (i = 0; i < legal.length; i++) if (legal[i].to === to) ok = true;
+      }
+      self.selected = null;
+      self.render();
+      if (ok && self.onMove) self.onMove(d.from, to);
+    }
+    document.addEventListener('pointerup', end);
+    document.addEventListener('pointercancel', end);
+  };
+  Board.prototype.keyNav = function (e, sq) {
+    var dx = 0, dy = 0;
+    if (e.key === 'ArrowLeft') dx = -1; else if (e.key === 'ArrowRight') dx = 1;
+    else if (e.key === 'ArrowUp') dy = 1; else if (e.key === 'ArrowDown') dy = -1;
+    else return;
+    e.preventDefault();
+    if (this.orientation === 'b') { dx = -dx; dy = -dy; }
+    var f = FILES.indexOf(sq.charAt(0)) + dx, r = parseInt(sq.charAt(1), 10) + dy;
+    if (f < 0 || f > 7 || r < 1 || r > 8) return;
+    var next = this.squares[FILES.charAt(f) + r];
+    var k;
+    for (k in this.squares) { if (this.squares.hasOwnProperty(k)) this.squares[k].tabIndex = -1; }
+    next.tabIndex = 0;
+    next.focus();
+  };
+  Board.prototype.flip = function () {
+    this.orientation = this.orientation === 'w' ? 'b' : 'w';
+    this.build();
+    this.render();
+  };
+  Board.prototype.set = function (game, last) {
+    this.game = game;
+    this.last = last || null;
+    this.selected = null;
+    this.hint = null;
+    this.render();
+  };
+  Board.prototype.render = function () {
+    if (!this.game) return;
+    var targets = {}, k, i, moves;
+    if (this.selected) {
+      moves = this.game.moves({ square: this.selected, verbose: true });
+      for (i = 0; i < moves.length; i++) targets[moves[i].to] = true;
+    }
+    for (k in this.squares) {
+      if (!this.squares.hasOwnProperty(k)) continue;
+      var btn = this.squares[k];
+      var p = this.game.get(k);
+      var cls = btn.className.split(' ').slice(0, 2).join(' ');
+      if (this.last && (this.last.from === k || this.last.to === k)) cls += ' last';
+      if (this.selected === k) cls += ' sel';
+      if (this.hint && this.hint.indexOf(k) !== -1) cls += ' hint';
+      if (targets[k]) cls += ' target' + (p ? ' occ' : '');
+      btn.className = cls;
+      var html = '';
+      if (p) html += '<span class="pc ' + p.color + '" aria-hidden="true">' + GLYPH[p.color][p.type] + '</span>';
+      var file = k.charAt(0), rank = k.charAt(1);
+      var bottomRank = this.orientation === 'w' ? '1' : '8';
+      var leftFile = this.orientation === 'w' ? 'a' : 'h';
+      if (rank === bottomRank) html += '<span class="co f" aria-hidden="true">' + file + '</span>';
+      if (file === leftFile) html += '<span class="co r" aria-hidden="true">' + rank + '</span>';
+      btn.innerHTML = html;
+      btn.setAttribute('aria-label', k + (p ? ', ' + (p.color === 'w' ? 'bianco ' : 'nero ') + NAME[p.type] : ', vuota') + (targets[k] ? ', mossa legale' : ''));
+    }
+  };
+  Board.prototype.clickSquare = function (sq) {
+    if (!this.interactive || !this.game) return;
+    var p = this.game.get(sq);
+    if (this.selected) {
+      if (sq === this.selected) { this.selected = null; this.render(); return; }
+      var legal = this.game.moves({ square: this.selected, verbose: true });
+      var i, found = null;
+      for (i = 0; i < legal.length; i++) if (legal[i].to === sq) { found = legal[i]; break; }
+      if (found) {
+        var from = this.selected;
+        this.selected = null;
+        if (this.onMove) this.onMove(from, sq);
+        return;
+      }
+    }
+    if (p && p.color === this.game.turn()) { this.selected = sq; } else { this.selected = null; }
+    this.render();
+  };
+
+  function sanFor(game, from, to) {
+    var t = new Chess(game.fen());
+    var m = t.move({ from: from, to: to, promotion: 'q' });
+    return m ? m.san : null;
+  }
+  function setFb(el, text, kind) {
+    el.className = 'feedback' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+  }
+
+  function byId(id) { return document.getElementById(id); }
+  function listFor(set) { var out = [], i; for (i = 0; i < POSITIONS.length; i++) if (POSITIONS[i].set === set) out.push(POSITIONS[i]); return out; }
+  var LEARN = listFor('learn'), TRAIN = listFor('train');
+  function sideOf(fen) { return fen.split(' ')[1]; }
+  function sideName(c) { return c === 'w' ? 'Bianco' : 'Nero'; }
+  /* Numbered move text starting from any position, e.g. "5...d5 6.Bd3". */
+  function numbered(fen, list, upto, highlightIndex) {
+    var parts = fen.split(' '), black = parts[1] === 'b', n = parseInt(parts[5], 10) || 1, out = [], i;
+    for (i = 0; i < upto; i++) {
+      var txt = (black ? (i === 0 ? n + '...' : '') : n + '.') + list[i];
+      if (i === highlightIndex) txt = '<span class="cur">' + txt + '</span>';
+      out.push(txt);
+      if (black) n++;
+      black = !black;
+    }
+    return out.join(' ');
+  }
+  function orient(board, color) {
+    if (board.orientation !== color) { board.orientation = color; board.build(); }
+  }
+
+  /* ---------- Learn ---------- */
+  var L = { idx: 0, step: 0, game: null };
+  var learnBoard = new Board(byId('learnBoard'), {});
+  function buildLearnTabs() {
+    var ul = byId('learnTabs'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < LEARN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.textContent = LEARN[i].tab;
+      b.setAttribute('aria-pressed', L.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Show: ' + LEARN[i].tab);
+      b.addEventListener('click', (function (n) { return function () { showLearn(n, true); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function renderLearn() {
+    var item = LEARN[L.idx], g = new Chess(item.fen), last = null, i;
+    for (i = 0; i < L.step; i++) last = g.move(item.sol[i]);
+    L.game = g;
+    learnBoard.set(g, last);
+    byId('learnTitle').textContent = item.title;
+    byId('learnFrom').textContent = item.from;
+    setFb(byId('learnText'), item.notes[L.step], L.step === item.sol.length ? 'good' : '');
+    byId('learnMoves').innerHTML = numbered(item.fen, item.sol, L.step, L.step - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' muove<\/span>';
+    byId('learnPrev').disabled = L.step === 0;
+    byId('learnNext').disabled = L.step >= item.sol.length;
+  }
+  function showLearn(n, focus) {
+    L.idx = n;
+    L.step = 0;
+    orient(learnBoard, sideOf(LEARN[n].fen));
+    buildLearnTabs();
+    renderLearn();
+    if (focus) { var pressed = document.querySelector('#learnTabs button[aria-pressed="true"]'); if (pressed) pressed.focus(); }
+  }
+  byId('learnPrev').addEventListener('click', function () { if (L.step > 0) { L.step--; renderLearn(); } });
+  byId('learnNext').addEventListener('click', function () { if (L.step < LEARN[L.idx].sol.length) { L.step++; renderLearn(); } });
+  byId('learnFlip').addEventListener('click', function () { learnBoard.flip(); });
+
+  /* ---------- Train: find the move ---------- */
+  var T = { idx: 0, ply: 0, game: null, mistakes: 0, hintStage: 0, busy: false, finished: false, solved: {}, shown: {}, timer: null };
+  var trainBoard = new Board(byId('trainBoard'), { onMove: trainMove });
+  var trainFb = byId('trainFeedback');
+  function buildPosPicker() {
+    var ul = byId('posPicker'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < TRAIN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn' + (T.solved[TRAIN[i].id] ? ' done' : '');
+      b.textContent = String(i + 1);
+      b.setAttribute('aria-pressed', T.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Position ' + (i + 1) + (T.solved[TRAIN[i].id] ? ' (risolta)' : ''));
+      b.addEventListener('click', (function (n) { return function () { startPos(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function updateTrainUI() {
+    var item = TRAIN[T.idx], count = 0, i;
+    byId('trainMoves').innerHTML = numbered(item.fen, item.sol, T.ply, T.ply - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' muove<\/span>';
+    for (i = 0; i < TRAIN.length; i++) if (T.solved[TRAIN[i].id]) count++;
+    byId('trainStats').textContent = 'Risolte: ' + count + ' / ' + TRAIN.length + ' · Tentativi errati qui: ' + T.mistakes;
+  }
+  function startPos(n) {
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[n];
+    T.idx = n;
+    T.ply = 0;
+    T.mistakes = 0;
+    T.hintStage = 0;
+    T.busy = false;
+    T.finished = false;
+    T.game = new Chess(item.fen);
+    orient(trainBoard, sideOf(item.fen));
+    trainBoard.interactive = item.type !== 'plan';
+    trainBoard.set(T.game, null);
+    byId('trainTitle').textContent = 'Posizione ' + (n + 1) + ' su ' + TRAIN.length + ': ' + item.kind;
+    byId('trainFrom').textContent = item.from;
+    byId('trainPrompt').textContent = item.prompt;
+    setFb(trainFb, item.type === 'plan' ? 'Scegli un piano per il ' + sideName(sideOf(item.fen)) + '.' : 'Tocca a te, giochi col ' + sideName(sideOf(item.fen)) + '.', '');
+    buildPlanOpts();
+    buildPosPicker();
+    updateTrainUI();
+  }
+  /* "What's the plan?" positions: three buttons instead of a move on the board. */
+  function buildPlanOpts() {
+    var item = TRAIN[T.idx], ul = byId('planOpts'), i;
+    ul.innerHTML = '';
+    if (item.type !== 'plan') { ul.hidden = true; return; }
+    ul.hidden = false;
+    for (i = 0; i < item.opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn opt';
+      b.textContent = item.opts[i].t;
+      b.addEventListener('click', (function (n) { return function () { choosePlan(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function markPlan() {
+    var item = TRAIN[T.idx], btns = byId('planOpts').getElementsByTagName('button'), i;
+    if (item.type !== 'plan') return;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === item.answer && btns[i].className.indexOf(' right') < 0) btns[i].className += ' right';
+    }
+  }
+  function choosePlan(n) {
+    if (T.finished) return;
+    var item = TRAIN[T.idx], btns = byId('planOpts').getElementsByTagName('button');
+    if (n === item.answer) {
+      var m = T.game.move(item.sol[0]);
+      T.ply = 1;
+      trainBoard.set(T.game, m);
+      finishPos(false);
+    } else {
+      T.mistakes++;
+      btns[n].disabled = true;
+      btns[n].className += ' wrong';
+      setFb(trainFb, 'Non è il piano migliore. ' + item.opts[n].why + ' Provane un altro.', 'bad');
+      updateTrainUI();
+    }
+  }
+  function finishPos(shown) {
+    var item = TRAIN[T.idx];
+    markPlan();
+    T.finished = true;
+    T.busy = false;
+    trainBoard.interactive = false;
+    if (shown) { T.shown[item.id] = true; } else if (!T.shown[item.id]) { T.solved[item.id] = true; }
+    setFb(trainFb, (shown ? 'Soluzione: ' : (T.mistakes ? 'Risolta. ' : 'Risolta al primo tentativo. ')) + (item.type === 'plan' ? numbered(item.fen, item.sol, 1, -1) + '. ' : '') + item.explain, 'good');
+    buildPosPicker();
+    updateTrainUI();
+  }
+  function trainMove(from, to) {
+    if (T.busy || T.finished || TRAIN[T.idx].type === 'plan') return;
+    var item = TRAIN[T.idx], expected = item.sol[T.ply], san = sanFor(T.game, from, to);
+    if (san === expected) {
+      var m = T.game.move(expected);
+      T.ply++;
+      T.hintStage = 0;
+      trainBoard.set(T.game, m);
+      updateTrainUI();
+      if (T.ply >= item.sol.length) { finishPos(false); return; }
+      setFb(trainFb, 'Corretto. ' + sideName(T.game.turn()) + ' risponde…', 'good');
+      T.busy = true;
+      var doReply = function () {
+        T.timer = null;
+        var r = T.game.move(item.sol[T.ply]);
+        T.ply++;
+        T.busy = false;
+        trainBoard.set(T.game, r);
+        updateTrainUI();
+        if (T.ply >= item.sol.length) { finishPos(false); return; }
+        setFb(trainFb, sideName(r.color) + ' ha giocato ' + r.san + '. Ora porta a termine la combinazione.', '');
+      };
+      if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
+    } else {
+      T.mistakes++;
+      trainBoard.set(T.game, trainBoard.last);
+      setFb(trainFb, (san || 'La mossa') + ' non è la mossa giusta qui. Riprova, oppure premi Suggerimento.', 'bad');
+      updateTrainUI();
+    }
+  }
+  byId('hintBtn').addEventListener('click', function () {
+    if (T.busy || T.finished) return;
+    var item = TRAIN[T.idx], t = new Chess(T.game.fen()), m = t.move(item.sol[T.ply]);
+    if (item.type === 'plan') { setFb(trainFb, 'Suggerimento: ' + item.hint, ''); return; }
+    if (T.hintStage === 0) {
+      setFb(trainFb, 'Suggerimento: ' + (T.ply === 0 ? item.hint : 'Continua con la mossa più forzante.'), '');
+      T.hintStage = 1;
+    } else {
+      trainBoard.hint = [m.from];
+      trainBoard.render();
+      setFb(trainFb, 'Suggerimento: muovi il pezzo — ' + NAME[m.piece] + ' in ' + m.from + '.', '');
+    }
+  });
+  byId('solveBtn').addEventListener('click', function () {
+    if (T.finished) return;
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[T.idx], last = trainBoard.last;
+    while (T.ply < item.sol.length) { last = T.game.move(item.sol[T.ply]); T.ply++; }
+    trainBoard.set(T.game, last);
+    finishPos(true);
+  });
+  byId('retryBtn').addEventListener('click', function () { startPos(T.idx); });
+  byId('flipBtn').addEventListener('click', function () { trainBoard.flip(); });
+  byId('nextPosBtn').addEventListener('click', function () { startPos((T.idx + 1) % TRAIN.length); });
+
+  /* ---------- Quiz (multiple choice) ---------- */
+  var Q = { i: 0, score: 0, answered: 0, locked: false };
+  var quizFb = byId('quizFeedback');
+  function updateScore() { byId('quizScore').textContent = 'Punteggio: ' + Q.score + ' / ' + Q.answered; }
+  function loadQuestion() {
+    var item = QUIZ[Q.i], ul = byId('quizOpts'), i;
+    Q.locked = false;
+    byId('quizTitle').textContent = 'Domanda ' + (Q.i + 1) + ' su ' + QUIZ.length;
+    byId('quizPrompt').textContent = item.q;
+    ul.innerHTML = '';
+    for (i = 0; i < item.opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn opt';
+      b.textContent = item.opts[i];
+      b.addEventListener('click', (function (n) { return function () { answer(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+    setFb(quizFb, 'Scegli una risposta.', '');
+    byId('quizNext').disabled = true;
+    byId('quizNext').textContent = Q.i === QUIZ.length - 1 ? 'Vedi il risultato' : 'Domanda successiva';
+    updateScore();
+  }
+  function answer(n) {
+    if (Q.locked) return;
+    var item = QUIZ[Q.i], btns = byId('quizOpts').getElementsByTagName('button'), ok = n === item.answer, i;
+    Q.locked = true;
+    Q.answered++;
+    if (ok) Q.score++;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === item.answer) btns[i].className += ' right';
+      else if (i === n) btns[i].className += ' wrong';
+    }
+    setFb(quizFb, (ok ? 'Corretto. ' : 'Non proprio. ') + item.explain, ok ? 'good' : 'bad');
+    byId('quizNext').disabled = false;
+    updateScore();
+  }
+  byId('quizNext').addEventListener('click', function () {
+    if (Q.i < QUIZ.length - 1) { Q.i++; loadQuestion(); return; }
+    var pct = Math.round(100 * Q.score / QUIZ.length);
+    byId('quizTitle').textContent = 'Quiz completato';
+    byId('quizPrompt').textContent = '';
+    byId('quizOpts').innerHTML = '';
+    setFb(quizFb, 'Hai totalizzato ' + Q.score + ' / ' + QUIZ.length + ' (' + pct + '%). ' + (pct === 100 ? 'Eccellente. Ora prova entrambi i lati della struttura nelle tue partite.' : 'Dai un\'altra occhiata alle posizioni modello, poi riprova.'), pct >= 70 ? 'good' : '');
+    byId('quizNext').disabled = true;
+  });
+  byId('quizRestart').addEventListener('click', function () { Q.i = 0; Q.score = 0; Q.answered = 0; loadQuestion(); });
+
+  /* ---------- Init ---------- */
+  showLearn(0, false);
+  startPos(0);
+  loadQuestion();
+
+  window.EKSPlan = { POSITIONS: POSITIONS, QUIZ: QUIZ, state: { L: L, T: T, Q: Q } };
+})();
+</script>
+</body>
+</html>
