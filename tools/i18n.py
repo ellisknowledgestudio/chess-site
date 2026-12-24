@@ -24,8 +24,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://chess.ellisknowledgestudio.com"
 # Order = the order languages are rolled out in. Add a language here to start it.
 LANGS = [("es", "Español"), ("fr", "Français"), ("el", "Ελληνικά"),
-         ("de", "Deutsch"), ("it", "Italiano"), ("nl", "Nederlands"), ("pt", "Português"),
-         ("pl", "Polski")]
+         ("de", "Deutsch"), ("it", "Italiano"), ("pt", "Português")]
+# Dutch (nl) and Polish (pl) dropped from the chess site, James 24 Dec 2026.
 LANG_NAMES = dict(LANGS + [("en", "English")])
 CODES = [c for c, _ in LANGS]
 SKIP_DIRS = {".git", ".github", "tools", "docs", "node_modules"}
