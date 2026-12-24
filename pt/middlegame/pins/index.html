@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="eks-i18n" content="pt; source c263c9e60c89">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cravadas — Ellis Knowledge Studio Xadrez</title>
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/pt/middlegame/pins/">
+<link rel="alternate" hreflang="en" href="https://chess.ellisknowledgestudio.com/middlegame/pins/">
+<link rel="alternate" hreflang="es" href="https://chess.ellisknowledgestudio.com/es/middlegame/pins/">
+<link rel="alternate" hreflang="fr" href="https://chess.ellisknowledgestudio.com/fr/middlegame/pins/">
+<link rel="alternate" hreflang="el" href="https://chess.ellisknowledgestudio.com/el/middlegame/pins/">
+<link rel="alternate" hreflang="de" href="https://chess.ellisknowledgestudio.com/de/middlegame/pins/">
+<link rel="alternate" hreflang="it" href="https://chess.ellisknowledgestudio.com/it/middlegame/pins/">
+<link rel="alternate" hreflang="pt" href="https://chess.ellisknowledgestudio.com/pt/middlegame/pins/">
+<link rel="alternate" hreflang="x-default" href="https://chess.ellisknowledgestudio.com/middlegame/pins/">
+<meta name="description" content="Aprenda as cravadas no xadrez: cravadas absolutas e relativas, como acumular pressão sobre uma peça cravada, por que uma peça cravada não defende nada e como quebrar ou escapar de uma cravada. Seis posições-modelo, dez exercícios de encontrar o lance verificados com o Stockfish e um quiz rápido. Grátis, no seu navegador.">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f1e7;
+  --surface: #fffdf8;
+  --ink: #1f2328;
+  --muted: #5d6470;
+  --line: #e2d9c8;
+  --accent: #8a5a2b;
+  --accent-ink: #ffffff;
+  --accent-soft: #f1e4d2;
+  --good: #2f7d4f;
+  --good-soft: #e3f2e8;
+  --bad: #b3402e;
+  --bad-soft: #f7e3df;
+  --sq-light: #efd9b4;
+  --sq-dark: #b58863;
+  --sq-sel: #f4e46a;
+  --sq-last: rgba(214, 196, 60, 0.55);
+  --sq-hint: rgba(47, 125, 79, 0.55);
+  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+/* Header and nav */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
+.logo { text-decoration: none; color: var(--ink); line-height: 1.15; }
+.logo strong { display: block; font-family: var(--font-head); font-size: 1.1rem; }
+.logo span { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.site-nav a { text-decoration: none; color: var(--muted); font-size: .92rem; font-weight: 500; }
+.site-nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 40px 0 24px; }
+.eyebrow { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+h2 { font-size: 1.6rem; margin-top: 8px; }
+h3 { font-size: 1.15rem; }
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 720px; margin: 0 0 16px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tags li { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 600; }
+
+section { padding: 28px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.card p { margin: 0 0 8px; }
+.card ul { margin: 0; padding-left: 20px; }
+.moves-inline { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; }
+
+/* Board */
+.board-shell { width: 100%; max-width: 480px; }
+.board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; aspect-ratio: 1 / 1; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; user-select: none; }
+.sq { position: relative; border: 0; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(1.5rem, 8.2vw, 2.6rem); line-height: 1; cursor: pointer; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.sq.light { background: var(--sq-light); }
+.sq.dark { background: var(--sq-dark); }
+.sq.last::before { content: ""; position: absolute; inset: 0; background: var(--sq-last); }
+.sq.sel::before { content: ""; position: absolute; inset: 0; background: var(--sq-sel); opacity: .8; }
+.sq.hint::before { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 4px var(--sq-hint); background: rgba(47,125,79,.18); }
+.sq.target::after { content: ""; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(31,35,40,.28); }
+.sq.target.occ::after { width: 86%; height: 86%; background: transparent; border: 4px solid rgba(31,35,40,.3); }
+.sq .pc { position: relative; z-index: 1; }
+.sq .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.sq .pc.b { color: #111; }
+.sq .co { position: absolute; z-index: 1; font-family: var(--font-body); font-size: .62rem; font-weight: 600; pointer-events: none; }
+.sq .co.f { right: 3px; bottom: 1px; }
+.sq .co.r { left: 3px; top: 1px; }
+.sq.light .co { color: var(--sq-dark); }
+.sq.dark .co { color: var(--sq-light); }
+.board { touch-action: none; }
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; transform: translate(-50%, -50%); line-height: 1; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.drag-ghost .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.drag-ghost .pc.b { color: #111; }
+
+/* Trainer layout */
+.tool { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 24px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.panel h3 { margin-bottom: 6px; }
+.stage-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.stage-row[hidden] { display: none; }
+.stage-row .line-picker { margin: 0; }
+.line-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.btn { font: inherit; font-size: .92rem; font-weight: 600; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 14px; cursor: pointer; min-height: 40px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn.done::after { content: " \2713"; color: var(--good); }
+.btn:disabled { opacity: .5; cursor: default; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.feedback { border-radius: 8px; padding: 10px 14px; margin: 12px 0; background: var(--accent-soft); min-height: 48px; }
+.feedback.good { background: var(--good-soft); color: var(--good); }
+.feedback.bad { background: var(--bad-soft); color: var(--bad); }
+.movelist { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--bg); border-radius: 8px; padding: 10px 12px; min-height: 44px; word-wrap: break-word; }
+.movelist .cur { background: var(--sq-sel); border-radius: 4px; padding: 0 2px; }
+.small { font-size: .88rem; color: var(--muted); }
+.score { font-weight: 600; }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+.links a { display: inline-block; text-decoration: none; background: var(--accent); color: var(--accent-ink); padding: 10px 18px; border-radius: 8px; font-weight: 600; }
+.links a.alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+
+.site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; margin-top: 24px; font-size: .78rem; letter-spacing: .14em; color: var(--muted); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+@media (max-width: 820px) {
+  .tool { grid-template-columns: 1fr; padding: 14px; }
+  .board-shell { margin: 0 auto; }
+}
+/* Middlegame pages */
+.pos-picker .btn { min-width: 44px; padding: 8px 10px; }
+.quiz-card { max-width: 720px; }
+.opts { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.btn.opt { width: 100%; text-align: left; font-weight: 500; }
+.btn.opt:disabled { opacity: 1; }
+.btn.opt.right { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.btn.opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.card ul li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/middlegame/pins/" hreflang="en" lang="en">English</a><a href="/es/middlegame/pins/" hreflang="es" lang="es">Español</a><a href="/fr/middlegame/pins/" hreflang="fr" lang="fr">Français</a><a href="/el/middlegame/pins/" hreflang="el" lang="el">Ελληνικά</a><a href="/de/middlegame/pins/" hreflang="de" lang="de">Deutsch</a><a href="/it/middlegame/pins/" hreflang="it" lang="it">Italiano</a><b>Português</b><span class="lm-note">Notação inglesa: K = rei, Q = dama, R = torre, B = bispo, N = cavalo</span></div></div><!-- LANG-MENU:END -->
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/pt/" aria-label="Início do Ellis Knowledge Studio Xadrez"><strong>Ellis Knowledge Studio</strong><span>Xadrez</span></a>
+    <nav class="site-nav" aria-label="Principal">
+      <ul>
+        <li><a href="/pt/">Início</a></li>
+        <li><a href="/pt/analysis-board.html">Tabuleiro de análise</a></li>
+        <li><a href="/pt/openings-trainer.html">Treinador de aberturas</a></li>
+        <li><a href="/pt/openings/">Guias de aberturas</a></li>
+        <li><a href="/pt/middlegame/" class="current">Meio-jogo</a></li>
+        <li><a href="/pt/checkmate-academy.html">Academia de xeque-mate</a></li>
+        <li><a href="/pt/endgames/">Finais</a></li>
+        <li><a href="/coach/">Treinador com IA</a></li>
+        <li><a href="/junior-coaching.html">Aulas para jovens</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">Meio-jogo · Tática</p>
+      <h1>Cravadas</h1>
+      <p class="lead">Uma cravada prende uma peça no lugar porque há algo mais valioso atrás dela na mesma linha. A peça cravada não pode se mover, ou só pode se mover pagando um preço, e isso a transforma num alvo e numa má defensora. Esta página trata das cravadas absolutas e relativas, de como explorá-las e de como quebrá-las, e depois traz dez posições para você resolver.</p>
+      <ul class="tags" aria-label="Detalhes da página">
+        <li>Tática</li>
+        <li>Nível clube</li>
+        <li>6 posições-modelo</li>
+        <li>10 para resolver</li>
+      </ul>
+    </div>
+
+    <section id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Visão geral</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>O que é</h3>
+          <p>Um bispo, uma torre ou uma dama ataca uma peça inimiga, e uma peça mais valiosa está atrás dela na mesma coluna, fileira ou diagonal. Se a peça de trás é o rei, a cravada é <strong>absoluta</strong>: a peça cravada não pode, pelas regras, sair da linha. Se é qualquer outra peça, a cravada é <strong>relativa</strong>: a peça pode se mover, mas algo se perde atrás dela.</p>
+        </div>
+        <div class="card">
+          <h3>Como explorar uma cravada</h3>
+          <ul>
+            <li><strong>Ataque a peça cravada com um peão.</strong> Ela não pode fugir, então o atacante mais barato a ganha.</li>
+            <li><strong>Acumule pressão.</strong> Acrescente atacantes até que eles sejam mais numerosos que os defensores.</li>
+            <li><strong>Ignore-a como defensora.</strong> Uma peça cravada muitas vezes não protege nada, então capture o que ela parece proteger.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Como sair de uma cravada</h3>
+          <ul>
+            <li>Coloque uma peça no meio, para que haja algo mais barato atrás da peça cravada.</li>
+            <li>Desafie a peça que crava com um peão (...h6 e ...g5, ou a3 e b4).</li>
+            <li>Tire da linha a peça que está atrás.</li>
+            <li>Mova a peça cravada com um xeque ou uma ameaça maior.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Como enxergar um garfo</h3>
+          <ul>
+            <li>Procure duas peças inimigas na mesma linha sem nada entre elas, principalmente numa linha que leva ao rei ou à dama.</li>
+            <li>Verifique as colunas abertas e as grandes diagonais depois de cada troca de peões.</li>
+            <li>Antes de confiar numa cravada relativa, pergunte-se o que a peça cravada poderia fazer se se movesse mesmo assim.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="learn" aria-labelledby="learn-h">
+      <h2 id="learn-h">Aprenda: as cravadas</h2>
+      <p class="small">Escolha uma ideia e avance pelos lances com Próximo. Cada tabuleiro mostra uma posição-modelo.</p>
+      <ul class="line-picker" id="learnTabs" aria-label="Ideias de cravada"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="learnBoard" class="board" role="grid" aria-label="Tabuleiro da posição-modelo"></div>
+        </div>
+        <div class="panel">
+          <h3 id="learnTitle"></h3>
+          <p class="small" id="learnFrom"></p>
+          <div class="feedback" id="learnText" role="status" aria-live="polite"></div>
+          <div class="movelist" id="learnMoves" aria-label="Lances mostrados até agora"></div>
+          <div class="controls">
+            <button class="btn" id="learnPrev" type="button" aria-label="Lance anterior">← Anterior</button>
+            <button class="btn primary" id="learnNext" type="button" aria-label="Próximo lance">Próximo →</button>
+            <button class="btn" id="learnFlip" type="button" aria-label="Girar o tabuleiro">Girar tabuleiro</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="train" aria-labelledby="train-h">
+      <h2 id="train-h">Treine: use a cravada</h2>
+      <p class="small">Dez posições. Jogue o lance no tabuleiro: clique numa peça e depois na casa, ou arraste-a. Se a solução tiver mais de um lance, a resposta é jogada para você. Todas as posições foram verificadas com o Stockfish.</p>
+      <ul class="line-picker pos-picker" id="posPicker" aria-label="Escolha uma posição"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="trainBoard" class="board" role="grid" aria-label="Tabuleiro de treino"></div>
+        </div>
+        <div class="panel">
+          <h3 id="trainTitle"></h3>
+          <p class="small" id="trainFrom"></p>
+          <p id="trainPrompt"></p>
+          <div class="feedback" id="trainFeedback" role="status" aria-live="polite"></div>
+          <div class="movelist" id="trainMoves" aria-label="Lances jogados até agora"></div>
+          <div class="controls">
+            <button class="btn" id="hintBtn" type="button" aria-label="Mostrar uma dica">Dica</button>
+            <button class="btn" id="solveBtn" type="button" aria-label="Mostrar a solução">Mostrar solução</button>
+            <button class="btn" id="retryBtn" type="button" aria-label="Tentar esta posição de novo">Tentar de novo</button>
+            <button class="btn" id="flipBtn" type="button" aria-label="Girar o tabuleiro">Girar tabuleiro</button>
+            <button class="btn primary" id="nextPosBtn" type="button" aria-label="Ir para a próxima posição">Próxima posição</button>
+          </div>
+          <p class="small score" id="trainStats" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" aria-labelledby="quiz-h">
+      <h2 id="quiz-h">Quiz rápido</h2>
+      <div class="card quiz-card">
+        <h3 id="quizTitle"></h3>
+        <p id="quizPrompt"></p>
+        <ul class="opts" id="quizOpts" aria-label="Respostas"></ul>
+        <div class="feedback" id="quizFeedback" role="status" aria-live="polite"></div>
+        <div class="controls">
+          <button class="btn primary" id="quizNext" type="button">Próxima pergunta</button>
+          <button class="btn" id="quizRestart" type="button" aria-label="Recomeçar o quiz">Recomeçar quiz</button>
+        </div>
+        <p class="small score" id="quizScore" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="next" aria-labelledby="next-h">
+      <h2 id="next-h">Continue</h2>
+      <p>Monte qualquer posição desta página no Tabuleiro de análise e experimente os outros lances por conta própria. Garfos e cravadas muitas vezes trabalham juntos: uma peça cravada não consegue lidar com um garfo. Os espetos e os raios X são os próximos da lista de tática.</p>
+      <div class="links">
+        <a href="/pt/analysis-board.html">Tabuleiro de análise →</a> <a class="alt" href="/pt/middlegame/">Central do meio-jogo →</a> <a class="alt" href="/pt/middlegame/forks/">Garfos →</a> <a class="alt" href="/pt/middlegame/making-a-plan/">Fazer um plano →</a> <a class="alt" href="/pt/middlegame/isolated-queens-pawn/">O peão da dama isolado →</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">ELLIS KNOWLEDGE STUDIO · XADREZ · CRAVADAS</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var REPLY_DELAY = (typeof window.EKS_REPLY_DELAY === 'number') ? window.EKS_REPLY_DELAY : 450;
+  var FILES = 'abcdefgh';
+  var GLYPH = { w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' },
+                b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' } };
+  var NAME = { k: 'rei', q: 'dama', r: 'torre', b: 'bispo', n: 'cavalo', p: 'peão' };
+
+  /* ---------- Positions (every FEN and move checked with chess.js; Train positions checked with Stockfish 16 at depth 20) ----------
+     set: 'learn' (model positions, one per tab) or 'train' (find the move).
+     pre: the opening moves that reach the FEN, where the position comes from a real line.
+     sol: the moves in SAN, starting with the side to move. In Train the user plays moves 1, 3, 5... and the replies are automatic. */
+  var POSITIONS = [
+    {"id": "learn-absolute", "set": "learn", "tab": "Absoluta", "title": "A cravada absoluta", "from": "Posição composta. Jogam as brancas.", "fen": "r1bqkb1r/ppp2ppp/3p4/4n3/2B5/2NP4/PPP2PPP/R1BQR1K1 w kq - 0 1", "sol": ["f4", "Be7", "fxe5", "dxe5"], "notes": ["Os cavalos de f3 e c6 foram trocados em e5 e a coluna e está aberta. A torre branca em e1 mira, através do cavalo de e5, o rei em e8. Essa é uma cravada absoluta: a peça de trás é o rei, então o cavalo não pode se mover de jeito nenhum.", "Uma peça cravada é um alvo fixo, então ataque-a com a peça mais barata que você tiver. O peão ataca o cavalo, e o cavalo não pode sair. Esta é a primeira regra das cravadas: ataque a peça cravada com um peão.", "As pretas bloqueiam a coluna e, o que quebra a cravada. Mas é um lance tarde demais, porque o cavalo continua atacado pelo peão.", "As brancas capturam o cavalo.", "As pretas recuperam um peão, mas as brancas ganharam um cavalo por um peão."]},
+    {"id": "learn-relative", "set": "learn", "tab": "Relativa", "title": "A cravada relativa", "from": "Abertura Italiana: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.Nc3 Nf6 5.d3 d6 6.Bg5 O-O?!", "pre": "e4 e5 Nf3 Nc6 Bc4 Bc5 Nc3 Nf6 d3 d6 Bg5 O-O", "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p1B1/2B1P3/2NP1N2/PPP2PPP/R2QK2R w KQ - 2 7", "sol": ["Nd5", "Be6", "Bxf6", "gxf6", "Nh4"], "notes": ["O bispo de g5 crava o cavalo de f6 na dama de d8. Esta é uma cravada relativa: o cavalo pode se mover, mas isso custaria a dama. As pretas rocaram em vez de questionar o bispo com 6...h6.", "Um segundo atacante entra no jogo. O cavalo de f6 agora está atacado duas vezes e defendido duas vezes, mas um dos defensores é o peão de g7, e as pretas não querem retomar com ele.", "As pretas se desenvolvem e se preparam para capturar o cavalo de d5. Não há boa maneira de acrescentar um defensor, e 7...h6 é respondido com a captura em f6.", "As brancas capturam enquanto o cavalo ainda está cravado.", "Se a dama retomasse, seria perdida para o cavalo de d5, então as pretas têm de capturar com o peão e expor o rei.", "O cavalo vai para f5 e a dama o seguirá para h5. As brancas não ganharam material, mas a cravada arruinou para sempre os peões à frente do rei preto. Uma cravada relativa muitas vezes rende danos como esse."]},
+    {"id": "learn-pile", "set": "learn", "tab": "Acumular pressão", "title": "Acumulando pressão sobre uma peça cravada", "from": "Morphy – Duque de Brunswick e Conde Isouard, Paris 1858, depois de 12...Rd8", "pre": "e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8", "fen": "3rkb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R w k - 3 13", "sol": ["Rxd7", "Rxd7", "Rd1", "Qe6", "Bxd7+", "Nxd7", "Qb8+", "Nxb8", "Rd8#"], "notes": ["A cravada mais famosa do xadrez. O bispo de b5 crava o cavalo de d7 no rei, e o bispo de g5 crava o cavalo de f6 na dama. O último lance das pretas defendeu d7 pela segunda vez. Agora as brancas acrescentam atacantes mais depressa do que as pretas conseguem acrescentar defensores.", "Morphy entrega uma torre pelo cavalo cravado. O objetivo não é o material. É que a peça que retoma fica, por sua vez, cravada.", "A torre retoma, e agora a torre de d7 está cravada no rei pelo bispo de b5.", "A última peça branca chega à coluna d ganhando tempo. A torre de d7 está atacada duas vezes. O cavalo de f6 a defende, mas esse cavalo também está cravado.", "As pretas descravam o cavalo de f6 e esperam trocar as damas.", "As brancas capturam com xeque.", "O cavalo tem de retomar, o que o afasta da última fileira.", "Um sacrifício de dama para terminar. O cavalo é a única peça que pode capturar.", "E agora d8 está desprotegida.", "Mate com as duas últimas peças que restam às brancas. Todos os lances desta combinação nasceram das duas cravadas."]},
+    {"id": "learn-defender", "set": "learn", "tab": "Defensor cravado", "title": "Uma peça cravada não defende", "from": "Defesa Caro-Kann: 1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Nd7 5.Qe2 Ngf6??", "pre": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Qe2 Ngf6", "fen": "r1bqkb1r/pp1npppp/2p2n2/8/3PN3/8/PPP1QPPP/R1B1KBNR w KQkq - 3 6", "sol": ["Nd6#"], "notes": ["O quinto lance das brancas colocou a dama na coluna e, de frente para o rei preto. Só o cavalo de e4 e o peão de e7 estão entre eles. As pretas se desenvolveram de forma natural e não viram a ideia.", "Xeque-mate. O peão de e7 parece proteger d6, mas assim que o cavalo sai de e4 o peão fica cravado no rei pela dama, então não pode capturar. O rei não tem casas, porque as próprias peças o cercam. Conte uma peça cravada como defensora de nada."]},
+    {"id": "learn-break", "set": "learn", "tab": "Quebrar a cravada", "title": "Quebrando uma cravada relativa: o mate de Légal", "from": "Defesa Philidor: 1.e4 e5 2.Nf3 d6 3.Bc4 Bg4 4.Nc3 g6?", "pre": "e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6", "fen": "rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 5", "sol": ["Nxe5", "Bxd1", "Bxf7+", "Ke7", "Nd5#"], "notes": ["O bispo de g4 crava o cavalo de f3 na dama. Mas esta é só uma cravada relativa, e o cavalo pode se mover se o que ele ganhar valer mais do que a dama.", "O cavalo ignora a cravada e captura um peão. Se as pretas simplesmente retomarem com 5...dxe5, as brancas jogam 6.Qxg4 e ganharam um peão. Em vez disso, as pretas capturam a dama.", "As pretas ficam com uma dama a mais por um lance.", "O bispo dá xeque em f7, protegido pelo cavalo de e5.", "O único lance legal.", "Mate com três peças menores. Este é o mate de Légal, jogado pela primeira vez no século XVIII. Antes de contar com uma cravada relativa, veja o que a peça cravada pode fazer se se mover mesmo assim."]},
+    {"id": "learn-escape", "set": "learn", "tab": "Escapar", "title": "Três maneiras de sair de uma cravada", "from": "Gambito da Dama Recusado, Defesa Lasker: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5", "pre": "d4 d5 c4 e6 Nc3 Nf6 Bg5", "fen": "rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR b KQkq - 3 4", "sol": ["Be7", "e3", "O-O", "Nf3", "h6", "Bh4", "Ne4", "Bxe7", "Qxe7"], "notes": ["As brancas cravaram o cavalo de f6 na dama. As pretas não precisam de truque nenhum para sair. Esta linha principal mostra, uma após a outra, as três maneiras típicas.", "Primeira maneira: colocar uma peça no meio. Com o bispo em e7 o cavalo deixa de estar cravado, porque movê-lo só ofereceria uma troca de bispos.", "As brancas se desenvolvem.", "As pretas fazem o roque. Agora não há nada atrás do cavalo além de um bispo defendido.", "Mais desenvolvimento.", "Segunda maneira: desafiar a peça que crava. O bispo precisa decidir se captura, recua ou fica na diagonal.", "Ele fica na diagonal.", "Terceira maneira: mover a peça cravada com uma ameaça. O cavalo descobre um ataque contra o bispo de h4, que agora só tem o bispo de e7 atrás do seu alvo.", "As brancas trocam.", "A cravada desapareceu, um par de peças saiu do tabuleiro e as pretas têm uma posição sólida. Bloquear, desafiar e sair com uma ameaça tiram você da maioria das cravadas."]},
+    {"id": "train-scandi", "set": "train", "kind": "Cravar a dama", "from": "Defesa Escandinava: 1.e4 d5 2.exd5 Qxd5 3.Nc3 Qc6??", "pre": "e4 d5 exd5 Qxd5 Nc3 Qc6", "fen": "rnb1kbnr/ppp1pppp/2q5/8/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4", "sol": ["Bb5"], "prompt": "Jogam as brancas. A dama entrou na mesma diagonal do seu rei. Ganhe-a.", "hint": "Qual das suas peças pode cair na linha entre a dama e o rei, numa casa protegida?", "explain": "4.Bb5! crava a dama no rei. Ela não pode sair da diagonal e, se capturar o bispo, o cavalo de c3 retoma, então as pretas perdem a dama por um bispo. Uma cravada de uma peça mais barata contra uma mais cara ganha material mesmo quando a peça cravada está defendida."},
+    {"id": "train-petroff", "set": "train", "kind": "Cravada na coluna e", "from": "Defesa Petroff: 1.e4 e5 2.Nf3 Nf6 3.Nxe5 d6 4.Nf3 Nxe4 5.Nc3 Bf5??", "pre": "e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Bf5", "fen": "rn1qkb1r/ppp2ppp/3p4/5b2/4n3/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 2 6", "sol": ["Qe2", "d5", "d3"], "prompt": "Jogam as brancas. O cavalo de e4 está à frente do próprio rei numa coluna aberta. Ganhe-o.", "hint": "Crave o cavalo no rei e depois ataque-o de novo.", "explain": "6.Qe2! crava o cavalo de e4 no rei. Ele não pode se mover e, depois de 6...d5 7.d3, está atacado três vezes e defendido duas, com um peão entre os atacantes. Se 6...Qe7, 7.Nd5 expulsa a dama. As brancas ganham uma peça."},
+    {"id": "train-budapest", "set": "train", "kind": "Peão cravado", "from": "Gambito Budapeste: 1.d4 Nf6 2.c4 e5 3.dxe5 Ng4 4.Bf4 Nc6 5.Nf3 Bb4+ 6.Nbd2 Qe7 7.a3 Ngxe5 8.axb4??", "pre": "d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nbd2 Qe7 a3 Ngxe5 axb4", "fen": "r1b1k2r/ppppqppp/2n5/4n3/1PP2B2/5N2/1P1NPPPP/R2QKB1R b KQkq - 0 8", "sol": ["Nd3#"], "prompt": "Jogam as pretas. As brancas acabaram de capturar o seu bispo. Olhe a coluna e antes de retomar qualquer coisa.", "hint": "O peão de e2 está cravado no rei pela sua dama. Que casa ele deixou de proteger?", "explain": "8...Nd3 mate. O peão de e2 não pode capturar o cavalo, porque isso exporia o rei à dama de e7, e o rei está cercado pelas próprias peças. Um peão cravado não protege nada."},
+    {"id": "train-qxh6", "set": "train", "kind": "Peão cravado", "from": "Posição composta. Jogam as brancas.", "fen": "r2q1rk1/pp2bpp1/2n1p2p/3p4/3P4/2PB1NR1/PP1Q1PPP/R5K1 w - - 0 1", "sol": ["Qxh6"], "prompt": "Jogam as brancas. A torre de g3 mira o rei preto pela coluna g. O que isso faz com o peão de g7?", "hint": "O peão de g7 está cravado no rei. Capture algo que ele só parece proteger.", "explain": "1.Qxh6! O peão de g7 não pode capturar, porque está cravado pela torre de g3. As brancas ameaçam 2.Qxg7 mate, e 1...Bf6 permite 2.Qh7 mate. Depois de 1...g6 2.Bxg6 fxg6 3.Qxg6+ Kh8 4.Qh6 é mate."},
+    {"id": "train-bh3", "set": "train", "kind": "Peão cravado", "from": "Posição composta. Jogam as pretas.", "fen": "r1b2rk1/ppp2ppp/2n3q1/3p4/Q2P4/2P1P3/PP1N1PPP/R1B2RK1 b - - 0 1", "sol": ["Bh3"], "prompt": "Jogam as pretas. A sua dama em g6 está de frente para o rei em g1, com só o peão de g2 entre eles. Aproveite isso.", "hint": "Coloque uma peça numa casa que o peão de g2 parece proteger e ameace mate.", "explain": "1...Bh3! O peão de g2 está cravado no rei pela dama, então não pode capturar o bispo. As pretas ameaçam 2...Qxg2 mate. As brancas precisam jogar 2.g3, e 2...Bxf1 ganha uma torre por um bispo."},
+    {"id": "train-elephant", "set": "train", "kind": "A cravada que não é cravada", "from": "Gambito da Dama Recusado, Armadilha do Elefante: 1.d4 d5 2.c4 e6 3.Nc3 Nf6 4.Bg5 Nbd7 5.cxd5 exd5 6.Nxd5??", "pre": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5", "fen": "r1bqkb1r/pppn1ppp/5n2/3N2B1/3P4/8/PP2PPPP/R2QKBNR b KQkq - 0 6", "sol": ["Nxd5"], "prompt": "Jogam as pretas. As brancas acharam que o seu cavalo de f6 estava cravado na dama e capturaram um peão em d5. Estava mesmo?", "hint": "A cravada é só relativa. O que você ganha pela dama se o cavalo se mover?", "explain": "6...Nxd5! 7.Bxd8 Bb4+. As brancas só podem bloquear o xeque com a dama: 8.Qd2 Bxd2+ 9.Kxd2 Kxd8, e as pretas ganharam um cavalo por um peão. Uma cravada relativa deixa de funcionar quando a peça cravada pode se mover com uma ameaça maior."},
+    {"id": "train-dragon", "set": "train", "kind": "Criar a cravada", "from": "Siciliana Dragão: 1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 g6 6.Be3 Ng4??", "pre": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Ng4", "fen": "rnbqkb1r/pp2pp1p/3p2p1/8/3NP1n1/2N1B3/PPP2PPP/R2QKB1R w KQkq - 2 7", "sol": ["Bb5+"], "prompt": "Jogam as brancas. O cavalo de g4 ataca o seu bispo e é defendido pelo bispo de c8. Encontre um xeque que mude isso.", "hint": "Depois do seu xeque, qualquer peça que bloquear em d7 ficará cravada no rei.", "explain": "7.Bb5+! Se 7...Bd7, o bispo agora está cravado no rei e não defende mais g4, então 8.Qxg4 ganha um cavalo. Se 7...Nc6, as brancas ganham com 8.Nxc6 bxc6 9.Bxc6+. É por isso que quem joga o Dragão espera as brancas gastarem um lance com f3 ou Be2 antes de pensar em ...Ng4."},
+    {"id": "train-twoknights", "set": "train", "kind": "Duas cravadas ao mesmo tempo", "from": "Defesa dos Dois Cavalos: 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.d4 exd4 5.O-O Nxe4 6.Re1 d5 7.Bxd5 Qxd5", "pre": "e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 O-O Nxe4 Re1 d5 Bxd5 Qxd5", "fen": "r1b1kb1r/ppp2ppp/2n5/3q4/3pn3/5N2/PPP2PPP/RNBQR1K1 w kq - 0 8", "sol": ["Nc3"], "prompt": "Jogam as brancas. Você entregou um bispo e está com uma peça e dois peões a menos. Um lance recupera a peça.", "hint": "O cavalo de e4 está cravado no rei, e o peão de d4 está cravado na dama. Que lance aproveita as duas cravadas?", "explain": "8.Nc3! ataca a dama. O peão de d4 não pode capturar o cavalo, porque 8...dxc3 perde a dama para 9.Qxd5, e o cavalo de e4 também não pode, porque está cravado no rei pela torre. A dama tem de sair, e as brancas jogam 9.Nxe4 com jogo igual."},
+    {"id": "train-tarrasch", "set": "train", "kind": "Peão cravado", "from": "Espanhola Aberta, Armadilha Tarrasch: 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Nxe4 6.d4 b5 7.Bb3 d5 8.dxe5 Be6 9.c3 Be7 10.Re1 O-O 11.Nd4 Qd7?", "pre": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Be7 Re1 O-O Nd4 Qd7", "fen": "r4rk1/2pqbppp/p1n1b3/1p1pP3/3Nn3/1BP5/PP3PPP/RNBQR1K1 w - - 5 12", "sol": ["Nxe6", "fxe6", "Rxe4"], "prompt": "Jogam as brancas. As pretas acabaram de colocar a dama em d7, atrás do peão de d5. Ganhe uma peça em dois lances.", "hint": "Troque em e6 primeiro. Depois pergunte-se em que o peão de d5 está cravado.", "explain": "12.Nxe6! e, seja qual for a retomada das pretas, 13.Rxe4 ganha um cavalo. Depois de 12...fxe6 o peão de d5 está cravado na dama de d7 pela dama de d1, então 13...dxe4 perde a dama. Depois de 12...Qxe6 ele está cravado na dama de e6 pelo bispo de b3. Tarrasch pegou dois desafiantes ao título mundial desta maneira."},
+    {"id": "train-marco", "set": "train", "kind": "Peão contra peça cravada", "from": "Tarrasch – Marco, Dresden 1892, depois de 13...f5", "pre": "e4 e5 Nf3 Nc6 Bb5 d6 d4 Bd7 Nc3 Nf6 O-O Be7 Re1 O-O Bxc6 Bxc6 dxe5 dxe5 Qxd8 Raxd8 Nxe5 Bxe4 Nxe4 Nxe4 Nd3 f5", "fen": "3r1rk1/ppp1b1pp/8/5p2/4n3/3N4/PPP2PPP/R1B1R1K1 w - - 0 14", "sol": ["f3"], "prompt": "Jogam as brancas. O material está igual e as damas saíram. O cavalo de e4 tem um bispo atrás dele na coluna e. Ganhe material.", "hint": "O cavalo não pode se mover sem perder o bispo de e7. Ataque-o com um peão.", "explain": "14.f3! O cavalo de e4 está cravado no bispo indefeso de e7. A partida seguiu 14...Bc5+ 15.Nxc5 Nxc5 16.Bg5! Rd5 17.Be7 Re8 18.c4, e as pretas abandonaram, porque as brancas ganham pelo menos uma torre por um bispo. O melhor das pretas é 14...Bh4, que ainda custa uma peça por dois peões."}
+  ];
+
+  var QUIZ = [
+    {"q": "Qual é a diferença entre uma cravada absoluta e uma cravada relativa?", "opts": ["A cravada absoluta é feita por uma torre, a relativa por um bispo", "Na cravada absoluta a peça de trás é o rei, então a peça cravada não pode se mover. Na relativa ela pode, pagando um preço", "A cravada absoluta dura o resto da partida"], "answer": 1, "explain": "Se o rei está atrás, mover a peça cravada é ilegal. Se qualquer outra peça está atrás, a peça pode se mover, e às vezes deve."},
+    {"q": "Quais peças podem cravar?", "opts": ["Bispos, torres e damas", "Qualquer peça exceto o rei", "Cavalos e bispos"], "answer": 0, "explain": "Uma cravada corre por uma linha (coluna, fileira ou diagonal) através de uma peça até outra atrás dela. Só as peças de longo alcance fazem isso. Cavalos, peões e reis nunca cravam."},
+    {"q": "O cavalo do adversário está cravado no rei. Qual é normalmente a maneira mais forte de atacá-lo?", "opts": ["Com a sua dama", "Com um peão", "Capturá-lo de imediato com a peça que crava"], "answer": 1, "explain": "Uma peça cravada não pode fugir, então o atacante mais barato a ganha. Capturar de imediato com a peça que crava só troca as peças e desfaz a cravada."},
+    {"q": "Um peão em g7 está cravado no próprio rei por uma torre na coluna g. Uma dama inimiga cai em h6. O peão pode capturá-la?", "opts": ["Sim, uma captura sempre quebra uma cravada", "Só se a dama estiver indefesa", "Não. Capturar tiraria o peão da coluna g e exporia o rei, então é ilegal"], "answer": 2, "explain": "Uma peça cravada no rei só pode se mover ao longo da linha da cravada. O peão de g7 pode avançar para g6, mas não pode capturar para o lado. Conte-o como defensor de nada."},
+    {"q": "O seu cavalo em f6 está cravado na sua dama por um bispo em g5. Qual destas opções não tira você da cravada?", "opts": ["...Be7, colocando uma peça no meio", "...h6, desafiando o bispo", "...a6, um lance tranquilo na outra ala"], "answer": 2, "explain": "Bloqueie a linha, desafie a peça que crava, mova a peça de trás ou mova a peça cravada com uma ameaça. Ignorar uma cravada dá ao adversário tempo para acumular pressão sobre ela."}
+  ];
+
+  /* ---------- Board component ---------- */
+  function Board(el, opts) {
+    this.el = el;
+    this.orientation = 'w';
+    this.game = null;
+    this.selected = null;
+    this.last = null;
+    this.hint = null;
+    this.interactive = false;
+    this.onMove = opts.onMove || null;
+    this.squares = {};
+    this.build();
+    this.initDrag();
+  }
+  Board.prototype.build = function () {
+    var self = this, r, f, sq, btn;
+    this.el.innerHTML = '';
+    this.squares = {};
+    for (r = 0; r < 8; r++) {
+      for (f = 0; f < 8; f++) {
+        var file = this.orientation === 'w' ? f : 7 - f;
+        var rank = this.orientation === 'w' ? 8 - r : r + 1;
+        sq = FILES.charAt(file) + rank;
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sq ' + (((file + rank) % 2 === 0) ? 'light' : 'dark');
+        btn.setAttribute('data-sq', sq);
+        btn.setAttribute('role', 'gridcell');
+        btn.tabIndex = (r === 7 && f === 0) ? 0 : -1;
+        btn.addEventListener('click', (function (s) { return function () { self.clickSquare(s); }; })(sq));
+        btn.addEventListener('keydown', (function (s) { return function (e) { self.keyNav(e, s); }; })(sq));
+        this.el.appendChild(btn);
+        this.squares[sq] = btn;
+      }
+    }
+  };
+  Board.prototype.initDrag = function () {
+    var self = this, drag = null;
+    function sqAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      while (el && el !== self.el && !(el.getAttribute && el.getAttribute('data-sq'))) el = el.parentNode;
+      return (el && el !== self.el) ? el.getAttribute('data-sq') : null;
+    }
+    this.el.addEventListener('pointerdown', function (e) {
+      if (!self.interactive || !self.game || e.button !== 0) return;
+      var sq = sqAt(e.clientX, e.clientY);
+      if (!sq) return;
+      var p = self.game.get(sq);
+      if (!p || p.color !== self.game.turn()) return;
+      drag = { from: sq, x: e.clientX, y: e.clientY, ghost: null, moved: false };
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (!drag.moved) {
+        if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return;
+        drag.moved = true;
+        self.selected = drag.from;
+        self.render();
+        var src = self.squares[drag.from], pc = src.querySelector('.pc');
+        var g = document.createElement('div');
+        g.className = 'drag-ghost';
+        g.innerHTML = pc.outerHTML;
+        g.style.fontSize = window.getComputedStyle(src).fontSize;
+        document.body.appendChild(g);
+        drag.ghost = g;
+        pc.style.opacity = '0.25';
+      }
+      e.preventDefault();
+      drag.ghost.style.left = e.clientX + 'px';
+      drag.ghost.style.top = e.clientY + 'px';
+    }, { passive: false });
+    function end(e) {
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      if (!d.moved) return;
+      if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+      var swallow = function (ev) { ev.stopPropagation(); self.el.removeEventListener('click', swallow, true); };
+      self.el.addEventListener('click', swallow, true);
+      setTimeout(function () { self.el.removeEventListener('click', swallow, true); }, 0);
+      var to = e.type === 'pointerup' ? sqAt(e.clientX, e.clientY) : null;
+      var ok = false, legal, i;
+      if (to && to !== d.from) {
+        legal = self.game.moves({ square: d.from, verbose: true });
+        for (i = 0; i < legal.length; i++) if (legal[i].to === to) ok = true;
+      }
+      self.selected = null;
+      self.render();
+      if (ok && self.onMove) self.onMove(d.from, to);
+    }
+    document.addEventListener('pointerup', end);
+    document.addEventListener('pointercancel', end);
+  };
+  Board.prototype.keyNav = function (e, sq) {
+    var dx = 0, dy = 0;
+    if (e.key === 'ArrowLeft') dx = -1; else if (e.key === 'ArrowRight') dx = 1;
+    else if (e.key === 'ArrowUp') dy = 1; else if (e.key === 'ArrowDown') dy = -1;
+    else return;
+    e.preventDefault();
+    if (this.orientation === 'b') { dx = -dx; dy = -dy; }
+    var f = FILES.indexOf(sq.charAt(0)) + dx, r = parseInt(sq.charAt(1), 10) + dy;
+    if (f < 0 || f > 7 || r < 1 || r > 8) return;
+    var next = this.squares[FILES.charAt(f) + r];
+    var k;
+    for (k in this.squares) { if (this.squares.hasOwnProperty(k)) this.squares[k].tabIndex = -1; }
+    next.tabIndex = 0;
+    next.focus();
+  };
+  Board.prototype.flip = function () {
+    this.orientation = this.orientation === 'w' ? 'b' : 'w';
+    this.build();
+    this.render();
+  };
+  Board.prototype.set = function (game, last) {
+    this.game = game;
+    this.last = last || null;
+    this.selected = null;
+    this.hint = null;
+    this.render();
+  };
+  Board.prototype.render = function () {
+    if (!this.game) return;
+    var targets = {}, k, i, moves;
+    if (this.selected) {
+      moves = this.game.moves({ square: this.selected, verbose: true });
+      for (i = 0; i < moves.length; i++) targets[moves[i].to] = true;
+    }
+    for (k in this.squares) {
+      if (!this.squares.hasOwnProperty(k)) continue;
+      var btn = this.squares[k];
+      var p = this.game.get(k);
+      var cls = btn.className.split(' ').slice(0, 2).join(' ');
+      if (this.last && (this.last.from === k || this.last.to === k)) cls += ' last';
+      if (this.selected === k) cls += ' sel';
+      if (this.hint && this.hint.indexOf(k) !== -1) cls += ' hint';
+      if (targets[k]) cls += ' target' + (p ? ' occ' : '');
+      btn.className = cls;
+      var html = '';
+      if (p) html += '<span class="pc ' + p.color + '" aria-hidden="true">' + GLYPH[p.color][p.type] + '</span>';
+      var file = k.charAt(0), rank = k.charAt(1);
+      var bottomRank = this.orientation === 'w' ? '1' : '8';
+      var leftFile = this.orientation === 'w' ? 'a' : 'h';
+      if (rank === bottomRank) html += '<span class="co f" aria-hidden="true">' + file + '</span>';
+      if (file === leftFile) html += '<span class="co r" aria-hidden="true">' + rank + '</span>';
+      btn.innerHTML = html;
+      btn.setAttribute('aria-label', k + (p ? ', ' + (p.color === 'w' ? 'brancas, ' : 'pretas, ') + NAME[p.type] : ', vazia') + (targets[k] ? ', lance legal' : ''));
+    }
+  };
+  Board.prototype.clickSquare = function (sq) {
+    if (!this.interactive || !this.game) return;
+    var p = this.game.get(sq);
+    if (this.selected) {
+      if (sq === this.selected) { this.selected = null; this.render(); return; }
+      var legal = this.game.moves({ square: this.selected, verbose: true });
+      var i, found = null;
+      for (i = 0; i < legal.length; i++) if (legal[i].to === sq) { found = legal[i]; break; }
+      if (found) {
+        var from = this.selected;
+        this.selected = null;
+        if (this.onMove) this.onMove(from, sq);
+        return;
+      }
+    }
+    if (p && p.color === this.game.turn()) { this.selected = sq; } else { this.selected = null; }
+    this.render();
+  };
+
+  function sanFor(game, from, to) {
+    var t = new Chess(game.fen());
+    var m = t.move({ from: from, to: to, promotion: 'q' });
+    return m ? m.san : null;
+  }
+  function setFb(el, text, kind) {
+    el.className = 'feedback' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+  }
+
+  function byId(id) { return document.getElementById(id); }
+  function listFor(set) { var out = [], i; for (i = 0; i < POSITIONS.length; i++) if (POSITIONS[i].set === set) out.push(POSITIONS[i]); return out; }
+  var LEARN = listFor('learn'), TRAIN = listFor('train');
+  function sideOf(fen) { return fen.split(' ')[1]; }
+  function sideName(c) { return c === 'w' ? 'brancas' : 'pretas'; }
+  /* Numbered move text starting from any position, e.g. "5...d5 6.Bd3". */
+  function numbered(fen, list, upto, highlightIndex) {
+    var parts = fen.split(' '), black = parts[1] === 'b', n = parseInt(parts[5], 10) || 1, out = [], i;
+    for (i = 0; i < upto; i++) {
+      var txt = (black ? (i === 0 ? n + '...' : '') : n + '.') + list[i];
+      if (i === highlightIndex) txt = '<span class="cur">' + txt + '</span>';
+      out.push(txt);
+      if (black) n++;
+      black = !black;
+    }
+    return out.join(' ');
+  }
+  function orient(board, color) {
+    if (board.orientation !== color) { board.orientation = color; board.build(); }
+  }
+
+  /* ---------- Learn ---------- */
+  var L = { idx: 0, step: 0, game: null };
+  var learnBoard = new Board(byId('learnBoard'), {});
+  function buildLearnTabs() {
+    var ul = byId('learnTabs'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < LEARN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.textContent = LEARN[i].tab;
+      b.setAttribute('aria-pressed', L.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Show the model position: ' + LEARN[i].tab);
+      b.addEventListener('click', (function (n) { return function () { showLearn(n, true); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function renderLearn() {
+    var item = LEARN[L.idx], g = new Chess(item.fen), last = null, i;
+    for (i = 0; i < L.step; i++) last = g.move(item.sol[i]);
+    L.game = g;
+    learnBoard.set(g, last);
+    byId('learnTitle').textContent = item.title;
+    byId('learnFrom').textContent = item.from;
+    setFb(byId('learnText'), item.notes[L.step], L.step === item.sol.length ? 'good' : '');
+    byId('learnMoves').innerHTML = numbered(item.fen, item.sol, L.step, L.step - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' jogam<\/span>';
+    byId('learnPrev').disabled = L.step === 0;
+    byId('learnNext').disabled = L.step >= item.sol.length;
+  }
+  function showLearn(n, focus) {
+    L.idx = n;
+    L.step = 0;
+    orient(learnBoard, sideOf(LEARN[n].fen));
+    buildLearnTabs();
+    renderLearn();
+    if (focus) { var pressed = document.querySelector('#learnTabs button[aria-pressed="true"]'); if (pressed) pressed.focus(); }
+  }
+  byId('learnPrev').addEventListener('click', function () { if (L.step > 0) { L.step--; renderLearn(); } });
+  byId('learnNext').addEventListener('click', function () { if (L.step < LEARN[L.idx].sol.length) { L.step++; renderLearn(); } });
+  byId('learnFlip').addEventListener('click', function () { learnBoard.flip(); });
+
+  /* ---------- Train: find the move ---------- */
+  var T = { idx: 0, ply: 0, game: null, mistakes: 0, hintStage: 0, busy: false, finished: false, solved: {}, shown: {}, timer: null };
+  var trainBoard = new Board(byId('trainBoard'), { onMove: trainMove });
+  var trainFb = byId('trainFeedback');
+  function buildPosPicker() {
+    var ul = byId('posPicker'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < TRAIN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn' + (T.solved[TRAIN[i].id] ? ' done' : '');
+      b.textContent = String(i + 1);
+      b.setAttribute('aria-pressed', T.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Position ' + (i + 1) + (T.solved[TRAIN[i].id] ? ' (resolvida)' : ''));
+      b.addEventListener('click', (function (n) { return function () { startPos(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function updateTrainUI() {
+    var item = TRAIN[T.idx], count = 0, i;
+    byId('trainMoves').innerHTML = numbered(item.fen, item.sol, T.ply, T.ply - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' jogam<\/span>';
+    for (i = 0; i < TRAIN.length; i++) if (T.solved[TRAIN[i].id]) count++;
+    byId('trainStats').textContent = 'Resolvidas: ' + count + ' / ' + TRAIN.length + ' · Tentativas erradas aqui: ' + T.mistakes;
+  }
+  function startPos(n) {
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[n];
+    T.idx = n;
+    T.ply = 0;
+    T.mistakes = 0;
+    T.hintStage = 0;
+    T.busy = false;
+    T.finished = false;
+    T.game = new Chess(item.fen);
+    orient(trainBoard, sideOf(item.fen));
+    trainBoard.interactive = true;
+    trainBoard.set(T.game, null);
+    byId('trainTitle').textContent = 'Posição ' + (n + 1) + ' de ' + TRAIN.length;
+    byId('trainFrom').textContent = item.from;
+    byId('trainPrompt').textContent = item.prompt;
+    setFb(trainFb, 'Sua vez de jogar com as ' + sideName(sideOf(item.fen)) + '.', '');
+    buildPosPicker();
+    updateTrainUI();
+  }
+  function finishPos(shown) {
+    var item = TRAIN[T.idx];
+    T.finished = true;
+    T.busy = false;
+    trainBoard.interactive = false;
+    if (shown) { T.shown[item.id] = true; } else if (!T.shown[item.id]) { T.solved[item.id] = true; }
+    setFb(trainFb, (shown ? 'Solução: ' : (T.mistakes ? 'Resolvida. ' : 'Resolvida de primeira. ')) + item.explain, 'good');
+    buildPosPicker();
+    updateTrainUI();
+  }
+  function trainMove(from, to) {
+    if (T.busy || T.finished) return;
+    var item = TRAIN[T.idx], expected = item.sol[T.ply], san = sanFor(T.game, from, to);
+    if (san === expected) {
+      var m = T.game.move(expected);
+      T.ply++;
+      T.hintStage = 0;
+      trainBoard.set(T.game, m);
+      updateTrainUI();
+      if (T.ply >= item.sol.length) { finishPos(false); return; }
+      setFb(trainFb, 'Correto. Agora as ' + sideName(T.game.turn()) + ' respondem…', 'good');
+      T.busy = true;
+      var doReply = function () {
+        T.timer = null;
+        var r = T.game.move(item.sol[T.ply]);
+        T.ply++;
+        T.busy = false;
+        trainBoard.set(T.game, r);
+        updateTrainUI();
+        if (T.ply >= item.sol.length) { finishPos(false); return; }
+        setFb(trainFb, sideName(r.color) + ' jogaram ' + r.san + '. Agora termine o trabalho.', '');
+      };
+      if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
+    } else {
+      T.mistakes++;
+      trainBoard.set(T.game, trainBoard.last);
+      setFb(trainFb, (san || 'O lance') + ' não é o lance aqui. Tente de novo ou pressione Dica.', 'bad');
+      updateTrainUI();
+    }
+  }
+  byId('hintBtn').addEventListener('click', function () {
+    if (T.busy || T.finished) return;
+    var item = TRAIN[T.idx], t = new Chess(T.game.fen()), m = t.move(item.sol[T.ply]);
+    if (T.hintStage === 0) {
+      setFb(trainFb, 'Dica: ' + (T.ply === 0 ? item.hint : 'Continue: a peça cravada ainda não pode se mover.'), '');
+      T.hintStage = 1;
+    } else {
+      trainBoard.hint = [m.from];
+      trainBoard.render();
+      setFb(trainFb, 'Dica: mova a peça — ' + NAME[m.piece] + ' em ' + m.from + '.', '');
+    }
+  });
+  byId('solveBtn').addEventListener('click', function () {
+    if (T.finished) return;
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[T.idx], last = trainBoard.last;
+    while (T.ply < item.sol.length) { last = T.game.move(item.sol[T.ply]); T.ply++; }
+    trainBoard.set(T.game, last);
+    finishPos(true);
+  });
+  byId('retryBtn').addEventListener('click', function () { startPos(T.idx); });
+  byId('flipBtn').addEventListener('click', function () { trainBoard.flip(); });
+  byId('nextPosBtn').addEventListener('click', function () { startPos((T.idx + 1) % TRAIN.length); });
+
+  /* ---------- Quiz (multiple choice) ---------- */
+  var Q = { i: 0, score: 0, answered: 0, locked: false };
+  var quizFb = byId('quizFeedback');
+  function updateScore() { byId('quizScore').textContent = 'Pontos: ' + Q.score + ' / ' + Q.answered; }
+  function loadQuestion() {
+    var item = QUIZ[Q.i], ul = byId('quizOpts'), i;
+    Q.locked = false;
+    byId('quizTitle').textContent = 'Pergunta ' + (Q.i + 1) + ' de ' + QUIZ.length;
+    byId('quizPrompt').textContent = item.q;
+    ul.innerHTML = '';
+    for (i = 0; i < item.opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn opt';
+      b.textContent = item.opts[i];
+      b.addEventListener('click', (function (n) { return function () { answer(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+    setFb(quizFb, 'Escolha uma resposta.', '');
+    byId('quizNext').disabled = true;
+    byId('quizNext').textContent = Q.i === QUIZ.length - 1 ? 'Ver resultado' : 'Próxima pergunta';
+    updateScore();
+  }
+  function answer(n) {
+    if (Q.locked) return;
+    var item = QUIZ[Q.i], btns = byId('quizOpts').getElementsByTagName('button'), ok = n === item.answer, i;
+    Q.locked = true;
+    Q.answered++;
+    if (ok) Q.score++;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === item.answer) btns[i].className += ' right';
+      else if (i === n) btns[i].className += ' wrong';
+    }
+    setFb(quizFb, (ok ? 'Correto. Agora as ' : 'Não exatamente. ') + item.explain, ok ? 'good' : 'bad');
+    byId('quizNext').disabled = false;
+    updateScore();
+  }
+  byId('quizNext').addEventListener('click', function () {
+    if (Q.i < QUIZ.length - 1) { Q.i++; loadQuestion(); return; }
+    var pct = Math.round(100 * Q.score / QUIZ.length);
+    byId('quizTitle').textContent = 'Quiz concluído';
+    byId('quizPrompt').textContent = '';
+    byId('quizOpts').innerHTML = '';
+    setFb(quizFb, 'Você fez ' + Q.score + ' / ' + QUIZ.length + ' (' + pct + '%). ' + (pct === 100 ? 'Excelente. Agora procure cravadas nas suas próprias partidas.' : 'Dê mais uma olhada nas posições-modelo e tente de novo.'), pct >= 70 ? 'good' : '');
+    byId('quizNext').disabled = true;
+  });
+  byId('quizRestart').addEventListener('click', function () { Q.i = 0; Q.score = 0; Q.answered = 0; loadQuestion(); });
+
+  /* ---------- Init ---------- */
+  showLearn(0, false);
+  startPos(0);
+  loadQuestion();
+
+  window.EKSPins = { POSITIONS: POSITIONS, QUIZ: QUIZ, state: { L: L, T: T, Q: Q } };
+})();
+</script>
+</body>
+</html>

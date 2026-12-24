@@ -62,6 +62,7 @@
   <url><loc>https://chess.ellisknowledgestudio.com/el/capture-counter.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/de/capture-counter.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/it/capture-counter.html</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/pt/capture-counter.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/checkmate-academy.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/checkmate-academy.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/checkmate-academy.html</loc></url>
@@ -73,11 +74,13 @@
   <url><loc>https://chess.ellisknowledgestudio.com/el/chess-clock.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/de/chess-clock.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/it/chess-clock.html</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/pt/chess-clock.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/coordinates-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/coordinates-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/coordinates-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/de/coordinates-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/it/coordinates-trainer.html</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/pt/coordinates-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/</loc></url>
@@ -89,11 +92,13 @@
   <url><loc>https://chess.ellisknowledgestudio.com/el/knights-tour.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/de/knights-tour.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/it/knights-tour.html</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/pt/knights-tour.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/notation-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/notation-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/notation-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/de/notation-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/it/notation-trainer.html</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/pt/notation-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/openings-trainer.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/openings-trainer.html</loc></url>
@@ -105,11 +110,13 @@
   <url><loc>https://chess.ellisknowledgestudio.com/el/rating-calculator.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/de/rating-calculator.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/it/rating-calculator.html</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/pt/rating-calculator.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/scoresheet.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/scoresheet.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/scoresheet.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/de/scoresheet.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/it/scoresheet.html</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/pt/scoresheet.html</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/endgames/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/endgames/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/endgames/</loc></url>
@@ -133,26 +140,31 @@
   <url><loc>https://chess.ellisknowledgestudio.com/el/middlegame/forks/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/de/middlegame/forks/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/it/middlegame/forks/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/pt/middlegame/forks/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/middlegame/isolated-queens-pawn/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/middlegame/isolated-queens-pawn/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/middlegame/isolated-queens-pawn/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/de/middlegame/isolated-queens-pawn/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/it/middlegame/isolated-queens-pawn/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/pt/middlegame/isolated-queens-pawn/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/middlegame/making-a-plan/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/middlegame/making-a-plan/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/middlegame/making-a-plan/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/de/middlegame/making-a-plan/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/it/middlegame/making-a-plan/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/pt/middlegame/making-a-plan/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/middlegame/opposite-side-castling/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/middlegame/opposite-side-castling/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/middlegame/opposite-side-castling/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/de/middlegame/opposite-side-castling/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/it/middlegame/opposite-side-castling/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/pt/middlegame/opposite-side-castling/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/middlegame/pins/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/middlegame/pins/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/middlegame/pins/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/de/middlegame/pins/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/it/middlegame/pins/</loc></url>
+  <url><loc>https://chess.ellisknowledgestudio.com/pt/middlegame/pins/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/es/openings/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/fr/openings/</loc></url>
   <url><loc>https://chess.ellisknowledgestudio.com/el/openings/</loc></url>
