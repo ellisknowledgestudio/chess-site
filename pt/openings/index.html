@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="eks-i18n" content="pt; source 73d308090450">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aberturas de xadrez — Ellis Knowledge Studio Xadrez</title>
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/pt/openings/">
+<link rel="alternate" hreflang="en" href="https://chess.ellisknowledgestudio.com/openings/">
+<link rel="alternate" hreflang="es" href="https://chess.ellisknowledgestudio.com/es/openings/">
+<link rel="alternate" hreflang="fr" href="https://chess.ellisknowledgestudio.com/fr/openings/">
+<link rel="alternate" hreflang="el" href="https://chess.ellisknowledgestudio.com/el/openings/">
+<link rel="alternate" hreflang="de" href="https://chess.ellisknowledgestudio.com/de/openings/">
+<link rel="alternate" hreflang="it" href="https://chess.ellisknowledgestudio.com/it/openings/">
+<link rel="alternate" hreflang="pt" href="https://chess.ellisknowledgestudio.com/pt/openings/">
+<link rel="alternate" hreflang="x-default" href="https://chess.ellisknowledgestudio.com/openings/">
+<meta name="description" content="Guias de aberturas gratuitos para jogadores de clube, além de um explorador “Que abertura é esta?”: jogue quaisquer lances no tabuleiro e veja o nome da abertura e o código ECO, com os lances de teoria que têm nome a partir dessa posição.">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ---- Palette: same as the Italian Game and QGD pages; swap all three together if needed ---- */
+:root {
+  --bg: #f6f1e7;
+  --surface: #fffdf8;
+  --ink: #1f2328;
+  --muted: #5d6470;
+  --line: #e2d9c8;
+  --accent: #8a5a2b;
+  --accent-ink: #ffffff;
+  --accent-soft: #f1e4d2;
+  --good: #2f7d4f;
+  --good-soft: #e3f2e8;
+  --bad: #b3402e;
+  --bad-soft: #f7e3df;
+  --sq-light: #efd9b4;
+  --sq-dark: #b58863;
+  --sq-sel: #f4e46a;
+  --sq-last: rgba(214, 196, 60, 0.55);
+  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+/* Header and nav */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
+.logo { text-decoration: none; color: var(--ink); line-height: 1.15; }
+.logo strong { display: block; font-family: var(--font-head); font-size: 1.1rem; }
+.logo span { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.site-nav a { text-decoration: none; color: var(--muted); font-size: .92rem; font-weight: 500; }
+.site-nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 40px 0 24px; }
+.eyebrow { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+h2 { font-size: 1.6rem; margin-top: 8px; }
+h3 { font-size: 1.15rem; }
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 720px; margin: 0 0 16px; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.jump a { display: inline-block; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 4px 14px; font-size: .88rem; font-weight: 600; text-decoration: none; }
+
+section { padding: 28px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.card p { margin: 0 0 8px; }
+
+/* Guide cards */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+.guide { display: flex; flex-direction: column; }
+.guide .top { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.guide .glyph { font-size: 2.2rem; line-height: 1; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.guide h3 { margin: 0; }
+.guide .meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; padding: 0; list-style: none; }
+.guide .meta li { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 1px 10px; font-size: .78rem; font-weight: 600; }
+.guide .desc { flex: 1; color: var(--muted); }
+.guide .go { font-weight: 600; text-decoration: none; }
+.badge { display: inline-block; background: var(--good-soft); color: var(--good); border-radius: 999px; padding: 1px 10px; font-size: .74rem; font-weight: 700; margin-left: auto; white-space: nowrap; }
+.badge.soon { background: var(--line); color: var(--muted); }
+.empty { color: var(--muted); }
+
+/* Board */
+.board-shell { width: 100%; max-width: 480px; }
+.board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; aspect-ratio: 1 / 1; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; user-select: none; }
+.sq { position: relative; border: 0; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(1.5rem, 8.2vw, 2.6rem); line-height: 1; cursor: pointer; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.sq.light { background: var(--sq-light); }
+.sq.dark { background: var(--sq-dark); }
+.sq.last::before { content: ""; position: absolute; inset: 0; background: var(--sq-last); }
+.sq.sel::before { content: ""; position: absolute; inset: 0; background: var(--sq-sel); opacity: .8; }
+.sq.target::after { content: ""; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(31,35,40,.28); }
+.sq.target.occ::after { width: 86%; height: 86%; background: transparent; border: 4px solid rgba(31,35,40,.3); }
+.sq .pc { position: relative; z-index: 1; }
+.sq .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.sq .pc.b { color: #111; }
+.sq .co { position: absolute; z-index: 1; font-family: var(--font-body); font-size: .62rem; font-weight: 600; pointer-events: none; }
+.sq .co.f { right: 3px; bottom: 1px; }
+.sq .co.r { left: 3px; top: 1px; }
+.sq.light .co { color: var(--sq-dark); }
+.sq.dark .co { color: var(--sq-light); }
+.board { touch-action: none; }
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; transform: translate(-50%, -50%); line-height: 1; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.drag-ghost .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.drag-ghost .pc.b { color: #111; }
+
+/* Explorer */
+.tool { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 24px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.btn { font: inherit; font-size: .92rem; font-weight: 600; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 14px; cursor: pointer; min-height: 40px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn:disabled { opacity: .5; cursor: default; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.name-box { border-radius: 8px; padding: 12px 14px; margin: 0 0 12px; background: var(--accent-soft); }
+.name-box .eco { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; color: var(--accent); margin-right: 6px; }
+.name-box .nm { font-family: var(--font-head); font-size: 1.2rem; font-weight: 700; }
+.name-box .sub { display: block; font-size: .88rem; color: var(--muted); margin-top: 4px; }
+.name-box.out { background: var(--bad-soft); }
+.guide-link { display: none; margin: 0 0 12px; padding: 10px 14px; border-radius: 8px; background: var(--good-soft); color: var(--good); font-weight: 600; }
+.guide-link a { color: var(--good); }
+.movelist { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--bg); border-radius: 8px; padding: 10px 12px; min-height: 44px; word-wrap: break-word; }
+.book { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.book .btn { text-align: left; font-weight: 500; font-size: .86rem; padding: 6px 10px; }
+.book .btn b { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin-right: 6px; }
+.small { font-size: .88rem; color: var(--muted); }
+.status { min-height: 1.4em; }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+.links a { display: inline-block; text-decoration: none; background: var(--accent); color: var(--accent-ink); padding: 10px 18px; border-radius: 8px; font-weight: 600; }
+.links a.alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+
+.site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; margin-top: 24px; font-size: .78rem; letter-spacing: .14em; color: var(--muted); }
+
+@media (max-width: 820px) {
+  .tool { grid-template-columns: 1fr; padding: 14px; }
+  .board-shell { margin: 0 auto; }
+}
+</style>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/openings/" hreflang="en" lang="en">English</a><a href="/es/openings/" hreflang="es" lang="es">Español</a><a href="/fr/openings/" hreflang="fr" lang="fr">Français</a><a href="/el/openings/" hreflang="el" lang="el">Ελληνικά</a><a href="/de/openings/" hreflang="de" lang="de">Deutsch</a><a href="/it/openings/" hreflang="it" lang="it">Italiano</a><b>Português</b><span class="lm-note">Notação inglesa: K = rei, Q = dama, R = torre, B = bispo, N = cavalo</span></div></div><!-- LANG-MENU:END -->
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/pt/" aria-label="Início do Ellis Knowledge Studio Xadrez"><strong>Ellis Knowledge Studio</strong><span>Xadrez</span></a>
+    <nav class="site-nav" aria-label="Principal">
+      <ul>
+        <li><a href="/pt/">Início</a></li>
+        <li><a href="/pt/analysis-board.html">Tabuleiro de análise</a></li>
+        <li><a href="/pt/openings-trainer.html">Treinador de aberturas</a></li>
+        <li><a href="/pt/openings/" class="current">Guias de aberturas</a></li>
+        <li><a href="/pt/checkmate-academy.html">Academia de xeque-mate</a></li>
+        <li><a href="/pt/endgames/">Finais</a></li>
+        <li><a href="/coach/">Treinador com IA</a></li>
+        <li><a href="/junior-coaching.html">Aulas para jovens</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">Aberturas</p>
+      <h1>Aberturas de xadrez para jogadores de clube</h1>
+      <p class="lead">Guias de aberturas curtos e práticos, com as ideias explicadas em linguagem simples, treinadores de linhas que você percorre lance a lance, as armadilhas que vale a pena conhecer e um quiz rápido. Não sabe bem o que acabou de jogar? Use o explorador para dar nome a qualquer abertura.</p>
+      <ul class="jump" aria-label="Nesta página">
+        <li><a href="#guides">Guias de aberturas</a></li>
+        <li><a href="#explorer">Que abertura é esta?</a></li>
+        <li><a href="#repertoire">Montar um repertório</a></li>
+      </ul>
+    </div>
+
+    <section id="guides" aria-labelledby="guides-h">
+      <h2 id="guides-h">Guias de aberturas</h2>
+      <ul class="filters" id="filters" aria-label="Filtrar os guias por cor"></ul>
+      <div class="cards" id="guideGrid" aria-live="polite"></div>
+    </section>
+
+    <section id="explorer" aria-labelledby="explorer-h">
+      <h2 id="explorer-h">Que abertura é esta?</h2>
+      <p class="small">Jogue lances pelos dois lados (clique numa peça e depois na casa de destino; as setas do teclado percorrem o tabuleiro e Enter seleciona). O nome é atualizado conforme você joga, e as transposições são reconhecidas. Ou clique num lance de teoria com nome para seguir uma linha.</p>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="exBoard" class="board" role="grid" aria-label="Tabuleiro do explorador de aberturas"></div>
+        </div>
+        <div class="panel">
+          <div class="name-box" id="nameBox" role="status" aria-live="polite"></div>
+          <p class="guide-link" id="guideLink"></p>
+          <div class="movelist" id="exMoves" aria-label="Lances jogados"></div>
+          <div class="controls">
+            <button class="btn" id="undoBtn" type="button" aria-label="Voltar o último lance">Desfazer</button>
+            <button class="btn" id="resetBtn" type="button" aria-label="Voltar à posição inicial">Reiniciar</button>
+            <button class="btn" id="flipBtn" type="button" aria-label="Girar o tabuleiro">Girar tabuleiro</button>
+            <button class="btn" id="copyBtn" type="button" aria-label="Copiar os lances como texto">Copiar lances</button>
+          </div>
+          <p class="small status" id="exStatus" aria-live="polite"></p>
+          <h3 id="bookH">Lances com nome a partir daqui</h3>
+          <ul class="book" id="bookList" aria-labelledby="bookH"></ul>
+          <p class="small">Os nomes das aberturas e os códigos ECO vêm da lista aberta chess-openings do lichess.org (domínio público), aqui traduzidos para o português. Algumas linhas são mais conhecidas por outros nomes: a Lasker-Pelikan (5...e5) costuma ser chamada de Sveshnikov, e o Ataque Nyezhmetdinov-Rossolimo costuma ser chamado só de Rossolimo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="repertoire" aria-labelledby="rep-h">
+      <h2 id="rep-h">Montar um repertório de clube</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Uma resposta para cada</h3>
+          <p>Você precisa de um plano com as brancas, uma resposta a 1.e4 e uma resposta a 1.d4. Acrescente respostas a 1.c4 e 1.Nf3 mais tarde; no nível de clube elas muitas vezes transpõem para algo que você já conhece.</p>
+        </div>
+        <div class="card">
+          <h3>Ideias antes de lances</h3>
+          <p>Aprenda onde suas peças devem ficar e qual ruptura de peão você está buscando. Quando o adversário sair da linha que você decorou, o plano ainda diz o que fazer.</p>
+        </div>
+        <div class="card">
+          <h3>Treine e depois jogue</h3>
+          <p>Treine a linha principal até ela sair no automático e depois teste-a em partidas rápidas online. Depois de cada partida, veja onde você saiu da teoria e acrescente esse ramo às suas anotações.</p>
+        </div>
+        <div class="card">
+          <h3>Conheça as armadilhas</h3>
+          <p>Toda abertura tem um punhado de truques que ganham partidas no nível de clube. Conheça os que você pode armar e aqueles em que não pode cair.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="middlegame" aria-labelledby="mg-h">
+      <div class="card">
+        <h3 id="mg-h">Próximo passo: o meio-jogo</h3>
+        <p>Seus lances de abertura acabaram. E agora? As páginas de meio-jogo tratam de tática, estruturas de peões e de como encontrar um plano, começando pelos garfos.</p>
+        <p><a href="/pt/middlegame/">Ir para as páginas de meio-jogo →</a></p>
+      </div>
+    </section>
+
+    <section id="next" aria-labelledby="next-h">
+      <h2 id="next-h">Continue</h2>
+      <p>Treine suas linhas com repetição espaçada, confira uma posição com o Stockfish ou marque uma aula se quiser um repertório montado a partir das suas próprias partidas.</p>
+      <div class="links">
+        <a href="/pt/openings-trainer.html">Treinador de aberturas →</a> <a class="alt" href="/pt/analysis-board.html">Tabuleiro de análise →</a> <a class="alt" href="/junior-coaching.html">Aulas para jovens →</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">ELLIS KNOWLEDGE STUDIO · XADREZ · ABERTURAS</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Opening guides: add one entry per new opening page ----------
+     side: 'w' or 'b'. families: opening names (as the explorer shows them) that
+     this guide covers, so the explorer can link to it. live: false shows
+     "Coming soon" with no link. names (optional): exact opening names, for a
+     guide that covers one variation rather than a whole family. */
+  var GUIDES = [
+    { name: 'Abertura Italiana', glyph: '♗', side: 'w', eco: 'C50–C55', level: 'Nível clube',
+      url: '/pt/openings/italian-game/', live: true, badge: 'Novo',
+      desc: 'Giuoco Piano e Dois Cavalos com as brancas: treinador de linhas, as armadilhas clássicas e um quiz.',
+      families: ['Italian Game'] },
+    { name: "Gambito da Dama Recusado", glyph: '♛', side: 'b', eco: 'D30–D69', level: 'Nível clube',
+      url: '/openings/queens-gambit-declined/', live: true, badge: 'Novo',
+      desc: 'Uma resposta sólida como uma rocha a 1.d4 com as pretas: Tartakower, Variante das Trocas e 5.Bf4, a armadilha do Elefante e um quiz.',
+      families: ["Queen's Gambit Declined"] },
+    { name: 'Abertura Espanhola', glyph: '♗', side: 'w', eco: 'C60–C99', level: 'Nível clube',
+      url: '/openings/ruy-lopez/', live: true, badge: 'Novo',
+      desc: 'A Abertura Espanhola com as brancas: Fechada com Chigorin, Berlinense com 4.d3 e a Aberta, a armadilha da Arca de Noé e um quiz.',
+      families: ['Ruy Lopez'] },
+    { name: 'Defesa Caro-Kann', glyph: '♟', side: 'b', eco: 'B10–B19', level: 'Nível clube',
+      url: '/pt/openings/caro-kann/', live: true, badge: 'Novo',
+      desc: 'Uma resposta sólida a 1.e4 com as pretas: a Clássica 4...Bf5, a Variante do Avanço e a das Trocas, uma armadilha de mate afogado a evitar e um quiz.',
+      families: ['Caro-Kann Defence'] },
+    { name: 'Siciliana: Alapin (2.c3)', glyph: '♙', side: 'w', eco: 'B22', level: 'Nível clube',
+      url: '/openings/sicilian-alapin/', live: true, badge: 'Novo',
+      desc: 'Enfrente a Siciliana com 2.c3 jogando de brancas: uma linha contra cada uma das oito respostas corretas das pretas, o garfo Qa4+ e um quiz.',
+      families: [], names: ['Sicilian Defence: Alapin Variation'] },
+    { name: 'Abertura Escocesa', glyph: '♘', side: 'w', eco: 'C44–C45', level: 'Nível clube',
+      url: '/openings/scotch-game/', live: true, badge: 'Novo',
+      desc: 'Abra o centro de imediato com 3.d4: linhas contra 4...Bc5, 4...Nf6, 4...Qh4 e mais, uma armadilha que ganha uma peça e um quiz.',
+      families: ['Scotch Game'] },
+    { name: 'Defesa Índia do Rei', glyph: '♚', side: 'b', eco: 'E60–E99', level: 'Nível clube',
+      url: '/pt/openings/kings-indian-defence/', live: true, badge: 'Novo',
+      desc: 'Uma resposta combativa a 1.d4 com as pretas: a Clássica, a Sämisch, o Fianchetto, os Quatro Peões, a Averbakh e a das Trocas, uma armadilha e um quiz.',
+      families: ['King\'s Indian Defence'] },
+    { name: 'Defesa Grünfeld', glyph: '♝', side: 'b', eco: 'D70–D99', level: 'Nível clube',
+      url: '/pt/openings/grunfeld-defence/', live: true, badge: 'Novo',
+      desc: 'Uma resposta ativa a 1.d4 com as pretas: as duas linhas das Trocas, o Sistema Russo, Bf4, Bg5 e 4.e3, uma armadilha que ganha uma peça e um quiz.',
+      families: ['Grünfeld Defence'] },
+    { name: 'Abertura Inglesa', glyph: '♖', side: 'w', eco: 'A10–A39', level: 'Nível clube',
+      url: '/pt/openings/english-opening/', live: true, badge: 'Novo',
+      desc: 'Comece com 1.c4 jogando de brancas: um sistema com fianchetto na ala do rei contra 1...e5, 1...c5, 1...e6, 1...c6 e ...g6, uma armadilha que ganha um peão e um quiz.',
+      families: ['English Opening'] },
+    { name: 'Defesa Escandinava', glyph: '♛', side: 'b', eco: 'B01', level: 'Nível clube',
+      url: '/openings/scandinavian-defence/', live: true, badge: 'Novo',
+      desc: 'Responda a 1.e4 com 1...d5 jogando de pretas: a linha principal 3...Qa5 com 8.Qe2 e 8.Nd5, o sistema 3...Qd6, desenvolvimento rápido contra 3.d4 e um quiz.',
+      families: ['Scandinavian Defence'] },
+    { name: 'Partida Vienense', glyph: '♕', side: 'w', eco: 'C25–C29', level: 'Nível clube',
+      url: '/openings/vienna-game/', live: true, badge: 'Novo',
+      desc: 'Jogue 2.Nc3 com as brancas: o Gambito Vienense com 3.f4, o que fazer quando as pretas aceitam o peão, 3.Bc4 contra 2...Nc6, a armadilha 4.Qg4 e um quiz.',
+      families: ['Vienna Game'] },
+    { name: 'Defesa Petrov', glyph: '♞', side: 'b', eco: 'C42–C43', level: 'Nível clube',
+      url: '/openings/petroff-defence/', live: true, badge: 'Novo',
+      desc: 'Responda a 1.e4 e5 2.Nf3 com 2...Nf6 jogando de pretas: a linha principal Clássica, o moderno 5.Nc3, o Steinitz 3.d4, a armadilha que perde a dama e um quiz.',
+      families: ['Petrov\'s Defence'] },
+    { name: 'Defesa Nimzo-Índia', glyph: '♝', side: 'b', eco: 'E20–E59', level: 'Nível clube',
+      url: '/openings/nimzo-indian-defence/', live: true, badge: 'Novo',
+      desc: 'Enfrente 1.d4 e 2.c4 com 3...Bb4 jogando de pretas: a linha principal Rubinstein 4.e3, a Clássica 4.Qc2, a Sämisch 4.a3 e um quiz.',
+      families: ['Nimzo-Indian Defence'] },
+    { name: 'Abertura Catalã', glyph: '♗', side: 'w', eco: 'E00–E09', level: 'Nível clube',
+      url: '/pt/openings/catalan-opening/', live: true, badge: 'Novo',
+      desc: 'Jogue 3.g3 contra ...e6 e ...d5 com as brancas: a linha principal da Catalã Aberta, a Catalã Fechada com a ruptura e4, o ...dxc4 e o ...c5 precoces e um quiz.',
+      families: ['Catalan Opening'] },
+    { name: 'Defesa Holandesa', glyph: '♜', side: 'b', eco: 'A80–A89', level: 'Nível clube',
+      url: '/pt/openings/dutch-defence/', live: true, badge: 'Novo',
+      desc: 'Enfrente 1.d4 com 1...f5 jogando de pretas: a linha principal Leningrado com 7...c6, o Gambito Staunton, 2.Bg5 e 2.Nc3, o mate em oito lances a evitar e um quiz.',
+      families: ['Dutch Defence'] },
+    { name: 'Benoni Moderna', glyph: '♞', side: 'b', eco: 'A60–A79', level: 'Nível clube',
+      url: '/openings/modern-benoni/', live: true, badge: 'Novo',
+      desc: 'Desequilibre a partida contra 1.d4 com as pretas: a linha principal Clássica, o Ataque Taimanov (canivete), a linha principal Moderna com 9...b5, a única armadilha a conhecer e um quiz.',
+      families: ['Benoni Defence'] },
+    { name: 'Defesa Índia da Dama', glyph: '♝', side: 'b', eco: 'E12–E19', level: 'Nível clube',
+      url: '/openings/queens-indian-defence/', live: true, badge: 'Novo',
+      desc: 'Enfrente 3.Nf3 com 3...b6 jogando de pretas: a linha principal clássica 4.g3 Bb7, a Petrosian 4.a3, o tranquilo 4.e3, a armadilha Monticelli e um quiz.',
+      families: ['Queen\'s Indian Defence'] },
+    { name: 'Defesa Bogo-Índia', glyph: '♝', side: 'b', eco: 'E11', level: 'Nível clube',
+      url: '/pt/openings/bogo-indian-defence/', live: true, badge: 'Novo',
+      desc: 'Enfrente 3.Nf3 com 3...Bb4+ jogando de pretas: a linha principal 4.Bd2 Qe7 com 6.Nc3, o centro fechado depois de 6.Bg2, 4.Nbd2 b6 e um quiz.',
+      families: ['Bogo-Indian Defence'] },
+    { name: 'Defesa Alekhine', glyph: '♞', side: 'b', eco: 'B02–B05', level: 'Nível clube',
+      url: '/pt/openings/alekhines-defence/', live: true, badge: 'Novo',
+      desc: 'Responda a 1.e4 com 1...Nf6 jogando de pretas: a Variante Moderna com 5...c6, o Ataque dos Quatro Peões, a Variante das Trocas, o sacrifício Nxf7 a evitar e um quiz.',
+      families: ['Alekhine Defence'] },
+    { name: 'Defesa Eslava', glyph: '♜', side: 'b', eco: 'D10–D19', level: 'Nível clube',
+      url: '/openings/slav-defence/', live: true, badge: 'Novo',
+      desc: 'Uma resposta robusta a 1.d4 com as pretas: a linha principal com 4...dxc4 e 5...Bf5, a Variante das Trocas e a Eslava Lenta, e um quiz.',
+      families: ['Slav Defence'] },
+    { name: 'Defesa Pirc', glyph: '♞', side: 'b', eco: 'B07–B09', level: 'Nível clube',
+      url: '/openings/pirc-defence/', live: true, badge: 'Novo',
+      desc: 'Uma resposta flexível a 1.e4 com as pretas: o Ataque Austríaco, a Clássica, o Ataque 150, Bg5, g3 e Bc4, uma armadilha a evitar e um quiz.',
+      families: ['Pirc Defence'] },
+    { name: 'Siciliana: Najdorf', glyph: '♛', side: 'b', eco: 'B90–B99', level: 'Nível clube',
+      url: '/openings/sicilian-najdorf/', live: true, badge: 'Novo',
+      desc: 'A Siciliana 5...a6 com as pretas: o Ataque Inglês, 6.Bg5, 6.Be2, 6.Bc4, 6.f4 e 6.h3, uma armadilha a evitar e um quiz.',
+      families: [], names: ['Sicilian Defence: Najdorf Variation'] },
+    { name: 'Siciliana: Dragão', glyph: '♝', side: 'b', eco: 'B70–B79', level: 'Nível clube',
+      url: '/openings/sicilian-dragon/', live: true, badge: 'Novo',
+      desc: 'A Siciliana com fianchetto para as pretas: as duas linhas principais do Ataque Iugoslavo, a Clássica, a Levenfish, g3 e Bc4, uma armadilha a evitar e um quiz.',
+      families: [], names: ['Sicilian Defence: Dragon Variation'] },
+    { name: 'Siciliana: Dragão Acelerado', glyph: '♝', side: 'b', eco: 'B34–B39', level: 'Nível clube',
+      url: '/openings/sicilian-accelerated-dragon/', live: true, badge: 'Novo',
+      desc: 'O Dragão sem ...d6 para as pretas: o Bind de Maróczy, 7.Bc4, 7.f3, 7.Nxc6, 7.Be2 e 6.Nb3, uma famosa armadilha que prende a dama a evitar e um quiz.',
+      families: [], names: ['Sicilian Defence: Accelerated Dragon'] },
+    { name: 'Siciliana: Scheveningen', glyph: '♚', side: 'b', eco: 'B80–B89', level: 'Nível clube',
+      url: '/openings/sicilian-scheveningen/', live: true, badge: 'Novo',
+      desc: 'O pequeno centro para as pretas: a Clássica 6.Be2, o Ataque Keres, o Ataque Inglês, 6.Bc4, 6.f4 e 6.g3, uma armadilha a evitar e um quiz.',
+      families: [], names: ['Sicilian Defence: Scheveningen Variation'] },
+    { name: 'Siciliana Clássica', glyph: '♜', side: 'b', eco: 'B56–B69', level: 'Nível clube',
+      url: '/openings/sicilian-classical/', live: true, badge: 'Novo',
+      desc: 'Os dois cavalos cedo em jogo para as pretas: a Richter-Rauzer, a Sozin, 6.Be2, 6.Be3 e 6.g3, a armadilha Magnus Smith a evitar e um quiz.',
+      families: [], names: ['Sicilian Defence: Classical Variation', 'Sicilian Defence: Richter-Rauzer Variation'] },
+    { name: 'Siciliana: Sveshnikov', glyph: '♞', side: 'b', eco: 'B33', level: 'Nível clube',
+      url: '/openings/sicilian-sveshnikov/', live: true, badge: 'Novo',
+      desc: 'A Siciliana 5...e5 com as pretas: 9.Bxf6, 9.Nd5, 7.Nd5, 7.a4 e os recuos do cavalo, uma armadilha a evitar e um quiz.',
+      families: [], names: ['Sicilian Defence: Lasker-Pelikan Variation'] },
+    { name: 'Siciliana: Taimanov', glyph: '♟', side: 'b', eco: 'B44–B49', level: 'Nível clube',
+      url: '/openings/sicilian-taimanov/', live: true, badge: 'Novo',
+      desc: 'A flexível Siciliana com ...e6 e ...Nc6 para as pretas: o Ataque Inglês, 6.Be2, 6.g3, 6.f4, 7.Bd3 e 5.Nb5, um mate na abertura a evitar e um quiz.',
+      families: [], names: ['Sicilian Defence: Taimanov Variation'] },
+    { name: 'Siciliana: Gambito Smith-Morra', glyph: '♙', side: 'w', eco: 'B21', level: 'Nível clube',
+      url: '/openings/sicilian-smith-morra/', live: true, badge: 'Novo',
+      desc: 'Um peão pelo ataque contra a Siciliana: quatro linhas aceitas, três maneiras de recusar, a armadilha Siberiana a evitar e um quiz.',
+      families: [], names: ['Sicilian Defence: Smith-Morra Gambit'] },
+    { name: 'Siciliana: Rossolimo e Moscou (3.Bb5)', glyph: '♗', side: 'w', eco: 'B30–B31 · B51–B52', level: 'Nível clube',
+      url: '/openings/sicilian-rossolimo/', live: true, badge: 'Novo',
+      desc: 'Enfrente a Siciliana com Bb5 jogando de brancas: a Rossolimo com 3...g6 4.Bxc6 e com 3...e6, a Moscou com Bind de Maróczy e um quiz.',
+      families: [], names: ['Sicilian Defence: Nyezhmetdinov-Rossolimo Attack', 'Sicilian Defence: Moscow Variation'] },
+    { name: 'Sistema Londres', glyph: '♗', side: 'w', eco: 'D02 · A46 · A48', level: 'Nível clube',
+      url: '/openings/london-system/', live: true, badge: 'Novo',
+      desc: 'Um esquema robusto para as brancas depois de 1.d4 e Bf4: linhas contra ...d5 e ...e6, o esquema da Índia do Rei e os precoces ...c5 e ...Qb6, além de um quiz.',
+      families: ['London System'], names: ['Indian Defence: London System', "Queen's Pawn Game: London System"] },
+    { name: 'Defesa Francesa', glyph: '♟', side: 'b', eco: 'C00–C19', level: 'Nível clube',
+      url: '/pt/openings/french-defence/', live: true, badge: 'Novo',
+      desc: 'Uma resposta dura e de contragolpe a 1.e4 com as pretas: a Clássica Steinitz, a Winawer (3...Bb4), a Variante do Avanço e a Tarrasch, uma armadilha que perde a dama a evitar e um quiz.',
+      families: ['French Defence'] }
+  ];
+
+  /* ---------- Opening names ----------
+     From the lichess.org chess-openings list (public domain), British spelling.
+     One line per named position: "ECO|Name|moves from the start in SAN".
+     To add one, copy a line and check the moves on the Analysis Board. */
+  var BOOK = [
+    "A00|Ataque Sódio|Na3|Sodium Attack",
+    "A00|Abertura Van Geet|Nc3|Van Geet Opening",
+    "A04|Abertura Zukertort|Nf3|Zukertort Opening",
+    "A00|Abertura Amar|Nh3|Amar Opening",
+    "A00|Abertura Anderssen|a3|Anderssen's Opening",
+    "A00|Abertura Ware|a4|Ware Opening",
+    "A01|Ataque Nimzo-Larsen|b3|Nimzo-Larsen Attack",
+    "A00|Abertura Polonesa|b4|Polish Opening",
+    "A00|Abertura Saragoça|c3|Saragossa Opening",
+    "A10|Abertura Inglesa|c4|English Opening",
+    "A00|Abertura Mieses|d3|Mieses Opening",
+    "A40|Abertura do Peão da Dama|d4|Queen's Pawn Game",
+    "A00|Abertura Van't Kruijs|e3|Van't Kruijs Opening",
+    "B00|Abertura do Peão do Rei|e4|King's Pawn Game",
+    "A00|Abertura Barnes|f3|Barnes Opening",
+    "A02|Abertura Bird|f4|Bird Opening",
+    "A00|Abertura Húngara|g3|Hungarian Opening",
+    "A00|Abertura Grob|g4|Grob Opening",
+    "A00|Abertura Clemenz|h3|Clemenz Opening",
+    "A00|Abertura Kádas|h4|Kádas Opening",
+    "A15|Abertura Inglesa: Defesa Anglo-Índia|c4 Nf6|English Opening: Anglo-Indian Defence",
+    "A30|Abertura Inglesa: Variante Simétrica|c4 c5|English Opening: Symmetrical Variation",
+    "A11|Abertura Inglesa: Sistema Defensivo Caro-Kann|c4 c6|English Opening: Caro-Kann Defensive System",
+    "A10|Abertura Inglesa: Defesa Anglo-Escandinava|c4 d5|English Opening: Anglo-Scandinavian Defence",
+    "A20|Abertura Inglesa: Variante Inglesa do Rei|c4 e5|English Opening: King's English Variation",
+    "A10|Abertura Inglesa: Defesa Anglo-Holandesa|c4 f5|English Opening: Anglo-Dutch Defence",
+    "A45|Defesa Índia|d4 Nf6|Indian Defence",
+    "A40|Gambito Englund|d4 e5|Englund Gambit",
+    "A80|Defesa Holandesa|d4 f5|Dutch Defence",
+    "A40|Abertura do Peão da Dama: Defesa Moderna|d4 g6|Queen's Pawn Game: Modern Defence",
+    "B00|Defesa Nimzowitsch|e4 Nc6|Nimzowitsch Defence",
+    "B02|Defesa Alekhine|e4 Nf6|Alekhine Defence",
+    "B00|Defesa Owen|e4 b6|Owen Defence",
+    "B20|Defesa Siciliana|e4 c5|Sicilian Defence",
+    "B10|Defesa Caro-Kann|e4 c6|Caro-Kann Defence",
+    "B01|Defesa Escandinava|e4 d5|Scandinavian Defence",
+    "B00|Defesa Pirc|e4 d6|Pirc Defence",
+    "C00|Defesa Francesa|e4 e6|French Defence",
+    "B06|Defesa Moderna|e4 g6|Modern Defence",
+    "A05|Abertura Zukertort: Variante Nimzo-Larsen|Nf3 Nf6 b3|Zukertort Opening: Nimzo-Larsen Variation",
+    "A09|Abertura Réti|Nf3 d5 c4|Réti Opening",
+    "A07|Ataque Índio do Rei|Nf3 d5 g3|King's Indian Attack",
+    "A45|Ataque Trompowsky|d4 Nf6 Bg5|Trompowsky Attack",
+    "D02|Abertura do Peão da Dama: Variante Zukertort|d4 d5 Nf3|Queen's Pawn Game: Zukertort Variation",
+    "A80|Defesa Holandesa: Variante Alapin|d4 f5 Qd3|Dutch Defence: Alapin Variation",
+    "A82|Defesa Holandesa: Gambito Staunton|d4 f5 e4|Dutch Defence: Staunton Gambit",
+    "B23|Defesa Siciliana: Fechada|e4 c5 Nc3|Sicilian Defence: Closed",
+    "B22|Defesa Siciliana: Variante Alapin|e4 c5 c3|Sicilian Defence: Alapin Variation",
+    "B21|Defesa Siciliana: Gambito Smith-Morra|e4 c5 d4|Sicilian Defence: Smith-Morra Gambit",
+    "B21|Defesa Siciliana: Ataque McDonnell|e4 c5 f4|Sicilian Defence: McDonnell Attack",
+    "B10|Defesa Caro-Kann: Ataque Panov Acelerado|e4 c6 c4|Caro-Kann Defence: Accelerated Panov Attack",
+    "C23|Abertura do Bispo|e4 e5 Bc4|Bishop's Opening",
+    "C25|Partida Vienense|e4 e5 Nc3|Vienna Game",
+    "C20|Abertura do Peão do Rei: Abertura Alapin|e4 e5 Ne2|King's Pawn Game: Alapin Opening",
+    "C20|Abertura do Peão do Rei: Ataque da Dama Errante|e4 e5 Qh5|King's Pawn Game: Wayward Queen Attack",
+    "C20|Partida do Centro|e4 e5 d4|Centre Game",
+    "C30|Gambito do Rei|e4 e5 f4|King's Gambit",
+    "A05|Ataque Índio do Rei: Defesa Simétrica|Nf3 Nf6 g3 g6|King's Indian Attack: Symmetrical Defence",
+    "A16|Abertura Inglesa: Defesa Anglo-Grünfeld|c4 Nf6 Nc3 d5|English Opening: Anglo-Grünfeld Defence",
+    "A56|Defesa Benoni|d4 Nf6 c4 c5|Benoni Defence",
+    "A51|Defesa Índia: Gambito Budapeste|d4 Nf6 c4 e5|Indian Defence: Budapest Gambit",
+    "D07|Gambito da Dama Recusado: Defesa Chigorin|d4 d5 c4 Nc6|Queen's Gambit Declined: Chigorin Defence",
+    "D10|Defesa Eslava|d4 d5 c4 c6|Slav Defence",
+    "D20|Gambito da Dama Aceito|d4 d5 c4 dxc4|Queen's Gambit Accepted",
+    "D08|Gambito da Dama Recusado: Contragambito Albin|d4 d5 c4 e5|Queen's Gambit Declined: Albin Countergambit",
+    "D30|Gambito da Dama Recusado|d4 d5 c4 e6|Queen's Gambit Declined",
+    "A84|Defesa Holandesa: Variante Clássica|d4 f5 c4 e6|Dutch Defence: Classical Variation",
+    "B02|Defesa Alekhine: Variante Normal|e4 Nf6 e5 Nd5|Alekhine Defence: Normal Variation",
+    "B01|Defesa Escandinava: Variante Moderna|e4 d5 exd5 Nf6|Scandinavian Defence: Modern Variation",
+    "B07|Abertura do Peão do Rei: Defesa Maróczy|e4 d6 d4 e5|King's Pawn Game: Maróczy Defence",
+    "C24|Abertura do Bispo: Defesa Berlinense|e4 e5 Bc4 Nf6|Bishop's Opening: Berlin Defence",
+    "C42|Defesa Petrov|e4 e5 Nf3 Nf6|Petrov's Defence",
+    "C40|Gambito Elefante|e4 e5 Nf3 d5|Elephant Gambit",
+    "C41|Defesa Philidor|e4 e5 Nf3 d6|Philidor Defence",
+    "C40|Gambito Letão|e4 e5 Nf3 f5|Latvian Gambit",
+    "C30|Gambito do Rei Recusado: Variante Clássica|e4 e5 f4 Bc5|King's Gambit Declined: Classical Variation",
+    "C30|Gambito do Rei Recusado: Defesa do Cavalo da Dama|e4 e5 f4 Nc6|King's Gambit Declined: Queen's Knight Defence",
+    "C30|Gambito do Rei Recusado: Defesa Petrov|e4 e5 f4 Nf6|King's Gambit Declined: Petrov's Defence",
+    "C31|Gambito do Rei Recusado: Contragambito Falkbeer|e4 e5 f4 d5|King's Gambit Declined: Falkbeer Countergambit",
+    "C33|Gambito do Rei Aceito|e4 e5 f4 exf4|King's Gambit Accepted",
+    "A46|Defesa Índia: Sistema Londres|d4 Nf6 Nf3 e6 Bf4|Indian Defence: London System",
+    "A48|Sistema Londres|d4 Nf6 Nf3 g6 Bf4|London System",
+    "A48|Ataque Torre: Defesa Fianchetto|d4 Nf6 Nf3 g6 Bg5|Torre Attack: Fianchetto Defence",
+    "A51|Defesa Índia: Gambito Budapeste Aceito|d4 Nf6 c4 e5 dxe5|Indian Defence: Budapest Gambit Accepted",
+    "E00|Abertura Catalã|d4 Nf6 c4 e6 g3|Catalan Opening",
+    "E61|Defesa Índia do Rei|d4 Nf6 c4 g6 Nc3|King's Indian Defence",
+    "D02|Abertura do Peão da Dama: Sistema Londres|d4 d5 Nf3 Nf6 Bf4|Queen's Pawn Game: London System",
+    "D03|Abertura do Peão da Dama: Ataque Torre|d4 d5 Nf3 Nf6 Bg5|Queen's Pawn Game: Torre Attack",
+    "D04|Abertura do Peão da Dama: Sistema Colle|d4 d5 Nf3 Nf6 e3|Queen's Pawn Game: Colle System",
+    "D10|Defesa Eslava: Variante das Trocas|d4 d5 c4 c6 cxd5|Slav Defence: Exchange Variation",
+    "D21|Gambito da Dama Aceito: Variante Normal|d4 d5 c4 dxc4 Nf3|Queen's Gambit Accepted: Normal Variation",
+    "D00|Abertura do Peão da Dama: Ataque Stonewall|d4 d5 e3 Nf6 Bd3|Queen's Pawn Game: Stonewall Attack",
+    "A86|Defesa Holandesa: Variante Fianchetto|d4 f5 c4 Nf6 g3|Dutch Defence: Fianchetto Variation",
+    "B23|Defesa Siciliana: Ataque Grand Prix|e4 c5 Nc3 Nc6 f4|Sicilian Defence: Grand Prix Attack",
+    "B30|Defesa Siciliana: Ataque Nyezhmetdinov-Rossolimo|e4 c5 Nf3 Nc6 Bb5|Sicilian Defence: Nyezhmetdinov-Rossolimo Attack",
+    "B32|Defesa Siciliana: Aberta|e4 c5 Nf3 Nc6 d4|Sicilian Defence: Open",
+    "B51|Defesa Siciliana: Variante Moscou|e4 c5 Nf3 d6 Bb5+|Sicilian Defence: Moscow Variation",
+    "B10|Defesa Caro-Kann: Ataque dos Dois Cavalos|e4 c6 Nc3 d5 Nf3|Caro-Kann Defence: Two Knights Attack",
+    "B12|Defesa Caro-Kann: Variante do Avanço|e4 c6 d4 d5 e5|Caro-Kann Defence: Advance Variation",
+    "B13|Defesa Caro-Kann: Variante das Trocas|e4 c6 d4 d5 exd5|Caro-Kann Defence: Exchange Variation",
+    "C29|Partida Vienense: Gambito Vienense|e4 e5 Nc3 Nf6 f4|Vienna Game: Vienna Gambit",
+    "C60|Abertura Espanhola|e4 e5 Nf3 Nc6 Bb5|Ruy Lopez",
+    "C50|Abertura Italiana|e4 e5 Nf3 Nc6 Bc4|Italian Game",
+    "C46|Abertura dos Três Cavalos|e4 e5 Nf3 Nc6 Nc3|Three Knights Opening",
+    "C44|Abertura Ponziani|e4 e5 Nf3 Nc6 c3|Ponziani Opening",
+    "C44|Abertura Escocesa|e4 e5 Nf3 Nc6 d4|Scotch Game",
+    "C42|Defesa Petrov: Variante Italiana|e4 e5 Nf3 Nf6 Bc4|Petrov's Defence: Italian Variation",
+    "C42|Defesa Petrov: Partida dos Três Cavalos|e4 e5 Nf3 Nf6 Nc3|Petrov's Defence: Three Knights Game",
+    "C43|Defesa Petrov: Ataque Moderno|e4 e5 Nf3 Nf6 d4|Petrov's Defence: Modern Attack",
+    "C21|Gambito Dinamarquês|e4 e5 d4 exd4 c3|Danish Gambit",
+    "C34|Gambito do Rei Aceito: Gambito do Cavalo do Rei|e4 e5 f4 exf4 Nf3|King's Gambit Accepted: King's Knight's Gambit",
+    "C00|Defesa Francesa: Gambito Alapin|e4 e6 d4 d5 Be3|French Defence: Alapin Gambit",
+    "C10|Defesa Francesa: Variante Paulsen|e4 e6 d4 d5 Nc3|French Defence: Paulsen Variation",
+    "C03|Defesa Francesa: Variante Tarrasch|e4 e6 d4 d5 Nd2|French Defence: Tarrasch Variation",
+    "C02|Defesa Francesa: Variante do Avanço|e4 e6 d4 d5 e5|French Defence: Advance Variation",
+    "C01|Defesa Francesa: Variante das Trocas|e4 e6 d4 d5 exd5|French Defence: Exchange Variation",
+    "B06|Defesa Moderna: Linha Padrão|e4 g6 d4 Bg7 Nc3|Modern Defence: Standard Line",
+    "A57|Gambito Benko|d4 Nf6 c4 c5 d5 b5|Benko Gambit",
+    "A60|Defesa Benoni: Variante Moderna|d4 Nf6 c4 c5 d5 e6|Benoni Defence: Modern Variation",
+    "E20|Defesa Nimzo-Índia|d4 Nf6 c4 e6 Nc3 Bb4|Nimzo-Indian Defence",
+    "E11|Defesa Bogo-Índia|d4 Nf6 c4 e6 Nf3 Bb4+|Bogo-Indian Defence",
+    "E12|Defesa Índia da Dama|d4 Nf6 c4 e6 Nf3 b6|Queen's Indian Defence",
+    "D80|Defesa Grünfeld|d4 Nf6 c4 g6 Nc3 d5|Grünfeld Defence",
+    "D22|Gambito da Dama Aceito: Defesa Alekhine|d4 d5 c4 dxc4 Nf3 a6|Queen's Gambit Accepted: Alekhine Defence",
+    "D35|Gambito da Dama Recusado: Defesa Normal|d4 d5 c4 e6 Nc3 Nf6|Queen's Gambit Declined: Normal Defence",
+    "D32|Defesa Tarrasch|d4 d5 c4 e6 Nc3 c5|Tarrasch Defence",
+    "D31|Gambito da Dama Recusado: Variante Alapin|d4 e6 c4 b6 Nc3 d5|Queen's Gambit Declined: Alapin Variation",
+    "A86|Defesa Holandesa: Variante Leningrado|d4 f5 c4 Nf6 g3 g6|Dutch Defence: Leningrad Variation",
+    "B40|Defesa Siciliana: Contra-ataque Marshall|e4 c5 Nf3 e6 d4 d5|Sicilian Defence: Marshall Counterattack",
+    "B21|Defesa Siciliana: Gambito Smith-Morra Aceito|e4 c5 d4 cxd4 c3 dxc3|Sicilian Defence: Smith-Morra Gambit Accepted",
+    "B01|Defesa Escandinava: Linha Principal|e4 d5 exd5 Qxd5 Nc3 Qa5|Scandinavian Defence: Main Line",
+    "C27|Partida Vienense: Variante Frankenstein-Drácula|e4 e5 Nc3 Nf6 Bc4 Nxe4|Vienna Game: Frankenstein-Dracula Variation",
+    "C64|Abertura Espanhola: Variante Clássica|e4 e5 Nf3 Nc6 Bb5 Bc5|Ruy Lopez: Classical Variation",
+    "C61|Abertura Espanhola: Variante Bird|e4 e5 Nf3 Nc6 Bb5 Nd4|Ruy Lopez: Bird Variation",
+    "C65|Abertura Espanhola: Defesa Berlinense|e4 e5 Nf3 Nc6 Bb5 Nf6|Ruy Lopez: Berlin Defence",
+    "C60|Abertura Espanhola: Defesa Cozio|e4 e5 Nf3 Nc6 Bb5 Nge7|Ruy Lopez: Cozio Defence",
+    "C70|Abertura Espanhola: Defesa Morphy|e4 e5 Nf3 Nc6 Bb5 a6|Ruy Lopez: Morphy Defence",
+    "C62|Abertura Espanhola: Defesa Steinitz|e4 e5 Nf3 Nc6 Bb5 d6|Ruy Lopez: Steinitz Defence",
+    "C63|Abertura Espanhola: Defesa Schliemann|e4 e5 Nf3 Nc6 Bb5 f5|Ruy Lopez: Schliemann Defence",
+    "C50|Abertura Italiana: Giuoco Piano|e4 e5 Nf3 Nc6 Bc4 Bc5|Italian Game: Giuoco Piano",
+    "C55|Abertura Italiana: Defesa dos Dois Cavalos|e4 e5 Nf3 Nc6 Bc4 Nf6|Italian Game: Two Knights Defence",
+    "C47|Partida dos Quatro Cavalos|e4 e5 Nf3 Nc6 Nc3 Nf6|Four Knights Game",
+    "C46|Abertura dos Três Cavalos: Defesa Steinitz|e4 e5 Nf3 Nc6 Nc3 g6|Three Knights Opening: Steinitz Defence",
+    "C44|Abertura Ponziani: Contra-ataque Jaenisch|e4 e5 Nf3 Nc6 c3 Nf6|Ponziani Opening: Jaenisch Counterattack",
+    "C41|Defesa Philidor: Variante das Trocas|e4 e5 Nf3 d6 d4 exd4|Philidor Defence: Exchange Variation",
+    "C22|Partida do Centro: Variante Normal|e4 e5 d4 exd4 Qxd4 Nc6|Centre Game: Normal Variation",
+    "C21|Gambito Dinamarquês Aceito|e4 e5 d4 exd4 c3 dxc3|Danish Gambit Accepted",
+    "C15|Defesa Francesa: Variante Winawer|e4 e6 d4 d5 Nc3 Bb4|French Defence: Winawer Variation",
+    "C11|Defesa Francesa: Variante Clássica|e4 e6 d4 d5 Nc3 Nf6|French Defence: Classical Variation",
+    "C10|Defesa Francesa: Variante Rubinstein|e4 e6 d4 d5 Nc3 dxe4|French Defence: Rubinstein Variation",
+    "E32|Defesa Nimzo-Índia: Variante Clássica|d4 Nf6 c4 e6 Nc3 Bb4 Qc2|Nimzo-Indian Defence: Classical Variation",
+    "E24|Defesa Nimzo-Índia: Variante Sämisch|d4 Nf6 c4 e6 Nc3 Bb4 a3|Nimzo-Indian Defence: Sämisch Variation",
+    "E40|Defesa Nimzo-Índia: Sistema Rubinstein|d4 Nf6 c4 e6 Nc3 Bb4 e3|Nimzo-Indian Defence: Rubinstein System",
+    "D35|Gambito da Dama Recusado: Variante das Trocas|d4 Nf6 c4 e6 Nc3 d5 cxd5|Queen's Gambit Declined: Exchange Variation",
+    "E01|Abertura Catalã: Defesa Aberta|d4 Nf6 c4 e6 g3 d5 Bg2|Catalan Opening: Open Defence",
+    "E70|Defesa Índia do Rei: Variante Normal|d4 Nf6 c4 g6 Nc3 Bg7 e4|King's Indian Defence: Normal Variation",
+    "E60|Defesa Índia do Rei: Variante Fianchetto|d4 Nf6 c4 g6 Nf3 Bg7 g3|King's Indian Defence: Fianchetto Variation",
+    "D35|Gambito da Dama Recusado: Ataque Harrwitz|d4 d5 c4 e6 Nc3 Nf6 Bf4|Queen's Gambit Declined: Harrwitz Attack",
+    "B04|Defesa Alekhine: Variante Moderna|e4 Nf6 e5 Nd5 d4 d6 Nf3|Alekhine Defence: Modern Variation",
+    "B15|Defesa Caro-Kann: Linha Principal|e4 c6 d4 d5 Nd2 dxe4 Nxe4|Caro-Kann Defence: Main Line",
+    "B12|Defesa Caro-Kann: Variante do Avanço, Variante Short|e4 c6 d4 d5 e5 Bf5 Nf3|Caro-Kann Defence: Advance Variation, Short Variation",
+    "B13|Defesa Caro-Kann: Ataque Panov|e4 c6 d4 d5 exd5 cxd5 c4|Caro-Kann Defence: Panov Attack",
+    "B08|Defesa Pirc: Variante Clássica|e4 d6 d4 Nf6 Nc3 g6 Nf3|Pirc Defence: Classical Variation",
+    "B09|Defesa Pirc: Ataque Austríaco|e4 d6 d4 Nf6 Nc3 g6 f4|Pirc Defence: Austrian Attack",
+    "C24|Abertura do Bispo: Híbrido Vienense|e4 e5 Bc4 Nf6 d3 Nc6 Nc3|Bishop's Opening: Vienna Hybrid",
+    "C68|Abertura Espanhola: Variante das Trocas|e4 e5 Nf3 Nc6 Bb5 a6 Bxc6|Ruy Lopez: Exchange Variation",
+    "C51|Abertura Italiana: Gambito Evans|e4 e5 Nf3 Nc6 Bc4 Bc5 b4|Italian Game: Evans Gambit",
+    "C53|Abertura Italiana: Variante Clássica|e4 e5 Nf3 Nc6 Bc4 Bc5 c3|Italian Game: Classical Variation",
+    "C50|Abertura Italiana: Giuoco Pianissimo|e4 e5 Nf3 Nc6 Bc4 Bc5 d3|Italian Game: Giuoco Pianissimo",
+    "C47|Partida dos Quatro Cavalos: Variante Italiana|e4 e5 Nf3 Nc6 Bc4 Nf6 Nc3|Four Knights Game: Italian Variation",
+    "C57|Abertura Italiana: Defesa dos Dois Cavalos, Ataque do Cavalo|e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5|Italian Game: Two Knights Defence, Knight Attack",
+    "C55|Abertura Italiana: Defesa dos Dois Cavalos, Abertura Moderna do Bispo|e4 e5 Nf3 Nc6 Bc4 Nf6 d3|Italian Game: Two Knights Defence, Modern Bishop's Opening",
+    "C48|Partida dos Quatro Cavalos: Variante Espanhola|e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5|Four Knights Game: Spanish Variation",
+    "C47|Partida dos Quatro Cavalos: Variante Escocesa|e4 e5 Nf3 Nc6 Nc3 Nf6 d4|Four Knights Game: Scotch Variation",
+    "C44|Abertura Escocesa: Gambito Escocês|e4 e5 Nf3 Nc6 d4 exd4 Bc4|Scotch Game: Scotch Gambit",
+    "E46|Defesa Nimzo-Índia: Variante Normal|d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O|Nimzo-Indian Defence: Normal Variation",
+    "D38|Gambito da Dama Recusado: Defesa Ragozin|d4 Nf6 c4 e6 Nf3 d5 Nc3 Bb4|Queen's Gambit Declined: Ragozin Defence",
+    "D85|Defesa Grünfeld: Variante das Trocas|d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5|Grünfeld Defence: Exchange Variation",
+    "D15|Defesa Eslava: Ataque dos Dois Cavalos|d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4|Slav Defence: Two Knights Attack",
+    "D43|Defesa Semieslava|d4 d5 c4 c6 Nf3 Nf6 Nc3 e6|Semi-Slav Defence",
+    "B32|Defesa Siciliana: Dragão Acelerado|e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6|Sicilian Defence: Accelerated Dragon",
+    "B44|Defesa Siciliana: Variante Taimanov|e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6|Sicilian Defence: Taimanov Variation",
+    "B41|Defesa Siciliana: Variante Kan|e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6|Sicilian Defence: Kan Variation",
+    "B18|Defesa Caro-Kann: Variante Clássica|e4 c6 d4 d5 Nd2 dxe4 Nxe4 Bf5|Caro-Kann Defence: Classical Variation",
+    "B17|Defesa Caro-Kann: Variante Karpov|e4 c6 d4 d5 Nd2 dxe4 Nxe4 Nd7|Caro-Kann Defence: Karpov Variation",
+    "C67|Abertura Espanhola: Defesa Berlinense, Gambito Rio Aceito|e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4|Ruy Lopez: Berlin Defence, Rio Gambit Accepted",
+    "C51|Abertura Italiana: Gambito Evans Aceito|e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4|Italian Game: Evans Gambit Accepted",
+    "C57|Abertura Italiana: Defesa dos Dois Cavalos, Contra-ataque Traxler|e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 Bc5|Italian Game: Two Knights Defence, Traxler Counterattack",
+    "C45|Abertura Escocesa: Variante Clássica|e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5|Scotch Game: Classical Variation",
+    "C45|Abertura Escocesa: Variante Schmidt|e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6|Scotch Game: Schmidt Variation",
+    "E06|Abertura Catalã: Fechada|d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3|Catalan Opening: Closed",
+    "E80|Defesa Índia do Rei: Variante Sämisch|d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3|King's Indian Defence: Sämisch Variation",
+    "E76|Defesa Índia do Rei: Ataque dos Quatro Peões|d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4|King's Indian Defence: Four Pawns Attack",
+    "D96|Defesa Grünfeld: Variante Russa|d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3|Grünfeld Defence: Russian Variation",
+    "B03|Defesa Alekhine: Ataque dos Quatro Peões|e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4|Alekhine Defence: Four Pawns Attack",
+    "C42|Defesa Petrov: Ataque Clássico|e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4|Petrov's Defence: Classical Attack",
+    "D53|Gambito da Dama Recusado: Defesa Lasker|d4 Nf6 c4 e6 Nc3 d5 Bg5 Be7 e3 Ne4|Queen's Gambit Declined: Lasker Defence",
+    "D17|Defesa Eslava: Variante Tcheca|d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5|Slav Defence: Czech Variation",
+    "D26|Gambito da Dama Aceito: Defesa Clássica|d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5|Queen's Gambit Accepted: Classical Defence",
+    "B33|Defesa Siciliana: Variante Lasker-Pelikan|e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5|Sicilian Defence: Lasker-Pelikan Variation",
+    "B32|Defesa Siciliana: Variante Kalashnikov|e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nb5 d6|Sicilian Defence: Kalashnikov Variation",
+    "B56|Defesa Siciliana: Variante Clássica|e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6|Sicilian Defence: Classical Variation",
+    "B90|Defesa Siciliana: Variante Najdorf|e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6|Sicilian Defence: Najdorf Variation",
+    "B70|Defesa Siciliana: Variante do Dragão|e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6|Sicilian Defence: Dragon Variation",
+    "B45|Defesa Siciliana: Variante dos Quatro Cavalos|e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Nf6|Sicilian Defence: Four Knights Variation",
+    "B80|Defesa Siciliana: Variante Scheveningen|e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nf6 Nc3 d6|Sicilian Defence: Scheveningen Variation",
+    "C67|Abertura Espanhola: Defesa Berlinense, Variante l'Hermet|e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6|Ruy Lopez: Berlin Defence, l'Hermet Variation",
+    "C84|Abertura Espanhola: Fechada|e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7|Ruy Lopez: Closed",
+    "C80|Abertura Espanhola: Aberta|e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4|Ruy Lopez: Open",
+    "E91|Defesa Índia do Rei: Variante Ortodoxa|d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2|King's Indian Defence: Orthodox Variation",
+    "B60|Defesa Siciliana: Variante Richter-Rauzer|e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6 Bg5|Sicilian Defence: Richter-Rauzer Variation",
+    "B90|Defesa Siciliana: Variante Najdorf, Ataque Inglês|e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3|Sicilian Defence: Najdorf Variation, English Attack",
+    "C57|Abertura Italiana: Defesa dos Dois Cavalos, Ataque Fried Liver|e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7|Italian Game: Two Knights Defence, Fried Liver Attack",
+    "C45|Abertura Escocesa: Variante Mieses|e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5|Scotch Game: Mieses Variation",
+    "D60|Gambito da Dama Recusado: Defesa Ortodoxa|d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bg5 O-O e3 Nbd7|Queen's Gambit Declined: Orthodox Defence",
+    "D52|Gambito da Dama Recusado: Defesa Cambridge Springs|d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 Nbd7 e3 Qa5|Queen's Gambit Declined: Cambridge Springs Defence",
+    "D58|Gambito da Dama Recusado: Defesa Tartakower|d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bg5 h6 Bh4 O-O e3 b6|Queen's Gambit Declined: Tartakower Defence",
+    "D47|Defesa Semieslava: Variante Meran|d4 d5 c4 c6 Nc3 Nf6 e3 e6 Nf3 Nbd7 Bd3 dxc4 Bxc4 b5|Semi-Slav Defence: Meran Variation",
+    "B76|Defesa Siciliana: Variante do Dragão, Ataque Iugoslavo|e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O|Sicilian Defence: Dragon Variation, Yugoslav Attack",
+    "C89|Abertura Espanhola: Ataque Marshall|e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5|Ruy Lopez: Marshall Attack",
+    "C97|Abertura Espanhola: Fechada, Defesa Chigorin|e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5|Ruy Lopez: Closed, Chigorin Defence",
+    "C94|Abertura Espanhola: Fechada, Defesa Breyer|e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8|Ruy Lopez: Closed, Breyer Defence",
+    "C92|Abertura Espanhola: Fechada, Sistema Zaitsev|e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Re8|Ruy Lopez: Closed, Zaitsev System"
+  ];
+
+  var FILES = 'abcdefgh';
+  var GLYPH = { w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' },
+                b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' } };
+  var NAME = { k: 'rei', q: 'dama', r: 'torre', b: 'bispo', n: 'cavalo', p: 'peão' };
+
+  /* ---------- Build the position index ---------- */
+  function posKey(fen) { var p = fen.split(' '); return p[0] + ' ' + p[1] + ' ' + p[2]; }
+  var INDEX = {};      /* position key -> entry */
+  var ENTRIES = [];
+  (function buildIndex() {
+    var i, j, parts, g, mv, ok;
+    for (i = 0; i < BOOK.length; i++) {
+      parts = BOOK[i].split('|');
+      g = new Chess();
+      mv = parts[2].split(' ');
+      ok = true;
+      for (j = 0; j < mv.length; j++) {
+        if (!g.move(mv[j])) { ok = false; break; }
+      }
+      if (!ok) continue;
+      var name = parts[1], key = parts[3] || name, c = key.indexOf(': '); /* 4th part: the English name, on translated pages */
+      var e = { eco: parts[0], full: name, family: c === -1 ? key : key.substring(0, c), key: key, moves: parts[2], fen: g.fen() };
+      ENTRIES.push(e);
+      var k = posKey(e.fen);
+      if (!INDEX[k]) INDEX[k] = e;
+    }
+  })();
+
+  /* ---------- Guide cards ---------- */
+  var filter = 'all';
+  function sideLabel(s) { return s === 'w' ? 'Com as brancas' : 'Com as pretas'; }
+  function buildFilters() {
+    var opts = [['all', 'Todos'], ['w', 'Brancas'], ['b', 'Pretas']], ul = document.getElementById('filters'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.textContent = opts[i][1];
+      b.setAttribute('aria-pressed', filter === opts[i][0] ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Mostrar: ' + (opts[i][0] === 'all' ? 'todos os guias' : 'guias para ' + opts[i][1]));
+      b.addEventListener('click', (function (v) { return function () { filter = v; buildFilters(); buildGuides(); }; })(opts[i][0]));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+  function buildGuides() {
+    var grid = document.getElementById('guideGrid'), i, n = 0;
+    grid.innerHTML = '';
+    for (i = 0; i < GUIDES.length; i++) {
+      var g = GUIDES[i];
+      if (filter !== 'all' && g.side !== filter) continue;
+      n++;
+      var card = el('article', 'card guide');
+      var top = el('div', 'top');
+      var gl = el('span', 'glyph', g.glyph); gl.setAttribute('aria-hidden', 'true');
+      top.appendChild(gl);
+      top.appendChild(el('h3', '', g.name));
+      top.appendChild(el('span', 'badge' + (g.live ? '' : ' soon'), g.live ? g.badge : 'Em breve'));
+      card.appendChild(top);
+      var meta = el('ul', 'meta');
+      meta.setAttribute('aria-label', 'Details');
+      meta.appendChild(el('li', '', sideLabel(g.side)));
+      meta.appendChild(el('li', '', 'ECO ' + g.eco));
+      meta.appendChild(el('li', '', g.level === 'Todos' ? 'Todos os níveis' : g.level + ' '));
+      card.appendChild(meta);
+      card.appendChild(el('p', 'desc', g.desc));
+      if (g.live) {
+        var a = el('a', 'go', 'Abrir ' + (g.url.indexOf('openings-trainer') !== -1 ? 'o treinador' : 'o guia') + ' →');
+        a.href = g.url;
+        a.setAttribute('aria-label', 'Abrir ' + g.name);
+        card.appendChild(a);
+      }
+      grid.appendChild(card);
+    }
+    if (!n) grid.appendChild(el('p', 'empty', 'Ainda não há guias para esta cor. Outros estão a caminho.'));
+  }
+
+  /* ---------- Board component ---------- */
+  function Board(elm, opts) {
+    this.el = elm;
+    this.orientation = opts.orientation || 'w';
+    this.game = null;
+    this.selected = null;
+    this.last = null;
+    this.interactive = true;
+    this.onMove = opts.onMove || null;
+    this.squares = {};
+    this.build();
+    this.initDrag();
+  }
+  Board.prototype.build = function () {
+    var self = this, r, f, sq, btn;
+    this.el.innerHTML = '';
+    this.squares = {};
+    for (r = 0; r < 8; r++) {
+      for (f = 0; f < 8; f++) {
+        var file = this.orientation === 'w' ? f : 7 - f;
+        var rank = this.orientation === 'w' ? 8 - r : r + 1;
+        sq = FILES.charAt(file) + rank;
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sq ' + (((file + rank) % 2 === 0) ? 'light' : 'dark');
+        btn.setAttribute('data-sq', sq);
+        btn.setAttribute('role', 'gridcell');
+        btn.tabIndex = (r === 7 && f === 0) ? 0 : -1;
+        btn.addEventListener('click', (function (s) { return function () { self.clickSquare(s); }; })(sq));
+        btn.addEventListener('keydown', (function (s) { return function (e) { self.keyNav(e, s); }; })(sq));
+        this.el.appendChild(btn);
+        this.squares[sq] = btn;
+      }
+    }
+  };
+  Board.prototype.initDrag = function () {
+    var self = this, drag = null;
+    function sqAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      while (el && el !== self.el && !(el.getAttribute && el.getAttribute('data-sq'))) el = el.parentNode;
+      return (el && el !== self.el) ? el.getAttribute('data-sq') : null;
+    }
+    this.el.addEventListener('pointerdown', function (e) {
+      if (!self.interactive || !self.game || e.button !== 0) return;
+      var sq = sqAt(e.clientX, e.clientY);
+      if (!sq) return;
+      var p = self.game.get(sq);
+      if (!p || p.color !== self.game.turn()) return;
+      drag = { from: sq, x: e.clientX, y: e.clientY, ghost: null, moved: false };
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (!drag.moved) {
+        if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return;
+        drag.moved = true;
+        self.selected = drag.from;
+        self.render();
+        var src = self.squares[drag.from], pc = src.querySelector('.pc');
+        var g = document.createElement('div');
+        g.className = 'drag-ghost';
+        g.innerHTML = pc.outerHTML;
+        g.style.fontSize = window.getComputedStyle(src).fontSize;
+        document.body.appendChild(g);
+        drag.ghost = g;
+        pc.style.opacity = '0.25';
+      }
+      e.preventDefault();
+      drag.ghost.style.left = e.clientX + 'px';
+      drag.ghost.style.top = e.clientY + 'px';
+    }, { passive: false });
+    function end(e) {
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      if (!d.moved) return;
+      if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+      var swallow = function (ev) { ev.stopPropagation(); self.el.removeEventListener('click', swallow, true); };
+      self.el.addEventListener('click', swallow, true);
+      setTimeout(function () { self.el.removeEventListener('click', swallow, true); }, 0);
+      var to = e.type === 'pointerup' ? sqAt(e.clientX, e.clientY) : null;
+      var ok = false, legal, i;
+      if (to && to !== d.from) {
+        legal = self.game.moves({ square: d.from, verbose: true });
+        for (i = 0; i < legal.length; i++) if (legal[i].to === to) ok = true;
+      }
+      self.selected = null;
+      self.render();
+      if (ok && self.onMove) self.onMove(d.from, to);
+    }
+    document.addEventListener('pointerup', end);
+    document.addEventListener('pointercancel', end);
+  };
+  Board.prototype.keyNav = function (e, sq) {
+    var dx = 0, dy = 0;
+    if (e.key === 'ArrowLeft') dx = -1; else if (e.key === 'ArrowRight') dx = 1;
+    else if (e.key === 'ArrowUp') dy = 1; else if (e.key === 'ArrowDown') dy = -1;
+    else return;
+    e.preventDefault();
+    if (this.orientation === 'b') { dx = -dx; dy = -dy; }
+    var f = FILES.indexOf(sq.charAt(0)) + dx, r = parseInt(sq.charAt(1), 10) + dy;
+    if (f < 0 || f > 7 || r < 1 || r > 8) return;
+    var k;
+    for (k in this.squares) { if (this.squares.hasOwnProperty(k)) this.squares[k].tabIndex = -1; }
+    var next = this.squares[FILES.charAt(f) + r];
+    next.tabIndex = 0;
+    next.focus();
+  };
+  Board.prototype.flip = function () {
+    this.orientation = this.orientation === 'w' ? 'b' : 'w';
+    this.build();
+    this.render();
+  };
+  Board.prototype.set = function (game, last) {
+    this.game = game;
+    this.last = last || null;
+    this.selected = null;
+    this.render();
+  };
+  Board.prototype.render = function () {
+    if (!this.game) return;
+    var targets = {}, k, i, moves;
+    if (this.selected) {
+      moves = this.game.moves({ square: this.selected, verbose: true });
+      for (i = 0; i < moves.length; i++) targets[moves[i].to] = true;
+    }
+    for (k in this.squares) {
+      if (!this.squares.hasOwnProperty(k)) continue;
+      var btn = this.squares[k];
+      var p = this.game.get(k);
+      var cls = btn.className.split(' ').slice(0, 2).join(' ');
+      if (this.last && (this.last.from === k || this.last.to === k)) cls += ' last';
+      if (this.selected === k) cls += ' sel';
+      if (targets[k]) cls += ' target' + (p ? ' occ' : '');
+      btn.className = cls;
+      var html = '';
+      if (p) html += '<span class="pc ' + p.color + '" aria-hidden="true">' + GLYPH[p.color][p.type] + '</span>';
+      var file = k.charAt(0), rank = k.charAt(1);
+      if (rank === (this.orientation === 'w' ? '1' : '8')) html += '<span class="co f" aria-hidden="true">' + file + '</span>';
+      if (file === (this.orientation === 'w' ? 'a' : 'h')) html += '<span class="co r" aria-hidden="true">' + rank + '</span>';
+      btn.innerHTML = html;
+      btn.setAttribute('aria-label', k + (p ? ', ' + (p.color === 'w' ? 'brancas, ' : 'pretas, ') + NAME[p.type] : ', vazia') + (targets[k] ? ', lance legal' : ''));
+    }
+  };
+  Board.prototype.clickSquare = function (sq) {
+    if (!this.interactive || !this.game) return;
+    var p = this.game.get(sq);
+    if (this.selected) {
+      if (sq === this.selected) { this.selected = null; this.render(); return; }
+      var legal = this.game.moves({ square: this.selected, verbose: true }), i;
+      for (i = 0; i < legal.length; i++) {
+        if (legal[i].to === sq) {
+          var from = this.selected;
+          this.selected = null;
+          if (this.onMove) this.onMove(from, sq);
+          return;
+        }
+      }
+    }
+    this.selected = (p && p.color === this.game.turn()) ? sq : null;
+    this.render();
+  };
+
+  /* ---------- Explorer ---------- */
+  var X = { game: new Chess(), history: [] };
+  var board = new Board(document.getElementById('exBoard'), { onMove: userMove });
+
+  function guideFor(entry) {
+    var i, j;
+    if (!entry) return null;
+    for (i = 0; i < GUIDES.length; i++) {
+      if (!GUIDES[i].live) continue;
+      for (j = 0; j < GUIDES[i].families.length; j++) {
+        if (GUIDES[i].families[j] === entry.family) return GUIDES[i];
+      }
+      for (j = 0; GUIDES[i].names && j < GUIDES[i].names.length; j++) {
+        if (entry.key.indexOf(GUIDES[i].names[j]) === 0) return GUIDES[i];
+      }
+    }
+    return null;
+  }
+  function currentName() {
+    /* Walk back through the game to the most recent named position. */
+    var g = new Chess(), keys = [posKey(g.fen())], i, best = null, bestPly = 0;
+    for (i = 0; i < X.history.length; i++) { g.move(X.history[i]); keys.push(posKey(g.fen())); }
+    for (i = keys.length - 1; i >= 0; i--) {
+      if (INDEX[keys[i]]) { best = INDEX[keys[i]]; bestPly = i; break; }
+    }
+    return { entry: best, ply: bestPly, inBook: best !== null && bestPly === X.history.length };
+  }
+  function moveText(list) {
+    var out = [], i;
+    for (i = 0; i < list.length; i++) out.push((i % 2 === 0 ? (i / 2 + 1) + '.' : '') + list[i]);
+    return out.join(' ');
+  }
+  function bookMoves() {
+    var legal = X.game.moves({ verbose: true }), out = [], i;
+    for (i = 0; i < legal.length; i++) {
+      var t = new Chess(X.game.fen());
+      t.move(legal[i].san);
+      var e = INDEX[posKey(t.fen())];
+      if (e) out.push({ san: legal[i].san, entry: e });
+    }
+    out.sort(function (a, b) {
+      if (a.entry.eco !== b.entry.eco) return a.entry.eco < b.entry.eco ? -1 : 1;
+      return a.san < b.san ? -1 : (a.san > b.san ? 1 : 0);
+    });
+    return out;
+  }
+  function render(last) {
+    board.set(X.game, last);
+    var info = currentName(), box = document.getElementById('nameBox'), gl = document.getElementById('guideLink');
+    box.innerHTML = '';
+    if (!X.history.length) {
+      box.className = 'name-box';
+      box.appendChild(el('span', 'nm', 'Posição inicial'));
+      box.appendChild(el('span', 'sub', 'Jogue um lance das brancas para começar.'));
+    } else if (info.entry) {
+      box.className = 'name-box' + (info.inBook ? '' : ' out');
+      box.appendChild(el('span', 'eco', info.entry.eco));
+      box.appendChild(el('span', 'nm', info.entry.full));
+      box.appendChild(el('span', 'sub', info.inBook ? 'Posição com nome após ' + X.history.length + ' meio-lance(s)' + (X.history.length === 1 ? '' : '') + '.' :
+        'Você saiu das linhas com nome. Última posição com nome: após ' + moveText(X.history.slice(0, info.ply)) + '.'));
+    } else {
+      box.className = 'name-box out';
+      box.appendChild(el('span', 'nm', 'Posição sem nome'));
+      box.appendChild(el('span', 'sub', 'Esta ordem de lances não está na lista de aberturas.'));
+    }
+    var guide = guideFor(info.entry);
+    if (guide) {
+      gl.innerHTML = '';
+      gl.appendChild(document.createTextNode('Temos um guia para isto: '));
+      var a = el('a', '', guide.name + ' →');
+      a.href = guide.url;
+      gl.appendChild(a);
+      gl.style.display = 'block';
+    } else {
+      gl.style.display = 'none';
+    }
+    document.getElementById('exMoves').innerHTML = X.history.length ? moveText(X.history) : '<span class="small">Nenhum lance ainda<\/span>';
+    document.getElementById('undoBtn').disabled = !X.history.length;
+    var list = document.getElementById('bookList'), bm = bookMoves(), i;
+    list.innerHTML = '';
+    if (!bm.length) {
+      list.appendChild(el('li', 'small', X.game.game_over() ? 'A partida terminou.' : 'Nenhum lance com nome a partir desta posição.'));
+    }
+    for (i = 0; i < bm.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.innerHTML = '<b></b><span></span>';
+      b.firstChild.textContent = bm[i].san;
+      b.lastChild.textContent = bm[i].entry.full;
+      b.setAttribute('aria-label', 'Play ' + bm[i].san + ': ' + bm[i].entry.full + ', ' + bm[i].entry.eco);
+      b.addEventListener('click', (function (s) { return function () { playSan(s); }; })(bm[i].san));
+      li.appendChild(b);
+      list.appendChild(li);
+    }
+  }
+  function playSan(san) {
+    var m = X.game.move(san);
+    if (!m) return;
+    X.history.push(m.san);
+    setStatus('');
+    render(m);
+  }
+  function userMove(from, to) {
+    var m = X.game.move({ from: from, to: to, promotion: 'q' });
+    if (!m) { board.render(); return; }
+    X.history.push(m.san);
+    setStatus('');
+    render(m);
+  }
+  function setStatus(t) { document.getElementById('exStatus').textContent = t; }
+  function rebuild() {
+    var g = new Chess(), last = null, i;
+    for (i = 0; i < X.history.length; i++) last = g.move(X.history[i]);
+    X.game = g;
+    render(last);
+  }
+
+  document.getElementById('undoBtn').addEventListener('click', function () {
+    if (!X.history.length) return;
+    X.history.pop();
+    setStatus('');
+    rebuild();
+  });
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    X.history = [];
+    setStatus('');
+    rebuild();
+  });
+  document.getElementById('flipBtn').addEventListener('click', function () { board.flip(); });
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    var info = currentName();
+    var text = (info.entry ? '[Opening "' + info.entry.full + '"]\n[ECO "' + info.entry.eco + '"]\n\n' : '') + (moveText(X.history) || '(sem lances)');
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'absolute';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      setStatus(ok ? 'Lances copiados. Cole-os na caixa de PGN do Tabuleiro de análise.' : 'Não é possível copiar aqui. Selecione os lances acima e copie-os à mão.');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        setStatus('Lances copiados. Cole-os na caixa de PGN do Tabuleiro de análise.');
+      }, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  /* ---------- Init ---------- */
+  buildFilters();
+  buildGuides();
+  render(null);
+
+  window.EKSOpenings = { GUIDES: GUIDES, INDEX: INDEX, ENTRIES: ENTRIES, state: X, playSan: playSan, currentName: currentName, bookMoves: bookMoves };
+})();
+</script>
+</body>
+</html>
