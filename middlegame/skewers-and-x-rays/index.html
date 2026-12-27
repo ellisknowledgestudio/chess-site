@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skewers and X-rays — Ellis Knowledge Studio Chess</title>
+<meta name="description" content="Learn chess skewers and X-rays: absolute and relative skewers, how to set one up, the X-ray attack and the X-ray defence, and how to meet a skewer. Six model positions, eleven find-the-move puzzles checked with Stockfish and a short quiz.">
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/middlegame/skewers-and-x-rays/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f1e7;
+  --surface: #fffdf8;
+  --ink: #1f2328;
+  --muted: #5d6470;
+  --line: #e2d9c8;
+  --accent: #8a5a2b;
+  --accent-ink: #ffffff;
+  --accent-soft: #f1e4d2;
+  --good: #2f7d4f;
+  --good-soft: #e3f2e8;
+  --bad: #b3402e;
+  --bad-soft: #f7e3df;
+  --sq-light: #efd9b4;
+  --sq-dark: #b58863;
+  --sq-sel: #f4e46a;
+  --sq-last: rgba(214, 196, 60, 0.55);
+  --sq-hint: rgba(47, 125, 79, 0.55);
+  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+/* Header and nav */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
+.logo { text-decoration: none; color: var(--ink); line-height: 1.15; }
+.logo strong { display: block; font-family: var(--font-head); font-size: 1.1rem; }
+.logo span { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.site-nav a { text-decoration: none; color: var(--muted); font-size: .92rem; font-weight: 500; }
+.site-nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 40px 0 24px; }
+.eyebrow { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+h2 { font-size: 1.6rem; margin-top: 8px; }
+h3 { font-size: 1.15rem; }
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 720px; margin: 0 0 16px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tags li { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 600; }
+
+section { padding: 28px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.card p { margin: 0 0 8px; }
+.card ul { margin: 0; padding-left: 20px; }
+.moves-inline { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; }
+
+/* Board */
+.board-shell { width: 100%; max-width: 480px; }
+.board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; aspect-ratio: 1 / 1; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; user-select: none; }
+.sq { position: relative; border: 0; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(1.5rem, 8.2vw, 2.6rem); line-height: 1; cursor: pointer; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.sq.light { background: var(--sq-light); }
+.sq.dark { background: var(--sq-dark); }
+.sq.last::before { content: ""; position: absolute; inset: 0; background: var(--sq-last); }
+.sq.sel::before { content: ""; position: absolute; inset: 0; background: var(--sq-sel); opacity: .8; }
+.sq.hint::before { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 4px var(--sq-hint); background: rgba(47,125,79,.18); }
+.sq.target::after { content: ""; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(31,35,40,.28); }
+.sq.target.occ::after { width: 86%; height: 86%; background: transparent; border: 4px solid rgba(31,35,40,.3); }
+.sq .pc { position: relative; z-index: 1; }
+.sq .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.sq .pc.b { color: #111; }
+.sq .co { position: absolute; z-index: 1; font-family: var(--font-body); font-size: .62rem; font-weight: 600; pointer-events: none; }
+.sq .co.f { right: 3px; bottom: 1px; }
+.sq .co.r { left: 3px; top: 1px; }
+.sq.light .co { color: var(--sq-dark); }
+.sq.dark .co { color: var(--sq-light); }
+.board { touch-action: none; }
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; transform: translate(-50%, -50%); line-height: 1; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.drag-ghost .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.drag-ghost .pc.b { color: #111; }
+
+/* Trainer layout */
+.tool { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 24px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.panel h3 { margin-bottom: 6px; }
+.stage-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.stage-row[hidden] { display: none; }
+.stage-row .line-picker { margin: 0; }
+.line-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.btn { font: inherit; font-size: .92rem; font-weight: 600; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 14px; cursor: pointer; min-height: 40px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn.done::after { content: " \2713"; color: var(--good); }
+.btn:disabled { opacity: .5; cursor: default; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.feedback { border-radius: 8px; padding: 10px 14px; margin: 12px 0; background: var(--accent-soft); min-height: 48px; }
+.feedback.good { background: var(--good-soft); color: var(--good); }
+.feedback.bad { background: var(--bad-soft); color: var(--bad); }
+.movelist { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--bg); border-radius: 8px; padding: 10px 12px; min-height: 44px; word-wrap: break-word; }
+.movelist .cur { background: var(--sq-sel); border-radius: 4px; padding: 0 2px; }
+.small { font-size: .88rem; color: var(--muted); }
+.score { font-weight: 600; }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+.links a { display: inline-block; text-decoration: none; background: var(--accent); color: var(--accent-ink); padding: 10px 18px; border-radius: 8px; font-weight: 600; }
+.links a.alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+
+.site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; margin-top: 24px; font-size: .78rem; letter-spacing: .14em; color: var(--muted); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+@media (max-width: 820px) {
+  .tool { grid-template-columns: 1fr; padding: 14px; }
+  .board-shell { margin: 0 auto; }
+}
+/* Middlegame pages */
+.pos-picker .btn { min-width: 44px; padding: 8px 10px; }
+.quiz-card { max-width: 720px; }
+.opts { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.btn.opt { width: 100%; text-align: left; font-weight: 500; }
+.btn.opt:disabled { opacity: 1; }
+.btn.opt.right { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.btn.opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.card ul li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../../index.html" aria-label="Ellis Knowledge Studio Chess home"><strong>Ellis Knowledge Studio</strong><span>Chess</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../analysis-board.html">Analysis Board</a></li>
+        <li><a href="../../openings-trainer.html">Openings Trainer</a></li>
+        <li><a href="../../openings/">Opening Guides</a></li>
+        <li><a href="../" class="current">Middlegame</a></li>
+        <li><a href="../../checkmate-academy.html">Checkmate Academy</a></li>
+        <li><a href="../../endgames/">Endgames</a></li>
+        <li><a href="../../coach/">AI Coach</a></li>
+        <li><a href="../../junior-coaching.html">Junior Coaching</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">Middlegame · Tactics</p>
+      <h1>Skewers and X-rays</h1>
+      <p class="lead">A skewer is a pin turned round. A bishop, rook or queen attacks a valuable piece, that piece has to move, and whatever stood behind it on the same line is lost. An X-ray is the wider idea underneath: a line piece still has an effect on the far side of an enemy piece. This page covers absolute and relative skewers, how to set one up, the X-ray attack and the X-ray defence, and what to do when the skewer is aimed at you.</p>
+      <ul class="tags" aria-label="Page details">
+        <li>Tactics</li>
+        <li>Club level</li>
+        <li>6 model positions</li>
+        <li>11 to solve</li>
+      </ul>
+    </div>
+
+    <section id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Overview</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>What a skewer is</h3>
+          <p>A bishop, rook or queen attacks an enemy piece, and a second enemy piece stands behind it on the same file, rank or diagonal. The piece in front is the more valuable one, so it has to get out of the way, and the piece behind is captured. If the piece in front is the king, the skewer is <strong>absolute</strong>: it comes with check and the king must move. If it is a queen or a rook, the skewer is <strong>relative</strong>: the piece is free to stay, but staying costs too much.</p>
+        </div>
+        <div class="card">
+          <h3>What an X-ray is</h3>
+          <p>A line piece also has an effect beyond an enemy piece that stands in its way. In an <strong>X-ray attack</strong> it attacks a square or a piece through an enemy piece, and the attack becomes real the moment that piece moves or captures. In an <strong>X-ray defence</strong> it protects one of your own pieces through an enemy piece in the same way. Some books use X-ray simply as another word for skewer.</p>
+        </div>
+        <div class="card">
+          <h3>How to spot one</h3>
+          <ul>
+            <li>Look for two enemy pieces on one line with nothing between them, above all a king that has left its shelter.</li>
+            <li>In endings, check every rank, file and diagonal the kings stand on. Most skewers happen there.</li>
+            <li>If the pieces are not lined up yet, look for a check or a sacrifice that drags one of them onto the line.</li>
+            <li>When you count attackers and defenders of a square, include the pieces that stand behind an enemy piece.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>How to meet one</h3>
+          <ul>
+            <li>Capture the attacking piece, if it is not protected.</li>
+            <li>Block the line, best of all with a move that makes a threat.</li>
+            <li>Move the front piece with check, or with a threat bigger than the piece you stand to lose.</li>
+            <li>Move the front piece to a square where it protects the piece behind.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="learn" aria-labelledby="learn-h">
+      <h2 id="learn-h">Learn: skewers and X-rays</h2>
+      <p class="small">Pick an idea, then step through the moves with Next. Each board shows one model position.</p>
+      <ul class="line-picker" id="learnTabs" aria-label="Skewer and X-ray ideas"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="learnBoard" class="board" role="grid" aria-label="Model position board"></div>
+        </div>
+        <div class="panel">
+          <h3 id="learnTitle"></h3>
+          <p class="small" id="learnFrom"></p>
+          <div class="feedback" id="learnText" role="status" aria-live="polite"></div>
+          <div class="movelist" id="learnMoves" aria-label="Moves shown so far"></div>
+          <div class="controls">
+            <button class="btn" id="learnPrev" type="button" aria-label="Previous move">← Prev</button>
+            <button class="btn primary" id="learnNext" type="button" aria-label="Next move">Next →</button>
+            <button class="btn" id="learnFlip" type="button" aria-label="Flip the board">Flip board</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="train" aria-labelledby="train-h">
+      <h2 id="train-h">Train: find the skewer or the X-ray</h2>
+      <p class="small">Eleven positions. Play the move on the board: click a piece and then its square, or drag it. If the solution is more than one move, the reply is played for you. Every position was checked with Stockfish.</p>
+      <ul class="line-picker pos-picker" id="posPicker" aria-label="Choose a position"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="trainBoard" class="board" role="grid" aria-label="Training board"></div>
+        </div>
+        <div class="panel">
+          <h3 id="trainTitle"></h3>
+          <p class="small" id="trainFrom"></p>
+          <p id="trainPrompt"></p>
+          <div class="feedback" id="trainFeedback" role="status" aria-live="polite"></div>
+          <div class="movelist" id="trainMoves" aria-label="Moves played so far"></div>
+          <div class="controls">
+            <button class="btn" id="hintBtn" type="button" aria-label="Show a hint">Hint</button>
+            <button class="btn" id="solveBtn" type="button" aria-label="Show the solution">Show solution</button>
+            <button class="btn" id="retryBtn" type="button" aria-label="Try this position again">Retry</button>
+            <button class="btn" id="flipBtn" type="button" aria-label="Flip the board">Flip board</button>
+            <button class="btn primary" id="nextPosBtn" type="button" aria-label="Go to the next position">Next position</button>
+          </div>
+          <p class="small score" id="trainStats" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" aria-labelledby="quiz-h">
+      <h2 id="quiz-h">Quick quiz</h2>
+      <div class="card quiz-card">
+        <h3 id="quizTitle"></h3>
+        <p id="quizPrompt"></p>
+        <ul class="opts" id="quizOpts" aria-label="Answers"></ul>
+        <div class="feedback" id="quizFeedback" role="status" aria-live="polite"></div>
+        <div class="controls">
+          <button class="btn primary" id="quizNext" type="button">Next question</button>
+          <button class="btn" id="quizRestart" type="button" aria-label="Start the quiz again">Restart quiz</button>
+        </div>
+        <p class="small score" id="quizScore" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="next" aria-labelledby="next-h">
+      <h2 id="next-h">Keep going</h2>
+      <p>Set up any position from this page on the Analysis Board and try the other moves for yourself. Skewers, pins and forks are close relatives: all three attack two things at once, and in your own games one often leads to another.</p>
+      <div class="links">
+        <a href="../../analysis-board.html">Analysis Board →</a>
+        <a class="alt" href="../">Middlegame hub →</a>
+        <a class="alt" href="../pins/">Pins →</a>
+        <a class="alt" href="../forks/">Forks →</a>
+        <a class="alt" href="../opposite-side-castling/">Opposite-side castling →</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">ELLIS KNOWLEDGE STUDIO · CHESS · SKEWERS AND X-RAYS</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var REPLY_DELAY = (typeof window.EKS_REPLY_DELAY === 'number') ? window.EKS_REPLY_DELAY : 450;
+  var FILES = 'abcdefgh';
+  var GLYPH = { w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' },
+                b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' } };
+  var NAME = { k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' };
+
+  /* ---------- Positions (every FEN and move checked with chess.js; Train positions checked with Stockfish 18 at depth 20) ----------
+     set: 'learn' (model positions, one per tab) or 'train' (find the move).
+     pre: the opening moves that reach the FEN, where the position comes from a real line.
+     sol: the moves in SAN, starting with the side to move. In Train the user plays moves 1, 3, 5... and the replies are automatic. */
+  var POSITIONS = [
+    {"id": "learn-absolute", "set": "learn", "tab": "Absolute", "title": "The absolute skewer", "from": "Composed ending. White to move.", "fen": "r7/p4ppp/1p6/2pk4/3n4/1P4P1/P4P1P/4RBK1 w - - 0 1", "sol": ["Bg2+", "Kd6", "Bxa8"], "notes": ["Black's king has walked to d5 to support the knight. Look along the long diagonal: the king on d5 and the rook on a8 stand on the same line, with nothing between them. A skewer is a pin turned round: here the more valuable piece is in front.", "Check. When the piece in front is the king, the skewer is absolute: the king has to move, and it cannot take the rook with it.", "The king steps off the diagonal. Putting the knight on f3 with check does not help, because the bishop simply takes it with check and the skewer is still there.", "The bishop takes the rook that was hiding behind the king. White has won a whole rook with one check."]},
+    {"id": "learn-relative", "set": "learn", "tab": "Relative", "title": "The relative skewer", "from": "Composed position. White to move.", "fen": "1rb2rk1/pp3ppp/2pq1n2/8/3P4/4BN2/PPPQ1PPP/3R1RK1 w - - 0 1", "sol": ["Bf4", "Qd5", "Bxb8"], "notes": ["Black's queen on d6 and rook on b8 share the diagonal that runs from h2 to b8, and the c7 square between them is empty. Nothing forces the queen to move, but she is worth far more than the bishop that is about to attack her.", "The bishop attacks the queen and is protected by the queen on d2, so Black cannot simply take it. This is a relative skewer: the piece in front is not the king, but it is too valuable to leave where it is.", "The queen has to go somewhere, and wherever she goes the rook on b8 is left on the line. Even from d8 she could not recapture on b8, because her own bishop on c8 is in the way.", "White wins the rook. Before you trust a relative skewer, check two things: can the piece in front capture your attacker, and can it move away to a square that still protects the piece behind?"]},
+    {"id": "learn-setup", "set": "learn", "tab": "Setting one up", "title": "Setting up a skewer: the rook's-pawn trick", "from": "A standard rook ending. White to move.", "fen": "R7/P4k2/8/8/6K1/8/8/r7 w - - 0 1", "sol": ["Rh8", "Rxa7", "Rh7+", "Kf6", "Rxa7"], "notes": ["White's rook is stuck in front of its own pawn: if it moves, the pawn falls. But Black's king is on the wrong square. On g7 or h7 it would be safe. On f7 it is on the same rank as the a7 pawn, and that is all White needs.", "The rook steps aside and threatens to queen the pawn. The pawn is offered as bait.", "Black takes the pawn. There was nothing better: a check on a4 only delays things, because the pawn still queens.", "Now the point. The check comes from the far side, and the king and rook are on the same rank with nothing between them.", "The king must leave the seventh rank.", "White wins the rook. Skewers rarely appear by themselves: look for a way to drag the king, or a rook, onto the line first. This trick decides a great many rook endings, so remember where the defending king belongs: g7 or h7."]},
+    {"id": "learn-xray-attack", "set": "learn", "tab": "X-ray attack", "title": "The X-ray attack", "from": "Composed position. White to move.", "fen": "6k1/pp3ppp/8/Q7/8/P7/1q1r1PPP/3R2K1 w - - 0 1", "sol": ["Qd8+", "Rxd8", "Rxd8#"], "notes": ["Count the attackers of d8. The queen can reach it from a5. The rook on d1 seems to be blocked by Black's rook on d2. But a rook, bishop or queen also has an effect beyond an enemy piece on its line: if that piece ever leaves the line, the square behind it is covered. That is an X-ray.", "The queen goes to d8 with check, on a square that looks protected by the rook on d2.", "Black has to capture, and the only piece that can do it is the rook, which leaves the d-file open behind it.", "The rook on d1 was attacking d8 all along, through the black rook. It recaptures and it is mate on the back rank. When you count attackers and defenders, count the pieces that stand behind an enemy piece too."]},
+    {"id": "learn-xray-defence", "set": "learn", "tab": "X-ray defence", "title": "The X-ray defence", "from": "Composed position. White to move.", "fen": "5rk1/pp2bppp/1qp1p3/2Nr4/1P6/P3P3/4QPPP/R2R2K1 w - - 0 1", "sol": ["Nd7", "Qc7", "Nxf8"], "notes": ["White would like to play the knight to d7, where it forks the queen on b6 and the rook on f8. The square looks impossible: Black's rook on d5 attacks it and nothing seems to defend it.", "It works, because the rook on d1 defends d7 through the black rook. If Black plays ...Rxd7, the d-file opens and White recaptures with Rxd7, winning a rook for a knight. If Black takes on d1 first, White recaptures with the other rook and the fork is still there.", "So Black can only save the queen.", "White takes the rook on f8 and has won the exchange. An X-ray defence protects one of your own pieces through an enemy piece: before you decide that a square is not safe, look for a friend standing behind the attacker."]},
+    {"id": "learn-meeting", "set": "learn", "tab": "Meeting a skewer", "title": "Meeting a skewer", "from": "Composed position. Black to move.", "fen": "1rb1r1k1/pp1n1ppp/2pqp3/8/5B2/5NP1/PPP1QP1P/R4RK1 b - - 0 1", "sol": ["e5", "Rad1", "Qe6"], "notes": ["This time the skewer is aimed at you. White's bishop on f4 attacks the queen on d6, and the rook on b8 stands behind her. If the queen simply moves away, the rook is lost. Look for a move that deals with the whole line.", "The pawn blocks the diagonal and attacks the bishop at the same time. It is attacked three times and defended three times (queen, knight and rook). A block is usually the best answer to a skewer, and a block that comes with a threat is better still.", "White gains a move by attacking the queen on the open d-file.", "The queen steps off the d-file and still guards e5. The skewer has gone, the rook on b8 is safe, and Black has gained space in the centre. The other ways out of a skewer: capture the attacker, move the front piece with check or with a bigger threat, or move it to a square where it protects the piece behind."]},
+    {"id": "train-rook-rank", "set": "train", "kind": "King and rook", "from": "Composed rook ending. White to move.", "fen": "8/1r2k3/1p2pp2/p5p1/P5P1/1P3P2/6K1/7R w - - 0 1", "sol": ["Rh7+", "Kd6", "Rxb7"], "prompt": "White to move. Black's king and rook are on the same rank. Win the rook.", "hint": "Give check from the side where the king is the first piece on the line.", "explain": "1.Rh7+! The king has to leave the seventh rank and 2.Rxb7 wins the rook. The check had to come from h7: from the other side the rook on b7 would be in front, and that would only be an attack on a rook."},
+    {"id": "train-bishop-check", "set": "train", "kind": "King and rook", "from": "Composed ending. Black to move.", "fen": "2b5/2r2pkp/p3p1p1/1p6/1P2KP2/P1PN2P1/7P/7R b - - 0 1", "sol": ["Bb7+", "Ke3", "Bxh1"], "prompt": "Black to move. White's king has come forward to e4. Punish it.", "hint": "Which long diagonal holds both the king and the rook on h1?", "explain": "1...Bb7+! The king on e4 and the rook on h1 are on the same long diagonal. The king must move and 2...Bxh1 wins a rook. A centralised king is a strength in the ending, but check every line it stands on."},
+    {"id": "train-new-queens", "set": "train", "kind": "King and queen", "from": "Composed queen ending: both sides have just promoted. White to move.", "fen": "6QK/8/8/8/3k4/8/8/q7 w - - 0 1", "sol": ["Qg7+", "Kd5", "Qxa1"], "prompt": "White to move. Both sides have just made a queen. Yours moves first. Win Black's.", "hint": "Find the check that puts your queen on the same diagonal as the black king and the black queen.", "explain": "1.Qg7+! The king on d4 stands between your queen and the queen on a1. It must step off the long diagonal and 2.Qxa1 wins the queen. In a pawn race, queening first often wins because of exactly this check."},
+    {"id": "train-ba3", "set": "train", "kind": "Queen and rook", "from": "Composed position. White to move.", "fen": "r4rk1/pb2qppp/1p2pn2/3p4/P2P4/1P2PN2/5PPP/R1BQ1RK1 w - - 0 1", "sol": ["Ba3", "Qe8", "Bxf8"], "prompt": "White to move. Your bishop on c1 has no future behind the pawns. Find it a diagonal where it wins material.", "hint": "The queen on e7 and the rook on f8 are on the same diagonal. Where does that diagonal start?", "explain": "1.Ba3! skewers the queen and the rook. The bishop is protected by the rook on a1, Black has nothing to put on c5 or b4, and after the queen moves 2.Bxf8 wins a rook for a bishop. This skewer along the a3–f8 diagonal turns up in many queen's pawn openings once the c-pawns have gone."},
+    {"id": "train-bh4", "set": "train", "kind": "King and rook", "from": "Composed ending. White to move.", "fen": "3r4/p7/1p3k1p/2n1p3/4P1P1/1P5P/P4BK1/4R3 w - - 0 1", "sol": ["Bh4+", "Ke6", "Bxd8"], "prompt": "White to move. Black's king has just come to f6. Win material.", "hint": "Look at the diagonal that runs from h4 to d8.", "explain": "1.Bh4+! The king is in front and the rook on d8 is behind it on the same diagonal. After the king moves, 2.Bxd8 wins a rook. Taking the knight with 1.Bxc5 only exchanges bishop for knight."},
+    {"id": "train-bf5", "set": "train", "kind": "Queen and rook", "from": "Composed position. Black to move.", "fen": "r4rk1/pp1qppbp/2p1bnp1/3p4/2PP4/3QPNP1/PP3PBP/1RB2RK1 b - - 0 1", "sol": ["Bf5", "Qa3", "Bxb1"], "prompt": "Black to move. White's queen on d3 and rook on b1 stand on the same diagonal. Use it.", "hint": "One of your bishops can attack the queen from a protected square.", "explain": "1...Bf5! attacks the queen, and the rook on b1 is behind her. If White blocks with 2.e4, then 2...dxe4 forks the queen and the knight. Otherwise the queen moves and 2...Bxb1 wins a whole rook, because the bishop on c1 stops the other rook from recapturing."},
+    {"id": "train-bishop-queen", "set": "train", "kind": "King and queen", "from": "Composed position. White to move.", "fen": "1q6/pp4pp/8/4k3/8/8/PP3BPP/3R2K1 w - - 0 1", "sol": ["Bg3+", "Ke4", "Bxb8"], "prompt": "White to move. You have rook and bishop for the queen, and Black's king has come out to e5. Win the queen.", "hint": "The king on e5 and the queen on b8 are on the same diagonal.", "explain": "1.Bg3+! The king has to move and 2.Bxb8 wins the queen. The queen cannot take the bishop, because her own king is in the way."},
+    {"id": "train-rook-file", "set": "train", "kind": "King and queen", "from": "Composed position. White to move.", "fen": "3q4/1R6/p5p1/3kp2p/8/7P/P5PK/5R2 w - - 0 1", "sol": ["Rd1+", "Kc6", "Rxd8"], "prompt": "White to move. You have two rooks for the queen. Win her.", "hint": "The king on d5 is standing in front of its queen.", "explain": "1.Rd1+! The king has to leave the d-file and 2.Rxd8 wins the queen. Black's best is 1...Kc6, attacking the rook on b7, but after 2.Rxd8 Kxb7 White is still a rook up."},
+    {"id": "train-xray-qe1", "set": "train", "kind": "X-ray attack", "from": "Composed position. Black to move.", "fen": "4r1k1/pQ3ppp/8/q7/8/8/P3RPPP/6K1 b - - 0 1", "sol": ["Qe1+", "Rxe1", "Rxe1#"], "prompt": "Black to move. White threatens mate on e8. Get in first.", "hint": "Your rook on e8 attacks e1 through the white rook.", "explain": "1...Qe1+! 2.Rxe1 Rxe1 mate. The rook on e8 was attacking e1 all the time, through the white rook on e2. The queen check forces that rook off the file. Taking the rook with 1...Rxe2 loses to the queen check on b8."},
+    {"id": "train-xray-rxe8", "set": "train", "kind": "X-ray attack", "from": "Composed position. White to move.", "fen": "4r1k1/pp1b1ppp/1q6/8/Q7/5B2/P1r2PPP/4R1K1 w - - 0 1", "sol": ["Rxe8+", "Bxe8", "Qxe8#"], "prompt": "White to move. Black threatens to take on f2 and your queen is attacked by the bishop. Find the mate in two.", "hint": "Your queen on a4 looks at e8 through the bishop on d7.", "explain": "1.Rxe8+! Bxe8 2.Qxe8 mate. The queen attacks e8 through the bishop on d7. When the bishop recaptures it steps onto e8 itself and the queen takes it. Note that 1.Qxd7 would lose to 1...Rxe1 mate."},
+    {"id": "train-xray-qh8", "set": "train", "kind": "X-ray attack", "from": "Composed position. The same idea won Euwe – Loman, Rotterdam 1923 (17.Qh8+! Bxh8 18.Rxh8 mate).", "fen": "r3rnk1/ppq2pb1/2p1p1p1/8/7Q/1P6/PBP2PP1/2KR3R w - - 0 1", "sol": ["Qh8+", "Bxh8", "Rxh8#"], "prompt": "White to move. You are a knight down but the h-file is yours. The knight on f8 covers h7. Mate in two.", "hint": "Your bishop on b2 looks at h8 through the bishop on g7.", "explain": "1.Qh8+! Bxh8 2.Rxh8 mate. The bishop on b2 attacks h8 through Black's bishop on g7. Once that bishop has been dragged to h8 and captured, the long diagonal is open, so the rook on h8 is protected and g7 is covered too."}
+  ];
+
+  var QUIZ = [
+    {"q": "What is the difference between a pin and a skewer?", "opts": ["In a pin the less valuable piece is in front. In a skewer the more valuable piece is in front and has to move, leaving the piece behind it", "A pin is made by a bishop, a skewer by a rook", "There is no difference: they are two names for the same thing"], "answer": 0, "explain": "Both are attacks along a line through one piece to another. In a pin the front piece stays put to shield the one behind. In a skewer the front piece is the valuable one, so it moves and the piece behind is taken."},
+    {"q": "Which pieces can skewer?", "opts": ["Any piece except the king", "Bishops, rooks and queens", "Knights and queens"], "answer": 1, "explain": "A skewer runs along a file, rank or diagonal, so only the line pieces can make one. A knight attacks two pieces at once with a fork, never with a skewer."},
+    {"q": "Your bishop attacks the enemy queen, and a rook stands behind her on the same diagonal. What should you check before you play it?", "opts": ["That your bishop is on a light square", "That the queen is pinned", "That the queen cannot take your bishop, and cannot move to a square where she still protects the rook"], "answer": 2, "explain": "The front piece in a relative skewer is free to move. If it can capture the attacker, or step aside and still guard the piece behind, the skewer wins nothing (or only the exchange)."},
+    {"q": "White has a rook on d1 and a queen that can reach d8 with check. Black has a rook on d2 and the king on g8 behind unmoved pawns. Why does Qd8+ work?", "opts": ["Because the black rook is pinned", "Because the rook on d1 attacks d8 through the black rook: after ...Rxd8 it recaptures and gives mate", "Because a queen check can never be captured"], "answer": 1, "explain": "That is an X-ray attack. The rook on d1 has an effect beyond the enemy rook on its file. When that rook captures on d8 the file opens and Rxd8 is mate."},
+    {"q": "In a rook ending your rook is on a8 in front of your own pawn on a7. The enemy rook is behind the pawn on a1. Where is the enemy king safe from the skewer trick?", "opts": ["On f7 or e7", "On d7", "On g7 or h7"], "answer": 2, "explain": "With the king on f7, e7 or d7 you play Rh8! and after ...Rxa7 the check Rh7+ skewers king and rook. On g7 or h7 the king simply captures a rook that comes to h8."}
+  ];
+
+  /* ---------- Board component ---------- */
+  function Board(el, opts) {
+    this.el = el;
+    this.orientation = 'w';
+    this.game = null;
+    this.selected = null;
+    this.last = null;
+    this.hint = null;
+    this.interactive = false;
+    this.onMove = opts.onMove || null;
+    this.squares = {};
+    this.build();
+    this.initDrag();
+  }
+  Board.prototype.build = function () {
+    var self = this, r, f, sq, btn;
+    this.el.innerHTML = '';
+    this.squares = {};
+    for (r = 0; r < 8; r++) {
+      for (f = 0; f < 8; f++) {
+        var file = this.orientation === 'w' ? f : 7 - f;
+        var rank = this.orientation === 'w' ? 8 - r : r + 1;
+        sq = FILES.charAt(file) + rank;
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sq ' + (((file + rank) % 2 === 0) ? 'light' : 'dark');
+        btn.setAttribute('data-sq', sq);
+        btn.setAttribute('role', 'gridcell');
+        btn.tabIndex = (r === 7 && f === 0) ? 0 : -1;
+        btn.addEventListener('click', (function (s) { return function () { self.clickSquare(s); }; })(sq));
+        btn.addEventListener('keydown', (function (s) { return function (e) { self.keyNav(e, s); }; })(sq));
+        this.el.appendChild(btn);
+        this.squares[sq] = btn;
+      }
+    }
+  };
+  Board.prototype.initDrag = function () {
+    var self = this, drag = null;
+    function sqAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      while (el && el !== self.el && !(el.getAttribute && el.getAttribute('data-sq'))) el = el.parentNode;
+      return (el && el !== self.el) ? el.getAttribute('data-sq') : null;
+    }
+    this.el.addEventListener('pointerdown', function (e) {
+      if (!self.interactive || !self.game || e.button !== 0) return;
+      var sq = sqAt(e.clientX, e.clientY);
+      if (!sq) return;
+      var p = self.game.get(sq);
+      if (!p || p.color !== self.game.turn()) return;
+      drag = { from: sq, x: e.clientX, y: e.clientY, ghost: null, moved: false };
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (!drag.moved) {
+        if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return;
+        drag.moved = true;
+        self.selected = drag.from;
+        self.render();
+        var src = self.squares[drag.from], pc = src.querySelector('.pc');
+        var g = document.createElement('div');
+        g.className = 'drag-ghost';
+        g.innerHTML = pc.outerHTML;
+        g.style.fontSize = window.getComputedStyle(src).fontSize;
+        document.body.appendChild(g);
+        drag.ghost = g;
+        pc.style.opacity = '0.25';
+      }
+      e.preventDefault();
+      drag.ghost.style.left = e.clientX + 'px';
+      drag.ghost.style.top = e.clientY + 'px';
+    }, { passive: false });
+    function end(e) {
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      if (!d.moved) return;
+      if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+      var swallow = function (ev) { ev.stopPropagation(); self.el.removeEventListener('click', swallow, true); };
+      self.el.addEventListener('click', swallow, true);
+      setTimeout(function () { self.el.removeEventListener('click', swallow, true); }, 0);
+      var to = e.type === 'pointerup' ? sqAt(e.clientX, e.clientY) : null;
+      var ok = false, legal, i;
+      if (to && to !== d.from) {
+        legal = self.game.moves({ square: d.from, verbose: true });
+        for (i = 0; i < legal.length; i++) if (legal[i].to === to) ok = true;
+      }
+      self.selected = null;
+      self.render();
+      if (ok && self.onMove) self.onMove(d.from, to);
+    }
+    document.addEventListener('pointerup', end);
+    document.addEventListener('pointercancel', end);
+  };
+  Board.prototype.keyNav = function (e, sq) {
+    var dx = 0, dy = 0;
+    if (e.key === 'ArrowLeft') dx = -1; else if (e.key === 'ArrowRight') dx = 1;
+    else if (e.key === 'ArrowUp') dy = 1; else if (e.key === 'ArrowDown') dy = -1;
+    else return;
+    e.preventDefault();
+    if (this.orientation === 'b') { dx = -dx; dy = -dy; }
+    var f = FILES.indexOf(sq.charAt(0)) + dx, r = parseInt(sq.charAt(1), 10) + dy;
+    if (f < 0 || f > 7 || r < 1 || r > 8) return;
+    var next = this.squares[FILES.charAt(f) + r];
+    var k;
+    for (k in this.squares) { if (this.squares.hasOwnProperty(k)) this.squares[k].tabIndex = -1; }
+    next.tabIndex = 0;
+    next.focus();
+  };
+  Board.prototype.flip = function () {
+    this.orientation = this.orientation === 'w' ? 'b' : 'w';
+    this.build();
+    this.render();
+  };
+  Board.prototype.set = function (game, last) {
+    this.game = game;
+    this.last = last || null;
+    this.selected = null;
+    this.hint = null;
+    this.render();
+  };
+  Board.prototype.render = function () {
+    if (!this.game) return;
+    var targets = {}, k, i, moves;
+    if (this.selected) {
+      moves = this.game.moves({ square: this.selected, verbose: true });
+      for (i = 0; i < moves.length; i++) targets[moves[i].to] = true;
+    }
+    for (k in this.squares) {
+      if (!this.squares.hasOwnProperty(k)) continue;
+      var btn = this.squares[k];
+      var p = this.game.get(k);
+      var cls = btn.className.split(' ').slice(0, 2).join(' ');
+      if (this.last && (this.last.from === k || this.last.to === k)) cls += ' last';
+      if (this.selected === k) cls += ' sel';
+      if (this.hint && this.hint.indexOf(k) !== -1) cls += ' hint';
+      if (targets[k]) cls += ' target' + (p ? ' occ' : '');
+      btn.className = cls;
+      var html = '';
+      if (p) html += '<span class="pc ' + p.color + '" aria-hidden="true">' + GLYPH[p.color][p.type] + '</span>';
+      var file = k.charAt(0), rank = k.charAt(1);
+      var bottomRank = this.orientation === 'w' ? '1' : '8';
+      var leftFile = this.orientation === 'w' ? 'a' : 'h';
+      if (rank === bottomRank) html += '<span class="co f" aria-hidden="true">' + file + '</span>';
+      if (file === leftFile) html += '<span class="co r" aria-hidden="true">' + rank + '</span>';
+      btn.innerHTML = html;
+      btn.setAttribute('aria-label', k + (p ? ', ' + (p.color === 'w' ? 'white ' : 'black ') + NAME[p.type] : ', empty') + (targets[k] ? ', legal move' : ''));
+    }
+  };
+  Board.prototype.clickSquare = function (sq) {
+    if (!this.interactive || !this.game) return;
+    var p = this.game.get(sq);
+    if (this.selected) {
+      if (sq === this.selected) { this.selected = null; this.render(); return; }
+      var legal = this.game.moves({ square: this.selected, verbose: true });
+      var i, found = null;
+      for (i = 0; i < legal.length; i++) if (legal[i].to === sq) { found = legal[i]; break; }
+      if (found) {
+        var from = this.selected;
+        this.selected = null;
+        if (this.onMove) this.onMove(from, sq);
+        return;
+      }
+    }
+    if (p && p.color === this.game.turn()) { this.selected = sq; } else { this.selected = null; }
+    this.render();
+  };
+
+  function sanFor(game, from, to) {
+    var t = new Chess(game.fen());
+    var m = t.move({ from: from, to: to, promotion: 'q' });
+    return m ? m.san : null;
+  }
+  function setFb(el, text, kind) {
+    el.className = 'feedback' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+  }
+
+  function byId(id) { return document.getElementById(id); }
+  function listFor(set) { var out = [], i; for (i = 0; i < POSITIONS.length; i++) if (POSITIONS[i].set === set) out.push(POSITIONS[i]); return out; }
+  var LEARN = listFor('learn'), TRAIN = listFor('train');
+  function sideOf(fen) { return fen.split(' ')[1]; }
+  function sideName(c) { return c === 'w' ? 'White' : 'Black'; }
+  /* Numbered move text starting from any position, e.g. "5...d5 6.Bd3". */
+  function numbered(fen, list, upto, highlightIndex) {
+    var parts = fen.split(' '), black = parts[1] === 'b', n = parseInt(parts[5], 10) || 1, out = [], i;
+    for (i = 0; i < upto; i++) {
+      var txt = (black ? (i === 0 ? n + '...' : '') : n + '.') + list[i];
+      if (i === highlightIndex) txt = '<span class="cur">' + txt + '</span>';
+      out.push(txt);
+      if (black) n++;
+      black = !black;
+    }
+    return out.join(' ');
+  }
+  function orient(board, color) {
+    if (board.orientation !== color) { board.orientation = color; board.build(); }
+  }
+
+  /* ---------- Learn ---------- */
+  var L = { idx: 0, step: 0, game: null };
+  var learnBoard = new Board(byId('learnBoard'), {});
+  function buildLearnTabs() {
+    var ul = byId('learnTabs'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < LEARN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.textContent = LEARN[i].tab;
+      b.setAttribute('aria-pressed', L.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Show the model position: ' + LEARN[i].tab);
+      b.addEventListener('click', (function (n) { return function () { showLearn(n, true); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function renderLearn() {
+    var item = LEARN[L.idx], g = new Chess(item.fen), last = null, i;
+    for (i = 0; i < L.step; i++) last = g.move(item.sol[i]);
+    L.game = g;
+    learnBoard.set(g, last);
+    byId('learnTitle').textContent = item.title;
+    byId('learnFrom').textContent = item.from;
+    setFb(byId('learnText'), item.notes[L.step], L.step === item.sol.length ? 'good' : '');
+    byId('learnMoves').innerHTML = numbered(item.fen, item.sol, L.step, L.step - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' to move</span>';
+    byId('learnPrev').disabled = L.step === 0;
+    byId('learnNext').disabled = L.step >= item.sol.length;
+  }
+  function showLearn(n, focus) {
+    L.idx = n;
+    L.step = 0;
+    orient(learnBoard, sideOf(LEARN[n].fen));
+    buildLearnTabs();
+    renderLearn();
+    if (focus) { var pressed = document.querySelector('#learnTabs button[aria-pressed="true"]'); if (pressed) pressed.focus(); }
+  }
+  byId('learnPrev').addEventListener('click', function () { if (L.step > 0) { L.step--; renderLearn(); } });
+  byId('learnNext').addEventListener('click', function () { if (L.step < LEARN[L.idx].sol.length) { L.step++; renderLearn(); } });
+  byId('learnFlip').addEventListener('click', function () { learnBoard.flip(); });
+
+  /* ---------- Train: find the move ---------- */
+  var T = { idx: 0, ply: 0, game: null, mistakes: 0, hintStage: 0, busy: false, finished: false, solved: {}, shown: {}, timer: null };
+  var trainBoard = new Board(byId('trainBoard'), { onMove: trainMove });
+  var trainFb = byId('trainFeedback');
+  function buildPosPicker() {
+    var ul = byId('posPicker'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < TRAIN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn' + (T.solved[TRAIN[i].id] ? ' done' : '');
+      b.textContent = String(i + 1);
+      b.setAttribute('aria-pressed', T.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Position ' + (i + 1) + (T.solved[TRAIN[i].id] ? ' (solved)' : ''));
+      b.addEventListener('click', (function (n) { return function () { startPos(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function updateTrainUI() {
+    var item = TRAIN[T.idx], count = 0, i;
+    byId('trainMoves').innerHTML = numbered(item.fen, item.sol, T.ply, T.ply - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' to move</span>';
+    for (i = 0; i < TRAIN.length; i++) if (T.solved[TRAIN[i].id]) count++;
+    byId('trainStats').textContent = 'Solved: ' + count + ' / ' + TRAIN.length + ' · Wrong tries here: ' + T.mistakes;
+  }
+  function startPos(n) {
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[n];
+    T.idx = n;
+    T.ply = 0;
+    T.mistakes = 0;
+    T.hintStage = 0;
+    T.busy = false;
+    T.finished = false;
+    T.game = new Chess(item.fen);
+    orient(trainBoard, sideOf(item.fen));
+    trainBoard.interactive = true;
+    trainBoard.set(T.game, null);
+    byId('trainTitle').textContent = 'Position ' + (n + 1) + ' of ' + TRAIN.length;
+    byId('trainFrom').textContent = item.from;
+    byId('trainPrompt').textContent = item.prompt;
+    setFb(trainFb, 'Your move as ' + sideName(sideOf(item.fen)) + '.', '');
+    buildPosPicker();
+    updateTrainUI();
+  }
+  function finishPos(shown) {
+    var item = TRAIN[T.idx];
+    T.finished = true;
+    T.busy = false;
+    trainBoard.interactive = false;
+    if (shown) { T.shown[item.id] = true; } else if (!T.shown[item.id]) { T.solved[item.id] = true; }
+    setFb(trainFb, (shown ? 'Solution: ' : (T.mistakes ? 'Solved. ' : 'Solved first time. ')) + item.explain, 'good');
+    buildPosPicker();
+    updateTrainUI();
+  }
+  function trainMove(from, to) {
+    if (T.busy || T.finished) return;
+    var item = TRAIN[T.idx], expected = item.sol[T.ply], san = sanFor(T.game, from, to);
+    if (san === expected) {
+      var m = T.game.move(expected);
+      T.ply++;
+      T.hintStage = 0;
+      trainBoard.set(T.game, m);
+      updateTrainUI();
+      if (T.ply >= item.sol.length) { finishPos(false); return; }
+      setFb(trainFb, 'Correct. ' + sideName(T.game.turn()) + ' replies…', 'good');
+      T.busy = true;
+      var doReply = function () {
+        T.timer = null;
+        var r = T.game.move(item.sol[T.ply]);
+        T.ply++;
+        T.busy = false;
+        trainBoard.set(T.game, r);
+        updateTrainUI();
+        if (T.ply >= item.sol.length) { finishPos(false); return; }
+        setFb(trainFb, sideName(r.color) + ' played ' + r.san + '. Now finish it off.', '');
+      };
+      if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
+    } else {
+      T.mistakes++;
+      trainBoard.set(T.game, trainBoard.last);
+      setFb(trainFb, (san || 'That move') + ' is not the move here. Try again, or press Hint.', 'bad');
+      updateTrainUI();
+    }
+  }
+  byId('hintBtn').addEventListener('click', function () {
+    if (T.busy || T.finished) return;
+    var item = TRAIN[T.idx], t = new Chess(T.game.fen()), m = t.move(item.sol[T.ply]);
+    if (T.hintStage === 0) {
+      setFb(trainFb, 'Hint: ' + (T.ply === 0 ? item.hint : 'Carry on: take what was standing behind.'), '');
+      T.hintStage = 1;
+    } else {
+      trainBoard.hint = [m.from];
+      trainBoard.render();
+      setFb(trainFb, 'Hint: move the ' + NAME[m.piece] + ' on ' + m.from + '.', '');
+    }
+  });
+  byId('solveBtn').addEventListener('click', function () {
+    if (T.finished) return;
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[T.idx], last = trainBoard.last;
+    while (T.ply < item.sol.length) { last = T.game.move(item.sol[T.ply]); T.ply++; }
+    trainBoard.set(T.game, last);
+    finishPos(true);
+  });
+  byId('retryBtn').addEventListener('click', function () { startPos(T.idx); });
+  byId('flipBtn').addEventListener('click', function () { trainBoard.flip(); });
+  byId('nextPosBtn').addEventListener('click', function () { startPos((T.idx + 1) % TRAIN.length); });
+
+  /* ---------- Quiz (multiple choice) ---------- */
+  var Q = { i: 0, score: 0, answered: 0, locked: false };
+  var quizFb = byId('quizFeedback');
+  function updateScore() { byId('quizScore').textContent = 'Score: ' + Q.score + ' / ' + Q.answered; }
+  function loadQuestion() {
+    var item = QUIZ[Q.i], ul = byId('quizOpts'), i;
+    Q.locked = false;
+    byId('quizTitle').textContent = 'Question ' + (Q.i + 1) + ' of ' + QUIZ.length;
+    byId('quizPrompt').textContent = item.q;
+    ul.innerHTML = '';
+    for (i = 0; i < item.opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn opt';
+      b.textContent = item.opts[i];
+      b.addEventListener('click', (function (n) { return function () { answer(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+    setFb(quizFb, 'Choose an answer.', '');
+    byId('quizNext').disabled = true;
+    byId('quizNext').textContent = Q.i === QUIZ.length - 1 ? 'See result' : 'Next question';
+    updateScore();
+  }
+  function answer(n) {
+    if (Q.locked) return;
+    var item = QUIZ[Q.i], btns = byId('quizOpts').getElementsByTagName('button'), ok = n === item.answer, i;
+    Q.locked = true;
+    Q.answered++;
+    if (ok) Q.score++;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === item.answer) btns[i].className += ' right';
+      else if (i === n) btns[i].className += ' wrong';
+    }
+    setFb(quizFb, (ok ? 'Correct. ' : 'Not quite. ') + item.explain, ok ? 'good' : 'bad');
+    byId('quizNext').disabled = false;
+    updateScore();
+  }
+  byId('quizNext').addEventListener('click', function () {
+    if (Q.i < QUIZ.length - 1) { Q.i++; loadQuestion(); return; }
+    var pct = Math.round(100 * Q.score / QUIZ.length);
+    byId('quizTitle').textContent = 'Quiz complete';
+    byId('quizPrompt').textContent = '';
+    byId('quizOpts').innerHTML = '';
+    setFb(quizFb, 'You scored ' + Q.score + ' / ' + QUIZ.length + ' (' + pct + '%). ' + (pct === 100 ? 'Excellent. Now look for pieces standing in a line in your own games.' : 'Have another look at the model positions, then retry.'), pct >= 70 ? 'good' : '');
+    byId('quizNext').disabled = true;
+  });
+  byId('quizRestart').addEventListener('click', function () { Q.i = 0; Q.score = 0; Q.answered = 0; loadQuestion(); });
+
+  /* ---------- Init ---------- */
+  showLearn(0, false);
+  startPos(0);
+  loadQuestion();
+
+  window.EKSSkewers = { POSITIONS: POSITIONS, QUIZ: QUIZ, state: { L: L, T: T, Q: Q } };
+})();
+</script>
+</body>
+</html>
