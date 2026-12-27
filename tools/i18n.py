@@ -822,7 +822,13 @@ def menu(en_rel, lang):
             + '<span aria-hidden="true">🌐</span>' + items + note + "</div></div>" + MENU_END)
 
 
-def refresh_text(rel, en_rel, lang):
+def payhip():
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import payhip_packs
+    return payhip_packs
+
+
+def refresh_text(rel, en_rel, lang, payhip_links):
     h = read(rel)
     eol = "\r\n" if "\r\n" in h else "\n"
     h = ALT_RE.sub("", MENU_RE.sub("", h))
@@ -837,7 +843,7 @@ def refresh_text(rel, en_rel, lang):
         h = re.sub(r'(<link rel="canonical"[^>]*>)(\r?\n)?', lambda m: m.group(1) + eol + eol.join(lines) + eol, h, count=1)
         m = re.search(re.escape(BAR_END), h) or re.search(r"<body[^>]*>", h)
         h = h[:m.end()] + eol + menu(en_rel, lang) + h[m.end():]
-    return h
+    return payhip().place(h, en_rel, lang, payhip_links)
 
 
 def all_pages():
@@ -855,8 +861,9 @@ def sitemap_text():
 
 def cmd_refresh():
     n = 0
+    payhip_links = payhip().links()
     for rel, en, lang in list(all_pages()):
-        new = refresh_text(rel, en, lang)
+        new = refresh_text(rel, en, lang, payhip_links)
         if new != read(rel):
             write(rel, new)
             n += 1
@@ -868,11 +875,16 @@ def cmd_refresh():
 
 def cmd_check():
     errs = []
+    payhip_links = payhip().links()
+    pages = set()
     for rel, en, lang in all_pages():
         h = read(rel)
-        if refresh_text(rel, en, lang) != h:
-            errs.append(rel + ": links, language menu or hreflang out of date")
+        pages.add((payhip().page_key(en), lang))
+        if refresh_text(rel, en, lang, payhip_links) != h:
+            errs.append(rel + ": links, language menu, hreflang or Payhip pack link out of date")
         if not lang:
+            if "payhip.com" in h:
+                errs.append(rel + ": English pages do not link to Payhip")
             continue
         if not re.search(r'<html\b[^>]*\blang="%s"' % lang, h):
             errs.append("%s: html lang is not %s" % (rel, lang))
@@ -889,6 +901,8 @@ def cmd_check():
                 errs.append("%s: relative link %s" % (rel, v))
             elif not (exists(p[1:]) or exists(p[1:] + "index.html")) and not p.startswith("/coach/"):
                 errs.append("%s: broken link %s" % (rel, v))
+    for page, lang in sorted(set(payhip_links) - pages):
+        errs.append("tools/payhip_packs.json: no page %s in %s" % (page, lang))
     if sitemap_text() != read("sitemap.xml"):
         errs.append("sitemap.xml out of date")
     if errs:
