@@ -1,6 +1,8 @@
 [
   {"page": "capture-counter.html", "lang": "es", "payhip": "218N5", "tpt": null, "live": true},
   {"page": "checkmate-academy.html", "lang": "es", "payhip": "Jq1TV", "tpt": null, "live": true},
+  {"page": "coordinates-trainer.html", "lang": "es", "payhip": "u8E4D", "tpt": null, "live": true},
+  {"page": "endgames", "lang": "es", "payhip": "TLROe", "tpt": null, "live": true},
   {"page": "middlegame/forks", "lang": "es", "payhip": "EW24s", "tpt": null, "live": true},
   {"page": "middlegame/isolated-queens-pawn", "lang": "es", "payhip": "0Itzd", "tpt": null, "live": true},
   {"page": "openings/caro-kann", "lang": "es", "payhip": "3A2hq", "tpt": null, "live": true},
@@ -14,5 +16,6 @@
   {"page": "openings/ruy-lopez", "lang": "es", "payhip": "ly0Yi", "tpt": null, "live": true},
   {"page": "openings/scandinavian-defence", "lang": "es", "payhip": "UdKp5", "tpt": null, "live": true},
   {"page": "openings/slav-defence", "lang": "es", "payhip": "mkT6S", "tpt": null, "live": true},
-  {"page": "openings/vienna-game", "lang": "es", "payhip": "m7k6S", "tpt": null, "live": true}
+  {"page": "openings/vienna-game", "lang": "es", "payhip": "m7k6S", "tpt": null, "live": true},
+  {"page": "openings/italian-game", "lang": "fr", "payhip": "0bwDM", "tpt": null, "live": true}
 ]
