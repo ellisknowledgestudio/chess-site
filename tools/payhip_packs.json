@@ -18,13 +18,16 @@
   {"page": "openings/slav-defence", "lang": "es", "payhip": "mkT6S", "tpt": null, "live": true},
   {"page": "openings/vienna-game", "lang": "es", "payhip": "m7k6S", "tpt": null, "live": true},
   {"page": "capture-counter.html", "lang": "fr", "payhip": "MHnOj", "tpt": null, "live": true},
+  {"page": "middlegame/forks", "lang": "fr", "payhip": "pES27", "tpt": null, "live": true},
   {"page": "openings/caro-kann", "lang": "fr", "payhip": "R9X0D", "tpt": null, "live": true},
   {"page": "openings/french-defence", "lang": "fr", "payhip": "4Z51F", "tpt": null, "live": true},
   {"page": "openings/italian-game", "lang": "fr", "payhip": "0bwDM", "tpt": null, "live": true},
   {"page": "openings/london-system", "lang": "fr", "payhip": "NgaxK", "tpt": null, "live": true},
+  {"page": "openings/nimzo-indian-defence", "lang": "fr", "payhip": "gTK7X", "tpt": null, "live": true},
   {"page": "openings/petroff-defence", "lang": "fr", "payhip": "acdSR", "tpt": null, "live": true},
   {"page": "openings/queens-gambit-declined", "lang": "fr", "payhip": "4dQji", "tpt": null, "live": true},
   {"page": "openings/ruy-lopez", "lang": "fr", "payhip": "KDs5N", "tpt": null, "live": true},
   {"page": "openings/scandinavian-defence", "lang": "fr", "payhip": "tC0ex", "tpt": null, "live": true},
+  {"page": "openings/slav-defence", "lang": "fr", "payhip": "NvoL7", "tpt": null, "live": true},
   {"page": "openings/vienna-game", "lang": "fr", "payhip": "3Ce4d", "tpt": null, "live": true}
 ]
