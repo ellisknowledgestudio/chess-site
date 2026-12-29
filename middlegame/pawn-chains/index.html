@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pawn Chains — Ellis Knowledge Studio Chess</title>
+<meta name="description" content="Pawn chains explained for club players: the base and the head, which side to play on, the French chain with ...c5 and ...f6, and the King's Indian race on opposite wings. Five model positions, eleven to solve, all checked with Stockfish.">
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/middlegame/pawn-chains/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f1e7;
+  --surface: #fffdf8;
+  --ink: #1f2328;
+  --muted: #5d6470;
+  --line: #e2d9c8;
+  --accent: #8a5a2b;
+  --accent-ink: #ffffff;
+  --accent-soft: #f1e4d2;
+  --good: #2f7d4f;
+  --good-soft: #e3f2e8;
+  --bad: #b3402e;
+  --bad-soft: #f7e3df;
+  --sq-light: #efd9b4;
+  --sq-dark: #b58863;
+  --sq-sel: #f4e46a;
+  --sq-last: rgba(214, 196, 60, 0.55);
+  --sq-hint: rgba(47, 125, 79, 0.55);
+  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+/* Header and nav */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
+.logo { text-decoration: none; color: var(--ink); line-height: 1.15; }
+.logo strong { display: block; font-family: var(--font-head); font-size: 1.1rem; }
+.logo span { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.site-nav a { text-decoration: none; color: var(--muted); font-size: .92rem; font-weight: 500; }
+.site-nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 40px 0 24px; }
+.eyebrow { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+h2 { font-size: 1.6rem; margin-top: 8px; }
+h3 { font-size: 1.15rem; }
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 720px; margin: 0 0 16px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tags li { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 600; }
+
+section { padding: 28px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.card p { margin: 0 0 8px; }
+.card ul { margin: 0; padding-left: 20px; }
+.moves-inline { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; }
+
+/* Board */
+.board-shell { width: 100%; max-width: 480px; }
+.board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; aspect-ratio: 1 / 1; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; user-select: none; }
+.sq { position: relative; border: 0; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(1.5rem, 8.2vw, 2.6rem); line-height: 1; cursor: pointer; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.sq.light { background: var(--sq-light); }
+.sq.dark { background: var(--sq-dark); }
+.sq.last::before { content: ""; position: absolute; inset: 0; background: var(--sq-last); }
+.sq.sel::before { content: ""; position: absolute; inset: 0; background: var(--sq-sel); opacity: .8; }
+.sq.hint::before { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 4px var(--sq-hint); background: rgba(47,125,79,.18); }
+.sq.target::after { content: ""; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(31,35,40,.28); }
+.sq.target.occ::after { width: 86%; height: 86%; background: transparent; border: 4px solid rgba(31,35,40,.3); }
+.sq .pc { position: relative; z-index: 1; }
+.sq .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.sq .pc.b { color: #111; }
+.sq .co { position: absolute; z-index: 1; font-family: var(--font-body); font-size: .62rem; font-weight: 600; pointer-events: none; }
+.sq .co.f { right: 3px; bottom: 1px; }
+.sq .co.r { left: 3px; top: 1px; }
+.sq.light .co { color: var(--sq-dark); }
+.sq.dark .co { color: var(--sq-light); }
+.board { touch-action: none; }
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; transform: translate(-50%, -50%); line-height: 1; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.drag-ghost .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.drag-ghost .pc.b { color: #111; }
+
+/* Trainer layout */
+.tool { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 24px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.panel h3 { margin-bottom: 6px; }
+.stage-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.stage-row[hidden] { display: none; }
+.stage-row .line-picker { margin: 0; }
+.line-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.btn { font: inherit; font-size: .92rem; font-weight: 600; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 14px; cursor: pointer; min-height: 40px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn.done::after { content: " \2713"; color: var(--good); }
+.btn:disabled { opacity: .5; cursor: default; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.feedback { border-radius: 8px; padding: 10px 14px; margin: 12px 0; background: var(--accent-soft); min-height: 48px; }
+.feedback.good { background: var(--good-soft); color: var(--good); }
+.feedback.bad { background: var(--bad-soft); color: var(--bad); }
+.movelist { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--bg); border-radius: 8px; padding: 10px 12px; min-height: 44px; word-wrap: break-word; }
+.movelist .cur { background: var(--sq-sel); border-radius: 4px; padding: 0 2px; }
+.small { font-size: .88rem; color: var(--muted); }
+.score { font-weight: 600; }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+.links a { display: inline-block; text-decoration: none; background: var(--accent); color: var(--accent-ink); padding: 10px 18px; border-radius: 8px; font-weight: 600; }
+.links a.alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+
+.site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; margin-top: 24px; font-size: .78rem; letter-spacing: .14em; color: var(--muted); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+@media (max-width: 820px) {
+  .tool { grid-template-columns: 1fr; padding: 14px; }
+  .board-shell { margin: 0 auto; }
+}
+/* Middlegame pages */
+.pos-picker .btn { min-width: 44px; padding: 8px 10px; }
+.quiz-card { max-width: 720px; }
+.opts[hidden] { display: none; }
+.opts { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.btn.opt { width: 100%; text-align: left; font-weight: 500; }
+.btn.opt:disabled { opacity: 1; }
+.btn.opt.right { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.btn.opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.card ul li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../../index.html" aria-label="Ellis Knowledge Studio Chess home"><strong>Ellis Knowledge Studio</strong><span>Chess</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../analysis-board.html">Analysis Board</a></li>
+        <li><a href="../../openings-trainer.html">Openings Trainer</a></li>
+        <li><a href="../../openings/">Opening Guides</a></li>
+        <li><a href="../" class="current">Middlegame</a></li>
+        <li><a href="../../checkmate-academy.html">Checkmate Academy</a></li>
+        <li><a href="../../endgames/">Endgames</a></li>
+        <li><a href="../../coach/">AI Coach</a></li>
+        <li><a href="../../junior-coaching.html">Junior Coaching</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">Middlegame · Pawn structures</p>
+      <h1>Pawn Chains</h1>
+      <p class="lead">When the centre locks, the pawns line up on a diagonal, each one defended by the pawn behind it. That is a pawn chain, and it tells both players what to do. You play on the side your chain points to, and you attack the other chain at its base or its head. The French Defence and the King's Indian are built on these ideas. This page covers both, for both colours.</p>
+      <ul class="tags" aria-label="Page details">
+        <li>Pawn structure</li>
+        <li>Club level</li>
+        <li>5 model positions</li>
+        <li>11 to solve</li>
+      </ul>
+    </div>
+
+    <section id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Overview</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>What it is</h3>
+          <p>Pawns on one diagonal, each defending the next, facing an enemy chain they cannot capture. White pawns on d4 and e5 against black pawns on e6 and d5 is the French chain. The front pawn is the <strong>head</strong>. The rearmost pawn, which no pawn defends, is the <strong>base</strong>. Chains appear when one side pushes past in the centre instead of exchanging.</p>
+        </div>
+        <div class="card">
+          <h3>Which side to play on</h3>
+          <ul>
+            <li><strong>Follow the chain.</strong> It gives you more space on the wing it points to, so play there.</li>
+            <li><strong>French:</strong> White on the kingside, Black on the queenside.</li>
+            <li><strong>King's Indian:</strong> White on the queenside, Black on the kingside.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Attacking a chain</h3>
+          <ul>
+            <li><strong>The base.</strong> Hit it with a pawn (...c5 against d4), then pile pieces on it.</li>
+            <li><strong>The head.</strong> A second lever (...f6 against e5) that opens lines for your pieces.</li>
+            <li><strong>Keep the tension.</strong> Pushing past (...c4) lets the base off the hook.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Rules of thumb</h3>
+          <ul>
+            <li>Before you take the base, look for a discovered check.</li>
+            <li>Do not move pawns on the wing where you are being attacked.</li>
+            <li>With attacks on opposite wings, count moves, not pawns.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="openings" aria-labelledby="openings-h">
+      <h2 id="openings-h">Which openings lead here?</h2>
+      <div class="card">
+        <p>Any opening where a centre pawn pushes past its opposite number makes a chain. These guides on the site lead to the positions on this page:</p>
+        <ul>
+          <li><a href="../../openings/french-defence/">French Defence</a>: the Advance (3.e5) and the Classical Steinitz (3.Nc3 Nf6 4.e5) give White the chain on d4 and e5. Black answers with ...c5 and ...f6.</li>
+          <li><a href="../../openings/caro-kann/">Caro-Kann Defence</a>: the Advance (3.e5 Bf5) is the same chain with Black's bishop outside it.</li>
+          <li><a href="../../openings/kings-indian-defence/">King's Indian Defence</a>: in the Classical main line White closes the centre with d5, and the two sides attack on opposite wings.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="learn" aria-labelledby="learn-h">
+      <h2 id="learn-h">Learn: the key ideas</h2>
+      <p class="small">Pick an idea, then step through the moves with Next. The first three boards are the French chain; the last two are the King's Indian.</p>
+      <ul class="line-picker" id="learnTabs" aria-label="Idea"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="learnBoard" class="board" role="grid" aria-label="Model position board"></div>
+        </div>
+        <div class="panel">
+          <h3 id="learnTitle"></h3>
+          <p class="small" id="learnFrom"></p>
+          <div class="feedback" id="learnText" role="status" aria-live="polite"></div>
+          <div class="movelist" id="learnMoves" aria-label="Moves shown so far"></div>
+          <div class="controls">
+            <button class="btn" id="learnPrev" type="button" aria-label="Previous move">← Prev</button>
+            <button class="btn primary" id="learnNext" type="button" aria-label="Next move">Next →</button>
+            <button class="btn" id="learnFlip" type="button" aria-label="Flip the board">Flip board</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="train" aria-labelledby="train-h">
+      <h2 id="train-h">Train: find the move, find the plan</h2>
+      <p class="small">Eleven positions. In <strong>What's the plan?</strong> choose one of three plans. In <strong>Find the move</strong> play the move on the board: click a piece and then its square, or drag it; replies are played for you. Every position was checked with Stockfish.</p>
+      <ul class="line-picker pos-picker" id="posPicker" aria-label="Choose a position"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="trainBoard" class="board" role="grid" aria-label="Training board"></div>
+        </div>
+        <div class="panel">
+          <h3 id="trainTitle"></h3>
+          <p class="small" id="trainFrom"></p>
+          <p id="trainPrompt"></p>
+          <ul class="opts" id="planOpts" aria-label="Plans to choose from" hidden></ul>
+          <div class="feedback" id="trainFeedback" role="status" aria-live="polite"></div>
+          <div class="movelist" id="trainMoves" aria-label="Moves played so far"></div>
+          <div class="controls">
+            <button class="btn" id="hintBtn" type="button" aria-label="Show a hint">Hint</button>
+            <button class="btn" id="solveBtn" type="button" aria-label="Show the solution">Show solution</button>
+            <button class="btn" id="retryBtn" type="button" aria-label="Try this position again">Retry</button>
+            <button class="btn" id="flipBtn" type="button" aria-label="Flip the board">Flip board</button>
+            <button class="btn primary" id="nextPosBtn" type="button" aria-label="Go to the next position">Next position</button>
+          </div>
+          <p class="small score" id="trainStats" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" aria-labelledby="quiz-h">
+      <h2 id="quiz-h">Quick quiz</h2>
+      <div class="card quiz-card">
+        <h3 id="quizTitle"></h3>
+        <p id="quizPrompt"></p>
+        <ul class="opts" id="quizOpts" aria-label="Answers"></ul>
+        <div class="feedback" id="quizFeedback" role="status" aria-live="polite"></div>
+        <div class="controls">
+          <button class="btn primary" id="quizNext" type="button">Next question</button>
+          <button class="btn" id="quizRestart" type="button" aria-label="Start the quiz again">Restart quiz</button>
+        </div>
+        <p class="small score" id="quizScore" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="next" aria-labelledby="next-h">
+      <h2 id="next-h">Keep going</h2>
+      <p>Set up any position from this page on the Analysis Board and try the other moves for yourself. When Black exchanges the head of the French chain, White is left with an isolated d-pawn, so that page is the natural next step. The King's Indian race ends in an attack on a castled king, which has its own page too.</p>
+      <div class="links">
+        <a href="../../analysis-board.html">Analysis Board →</a>
+        <a class="alt" href="../">Middlegame hub →</a>
+        <a class="alt" href="../isolated-queens-pawn/">The Isolated Queen's Pawn →</a>
+        <a class="alt" href="../attacking-the-short-castled-king/">Attacking the short-castled king →</a>
+        <a class="alt" href="../making-a-plan/">Making a plan →</a>
+        <a class="alt" href="../../openings/">Opening guides →</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">ELLIS KNOWLEDGE STUDIO · CHESS · PAWN CHAINS</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var REPLY_DELAY = (typeof window.EKS_REPLY_DELAY === 'number') ? window.EKS_REPLY_DELAY : 450;
+  var FILES = 'abcdefgh';
+  var GLYPH = { w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' },
+                b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' } };
+  var NAME = { k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' };
+
+  /* ---------- Positions (every FEN and move checked with chess.js; Train positions checked with Stockfish 18) ----------
+     set: 'learn' (model positions, one per tab) or 'train'.
+     type (train only): 'move' = find the move on the board; 'plan' = choose one of three plans (opts, answer).
+     pre: the moves that reach the FEN, where the position comes from a real line or game.
+     sol: the moves in SAN, starting with the side to move. In 'move' positions the user plays moves 1, 3, 5... and the replies are automatic.
+     In 'plan' positions sol holds the first move of the right plan. */
+  var POSITIONS = [
+    { id: "learn-chain",
+      set: "learn",
+      tab: "The chain",
+      title: "Base, head and direction",
+      from: "French Defence: 1.e4 e6 2.d4 d5",
+      pre: "e4 e6 d4 d5",
+      fen: "rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR w KQkq d6 0 3",
+      sol: ["e5","c5","c3","Nc6","Nf3"],
+      notes: ["The French Defence. The centre pawns face each other and White has to decide: exchange, defend e4, or push past.","White pushes past and the centre is locked. White's pawns on d4 and e5 stand on one diagonal, each defended by the one behind it. That is a pawn chain. Black has one too: e6 and d5, with f7 behind them.","Black attacks the base. The front pawn of a chain (the head, here e5) is defended by the pawn behind it. The rearmost pawn (the base, here d4) has no pawn to defend it. That is where a chain is weakest.","White adds a link. Now c3 defends d4 and the base has moved back to b2, far out of reach. But if Black ever exchanges on d4, the base is d4 again, so that square stays the centre of the fight.","A second attacker on d4.","A second defender. This is the main position of the Advance French. Look at where each chain points: White's runs up towards the kingside, so White has more space there and will attack on that wing. Black's points to the queenside, and that is where Black plays. The rule is simple: play on the side your chain points to."] },
+    { id: "learn-base",
+      set: "learn",
+      tab: "Attack the base",
+      title: "Piling up on d4",
+      from: "French Defence, Advance Variation: 1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Nc6 5.Nf3 Qb6 6.Be2",
+      pre: "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2",
+      fen: "r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2P2N2/PP2BPPP/RNBQK2R b KQkq - 4 6",
+      sol: ["cxd4","cxd4","Nh6","Nc3","Nf5","Na4"],
+      notes: ["Black's queen has joined the attack on d4 and also watches b2, which keeps White's bishop on c1 at home for now. White has developed the other bishop to e2.","Black exchanges on d4 first. Once the c-pawns are gone, no pawn can ever defend d4 again: only pieces.","White recaptures. The chain is now just d4 and e5, and d4 is the base.","The knight is going to f5. From there it attacks d4, and the only pawn that can chase it away is the g-pawn, which would loosen White's kingside.","White develops.","Count: knight on c6, knight on f5 and queen attack d4. Only the knight on f3 and the queen defend it. Three against two, so White must act at once.","The main move: White gains time by hitting the queen. After 9...Qa5+ 10.Bd2 Bb4 11.Bc3 the chances are about level, but notice who has been giving the orders. Black's pressure on the base decided every one of White's last moves. That is what attacking the base does, even when it does not win the pawn."] },
+    { id: "learn-head",
+      set: "learn",
+      tab: "Attack the head",
+      title: "The ...f6 lever",
+      from: "French Defence, Tarrasch: 1.e4 e6 2.d4 d5 3.Nd2 Nf6 4.e5 Nfd7 5.Bd3 c5 6.c3 Nc6 7.Ne2 cxd4 8.cxd4",
+      pre: "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4",
+      fen: "r1bqkb1r/pp1n1ppp/2n1p3/3pP3/3P4/3B4/PP1NNPPP/R1BQK2R b KQkq - 0 8",
+      sol: ["f6","exf6","Nxf6","Nf3","Bd6","O-O","O-O"],
+      notes: ["Black has already exchanged on d4, so the base is fixed. But White's knights on d2 and e2 cover it well, and Black's pieces are cramped behind the pawn on e5. Black needs a second lever.","The head of the chain. If the pawn on e5 goes, the knight gets the f6 square back, the f-file opens for the rook and the bishop on f8 gets a real diagonal.","White takes. Holding the pawn with 9.f4 runs into a tactic (position 5 in Train), so the exchange is the main line.","The chain has gone and the structure is new. White's d4 pawn is now isolated. Black has paid for that: the pawn on e6 is backward on a half-open file and the square e5 is a hole in front of it.","The knight comes to watch e5.","The bishop takes its best diagonal. It fights for e5 and looks at h2.","White castles.","Both sides have something. Black has active pieces, the f-file and the long-term aim of ...e5, which would free the game completely. White will press on e6 and try to keep a piece on e5. Attacking the head rarely wins a pawn. What it does is change the structure so that your pieces come to life."] },
+    { id: "learn-kid",
+      set: "learn",
+      tab: "King's Indian chains",
+      title: "Two chains, two wings",
+      from: "King's Indian Defence, Classical: 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5 7.O-O Nc6",
+      pre: "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6",
+      fen: "r1bq1rk1/ppp2pbp/2np1np1/4p3/2PPP3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 2 8",
+      sol: ["d5","Ne7","Ne1","Nd7","Nd3","f5","Bd2","Nf6","f3","f4"],
+      notes: ["The King's Indian main line. Black's knight attacks d4 and the centre is still fluid.","White closes the centre with gain of time. Now there are two chains: White's e4 and d5, pointing at the queenside, and Black's d6 and e5 (with c7 behind), pointing at the kingside. Each side will play where its chain points.","The knight goes to the kingside, where Black's play will be.","White clears the f-pawn's path and sends the knight to d3, where it supports the lever c4–c5.","Black clears the way for the f-pawn as well, and for now the knight holds up c5.","The knight arrives.","Black's lever. It attacks e4, the base of White's chain.","White develops and connects the rooks.","More pressure on e4.","White defends the base with a pawn. The chain is now g2, f3, e4, d5, and its new base is right next to the white king.","Black does not take on e4. That would hand White the e4 square for a knight and leave Black with nothing to attack. Instead the pawn goes past and Black's own chain grows: d6, e5, f4, aimed at the white king. Next come ...g5 and ...g4 against f3. White in turn plays c4–c5 against d6. Positions 7 and 8 in Train take up this structure from both sides."] },
+    { id: "learn-race",
+      set: "learn",
+      tab: "The race",
+      title: "Both sides hit the base",
+      from: "Piket – Kasparov, Tilburg 1989. Position after 14...Ng6",
+      pre: "d4 Nf6 Nf3 g6 c4 Bg7 Nc3 O-O e4 d6 Be2 e5 O-O Nc6 d5 Ne7 Ne1 Nd7 Be3 f5 f3 f4 Bf2 g5 b4 Nf6 c5 Ng6",
+      fen: "r1bq1rk1/ppp3bp/3p1nn1/2PPp1p1/1P2Pp2/2N2P2/P3BBPP/R2QNRK1 w - - 1 15",
+      sol: ["cxd6","cxd6","Rc1","Rf7","a4","Bf8","a5","Bd7","Nb5","g4","Nc7"],
+      notes: ["White has played his lever, c4–c5. Black has built the chain d6, e5, f4 and put a pawn on g5. Both attacks are aimed at the base of the other side's chain: White at d6, Black at f3 and the king behind it.","White opens the c-file.","Now d6 is the base of Black's chain and c7, just behind it, is the entry square for White's pieces.","The rook takes the open file.","A standard King's Indian move. The rook guards c7 along the seventh rank and can swing to g7 later to join the attack.","White gains space on the queenside.","The bishop steps back to defend d6, the base, so that the other pieces are free to attack.","More space, and b6 is taken from Black's pieces.","Black's last minor piece comes out.","The knight heads for c7.","Kasparov does not stop to defend. The g-pawn hits f3, the pawn that holds White's whole chain together.","White gets there first: the knight attacks the rook on a8, which has no good square to go to. Has White won the race? You decide: this is position 9 in Train."] },
+    { id: "plan-qb6",
+      set: "train",
+      type: "plan",
+      kind: "What's the plan?",
+      from: "French Defence, Advance Variation: 1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Nc6 5.Nf3",
+      pre: "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3",
+      fen: "r1bqkbnr/pp3ppp/2n1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R b KQkq - 2 5",
+      sol: ["Qb6"],
+      answer: 1,
+      prompt: "Black to move. White's chain runs b2, c3, d4, e5. What is your plan?",
+      hint: "Which pawn in the chain can your pieces actually reach?",
+      opts: [{"t":"Play 5...c4: gain space and close the queenside","move":"c4","why":"It takes the pressure off d4, the one point in White's chain you can attack. White has nothing left to defend and can turn to the kingside, or undermine your new pawn on c4 with b3."},{"t":"Play 5...Qb6: bring another piece to bear on d4, with an eye on b2","move":"Qb6","why":"The queen adds to the pressure on d4 and watches b2, so White's bishop on c1 cannot easily move. The knight on g8 will come to f5 via e7 or h6. The engine rates 5...Bd7 and 5...Nge7 the same: they all build up against the base."},{"t":"Play 5...f6: attack the head of the chain straight away","move":"f6","why":"Too early. Your king is still in the centre, and after 6.Bb5 White is ready to take the knight that fights for e5. Go for the base first; ...f6 comes when you are developed."}],
+      explain: "The queen adds to the pressure on d4 and watches b2, so White's bishop on c1 cannot easily move. The knight on g8 will come to f5 via e7 or h6. The engine rates 5...Bd7 and 5...Nge7 the same: they all build up against the base." },
+    { id: "plan-bd7",
+      set: "train",
+      type: "plan",
+      kind: "What's the plan?",
+      from: "French Defence, Advance Variation: 1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Nc6 5.Nf3 Qb6 6.Bd3 cxd4 7.cxd4",
+      pre: "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4",
+      fen: "r1b1kbnr/pp3ppp/1qn1p3/3pP3/3P4/3B1N2/PP3PPP/RNBQK2R b KQkq - 0 7",
+      sol: ["Bd7"],
+      answer: 2,
+      prompt: "Black to move. The bishop on d3 blocks the white queen's view of d4, so the pawn is attacked twice and defended once. What do you play?",
+      hint: "If you take twice on d4, what can the bishop on d3 do with check?",
+      opts: [{"t":"Play 7...Nxd4 and win the base of the chain","move":"Nxd4","why":"It loses the queen: 8.Nxd4 Qxd4 9.Bb5+ and the bishop uncovers an attack on d4 with check. That position is next."},{"t":"Play 7...f6: switch to the head of the chain","move":"f6","why":"It opens the game while your king is in the centre and your kingside is undeveloped. After 8.Nc3 the engine prefers White by more than a pawn."},{"t":"Play 7...Bd7: cover b5 first, so that ...Nxd4 becomes a real threat","move":"Bd7","why":"With b5 covered there is no bishop check, so now the pawn on d4 really is hanging. White has to retreat the bishop or give the pawn up as a gambit with 8.O-O. One quiet move turned a trap into a threat."}],
+      explain: "With b5 covered there is no bishop check, so now the pawn on d4 really is hanging. White has to retreat the bishop or give the pawn up as a gambit with 8.O-O. One quiet move turned a trap into a threat." },
+    { id: "train-bb5",
+      set: "train",
+      type: "move",
+      kind: "Find the move",
+      from: "French Defence, Advance Variation: 1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Nc6 5.Nf3 Qb6 6.Bd3 cxd4 7.cxd4 Nxd4?? 8.Nxd4 Qxd4",
+      pre: "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Nxd4 Nxd4 Qxd4",
+      fen: "r1b1kbnr/pp3ppp/4p3/3pP3/3q4/3B4/PP3PPP/RNBQK2R w KQkq - 0 9",
+      sol: ["Bb5+","Bd7","Bxd7+","Kxd7","Qxd4"],
+      prompt: "White to move. Black has grabbed the pawn on d4. Punish it.",
+      hint: "The black queen and your queen are on the same file, with only your bishop between them.",
+      explain: "9.Bb5+! The bishop leaves the d-file with check, and after 9...Bd7 10.Bxd7+ Kxd7 11.Qxd4 White has won the queen for a knight. (10.Qxd4 also wins, but taking on d7 first keeps your bishop from being captured.) The base of a chain is often defended by a trick like this one, so look for it before you take." },
+    { id: "plan-steinitz",
+      set: "train",
+      type: "plan",
+      kind: "What's the plan?",
+      from: "French Defence, Classical Steinitz: 1.e4 e6 2.d4 d5 3.Nc3 Nf6 4.e5 Nfd7 5.f4 c5 6.Nf3 Nc6 7.Be3",
+      pre: "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3",
+      fen: "r1bqkb1r/pp1n1ppp/2n1p3/2ppP3/3P1P2/2N1BN2/PPP3PP/R2QKB1R b KQkq - 3 7",
+      sol: ["cxd4"],
+      answer: 0,
+      prompt: "Black to move. White has backed up the head of the chain with f4 and the base with the bishop. What is your plan?",
+      hint: "Keep asking questions about d4.",
+      opts: [{"t":"Play 7...cxd4 8.Nxd4 Bc5: exchange on d4 and fight for that square","move":"cxd4","why":"White's c-pawn is stuck behind the knight, so a piece has to recapture and the chain is broken at its base. Then ...Bc5 and ...Qb6 keep up the pressure on d4. A main line. The engine rates 7...Be7 and 7...a6, which keep the tension a little longer, the same."},{"t":"Play 7...c4: close the queenside and advance the b-pawn","move":"c4","why":"It lets d4 off the hook. With the base safe, White is free to play on the kingside, where the chain points and the f-pawn is ready to go to f5. The engine rates it clearly lower."},{"t":"Play 7...f5: block the kingside so that White can never play f4–f5","move":"f5","why":"White takes en passant, 8.exf6, and you are left with a backward pawn on e6 while White is ahead in development. The engine has White about a pawn better."}],
+      explain: "White's c-pawn is stuck behind the knight, so a piece has to recapture and the chain is broken at its base. Then ...Bc5 and ...Qb6 keep up the pressure on d4. A main line. The engine rates 7...Be7 and 7...a6, which keep the tension a little longer, the same." },
+    { id: "plan-nxd4",
+      set: "train",
+      type: "plan",
+      kind: "What's the plan?",
+      from: "French Defence, Tarrasch: 1.e4 e6 2.d4 d5 3.Nd2 Nf6 4.e5 Nfd7 5.Bd3 c5 6.c3 Nc6 7.Ne2 cxd4 8.cxd4 f6 9.f4? fxe5 10.fxe5?",
+      pre: "e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2 cxd4 cxd4 f6 f4 fxe5 fxe5",
+      fen: "r1bqkb1r/pp1n2pp/2n1p3/3pP3/3P4/3B4/PP1NN1PP/R1BQK2R b KQkq - 0 10",
+      sol: ["Nxd4"],
+      answer: 1,
+      prompt: "Black to move. White supported the head of the chain with f4 and has recaptured on e5 with the f-pawn. What now?",
+      hint: "The f-pawn used to shield the diagonal from h4 to the white king.",
+      opts: [{"t":"Play 10...Qb6: add a third attacker to d4 first","move":"Qb6","why":"Too slow. After 11.Nf3 the base is defended again and the knight covers h4, so the trick has gone."},{"t":"Play 10...Nxd4: take the base of the chain now","move":"Nxd4","why":"After 11.Nxd4 Qh4+ 12.g3 Qxd4 Black has won the base pawn. With the f-pawn gone the diagonal to the white king was open, so the knight on e2 was not really defending d4. White has some activity for the pawn, but it is a clean extra pawn."},{"t":"Play 10...Be7 and castle","move":"Be7","why":"Sensible development at the wrong moment. White castles, the check on h4 is no longer there and the engine has White about two pawns better. The chance to take on d4 comes once."}],
+      explain: "After 11.Nxd4 Qh4+ 12.g3 Qxd4 Black has won the base pawn. With the f-pawn gone the diagonal to the white king was open, so the knight on e2 was not really defending d4. White has some activity for the pawn, but it is a clean extra pawn." },
+    { id: "plan-caro",
+      set: "train",
+      type: "plan",
+      kind: "What's the plan?",
+      from: "Caro-Kann Defence, Advance Variation: 1.e4 c6 2.d4 d5 3.e5",
+      pre: "e4 c6 d4 d5 e5",
+      fen: "rnbqkbnr/pp2pppp/2p5/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+      sol: ["Bf5"],
+      answer: 0,
+      prompt: "Black to move. White's chain is the same as in the French, but your e-pawn is still at home. What is your plan?",
+      hint: "Which of your pieces would be shut in by ...e6?",
+      opts: [{"t":"Play 3...Bf5: bring the bishop outside the chain, then ...e6 and ...c5","move":"Bf5","why":"In the French the bishop on c8 is stuck behind the pawn on e6. Here you can develop it first and build the same chain behind it. The price is a tempo, because ...c5 will take the c-pawn two moves. The engine also likes 3...c5 at once."},{"t":"Play 3...e6: set up the French chain at once","move":"e6","why":"That is a French Defence in which ...c5 costs an extra move and the bishop is shut in anyway. You get the drawbacks of both openings."},{"t":"Play 3...f6: hit the head of the chain immediately","move":"f6","why":"It loosens your kingside before a single piece is out. White develops with 4.Bd3, can support e5 with f4, and the engine prefers White."}],
+      explain: "In the French the bishop on c8 is stuck behind the pawn on e6. Here you can develop it first and build the same chain behind it. The price is a tempo, because ...c5 will take the c-pawn two moves. The engine also likes 3...c5 at once." },
+    { id: "plan-f4",
+      set: "train",
+      type: "plan",
+      kind: "What's the plan?",
+      from: "King's Indian Defence, Classical: 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5 7.O-O Nc6 8.d5 Ne7 9.Ne1 Nd7 10.Be3 f5 11.f3",
+      pre: "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Ne1 Nd7 Be3 f5 f3",
+      fen: "r1bq1rk1/pppnn1bp/3p2p1/3Ppp2/2P1P3/2N1BP2/PP2B1PP/R2QNRK1 b - - 0 11",
+      sol: ["f4"],
+      answer: 2,
+      prompt: "Black to move. Your f-pawn attacks e4 and White has just supported it with f3. What is your plan?",
+      hint: "Your chain on d6 and e5 can grow by one link, and gain time doing it.",
+      opts: [{"t":"Play 11...fxe4: open the f-file","move":"fxe4","why":"After 12.fxe4 the tension has gone, the rooks are likely to come off on the f-file and you have no pawn left to storm with. White's plan of c4–c5 is untouched."},{"t":"Play 11...c5: block the queenside before White can play c4–c5","move":"c5","why":"White takes en passant, 12.dxc6, and the pawn on d6 is left weak on an open file. The engine has White more than a pawn better."},{"t":"Play 11...f4: extend the chain with gain of time, then ...g5 and ...g4","move":"f4","why":"The pawn hits the bishop and fixes f3 as a target. Your chain d6, e5, f4 now points at the white king, and ...g5–g4 will attack the base of White's chain. Najdorf and Kasparov both played this way. Engines are never fond of Black's set-up here and rate a waiting move like 11...a5 a fraction higher, by less than 0.2 of a pawn."}],
+      explain: "The pawn hits the bishop and fixes f3 as a target. Your chain d6, e5, f4 now points at the white king, and ...g5–g4 will attack the base of White's chain. Najdorf and Kasparov both played this way. Engines are never fond of Black's set-up here and rate a waiting move like 11...a5 a fraction higher, by less than 0.2 of a pawn." },
+    { id: "plan-nd3",
+      set: "train",
+      type: "plan",
+      kind: "What's the plan?",
+      from: "King's Indian Defence, Classical: 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.Nf3 O-O 6.Be2 e5 7.O-O Nc6 8.d5 Ne7 9.Ne1 Nd7 10.Be3 f5 11.f3 f4 12.Bf2 g5",
+      pre: "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Ne1 Nd7 Be3 f5 f3 f4 Bf2 g5",
+      fen: "r1bq1rk1/pppnn1bp/3p4/3Pp1p1/2P1Pp2/2N2P2/PP2BBPP/R2QNRK1 w - - 0 13",
+      sol: ["Nd3"],
+      answer: 1,
+      prompt: "White to move. The same line two moves later, from the other side. Black's chain points at your king and ...g4 is coming. What is your plan?",
+      hint: "Where does your own chain point?",
+      opts: [{"t":"Play 13.h3: stop ...g4 before it happens","move":"h3","why":"It does not stop it. After ...h5 and ...g4 the pawn on h3 gives Black something to bite on, and files open in front of your king sooner. Avoid pawn moves on the wing where you are being attacked. The engine rates it almost a pawn lower."},{"t":"Play 13.Nd3 and then c5: attack the base of Black's chain on d6","move":"Nd3","why":"Your pawns on e4 and d5 point to the queenside, so that is where you are stronger. The knight supports c4–c5. An exchange on d6 then opens the c-file, and a knight can come to b5 and c7. It is a race, so do not waste a move. Taimanov played 13.Nd3 against Najdorf; Piket chose 13.b4 against Kasparov with the same idea. 13.Nd3 is the engine's first choice."},{"t":"Play 13.g3: attack the head of Black's chain","move":"g3","why":"The pawn on g5 already supports f4, so the chain holds, and an exchange on f4 would open the g-file towards your own king. That is the wing where Black wants lines opened. The engine rates it almost a pawn lower."}],
+      explain: "Your pawns on e4 and d5 point to the queenside, so that is where you are stronger. The knight supports c4–c5. An exchange on d6 then opens the c-file, and a knight can come to b5 and c7. It is a race, so do not waste a move. Taimanov played 13.Nd3 against Najdorf; Piket chose 13.b4 against Kasparov with the same idea. 13.Nd3 is the engine's first choice." },
+    { id: "plan-g3",
+      set: "train",
+      type: "plan",
+      kind: "What's the plan?",
+      from: "Piket – Kasparov, Tilburg 1989. Position after 20.Nc7",
+      pre: "d4 Nf6 Nf3 g6 c4 Bg7 Nc3 O-O e4 d6 Be2 e5 O-O Nc6 d5 Ne7 Ne1 Nd7 Be3 f5 f3 f4 Bf2 g5 b4 Nf6 c5 Ng6 cxd6 cxd6 Rc1 Rf7 a4 Bf8 a5 Bd7 Nb5 g4 Nc7",
+      fen: "r2q1bk1/ppNb1r1p/3p1nn1/P2Pp3/1P2Ppp1/5P2/4BBPP/2RQNRK1 b - - 1 20",
+      sol: ["g3"],
+      answer: 0,
+      prompt: "Black to move. The knight attacks your rook on a8. What is your plan?",
+      hint: "Which matters more here: a rook in the corner, or the pawns in front of the white king?",
+      opts: [{"t":"Play 20...g3: leave the rook and break open the king's position","move":"g3","why":"Kasparov's move. The pawn attacks the bishop on f2 and the pawn on h2 at the same time. The game went 21.Nxa8 Nh5, with ...gxf2+ and ...Qh4 in the air, and the engine already prefers Black: the attack is worth more than the rook. In a race, count moves, not material. Every other move here is at least a pawn worse."},{"t":"Play 20...Rc8: save the rook","move":"Rc8","why":"White answers 21.Ne6, and the knight sits in the middle of your position. You have spent a move on defence and White's attack has gained one."},{"t":"Play 20...gxf3: open the g-file","move":"gxf3","why":"It exchanges the pawn that was about to do the damage. After 21.Nxf3 a white knight is back in front of the king, and your rook is still attacked."}],
+      explain: "Kasparov's move. The pawn attacks the bishop on f2 and the pawn on h2 at the same time. The game went 21.Nxa8 Nh5, with ...gxf2+ and ...Qh4 in the air, and the engine already prefers Black: the attack is worth more than the rook. In a race, count moves, not material. Every other move here is at least a pawn worse." },
+    { id: "train-fxg3",
+      set: "train",
+      type: "move",
+      kind: "Find the move",
+      from: "Piket – Kasparov, Tilburg 1989, a side line: 20...g3 21.Nxa8 Nh5 22.Kh1 gxf2 23.Rxf2 Ng3+ 24.hxg3 (the game went 24.Kg1)",
+      pre: "d4 Nf6 Nf3 g6 c4 Bg7 Nc3 O-O e4 d6 Be2 e5 O-O Nc6 d5 Ne7 Ne1 Nd7 Be3 f5 f3 f4 Bf2 g5 b4 Nf6 c5 Ng6 cxd6 cxd6 Rc1 Rf7 a4 Bf8 a5 Bd7 Nb5 g4 Nc7 g3 Nxa8 Nh5 Kh1 gxf2 Rxf2 Ng3+ hxg3",
+      fen: "N2q1bk1/pp1b1r1p/3p2n1/P2Pp3/1P2Pp2/5PP1/4BRP1/2RQN2K b - - 0 24",
+      sol: ["fxg3"],
+      prompt: "Black to move. In the game White left the knight alone. Here he has taken it. Finish the attack.",
+      hint: "Recapture so that the h-file stays open and the square h2 is covered.",
+      explain: "24...fxg3! The pawn that began on f7 has reached g3. It attacks the rook, covers h2 and f2, and the h-file is open for the queen. The threat is 25...Qh4+. After 25.Rf1 Qh4+ 26.Kg1 Qh2 is mate, and after 25.Kg1 Qh4 26.Kf1 Qh1 is mate. Stockfish gives a forced mate against every defence. This is what the chain d6, e5, f4 was pointing at from the start." },
+    { id: "train-hxg3",
+      set: "train",
+      type: "move",
+      kind: "Find the move",
+      from: "Taimanov – Najdorf, Zurich 1953. Position after 19...g3",
+      pre: "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Ne1 Nd7 Be3 f5 f3 f4 Bf2 g5 Nd3 Nf6 c5 Ng6 Rc1 Rf7 Rc2 Bf8 cxd6 cxd6 Qd2 g4 Rfc1 g3",
+      fen: "r1bq1bk1/pp3r1p/3p1nn1/3Pp3/4Pp2/2NN1Pp1/PPRQBBPP/2R3K1 w - - 0 20",
+      sol: ["hxg3"],
+      prompt: "White to move. Black's g-pawn has arrived and attacks f2 and h2. Find the only good reply.",
+      hint: "Your bishop is attacked. Which capture lets it take back on g3 next move?",
+      explain: "20.hxg3! After 20...fxg3 21.Bxg3 White has won a pawn and the bishop still stands in front of the king. 20.Bxg3? fxg3 21.hxg3 gives up a bishop for two pawns, and 20.Be1? gxh2+ strips the king for nothing. The engine has White slightly better after 20.hxg3. Najdorf was content to give the pawn all the same: the lines to the king stayed open, his knights came to h5 and f4, and he went on to win a famous game. For the defender the lesson is to take the pawn on g3 calmly with the h-pawn, and then expect a long defence." }
+  ];
+
+  var QUIZ = [
+    { q: "Which pawn is the base of a pawn chain?",
+      opts: ["The most advanced pawn","The rearmost pawn, the one that no other pawn defends","Whichever pawn stands on the fourth rank"],
+      answer: 1,
+      explain: "Every pawn in a chain is defended by the one behind it, except the last. That pawn is the base. The front pawn is the head." },
+    { q: "White has pawns on d4 and e5, Black has pawns on e6 and d5. On which wing does White usually play?",
+      opts: ["The kingside, because the chain points there","The queenside, because Black's king is not there","Neither: White should open the centre"],
+      answer: 0,
+      explain: "A chain gives more space on the side it points to. White's d4 and e5 point at the kingside, Black's e6 and d5 at the queenside." },
+    { q: "In the French Defence, which two pawn moves does Black use against White's chain on d4 and e5?",
+      opts: ["...a6 and ...b5","...g6 and ...h5","...c5 against the base and ...f6 against the head"],
+      answer: 2,
+      explain: "...c5 attacks d4, the base. ...f6 attacks e5, the head. The base usually comes first, and ...f6 follows when Black is developed." },
+    { q: "King's Indian: White has pawns on e4 and d5, Black on d6 and e5. Which levers do the two sides play for?",
+      opts: ["White plays f4, Black plays ...c6","White plays c4–c5, Black plays ...f5","White plays h4, Black plays ...a5"],
+      answer: 1,
+      explain: "Each side attacks the base of the other chain. White's c5 hits d6 and opens the queenside. Black's ...f5 hits e4, and if White supports it with f3 the pawn goes on to f4 and the g-pawn follows." },
+    { q: "Why does Black play 3...Bf5 in the Advance Caro-Kann before playing ...e6?",
+      opts: ["To attack the pawn on e5","To stop White from castling","So that the bishop is outside the pawn chain and not shut in behind e6"],
+      answer: 2,
+      explain: "With pawns on e6 and d5 the bishop on c8 has no good squares. That is the French bishop. In the Caro-Kann Black can bring it out first and then build the chain behind it." }
+  ];
+
+  /* ---------- Board component ---------- */
+  function Board(el, opts) {
+    this.el = el;
+    this.orientation = 'w';
+    this.game = null;
+    this.selected = null;
+    this.last = null;
+    this.hint = null;
+    this.interactive = false;
+    this.onMove = opts.onMove || null;
+    this.squares = {};
+    this.build();
+    this.initDrag();
+  }
+  Board.prototype.build = function () {
+    var self = this, r, f, sq, btn;
+    this.el.innerHTML = '';
+    this.squares = {};
+    for (r = 0; r < 8; r++) {
+      for (f = 0; f < 8; f++) {
+        var file = this.orientation === 'w' ? f : 7 - f;
+        var rank = this.orientation === 'w' ? 8 - r : r + 1;
+        sq = FILES.charAt(file) + rank;
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sq ' + (((file + rank) % 2 === 0) ? 'light' : 'dark');
+        btn.setAttribute('data-sq', sq);
+        btn.setAttribute('role', 'gridcell');
+        btn.tabIndex = (r === 7 && f === 0) ? 0 : -1;
+        btn.addEventListener('click', (function (s) { return function () { self.clickSquare(s); }; })(sq));
+        btn.addEventListener('keydown', (function (s) { return function (e) { self.keyNav(e, s); }; })(sq));
+        this.el.appendChild(btn);
+        this.squares[sq] = btn;
+      }
+    }
+  };
+  Board.prototype.initDrag = function () {
+    var self = this, drag = null;
+    function sqAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      while (el && el !== self.el && !(el.getAttribute && el.getAttribute('data-sq'))) el = el.parentNode;
+      return (el && el !== self.el) ? el.getAttribute('data-sq') : null;
+    }
+    this.el.addEventListener('pointerdown', function (e) {
+      if (!self.interactive || !self.game || e.button !== 0) return;
+      var sq = sqAt(e.clientX, e.clientY);
+      if (!sq) return;
+      var p = self.game.get(sq);
+      if (!p || p.color !== self.game.turn()) return;
+      drag = { from: sq, x: e.clientX, y: e.clientY, ghost: null, moved: false };
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (!drag.moved) {
+        if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return;
+        drag.moved = true;
+        self.selected = drag.from;
+        self.render();
+        var src = self.squares[drag.from], pc = src.querySelector('.pc');
+        var g = document.createElement('div');
+        g.className = 'drag-ghost';
+        g.innerHTML = pc.outerHTML;
+        g.style.fontSize = window.getComputedStyle(src).fontSize;
+        document.body.appendChild(g);
+        drag.ghost = g;
+        pc.style.opacity = '0.25';
+      }
+      e.preventDefault();
+      drag.ghost.style.left = e.clientX + 'px';
+      drag.ghost.style.top = e.clientY + 'px';
+    }, { passive: false });
+    function end(e) {
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      if (!d.moved) return;
+      if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+      var swallow = function (ev) { ev.stopPropagation(); self.el.removeEventListener('click', swallow, true); };
+      self.el.addEventListener('click', swallow, true);
+      setTimeout(function () { self.el.removeEventListener('click', swallow, true); }, 0);
+      var to = e.type === 'pointerup' ? sqAt(e.clientX, e.clientY) : null;
+      var ok = false, legal, i;
+      if (to && to !== d.from) {
+        legal = self.game.moves({ square: d.from, verbose: true });
+        for (i = 0; i < legal.length; i++) if (legal[i].to === to) ok = true;
+      }
+      self.selected = null;
+      self.render();
+      if (ok && self.onMove) self.onMove(d.from, to);
+    }
+    document.addEventListener('pointerup', end);
+    document.addEventListener('pointercancel', end);
+  };
+  Board.prototype.keyNav = function (e, sq) {
+    var dx = 0, dy = 0;
+    if (e.key === 'ArrowLeft') dx = -1; else if (e.key === 'ArrowRight') dx = 1;
+    else if (e.key === 'ArrowUp') dy = 1; else if (e.key === 'ArrowDown') dy = -1;
+    else return;
+    e.preventDefault();
+    if (this.orientation === 'b') { dx = -dx; dy = -dy; }
+    var f = FILES.indexOf(sq.charAt(0)) + dx, r = parseInt(sq.charAt(1), 10) + dy;
+    if (f < 0 || f > 7 || r < 1 || r > 8) return;
+    var next = this.squares[FILES.charAt(f) + r];
+    var k;
+    for (k in this.squares) { if (this.squares.hasOwnProperty(k)) this.squares[k].tabIndex = -1; }
+    next.tabIndex = 0;
+    next.focus();
+  };
+  Board.prototype.flip = function () {
+    this.orientation = this.orientation === 'w' ? 'b' : 'w';
+    this.build();
+    this.render();
+  };
+  Board.prototype.set = function (game, last) {
+    this.game = game;
+    this.last = last || null;
+    this.selected = null;
+    this.hint = null;
+    this.render();
+  };
+  Board.prototype.render = function () {
+    if (!this.game) return;
+    var targets = {}, k, i, moves;
+    if (this.selected) {
+      moves = this.game.moves({ square: this.selected, verbose: true });
+      for (i = 0; i < moves.length; i++) targets[moves[i].to] = true;
+    }
+    for (k in this.squares) {
+      if (!this.squares.hasOwnProperty(k)) continue;
+      var btn = this.squares[k];
+      var p = this.game.get(k);
+      var cls = btn.className.split(' ').slice(0, 2).join(' ');
+      if (this.last && (this.last.from === k || this.last.to === k)) cls += ' last';
+      if (this.selected === k) cls += ' sel';
+      if (this.hint && this.hint.indexOf(k) !== -1) cls += ' hint';
+      if (targets[k]) cls += ' target' + (p ? ' occ' : '');
+      btn.className = cls;
+      var html = '';
+      if (p) html += '<span class="pc ' + p.color + '" aria-hidden="true">' + GLYPH[p.color][p.type] + '</span>';
+      var file = k.charAt(0), rank = k.charAt(1);
+      var bottomRank = this.orientation === 'w' ? '1' : '8';
+      var leftFile = this.orientation === 'w' ? 'a' : 'h';
+      if (rank === bottomRank) html += '<span class="co f" aria-hidden="true">' + file + '</span>';
+      if (file === leftFile) html += '<span class="co r" aria-hidden="true">' + rank + '</span>';
+      btn.innerHTML = html;
+      btn.setAttribute('aria-label', k + (p ? ', ' + (p.color === 'w' ? 'white ' : 'black ') + NAME[p.type] : ', empty') + (targets[k] ? ', legal move' : ''));
+    }
+  };
+  Board.prototype.clickSquare = function (sq) {
+    if (!this.interactive || !this.game) return;
+    var p = this.game.get(sq);
+    if (this.selected) {
+      if (sq === this.selected) { this.selected = null; this.render(); return; }
+      var legal = this.game.moves({ square: this.selected, verbose: true });
+      var i, found = null;
+      for (i = 0; i < legal.length; i++) if (legal[i].to === sq) { found = legal[i]; break; }
+      if (found) {
+        var from = this.selected;
+        this.selected = null;
+        if (this.onMove) this.onMove(from, sq);
+        return;
+      }
+    }
+    if (p && p.color === this.game.turn()) { this.selected = sq; } else { this.selected = null; }
+    this.render();
+  };
+
+  function sanFor(game, from, to) {
+    var t = new Chess(game.fen());
+    var m = t.move({ from: from, to: to, promotion: 'q' });
+    return m ? m.san : null;
+  }
+  function setFb(el, text, kind) {
+    el.className = 'feedback' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+  }
+
+  function byId(id) { return document.getElementById(id); }
+  function listFor(set) { var out = [], i; for (i = 0; i < POSITIONS.length; i++) if (POSITIONS[i].set === set) out.push(POSITIONS[i]); return out; }
+  var LEARN = listFor('learn'), TRAIN = listFor('train');
+  function sideOf(fen) { return fen.split(' ')[1]; }
+  function sideName(c) { return c === 'w' ? 'White' : 'Black'; }
+  /* Numbered move text starting from any position, e.g. "5...d5 6.Bd3". */
+  function numbered(fen, list, upto, highlightIndex) {
+    var parts = fen.split(' '), black = parts[1] === 'b', n = parseInt(parts[5], 10) || 1, out = [], i;
+    for (i = 0; i < upto; i++) {
+      var txt = (black ? (i === 0 ? n + '...' : '') : n + '.') + list[i];
+      if (i === highlightIndex) txt = '<span class="cur">' + txt + '</span>';
+      out.push(txt);
+      if (black) n++;
+      black = !black;
+    }
+    return out.join(' ');
+  }
+  function orient(board, color) {
+    if (board.orientation !== color) { board.orientation = color; board.build(); }
+  }
+
+  /* ---------- Learn ---------- */
+  var L = { idx: 0, step: 0, game: null };
+  var learnBoard = new Board(byId('learnBoard'), {});
+  function buildLearnTabs() {
+    var ul = byId('learnTabs'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < LEARN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.textContent = LEARN[i].tab;
+      b.setAttribute('aria-pressed', L.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Show: ' + LEARN[i].tab);
+      b.addEventListener('click', (function (n) { return function () { showLearn(n, true); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function renderLearn() {
+    var item = LEARN[L.idx], g = new Chess(item.fen), last = null, i;
+    for (i = 0; i < L.step; i++) last = g.move(item.sol[i]);
+    L.game = g;
+    learnBoard.set(g, last);
+    byId('learnTitle').textContent = item.title;
+    byId('learnFrom').textContent = item.from;
+    setFb(byId('learnText'), item.notes[L.step], L.step === item.sol.length ? 'good' : '');
+    byId('learnMoves').innerHTML = numbered(item.fen, item.sol, L.step, L.step - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' to move</span>';
+    byId('learnPrev').disabled = L.step === 0;
+    byId('learnNext').disabled = L.step >= item.sol.length;
+  }
+  function showLearn(n, focus) {
+    L.idx = n;
+    L.step = 0;
+    orient(learnBoard, sideOf(LEARN[n].fen));
+    buildLearnTabs();
+    renderLearn();
+    if (focus) { var pressed = document.querySelector('#learnTabs button[aria-pressed="true"]'); if (pressed) pressed.focus(); }
+  }
+  byId('learnPrev').addEventListener('click', function () { if (L.step > 0) { L.step--; renderLearn(); } });
+  byId('learnNext').addEventListener('click', function () { if (L.step < LEARN[L.idx].sol.length) { L.step++; renderLearn(); } });
+  byId('learnFlip').addEventListener('click', function () { learnBoard.flip(); });
+
+  /* ---------- Train: find the move ---------- */
+  var T = { idx: 0, ply: 0, game: null, mistakes: 0, hintStage: 0, busy: false, finished: false, solved: {}, shown: {}, timer: null };
+  var trainBoard = new Board(byId('trainBoard'), { onMove: trainMove });
+  var trainFb = byId('trainFeedback');
+  function buildPosPicker() {
+    var ul = byId('posPicker'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < TRAIN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn' + (T.solved[TRAIN[i].id] ? ' done' : '');
+      b.textContent = String(i + 1);
+      b.setAttribute('aria-pressed', T.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Position ' + (i + 1) + (T.solved[TRAIN[i].id] ? ' (solved)' : ''));
+      b.addEventListener('click', (function (n) { return function () { startPos(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function updateTrainUI() {
+    var item = TRAIN[T.idx], count = 0, i;
+    byId('trainMoves').innerHTML = numbered(item.fen, item.sol, T.ply, T.ply - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' to move</span>';
+    for (i = 0; i < TRAIN.length; i++) if (T.solved[TRAIN[i].id]) count++;
+    byId('trainStats').textContent = 'Solved: ' + count + ' / ' + TRAIN.length + ' · Wrong tries here: ' + T.mistakes;
+  }
+  function startPos(n) {
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[n];
+    T.idx = n;
+    T.ply = 0;
+    T.mistakes = 0;
+    T.hintStage = 0;
+    T.busy = false;
+    T.finished = false;
+    T.game = new Chess(item.fen);
+    orient(trainBoard, sideOf(item.fen));
+    trainBoard.interactive = item.type !== 'plan';
+    trainBoard.set(T.game, null);
+    byId('trainTitle').textContent = 'Position ' + (n + 1) + ' of ' + TRAIN.length + ': ' + item.kind;
+    byId('trainFrom').textContent = item.from;
+    byId('trainPrompt').textContent = item.prompt;
+    setFb(trainFb, item.type === 'plan' ? 'Choose a plan for ' + sideName(sideOf(item.fen)) + '.' : 'Your move as ' + sideName(sideOf(item.fen)) + '.', '');
+    buildPlanOpts();
+    buildPosPicker();
+    updateTrainUI();
+  }
+  /* "What's the plan?" positions: three buttons instead of a move on the board. */
+  function buildPlanOpts() {
+    var item = TRAIN[T.idx], ul = byId('planOpts'), i;
+    ul.innerHTML = '';
+    if (item.type !== 'plan') { ul.hidden = true; return; }
+    ul.hidden = false;
+    for (i = 0; i < item.opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn opt';
+      b.textContent = item.opts[i].t;
+      b.addEventListener('click', (function (n) { return function () { choosePlan(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function markPlan() {
+    var item = TRAIN[T.idx], btns = byId('planOpts').getElementsByTagName('button'), i;
+    if (item.type !== 'plan') return;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === item.answer && btns[i].className.indexOf(' right') < 0) btns[i].className += ' right';
+    }
+  }
+  function choosePlan(n) {
+    if (T.finished) return;
+    var item = TRAIN[T.idx], btns = byId('planOpts').getElementsByTagName('button');
+    if (n === item.answer) {
+      var m = T.game.move(item.sol[0]);
+      T.ply = 1;
+      trainBoard.set(T.game, m);
+      finishPos(false);
+    } else {
+      T.mistakes++;
+      btns[n].disabled = true;
+      btns[n].className += ' wrong';
+      setFb(trainFb, 'Not the best plan. ' + item.opts[n].why + ' Try another.', 'bad');
+      updateTrainUI();
+    }
+  }
+  function finishPos(shown) {
+    var item = TRAIN[T.idx];
+    markPlan();
+    T.finished = true;
+    T.busy = false;
+    trainBoard.interactive = false;
+    if (shown) { T.shown[item.id] = true; } else if (!T.shown[item.id]) { T.solved[item.id] = true; }
+    setFb(trainFb, (shown ? 'Solution: ' : (T.mistakes ? 'Solved. ' : 'Solved first time. ')) + (item.type === 'plan' ? numbered(item.fen, item.sol, 1, -1) + '. ' : '') + item.explain, 'good');
+    buildPosPicker();
+    updateTrainUI();
+  }
+  function trainMove(from, to) {
+    if (T.busy || T.finished || TRAIN[T.idx].type === 'plan') return;
+    var item = TRAIN[T.idx], expected = item.sol[T.ply], san = sanFor(T.game, from, to);
+    if (san === expected) {
+      var m = T.game.move(expected);
+      T.ply++;
+      T.hintStage = 0;
+      trainBoard.set(T.game, m);
+      updateTrainUI();
+      if (T.ply >= item.sol.length) { finishPos(false); return; }
+      setFb(trainFb, 'Correct. ' + sideName(T.game.turn()) + ' replies…', 'good');
+      T.busy = true;
+      var doReply = function () {
+        T.timer = null;
+        var r = T.game.move(item.sol[T.ply]);
+        T.ply++;
+        T.busy = false;
+        trainBoard.set(T.game, r);
+        updateTrainUI();
+        if (T.ply >= item.sol.length) { finishPos(false); return; }
+        setFb(trainFb, sideName(r.color) + ' played ' + r.san + '. Now finish it off.', '');
+      };
+      if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
+    } else {
+      T.mistakes++;
+      trainBoard.set(T.game, trainBoard.last);
+      setFb(trainFb, (san || 'That move') + ' is not the move here. Try again, or press Hint.', 'bad');
+      updateTrainUI();
+    }
+  }
+  byId('hintBtn').addEventListener('click', function () {
+    if (T.busy || T.finished) return;
+    var item = TRAIN[T.idx], t = new Chess(T.game.fen()), m = t.move(item.sol[T.ply]);
+    if (item.type === 'plan') { setFb(trainFb, 'Hint: ' + item.hint, ''); return; }
+    if (T.hintStage === 0) {
+      setFb(trainFb, 'Hint: ' + (T.ply === 0 ? item.hint : 'Carry on with the most forcing move.'), '');
+      T.hintStage = 1;
+    } else {
+      trainBoard.hint = [m.from];
+      trainBoard.render();
+      setFb(trainFb, 'Hint: move the ' + NAME[m.piece] + ' on ' + m.from + '.', '');
+    }
+  });
+  byId('solveBtn').addEventListener('click', function () {
+    if (T.finished) return;
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[T.idx], last = trainBoard.last;
+    while (T.ply < item.sol.length) { last = T.game.move(item.sol[T.ply]); T.ply++; }
+    trainBoard.set(T.game, last);
+    finishPos(true);
+  });
+  byId('retryBtn').addEventListener('click', function () { startPos(T.idx); });
+  byId('flipBtn').addEventListener('click', function () { trainBoard.flip(); });
+  byId('nextPosBtn').addEventListener('click', function () { startPos((T.idx + 1) % TRAIN.length); });
+
+  /* ---------- Quiz (multiple choice) ---------- */
+  var Q = { i: 0, score: 0, answered: 0, locked: false };
+  var quizFb = byId('quizFeedback');
+  function updateScore() { byId('quizScore').textContent = 'Score: ' + Q.score + ' / ' + Q.answered; }
+  function loadQuestion() {
+    var item = QUIZ[Q.i], ul = byId('quizOpts'), i;
+    Q.locked = false;
+    byId('quizTitle').textContent = 'Question ' + (Q.i + 1) + ' of ' + QUIZ.length;
+    byId('quizPrompt').textContent = item.q;
+    ul.innerHTML = '';
+    for (i = 0; i < item.opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn opt';
+      b.textContent = item.opts[i];
+      b.addEventListener('click', (function (n) { return function () { answer(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+    setFb(quizFb, 'Choose an answer.', '');
+    byId('quizNext').disabled = true;
+    byId('quizNext').textContent = Q.i === QUIZ.length - 1 ? 'See result' : 'Next question';
+    updateScore();
+  }
+  function answer(n) {
+    if (Q.locked) return;
+    var item = QUIZ[Q.i], btns = byId('quizOpts').getElementsByTagName('button'), ok = n === item.answer, i;
+    Q.locked = true;
+    Q.answered++;
+    if (ok) Q.score++;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === item.answer) btns[i].className += ' right';
+      else if (i === n) btns[i].className += ' wrong';
+    }
+    setFb(quizFb, (ok ? 'Correct. ' : 'Not quite. ') + item.explain, ok ? 'good' : 'bad');
+    byId('quizNext').disabled = false;
+    updateScore();
+  }
+  byId('quizNext').addEventListener('click', function () {
+    if (Q.i < QUIZ.length - 1) { Q.i++; loadQuestion(); return; }
+    var pct = Math.round(100 * Q.score / QUIZ.length);
+    byId('quizTitle').textContent = 'Quiz complete';
+    byId('quizPrompt').textContent = '';
+    byId('quizOpts').innerHTML = '';
+    setFb(quizFb, 'You scored ' + Q.score + ' / ' + QUIZ.length + ' (' + pct + '%). ' + (pct === 100 ? 'Excellent. Now try both sides of the structure in your own games.' : 'Have another look at the model positions, then retry.'), pct >= 70 ? 'good' : '');
+    byId('quizNext').disabled = true;
+  });
+  byId('quizRestart').addEventListener('click', function () { Q.i = 0; Q.score = 0; Q.answered = 0; loadQuestion(); });
+
+  /* ---------- Init ---------- */
+  showLearn(0, false);
+  startPos(0);
+  loadQuestion();
+
+  window.EKSChains = { POSITIONS: POSITIONS, QUIZ: QUIZ, state: { L: L, T: T, Q: Q } };
+})();
+</script>
+</body>
+</html>
