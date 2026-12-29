@@ -1,7 +1,10 @@
 [
   {"page": "capture-counter.html", "lang": "es", "payhip": "218N5", "tpt": null, "live": true},
+  {"page": "checkmate-academy.html", "lang": "es", "payhip": "Jq1TV", "tpt": null, "live": true},
   {"page": "middlegame/forks", "lang": "es", "payhip": "EW24s", "tpt": null, "live": true},
+  {"page": "middlegame/isolated-queens-pawn", "lang": "es", "payhip": "0Itzd", "tpt": null, "live": true},
   {"page": "openings/caro-kann", "lang": "es", "payhip": "3A2hq", "tpt": null, "live": true},
+  {"page": "openings/dutch-defence", "lang": "es", "payhip": "ELK5D", "tpt": null, "live": true},
   {"page": "openings/french-defence", "lang": "es", "payhip": "wF9M5", "tpt": null, "live": true},
   {"page": "openings/italian-game", "lang": "es", "payhip": "73Wdm", "tpt": null, "live": true},
   {"page": "openings/london-system", "lang": "es", "payhip": "yd8oJ", "tpt": null, "live": true},
