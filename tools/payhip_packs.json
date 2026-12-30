@@ -71,5 +71,8 @@
   {"page": "openings/scandinavian-defence", "lang": "de", "payhip": "mDNE0", "tpt": null, "live": true},
   {"page": "openings/slav-defence", "lang": "de", "payhip": "AM0oI", "tpt": null, "live": true},
   {"page": "openings/vienna-game", "lang": "de", "payhip": "jvxiP", "tpt": null, "live": true},
-  {"page": "openings/italian-game", "lang": "pt", "payhip": "0YTQD", "tpt": null, "live": true}
+  {"page": "openings/italian-game", "lang": "pt", "payhip": "0YTQD", "tpt": null, "live": true},
+  {"page": "openings/london-system", "lang": "pt", "payhip": "lOpJ1", "tpt": null, "live": true},
+  {"page": "openings/queens-gambit-declined", "lang": "pt", "payhip": "7qrbA", "tpt": null, "live": true},
+  {"page": "openings/ruy-lopez", "lang": "pt", "payhip": "58TzL", "tpt": null, "live": true}
 ]
