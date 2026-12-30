@@ -37,9 +37,12 @@
   {"page": "openings/vienna-game", "lang": "fr", "payhip": "3Ce4d", "tpt": null, "live": true},
   {"page": "capture-counter.html", "lang": "el", "payhip": "zMHxa", "tpt": null, "live": true},
   {"page": "openings/caro-kann", "lang": "el", "payhip": "OW4ta", "tpt": null, "live": true},
+  {"page": "openings/dutch-defence", "lang": "el", "payhip": "YjLM1", "tpt": null, "live": true},
   {"page": "openings/french-defence", "lang": "el", "payhip": "EJcw8", "tpt": null, "live": true},
   {"page": "openings/italian-game", "lang": "el", "payhip": "kLd2h", "tpt": null, "live": true},
   {"page": "openings/london-system", "lang": "el", "payhip": "x7Ej8", "tpt": null, "live": true},
+  {"page": "openings/nimzo-indian-defence", "lang": "el", "payhip": "UAvt5", "tpt": null, "live": true},
+  {"page": "openings/petroff-defence", "lang": "el", "payhip": "kT0jM", "tpt": null, "live": true},
   {"page": "openings/queens-gambit-declined", "lang": "el", "payhip": "1EZh7", "tpt": null, "live": true},
   {"page": "openings/ruy-lopez", "lang": "el", "payhip": "iNPVw", "tpt": null, "live": true}
 ]
