@@ -73,8 +73,10 @@
   {"page": "openings/vienna-game", "lang": "de", "payhip": "jvxiP", "tpt": null, "live": true},
   {"page": "capture-counter.html", "lang": "pt", "payhip": "VBDyG", "tpt": null, "live": true},
   {"page": "checkmate-academy.html", "lang": "pt", "payhip": "jRPvE", "tpt": null, "live": true},
+  {"page": "coordinates-trainer.html", "lang": "pt", "payhip": "cNkhL", "tpt": null, "live": true},
   {"page": "endgames", "lang": "pt", "payhip": "flyom", "tpt": null, "live": true},
   {"page": "middlegame/forks", "lang": "pt", "payhip": "sWLaQ", "tpt": null, "live": true},
+  {"page": "middlegame/isolated-queens-pawn", "lang": "pt", "payhip": "zY573", "tpt": null, "live": true},
   {"page": "openings/caro-kann", "lang": "pt", "payhip": "3tOC7", "tpt": null, "live": true},
   {"page": "openings/dutch-defence", "lang": "pt", "payhip": "M8x6S", "tpt": null, "live": true},
   {"page": "openings/french-defence", "lang": "pt", "payhip": "bsgkN", "tpt": null, "live": true},
@@ -86,5 +88,6 @@
   {"page": "openings/ruy-lopez", "lang": "pt", "payhip": "58TzL", "tpt": null, "live": true},
   {"page": "openings/scandinavian-defence", "lang": "pt", "payhip": "iuZ9g", "tpt": null, "live": true},
   {"page": "openings/slav-defence", "lang": "pt", "payhip": "i4j60", "tpt": null, "live": true},
-  {"page": "openings/vienna-game", "lang": "pt", "payhip": "l0ano", "tpt": null, "live": true}
+  {"page": "openings/vienna-game", "lang": "pt", "payhip": "l0ano", "tpt": null, "live": true},
+  {"page": "openings/dutch-defence", "lang": "it", "payhip": "QcpRg", "tpt": null, "live": true}
 ]
