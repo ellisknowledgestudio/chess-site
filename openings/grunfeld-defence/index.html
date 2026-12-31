@@ -270,7 +270,7 @@ section { padding: 28px 0; }
 
     <section id="traps" aria-labelledby="traps-h">
       <h2 id="traps-h">Trap to know</h2>
-      <p class="small">This one is a trap for you to spring. After 4.Bg5 Ne4 White's bishop is attacked, and grabbing the d5 pawn does not solve that. Step through it on the board below.</p>
+      <p class="small">This one is a trap for you to spring. After 4.Nf3 Bg7 5.Bg5 Ne4 White's bishop looks safely defended by the knight on f3, so the d5 pawn seems free. It is not. Step through it on the board below.</p>
       <div id="trapList"></div>
       <div class="tool">
         <div class="board-shell">
@@ -368,11 +368,11 @@ section { padding: 28px 0; }
   ];
 
   var TRAPS = [
-    { id: 'bishopg5', title: '4.Bg5 Ne4: the d5 pawn is poisoned',
-      text: 'After 4.Bg5 your knight jumps to e4 and attacks the bishop. If White takes the d5 pawn instead of dealing with that, you simply take the bishop.',
-      moves: 'd4 Nf6 c4 g6 Nc3 d5 Bg5 Ne4 Nxd5 Nxg5 h4 Ne6',
-      bad: 8,
-      notes: { 6: '4.Bg5 pins nothing yet, but it threatens Bxf6.', 7: '4...Ne4! attacks the bishop and offers to swap knights.', 8: '5.Nxd5?? — the mistake. White counts on the d5 knight being safe. Correct is 5.Bh4 or 5.cxd5.', 9: '5...Nxg5. The bishop goes, and the d5 knight attacks nothing of value.', 10: '6.h4 tries to trap the knight...', 11: '6...Ne6. It steps away. You have won a bishop for a pawn.' } }
+    { id: 'bishopg5', title: '5.Bg5 Ne4: the d5 pawn is not free',
+      text: 'After 4.Nf3 Bg7 5.Bg5 Ne4 the knight on f3 defends the bishop, so 6.Nxd5 looks like a clean extra pawn. But once the pieces come off on g5, one quiet pawn move attacks both white knights at once.',
+      moves: 'd4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Bg5 Ne4 Nxd5 Nxg5 Nxg5 e6 Nf3 exd5',
+      bad: 10,
+      notes: { 8: '5.Bg5. The bishop is defended by the knight on f3.', 9: '5...Ne4 attacks the bishop and the c3 knight. 6.Nxe4 dxe4 would hit the f3 knight, and then the d4 pawn falls.', 10: '6.Nxd5?? — the mistake. The pawn looks free because g5 is defended. Correct is 6.cxd5, 6.Bh4 or 6.Bf4.', 11: '6...Nxg5. Swap first, to bring the other knight to g5.', 12: '7.Nxg5. White is a pawn up, and everything seems fine.', 13: '7...e6! The pawn attacks the d5 knight and opens the line from your queen to the g5 knight. White cannot save both.', 14: '8.Nf3 saves one knight. (8.Nxc7+ Qxc7 only wins a second pawn.)', 15: '8...exd5 takes the other. You have won a knight for a pawn.' } }
   ];
 
   var QUIZ = [
@@ -386,8 +386,8 @@ section { padding: 28px 0; }
       explain: '7...c5 is the move that makes the Grünfeld work: it attacks d4 a second time. Castling first is fine and transposes.' },
     { pre: 'd4 Nf6 c4 g6 Nc3 d5 Bg5', prompt: 'White threatens Bxf6. What is the standard reply?', accept: ['Ne4'],
       explain: '4...Ne4 moves the knight out of the way and attacks the bishop.' },
-    { pre: 'd4 Nf6 c4 g6 Nc3 d5 Bg5 Ne4 Nxd5', prompt: 'White has grabbed the d5 pawn. What did they miss?', accept: ['Nxg5'],
-      explain: '5...Nxg5 wins the bishop. The knight on g5 can always escape, for example after 6.h4 Ne6.' }
+    { pre: 'd4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Bg5 Ne4 Nxd5 Nxg5 Nxg5', prompt: 'White has won the d5 pawn. Which quiet move wins a knight?', accept: ['e6'],
+      explain: '7...e6 attacks the d5 knight with the pawn and the g5 knight with the queen. White can only save one of them.' }
   ];
 
   function splitMoves(s) { return s ? s.split(' ') : []; }
