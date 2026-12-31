@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good and Bad Bishops, Knight Outposts — Ellis Knowledge Studio Chess</title>
+<meta name="description" content="Good and bad bishops and knight outposts explained for club players: how to judge a bishop by its pawns, three cures for a bad bishop, how to win and use an outpost, and when a knight beats a bishop. Five model positions, eleven to solve, all checked with Stockfish.">
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/middlegame/bishops-and-outposts/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f1e7;
+  --surface: #fffdf8;
+  --ink: #1f2328;
+  --muted: #5d6470;
+  --line: #e2d9c8;
+  --accent: #8a5a2b;
+  --accent-ink: #ffffff;
+  --accent-soft: #f1e4d2;
+  --good: #2f7d4f;
+  --good-soft: #e3f2e8;
+  --bad: #b3402e;
+  --bad-soft: #f7e3df;
+  --sq-light: #efd9b4;
+  --sq-dark: #b58863;
+  --sq-sel: #f4e46a;
+  --sq-last: rgba(214, 196, 60, 0.55);
+  --sq-hint: rgba(47, 125, 79, 0.55);
+  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+/* Header and nav */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
+.logo { text-decoration: none; color: var(--ink); line-height: 1.15; }
+.logo strong { display: block; font-family: var(--font-head); font-size: 1.1rem; }
+.logo span { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.site-nav a { text-decoration: none; color: var(--muted); font-size: .92rem; font-weight: 500; }
+.site-nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 40px 0 24px; }
+.eyebrow { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+h2 { font-size: 1.6rem; margin-top: 8px; }
+h3 { font-size: 1.15rem; }
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 720px; margin: 0 0 16px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tags li { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 600; }
+
+section { padding: 28px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.card p { margin: 0 0 8px; }
+.card ul { margin: 0; padding-left: 20px; }
+.moves-inline { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; }
+
+/* Board */
+.board-shell { width: 100%; max-width: 480px; }
+.board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; aspect-ratio: 1 / 1; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; user-select: none; }
+.sq { position: relative; border: 0; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(1.5rem, 8.2vw, 2.6rem); line-height: 1; cursor: pointer; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.sq.light { background: var(--sq-light); }
+.sq.dark { background: var(--sq-dark); }
+.sq.last::before { content: ""; position: absolute; inset: 0; background: var(--sq-last); }
+.sq.sel::before { content: ""; position: absolute; inset: 0; background: var(--sq-sel); opacity: .8; }
+.sq.hint::before { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 4px var(--sq-hint); background: rgba(47,125,79,.18); }
+.sq.target::after { content: ""; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(31,35,40,.28); }
+.sq.target.occ::after { width: 86%; height: 86%; background: transparent; border: 4px solid rgba(31,35,40,.3); }
+.sq .pc { position: relative; z-index: 1; }
+.sq .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.sq .pc.b { color: #111; }
+.sq .co { position: absolute; z-index: 1; font-family: var(--font-body); font-size: .62rem; font-weight: 600; pointer-events: none; }
+.sq .co.f { right: 3px; bottom: 1px; }
+.sq .co.r { left: 3px; top: 1px; }
+.sq.light .co { color: var(--sq-dark); }
+.sq.dark .co { color: var(--sq-light); }
+.board { touch-action: none; }
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; transform: translate(-50%, -50%); line-height: 1; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.drag-ghost .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.drag-ghost .pc.b { color: #111; }
+
+/* Trainer layout */
+.tool { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 24px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.panel h3 { margin-bottom: 6px; }
+.stage-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.stage-row[hidden] { display: none; }
+.stage-row .line-picker { margin: 0; }
+.line-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.btn { font: inherit; font-size: .92rem; font-weight: 600; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 14px; cursor: pointer; min-height: 40px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn.done::after { content: " \2713"; color: var(--good); }
+.btn:disabled { opacity: .5; cursor: default; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.feedback { border-radius: 8px; padding: 10px 14px; margin: 12px 0; background: var(--accent-soft); min-height: 48px; }
+.feedback.good { background: var(--good-soft); color: var(--good); }
+.feedback.bad { background: var(--bad-soft); color: var(--bad); }
+.movelist { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--bg); border-radius: 8px; padding: 10px 12px; min-height: 44px; word-wrap: break-word; }
+.movelist .cur { background: var(--sq-sel); border-radius: 4px; padding: 0 2px; }
+.small { font-size: .88rem; color: var(--muted); }
+.score { font-weight: 600; }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+.links a { display: inline-block; text-decoration: none; background: var(--accent); color: var(--accent-ink); padding: 10px 18px; border-radius: 8px; font-weight: 600; }
+.links a.alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+
+.site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; margin-top: 24px; font-size: .78rem; letter-spacing: .14em; color: var(--muted); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+@media (max-width: 820px) {
+  .tool { grid-template-columns: 1fr; padding: 14px; }
+  .board-shell { margin: 0 auto; }
+}
+/* Middlegame pages */
+.pos-picker .btn { min-width: 44px; padding: 8px 10px; }
+.quiz-card { max-width: 720px; }
+.opts[hidden] { display: none; }
+.opts { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.btn.opt { width: 100%; text-align: left; font-weight: 500; }
+.btn.opt:disabled { opacity: 1; }
+.btn.opt.right { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.btn.opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.card ul li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../../index.html" aria-label="Ellis Knowledge Studio Chess home"><strong>Ellis Knowledge Studio</strong><span>Chess</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../analysis-board.html">Analysis Board</a></li>
+        <li><a href="../../openings-trainer.html">Openings Trainer</a></li>
+        <li><a href="../../openings/">Opening Guides</a></li>
+        <li><a href="../" class="current">Middlegame</a></li>
+        <li><a href="../../checkmate-academy.html">Checkmate Academy</a></li>
+        <li><a href="../../endgames/">Endgames</a></li>
+        <li><a href="../../coach/">AI Coach</a></li>
+        <li><a href="../../junior-coaching.html">Junior Coaching</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">Middlegame · Strategy</p>
+      <h1>Good and Bad Bishops, Knight Outposts</h1>
+      <p class="lead">A bishop and a knight are both worth about three pawns, but in a real position one of them is nearly always the better piece. Which one depends on the pawns. A bishop is as good as its diagonals, and its own pawns can close them. A knight is as good as the square it stands on, and the best squares are the ones no pawn can drive it from. This page shows how to tell a good minor piece from a bad one, and what to do about it.</p>
+      <ul class="tags" aria-label="Page details">
+        <li>Strategy</li>
+        <li>Club level</li>
+        <li>5 model positions</li>
+        <li>11 to solve</li>
+      </ul>
+    </div>
+
+    <section id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Overview</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>What it is</h3>
+          <p>A bishop only ever sees squares of one colour. If your own centre pawns are fixed on that colour, they block it: that is a <strong>bad bishop</strong>. If they stand on the other colour, it is a <strong>good bishop</strong>. An <strong>outpost</strong> is a square in the enemy half, protected by one of your pawns, that no enemy pawn can attack. A knight on an outpost cannot be driven away.</p>
+        </div>
+        <div class="card">
+          <h3>Three cures for a bad bishop</h3>
+          <ul>
+            <li><strong>Exchange it</strong>, best of all for the opponent's good bishop.</li>
+            <li><strong>Get it outside the pawns</strong> before you close the chain behind it.</li>
+            <li><strong>Change the pawns.</strong> A pawn break can open its diagonal.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Using an outpost</h3>
+          <ul>
+            <li><strong>Find the route.</strong> Work backwards from the square to your knight.</li>
+            <li><strong>Remove the guards.</strong> Exchange the pieces that can challenge the square.</li>
+            <li><strong>Back it up.</strong> A second piece ready to recapture keeps the outpost occupied.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Rules of thumb</h3>
+          <ul>
+            <li>Blocked positions suit knights. Open ones suit bishops.</li>
+            <li>A bad bishop outside its pawns can be a very good piece.</li>
+            <li>Before you exchange minor pieces, ask what each side is left with.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="openings" aria-labelledby="openings-h">
+      <h2 id="openings-h">Which openings lead here?</h2>
+      <div class="card">
+        <p>Every opening leaves somebody with a better minor piece. These guides on the site lead to the positions on this page:</p>
+        <ul>
+          <li><a href="../../openings/french-defence/">French Defence</a>: the bishop on c8, shut in behind e6 and d5, is the best-known bad bishop in chess. Black's plans for it start on move one.</li>
+          <li><a href="../../openings/sicilian-sveshnikov/">Sicilian Sveshnikov</a>: Black plays ...e5 and accepts an outpost for White on d5. The whole opening is a fight over that square.</li>
+          <li><a href="../../openings/nimzo-indian-defence/">Nimzo-Indian Defence</a>: Black often gives up a bishop for the knight on c3, then keeps the position closed so that the knights are the better pieces.</li>
+          <li><a href="../../openings/ruy-lopez/">Ruy Lopez</a>: White spends several moves (Ba4, Bb3, c3, Bc2) just to keep the light-squared bishop on the board.</li>
+          <li><a href="../../openings/london-system/">London System</a> and <a href="../../openings/caro-kann/">Caro-Kann Defence</a>: both bring the queen's bishop outside the pawn chain before closing it with the e-pawn.</li>
+          <li><a href="../../openings/dutch-defence/">Dutch Defence</a>: the guide covers the Leningrad. In the Dutch's other main set-up, the Stonewall (pawns on c6, d5, e6 and f5), Black has a bad bishop on c8 and White has an outpost on e5.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="learn" aria-labelledby="learn-h">
+      <h2 id="learn-h">Learn: the key ideas</h2>
+      <p class="small">Pick an idea, then step through the moves with Next. The first two boards are about bishops, the third is about the outpost, and the last two are endings that show each piece at its best.</p>
+      <ul class="line-picker" id="learnTabs" aria-label="Idea"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="learnBoard" class="board" role="grid" aria-label="Model position board"></div>
+        </div>
+        <div class="panel">
+          <h3 id="learnTitle"></h3>
+          <p class="small" id="learnFrom"></p>
+          <div class="feedback" id="learnText" role="status" aria-live="polite"></div>
+          <div class="movelist" id="learnMoves" aria-label="Moves shown so far"></div>
+          <div class="controls">
+            <button class="btn" id="learnPrev" type="button" aria-label="Previous move">← Prev</button>
+            <button class="btn primary" id="learnNext" type="button" aria-label="Next move">Next →</button>
+            <button class="btn" id="learnFlip" type="button" aria-label="Flip the board">Flip board</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="train" aria-labelledby="train-h">
+      <h2 id="train-h">Train: find the move, find the plan</h2>
+      <p class="small">Eleven positions. In <strong>What's the plan?</strong> choose one of three plans. In <strong>Find the move</strong> play the move on the board: click a piece and then its square, or drag it; replies are played for you. Every position was checked with Stockfish.</p>
+      <ul class="line-picker pos-picker" id="posPicker" aria-label="Choose a position"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="trainBoard" class="board" role="grid" aria-label="Training board"></div>
+        </div>
+        <div class="panel">
+          <h3 id="trainTitle"></h3>
+          <p class="small" id="trainFrom"></p>
+          <p id="trainPrompt"></p>
+          <ul class="opts" id="planOpts" aria-label="Plans to choose from" hidden></ul>
+          <div class="feedback" id="trainFeedback" role="status" aria-live="polite"></div>
+          <div class="movelist" id="trainMoves" aria-label="Moves played so far"></div>
+          <div class="controls">
+            <button class="btn" id="hintBtn" type="button" aria-label="Show a hint">Hint</button>
+            <button class="btn" id="solveBtn" type="button" aria-label="Show the solution">Show solution</button>
+            <button class="btn" id="retryBtn" type="button" aria-label="Try this position again">Retry</button>
+            <button class="btn" id="flipBtn" type="button" aria-label="Flip the board">Flip board</button>
+            <button class="btn primary" id="nextPosBtn" type="button" aria-label="Go to the next position">Next position</button>
+          </div>
+          <p class="small score" id="trainStats" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" aria-labelledby="quiz-h">
+      <h2 id="quiz-h">Quick quiz</h2>
+      <div class="card quiz-card">
+        <h3 id="quizTitle"></h3>
+        <p id="quizPrompt"></p>
+        <ul class="opts" id="quizOpts" aria-label="Answers"></ul>
+        <div class="feedback" id="quizFeedback" role="status" aria-live="polite"></div>
+        <div class="controls">
+          <button class="btn primary" id="quizNext" type="button">Next question</button>
+          <button class="btn" id="quizRestart" type="button" aria-label="Start the quiz again">Restart quiz</button>
+        </div>
+        <p class="small score" id="quizScore" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="next" aria-labelledby="next-h">
+      <h2 id="next-h">Keep going</h2>
+      <p>Set up any position from this page on the Analysis Board and try the other moves for yourself. Bad bishops are made by locked pawns, so the pawn chains page is the natural partner to this one. The square in front of an isolated pawn is an outpost too, which is why the blockading knight is the hero of that page.</p>
+      <div class="links">
+        <a href="../../analysis-board.html">Analysis Board →</a>
+        <a class="alt" href="../">Middlegame hub →</a>
+        <a class="alt" href="../pawn-chains/">Pawn chains →</a>
+        <a class="alt" href="../isolated-queens-pawn/">The Isolated Queen's Pawn →</a>
+        <a class="alt" href="../making-a-plan/">Making a plan →</a>
+        <a class="alt" href="../../openings/">Opening guides →</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">ELLIS KNOWLEDGE STUDIO · CHESS · BISHOPS AND OUTPOSTS</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var REPLY_DELAY = (typeof window.EKS_REPLY_DELAY === 'number') ? window.EKS_REPLY_DELAY : 450;
+  var FILES = 'abcdefgh';
+  var GLYPH = { w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' },
+                b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' } };
+  var NAME = { k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' };
+
+  /* ---------- Positions (every FEN and move checked with chess.js; Train positions checked with Stockfish 16) ----------
+     set: 'learn' (model positions, one per tab) or 'train'.
+     type (train only): 'move' = find the move on the board; 'plan' = choose one of three plans (opts, answer).
+     pre: the moves that reach the FEN, where the position comes from a real line or game.
+     sol: the moves in SAN, starting with the side to move. In 'move' positions the user plays moves 1, 3, 5... and the replies are automatic.
+     In 'plan' positions sol holds the first move of the right plan. */
+  var POSITIONS = [
+    { id: "learn-good-bad",
+      set: "learn",
+      tab: "Good and bad",
+      title: "Count the centre pawns",
+      from: "French Defence, Advance Variation: 1.e4 e6 2.d4 d5 3.e5 c5 4.c3",
+      pre: "e4 e6 d4 d5 e5 c5 c3",
+      fen: "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
+      sol: ["Nc6", "Nf3", "Bd7", "Be2", "Nge7", "O-O"],
+      notes: ["The centre is locked. Black's pawns on e6 and d5 stand on light squares and they are not going anywhere. That decides the value of the bishops for a long time to come.", "Look at Black's bishop on c8. It is a light-squared bishop behind light-squared pawns: e6 blocks it on one side and b7 on the other. That is a bad bishop. The bishop on f8 runs on dark squares, where no black centre pawn is in its way. That is the good bishop.", "Now White. The pawns on d4 and e5 are on dark squares, so by the same count the bishop on c1 is White's bad bishop and the one on f1 is the good one. But look again: the bishop on c1 already has an open diagonal out to h6. A bishop that can get in front of its pawns has much less to complain about. Black's bishop on c8 has no such diagonal.", "The best square the bishop can find. From d7 it sees almost nothing: its own knight and its own pawn stand on its two diagonals. Black will have to do something about this piece. The first Train positions show how.", "White's good bishop develops. On e2 or d3 no white pawn stands in its way.", "The knight is going to f5 to attack d4. Knights do not care what colour the pawns are on, which is why they are often happier than bishops in a blocked position.", "The test to remember: count your own centre pawns that are fixed on the bishop's colour. The more there are, and the less they can move, the worse the bishop. Then ask one more question: is the bishop behind those pawns or in front of them?"] },
+    { id: "learn-outside",
+      set: "learn",
+      tab: "Inside or outside",
+      title: "Get the bishop out before you shut the door",
+      from: "London System: 1.d4 d5 2.Bf4 Nf6",
+      pre: "d4 d5 Bf4 Nf6",
+      fen: "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq - 2 3",
+      sol: ["e3", "e6", "Nf3", "c5", "c3", "Nc6", "Nbd2", "Bd6", "Bg3"],
+      notes: ["White has developed the queen's bishop before anything else. The reason comes next move.", "Now the pawns on d4 and e3 are on dark squares, the colour of that bishop. By the count it is a bad bishop. But it is outside the pawns, on an open diagonal, and it is one of White's best pieces. This is the whole idea of the London System.", "Black does the opposite. The pawn on e6 shuts the door on the bishop on c8, which is now inside the chain e6 and d5. Black's position is solid, but that bishop will need a plan of its own.", "White develops.", "Black attacks the centre.", "The pawn triangle c3, d4, e3: all on dark squares, with the dark-squared bishop in front of them.", "Development.", "The knight goes to d2, behind the pawns, where it supports a later e4.", "Black offers to exchange the dark-squared bishops. Notice which bishops these are: White's active 'bad' bishop and Black's good one. Black is willing to give up his good bishop only because White's is doing so much work.", "White lets Black take on g3 if he wants to, which would open the h-file for the rook. So there are three cures for a bad bishop. Bring it out before the pawn closes the door, as White did here and as Black does with ...Bf5 in the Caro-Kann. Exchange it. Or change the pawn structure with a break so that its diagonal opens."] },
+    { id: "learn-outpost",
+      set: "learn",
+      tab: "The outpost",
+      title: "A square no pawn can attack",
+      from: "Sicilian Sveshnikov: 1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 e5",
+      pre: "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5",
+      fen: "r1bqkb1r/pp1p1ppp/2n2n2/4p3/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq e6 0 6",
+      sol: ["Ndb5", "d6", "Bg5", "a6", "Na3", "b5", "Nd5", "Be7", "Bxf6", "Bxf6"],
+      notes: ["Black has just played ...e5. It gains time and space, but it gives something up for good. Look at the square d5. Black's c-pawn has gone and the e-pawn has moved past, so no black pawn can ever attack d5 again.", "The knight threatens to check on d6, so Black's reply is as good as forced.", "Now d5 is an outpost for White: a square in Black's half, protected by a white pawn (e4), that no black pawn can attack. Pieces can still fight for it, and that is what the next moves are about.", "White pins the knight on f6, the piece that guards d5. This is the method: go after the defenders of the outpost square.", "Black pushes the knight to the edge of the board.", "The knight on a3 looks bad, and for the moment it is. Finding it a route back into the game is a problem White will have to solve.", "Black takes the c4 square from that knight and threatens ...b4, forking the two knights.", "The knight lands on the outpost and sidesteps the fork. From d5 it attacks b6, c7, e7 and f6, and no pawn can make it leave.", "Black breaks the pin.", "White gives up a bishop to remove the knight that could have exchanged itself for the one on d5.", "Count what is left to fight for d5. White has a knight there and another that can come round to help. Black's dark-squared bishop can never touch a light square, so only the bishop on c8 and the knight on c6 (by way of e7) can challenge it. What should White do next? That is position 8 in Train."] },
+    { id: "learn-knight-v-bishop",
+      set: "learn",
+      tab: "Knight v bad bishop",
+      title: "The bishop can only watch",
+      from: "Constructed position",
+      fen: "8/5b2/p2k2p1/1p1p3p/1P1K1N1P/P3P3/6P1/8 w - - 0 1",
+      sol: ["g3", "Be6", "Nxg6", "Bg4", "Nf4"],
+      notes: ["An ending that shows why all this matters. Every black pawn is fixed on a light square, the colour of Black's bishop. The bishop is tied to two of them, d5 and g6. White's knight attacks both from f4, and every white pawn is on a dark square where the bishop cannot touch it.", "White simply passes. Black is in zugzwang: any move loses something. If the king steps aside, White's king comes in on c5 or e5 or the knight takes on d5. That leaves the bishop.", "The best try. After 1...Be8 the bishop still guards g6, but 2.Nxd5 wins the centre pawn. After 1...Bg8 it still guards d5, but 2.Nxg6 wins the other one.", "The bishop had to give up one of its two jobs. White is a clear pawn up.", "The bishop gets active at last, one pawn too late.", "Back to the best square, attacking d5 and h5. The knight could reach every weak pawn. The bishop could only ever defend, because White has nothing on a light square for it to attack. That is the good knight against the bad bishop."] },
+    { id: "learn-bishop-wins",
+      set: "learn",
+      tab: "When the bishop wins",
+      title: "A knight on the rim",
+      from: "Constructed position",
+      fen: "8/k6p/p5p1/1p5n/8/2B4P/PP4P1/6K1 w - - 0 1",
+      sol: ["Be5", "Kb6", "g4", "Kc5", "gxh5"],
+      notes: ["The other side of the story. Pawns on both wings, nothing blocked, and a knight on the edge of the board. Open positions like this belong to the bishop.", "One move takes away all four of the knight's squares: f6, g7, f4 and g3. From the centre a bishop can dominate a knight completely. A knight can never do that to a bishop.", "Black's king is too far away to help.", "The knight is attacked and has no move.", "The king comes a move too late to disturb the bishop.", "White has won a piece. A bishop is a long-range piece: it wants open diagonals and play on both sides of the board. A knight is a short-range piece: it wants a blocked position and a safe square close to the action. When you choose which one to keep, look at the pawns first."] },
+    { id: "plan-bxe7",
+      set: "train",
+      type: "plan",
+      kind: "What's the plan?",
+      from: "French Defence, Classical Variation: 1.e4 e6 2.d4 d5 3.Nc3 Nf6 4.Bg5 Be7 5.e5 Nfd7",
+      pre: "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7",
+      fen: "rnbqk2r/pppnbppp/4p3/3pP1B1/3P4/2N5/PPP2PPP/R2QKBNR w KQkq - 1 6",
+      sol: ["Bxe7"],
+      answer: 1,
+      prompt: "White to move. Your pawns on d4 and e5 are on dark squares, and your bishop on g5 is attacked. What do you do with it?",
+      hint: "Which of Black's two bishops is the good one?",
+      opts: [{"t": "Play 6.Be3: keep the bishop and use it to defend d4", "move": "Be3", "why": "The bishop steps back behind its own pawns and becomes a bad bishop for good, while Black's best minor piece stays on the board. After 6...c5 Black has an easy game."}, {"t": "Play 6.Bxe7: exchange it for Black's bishop", "move": "Bxe7", "why": "Your bishop is the one hemmed in by d4 and e5. Black's bishop on e7 is his good one. After 6...Qxe7 you have exchanged your bad bishop for his good bishop, and Black is left with the problem piece on c8. The engine rates the gambit 6.h4 a little higher still; that move offers the same bishop in another way."}, {"t": "Play 6.Bf4: keep the bishop outside the pawns", "move": "Bf4", "why": "Outside the pawns is the right place for it, but here it costs too much time. After 6...c5 Black is already attacking d4 and his good bishop is still on the board. The engine prefers Black."}],
+      explain: "Your bishop is the one hemmed in by d4 and e5. Black's bishop on e7 is his good one. After 6...Qxe7 you have exchanged your bad bishop for his good bishop, and Black is left with the problem piece on c8. The engine rates the gambit 6.h4 a little higher still; that move offers the same bishop in another way." },
+    { id: "plan-wade",
+      set: "train",
+      type: "plan",
+      kind: "What's the plan?",
+      from: "French Defence, Advance Variation (Wade Variation): 1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Qb6 5.Nf3 Bd7 6.Be2",
+      pre: "e4 e6 d4 d5 e5 c5 c3 Qb6 Nf3 Bd7 Be2",
+      fen: "rn2kbnr/pp1b1ppp/1q2p3/2ppP3/3P4/2P2N2/PP2BPPP/RNBQK2R b KQkq - 4 6",
+      sol: ["Bb5"],
+      answer: 0,
+      prompt: "Black to move. The bishop on d7 is your bad bishop. What is your plan for it?",
+      hint: "White's bishop on e2 is his good one. Can you get rid of both at once?",
+      opts: [{"t": "Play 6...Bb5: offer to exchange the light-squared bishops", "move": "Bb5", "why": "This is why the bishop went to d7 and the queen to b6. Your bad bishop comes off for White's good one, and with it goes the piece that guards White's light squares. It is the engine's first choice. White's sharpest reply is 7.c4, and Black is fine there too."}, {"t": "Play 6...c4: gain space on the queenside", "move": "c4", "why": "One more pawn on a light square. It takes b5 away from your own bishop and takes the pressure off d4, and White breaks the pawns up with 7.b3. The engine gives White well over a pawn."}, {"t": "Play 6...f6: attack the head of the chain to open the position", "move": "f6", "why": "A pawn break can free a bad bishop, but not this one, not yet. Your kingside is still at home and the bishop on d7 is no better afterwards. The engine prefers White by most of a pawn."}],
+      explain: "This is why the bishop went to d7 and the queen to b6. Your bad bishop comes off for White's good one, and with it goes the piece that guards White's light squares. It is the engine's first choice. White's sharpest reply is 7.c4, and Black is fine there too." },
+    { id: "train-g4",
+      set: "train",
+      type: "move",
+      kind: "Find the move",
+      from: "Caro-Kann Defence, Advance Variation: 1.e4 c6 2.d4 d5 3.e5 Bf5 4.h4 e6?",
+      pre: "e4 c6 d4 d5 e5 Bf5 h4 e6",
+      fen: "rn1qkbnr/pp3ppp/2p1p3/3pPb2/3P3P/8/PPP2PP1/RNBQKBNR w KQkq - 0 5",
+      sol: ["g4", "Be4", "f3"],
+      prompt: "White to move. Black brought the bishop out before playing ...e6, which is the right idea. But now it has no way back. Win it.",
+      hint: "Chase it with pawns. Count the squares it has left.",
+      explain: "5.g4! The bishop is outside the chain, and that means the pawn on e6 has cut off its retreat. After 5...Be4 6.f3 it is lost, and 5...Bg6 6.h5 Be4 7.f3 is no better. This is why Black answers 4.h4 with 4...h5 or 4...h6, which keeps a square for the bishop. A bishop outside its pawns is active, but it needs somewhere to go when it is attacked." },
+    { id: "plan-bc2",
+      set: "train",
+      type: "plan",
+      kind: "What's the plan?",
+      from: "Ruy Lopez, Closed (Chigorin): 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3 Na5",
+      pre: "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5",
+      fen: "r1bq1rk1/2p1bppp/p2p1n2/np2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1 w - - 1 10",
+      sol: ["Bc2"],
+      answer: 1,
+      prompt: "White to move. Black's knight attacks your bishop on b3. What now?",
+      hint: "Would you swap a bishop that points at the king for a knight on the edge of the board?",
+      opts: [{"t": "Play 10.d4: take the centre and let Black capture on b3", "move": "d4", "why": "Black takes: 10...Nxb3. A knight that stood on the edge of the board has been exchanged for your best attacking piece, and Black has the two bishops. The engine's verdict drops from a clear edge for White to no better than level."}, {"t": "Play 10.Bc2: keep the bishop", "move": "Bc2", "why": "The bishop is safe on c2 and still points at the kingside from behind the e-pawn. Black's knight is left on the rim, and after 10...c5 11.d4 White has the centre as well. This is one reason White plays c3 in the Ruy Lopez: it gives the bishop this retreat."}, {"t": "Play 10.Bd5: put the bishop on the strong central square", "move": "Bd5", "why": "A bishop cannot use a central square the way a knight uses an outpost. Black just takes it, 10...Nxd5 11.exd5, and you have lost your best bishop and spoiled your centre. The engine gives Black nearly two pawns."}],
+      explain: "The bishop is safe on c2 and still points at the kingside from behind the e-pawn. Black's knight is left on the rim, and after 10...c5 11.d4 White has the centre as well. This is one reason White plays c3 in the Ruy Lopez: it gives the bishop this retreat." },
+    { id: "train-noah",
+      set: "train",
+      type: "move",
+      kind: "Find the move",
+      from: "Ruy Lopez (the Noah's Ark trap): 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 d6 5.d4 b5 6.Bb3 Nxd4 7.Nxd4 exd4 8.Qxd4?",
+      pre: "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 d4 b5 Bb3 Nxd4 Nxd4 exd4 Qxd4",
+      fen: "r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R b KQkq - 0 8",
+      sol: ["c5", "Qe3", "c4"],
+      prompt: "Black to move. This time White's bishop on b3 has no pawn on c3 and no retreat. Punish White's last move.",
+      hint: "Gain time on the queen, then look at the bishop's squares.",
+      explain: "8...c5! hits the queen, and next move ...c4 shuts the bishop in: it has no square at all. After 9.Qe3 c4 Black wins the bishop for a pawn or two, and 9.Qd5 Be6 10.Qc6+ Bd7 11.Qd5 c4 comes to the same thing. This is the Noah's Ark trap. Compare position 4, where the pawn on c3 gave the bishop the c2 square. A bishop needs a diagonal to work on and another to retreat along." },
+    { id: "plan-ba3",
+      set: "train",
+      type: "plan",
+      kind: "What's the plan?",
+      from: "Dutch Defence, Stonewall: 1.d4 f5 2.g3 Nf6 3.Bg2 e6 4.Nf3 d5 5.O-O Bd6 6.c4 c6 7.b3 O-O",
+      pre: "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 b3 O-O",
+      fen: "rnbq1rk1/pp4pp/2pbpn2/3p1p2/2PP4/1P3NP1/P3PPBP/RNBQ1RK1 w - - 1 8",
+      sol: ["Ba3"],
+      answer: 2,
+      prompt: "White to move. Black's pawns on c6, d5, e6 and f5 are all on light squares. Which plan makes the most of that?",
+      hint: "Which black piece guards the dark squares, e5 above all?",
+      opts: [{"t": "Play 8.c5: gain space and drive the bishop back", "move": "c5", "why": "It closes the queenside, where White wants to open lines, and the bishop just drops back to c7 and goes on guarding e5. The engine rates the position level."}, {"t": "Play 8.Bf4: offer to exchange bishops on f4", "move": "Bf4", "why": "The right idea on the wrong square. After 8...Bxf4 9.gxf4 the bishops are off, but you have had to recapture with the g-pawn and loosen your own king. There is a cleaner way."}, {"t": "Play 8.Ba3: exchange the dark-squared bishops", "move": "Ba3", "why": "The bishop on d6 is Black's good bishop and the only minor piece he has to guard the dark squares. Once it is gone, e5 is an outpost for a white knight (the usual route is Na3, c2, e1, d3) and Black is left with the bishop on c8 behind four pawns of its own colour. This is why Stonewall players usually stop the idea with 7...Qe7."}],
+      explain: "The bishop on d6 is Black's good bishop and the only minor piece he has to guard the dark squares. Once it is gone, e5 is an outpost for a white knight (the usual route is Na3, c2, e1, d3) and Black is left with the bishop on c8 behind four pawns of its own colour. This is why Stonewall players usually stop the idea with 7...Qe7." },
+    { id: "train-nd6",
+      set: "train",
+      type: "move",
+      kind: "Find the move",
+      from: "Sicilian Defence: 1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 e5 5.Nb5 Nge7??",
+      pre: "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nb5 Nge7",
+      fen: "r1bqkb1r/pp1pnppp/2n5/1N2p3/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 2 6",
+      sol: ["Nd6#"],
+      prompt: "White to move. Black's ...e5 left a hole on d6, and his last move blocked the bishop that was guarding it.",
+      hint: "No black pawn can cover d6. Can any black piece?",
+      explain: "6.Nd6 mate. After ...e5 no pawn can guard d6, and after 5...Nge7 no piece guards it either, because the knight stands in the way of the bishop on f8. The king is smothered by its own pieces. Black should play 5...d6 and cover the hole with a pawn. A hole in your position has to be watched for the rest of the game, and here Black forgot it for one move." },
+    { id: "plan-c3",
+      set: "train",
+      type: "plan",
+      kind: "What's the plan?",
+      from: "Sicilian Sveshnikov: 1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 e5 6.Ndb5 d6 7.Bg5 a6 8.Na3 b5 9.Nd5 Be7 10.Bxf6 Bxf6",
+      pre: "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Nd5 Be7 Bxf6 Bxf6",
+      fen: "r1bqk2r/5ppp/p1np1b2/1p1Np3/4P3/N7/PPP2PPP/R2QKB1R w KQkq - 0 11",
+      sol: ["c3"],
+      answer: 0,
+      prompt: "White to move. You have a knight on the d5 outpost and another on a3 doing nothing. What is your plan?",
+      hint: "One knight on d5 can be exchanged. What if a second one stood ready to take its place?",
+      opts: [{"t": "Play 11.c3: bring the knight on a3 round to c2 and e3", "move": "c3", "why": "The pawn takes b4 and d4 from Black's pieces and opens the route Na3, c2, e3. Then if Black ever exchanges on d5, a knight recaptures and the outpost still has a piece on it. Backing up an outpost with a second piece matters more than sitting on it with one."}, {"t": "Play 11.Nxf6+: take the bishop while you can", "move": "Nxf6+", "why": "You give up your best piece for Black's bad bishop, the one shut in by the pawns on d6 and e5, and the outpost is empty again. The engine now slightly prefers Black."}, {"t": "Play 11.Nxb5: sacrifice on b5 to get the a3 knight into the game", "move": "Nxb5", "why": "After 11...axb5 12.Bxb5 Bb7 White has two pawns for the piece and no attack. The engine gives Black about two pawns."}],
+      explain: "The pawn takes b4 and d4 from Black's pieces and opens the route Na3, c2, e3. Then if Black ever exchanges on d5, a knight recaptures and the outpost still has a piece on it. Backing up an outpost with a second piece matters more than sitting on it with one." },
+    { id: "plan-bg5",
+      set: "train",
+      type: "plan",
+      kind: "What's the plan?",
+      from: "Sicilian Sveshnikov: 1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 e5 6.Ndb5 d6 7.Bg5 a6 8.Na3 b5 9.Nd5 Be7 10.Bxf6 Bxf6 11.c3 O-O 12.Nc2",
+      pre: "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Nd5 Be7 Bxf6 Bxf6 c3 O-O Nc2",
+      fen: "r1bq1rk1/5ppp/p1np1b2/1p1Np3/4P3/2P5/PPN2PPP/R2QKB1R b KQ - 2 12",
+      sol: ["Bg5"],
+      answer: 2,
+      prompt: "Black to move. The same game two moves later, from the other side. Your pawns on d6 and e5 make the bishop on f6 a bad bishop, and White's second knight is heading for e3. What do you play?",
+      hint: "A bad bishop is only bad while it is behind its pawns.",
+      opts: [{"t": "Play 12...Be7: tuck the bishop away and defend d6", "move": "Be7", "why": "Now it really is a bad bishop: behind its pawns, doing a pawn's job. White carries on with a4 and Nce3 with a free hand."}, {"t": "Play 12...Ne7: challenge the knight on d5 at once", "move": "Ne7", "why": "The right idea, one move too soon. White takes the bishop with check, 13.Nxf6+ gxf6, and your kingside pawns are wrecked."}, {"t": "Play 12...Bg5: bring the bishop outside the pawns", "move": "Bg5", "why": "On g5 the bishop is outside the chain on its best diagonal. It covers e3, so White's knight cannot settle there in comfort, and it clears f6 so that ...Ne7 can challenge the knight on d5 next. An active bad bishop is a good piece."}],
+      explain: "On g5 the bishop is outside the chain on its best diagonal. It covers e3, so White's knight cannot settle there in comfort, and it clears f6 so that ...Ne7 can challenge the knight on d5 next. An active bad bishop is a good piece." },
+    { id: "train-fork",
+      set: "train",
+      type: "move",
+      kind: "Find the move",
+      from: "Constructed position",
+      fen: "2r1r1k1/pbq2ppp/4p3/1p1pP3/2N5/2P5/PP1Q1PPP/3RR1K1 w - - 0 1",
+      sol: ["Nd6"],
+      prompt: "White to move. Black has just attacked your knight with ...b5. Where should it go?",
+      hint: "The pawn on e5 protects a square deep in Black's position.",
+      explain: "1.Nd6! The pawn on e5 makes d6 an outpost on the sixth rank. From there the knight forks the rooks on c8 and e8 and attacks b7 and f7 too, and Black cannot take it: 1...Qxd6 2.exd6 just loses the queen. White wins the exchange. Black's bishop on b7, shut in by its own pawns on d5 and e6, can do nothing about a knight on a dark square." },
+    { id: "plan-hubner",
+      set: "train",
+      type: "plan",
+      kind: "What's the plan?",
+      from: "Nimzo-Indian Defence, Hübner Variation: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.e3 c5 5.Bd3 Nc6 6.Nf3 Bxc3+ 7.bxc3",
+      pre: "d4 Nf6 c4 e6 Nc3 Bb4 e3 c5 Bd3 Nc6 Nf3 Bxc3+ bxc3",
+      fen: "r1bqk2r/pp1p1ppp/2n1pn2/2p5/2PP4/2PBPN2/P4PPP/R1BQK2R b KQkq - 0 7",
+      sol: ["d6"],
+      answer: 1,
+      prompt: "Black to move. You have given up a bishop for a knight: White has two bishops, you have two knights. How do you set up your pawns?",
+      hint: "Bishops need open lines. What do knights need?",
+      opts: [{"t": "Play 7...d5: fight for the centre in the classical way", "move": "d5", "why": "It invites pawn exchanges in the centre, and every exchange opens another line for the two bishops. The engine prefers White by most of a pawn."}, {"t": "Play 7...d6 and then ...e5: pawns on dark squares, position closed", "move": "d6", "why": "After 8.e4 e5 9.d5 Ne7 the centre is blocked. White's bishops have no open diagonals, the doubled c-pawns cannot move, and your knights have time to find good squares. You gave up your dark-squared bishop, so your pawns go on dark squares to do its work. This is the Hübner Variation, and it is the engine's first choice."}, {"t": "Play 7...e5 at once", "move": "e5", "why": "Too fast: 8.Nxe5 simply wins a pawn. The pawn has to go to d6 first to support ...e5."}],
+      explain: "After 8.e4 e5 9.d5 Ne7 the centre is blocked. White's bishops have no open diagonals, the doubled c-pawns cannot move, and your knights have time to find good squares. You gave up your dark-squared bishop, so your pawns go on dark squares to do its work. This is the Hübner Variation, and it is the engine's first choice." }
+  ];
+  var QUIZ = [
+    { q: "What makes a bishop a 'bad' bishop?",
+      opts: ["It has not been developed yet", "Its own centre pawns are fixed on squares of its colour", "It stands on the edge of the board"],
+      answer: 1,
+      explain: "A bishop is judged by its own pawns. Pawns fixed on its colour block its diagonals, and they are also the pawns it cannot help to attack past." },
+    { q: "Which of these is an outpost?",
+      opts: ["Any square in the centre of the board", "A square next to the enemy king", "A square in the enemy half, protected by your pawn, that no enemy pawn can attack"],
+      answer: 2,
+      explain: "All three parts matter. In the enemy half, so that a piece there does some damage. Protected by a pawn, so that it is secure. Out of reach of enemy pawns, so that it can stay." },
+    { q: "You have a bad bishop. Which of these is NOT one of the usual cures?",
+      opts: ["Put more pawns on its colour so that it can protect them", "Exchange it, best of all for the opponent's good bishop", "Bring it outside the pawn chain, or open its diagonal with a pawn break"],
+      answer: 0,
+      explain: "More pawns on its colour make it worse. Exchange it, activate it outside the pawns, or change the pawn structure." },
+    { q: "The centre is completely blocked by pawns. Which minor piece usually does better?",
+      opts: ["The bishop, because it is a long-range piece", "The knight, because it can jump over the pawns and settle on a square they cannot attack", "Neither: the pawns make no difference"],
+      answer: 1,
+      explain: "Blocked positions suit knights. Open positions with pawns on both wings suit bishops." },
+    { q: "In the Sveshnikov Sicilian White plays Bg5 and then Bxf6. Why give up a bishop for a knight?",
+      opts: ["To double Black's pawns, whatever happens", "Because the bishop on g5 was a bad bishop", "To remove the knight that guards d5, so that a white knight can stay on the outpost"],
+      answer: 2,
+      explain: "The knight on f6 is the piece that can challenge d5. Once it is gone, Black's remaining dark-squared bishop can never attack a light square." },
+    { q: "In the Stonewall Dutch, Black often answers b3 with ...Qe7. What is the point?",
+      opts: ["To stop Ba3, which would exchange Black's good dark-squared bishop", "To prepare ...e5 at once", "To attack the pawn on b3"],
+      answer: 0,
+      explain: "With the black pawns on light squares, the bishop on d6 guards the dark squares, e5 above all. White would like to exchange it, and ...Qe7 covers a3." }
+  ];
+
+  /* ---------- Board component ---------- */
+  function Board(el, opts) {
+    this.el = el;
+    this.orientation = 'w';
+    this.game = null;
+    this.selected = null;
+    this.last = null;
+    this.hint = null;
+    this.interactive = false;
+    this.onMove = opts.onMove || null;
+    this.squares = {};
+    this.build();
+    this.initDrag();
+  }
+  Board.prototype.build = function () {
+    var self = this, r, f, sq, btn;
+    this.el.innerHTML = '';
+    this.squares = {};
+    for (r = 0; r < 8; r++) {
+      for (f = 0; f < 8; f++) {
+        var file = this.orientation === 'w' ? f : 7 - f;
+        var rank = this.orientation === 'w' ? 8 - r : r + 1;
+        sq = FILES.charAt(file) + rank;
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sq ' + (((file + rank) % 2 === 0) ? 'light' : 'dark');
+        btn.setAttribute('data-sq', sq);
+        btn.setAttribute('role', 'gridcell');
+        btn.tabIndex = (r === 7 && f === 0) ? 0 : -1;
+        btn.addEventListener('click', (function (s) { return function () { self.clickSquare(s); }; })(sq));
+        btn.addEventListener('keydown', (function (s) { return function (e) { self.keyNav(e, s); }; })(sq));
+        this.el.appendChild(btn);
+        this.squares[sq] = btn;
+      }
+    }
+  };
+  Board.prototype.initDrag = function () {
+    var self = this, drag = null;
+    function sqAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      while (el && el !== self.el && !(el.getAttribute && el.getAttribute('data-sq'))) el = el.parentNode;
+      return (el && el !== self.el) ? el.getAttribute('data-sq') : null;
+    }
+    this.el.addEventListener('pointerdown', function (e) {
+      if (!self.interactive || !self.game || e.button !== 0) return;
+      var sq = sqAt(e.clientX, e.clientY);
+      if (!sq) return;
+      var p = self.game.get(sq);
+      if (!p || p.color !== self.game.turn()) return;
+      drag = { from: sq, x: e.clientX, y: e.clientY, ghost: null, moved: false };
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (!drag.moved) {
+        if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return;
+        drag.moved = true;
+        self.selected = drag.from;
+        self.render();
+        var src = self.squares[drag.from], pc = src.querySelector('.pc');
+        var g = document.createElement('div');
+        g.className = 'drag-ghost';
+        g.innerHTML = pc.outerHTML;
+        g.style.fontSize = window.getComputedStyle(src).fontSize;
+        document.body.appendChild(g);
+        drag.ghost = g;
+        pc.style.opacity = '0.25';
+      }
+      e.preventDefault();
+      drag.ghost.style.left = e.clientX + 'px';
+      drag.ghost.style.top = e.clientY + 'px';
+    }, { passive: false });
+    function end(e) {
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      if (!d.moved) return;
+      if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+      var swallow = function (ev) { ev.stopPropagation(); self.el.removeEventListener('click', swallow, true); };
+      self.el.addEventListener('click', swallow, true);
+      setTimeout(function () { self.el.removeEventListener('click', swallow, true); }, 0);
+      var to = e.type === 'pointerup' ? sqAt(e.clientX, e.clientY) : null;
+      var ok = false, legal, i;
+      if (to && to !== d.from) {
+        legal = self.game.moves({ square: d.from, verbose: true });
+        for (i = 0; i < legal.length; i++) if (legal[i].to === to) ok = true;
+      }
+      self.selected = null;
+      self.render();
+      if (ok && self.onMove) self.onMove(d.from, to);
+    }
+    document.addEventListener('pointerup', end);
+    document.addEventListener('pointercancel', end);
+  };
+  Board.prototype.keyNav = function (e, sq) {
+    var dx = 0, dy = 0;
+    if (e.key === 'ArrowLeft') dx = -1; else if (e.key === 'ArrowRight') dx = 1;
+    else if (e.key === 'ArrowUp') dy = 1; else if (e.key === 'ArrowDown') dy = -1;
+    else return;
+    e.preventDefault();
+    if (this.orientation === 'b') { dx = -dx; dy = -dy; }
+    var f = FILES.indexOf(sq.charAt(0)) + dx, r = parseInt(sq.charAt(1), 10) + dy;
+    if (f < 0 || f > 7 || r < 1 || r > 8) return;
+    var next = this.squares[FILES.charAt(f) + r];
+    var k;
+    for (k in this.squares) { if (this.squares.hasOwnProperty(k)) this.squares[k].tabIndex = -1; }
+    next.tabIndex = 0;
+    next.focus();
+  };
+  Board.prototype.flip = function () {
+    this.orientation = this.orientation === 'w' ? 'b' : 'w';
+    this.build();
+    this.render();
+  };
+  Board.prototype.set = function (game, last) {
+    this.game = game;
+    this.last = last || null;
+    this.selected = null;
+    this.hint = null;
+    this.render();
+  };
+  Board.prototype.render = function () {
+    if (!this.game) return;
+    var targets = {}, k, i, moves;
+    if (this.selected) {
+      moves = this.game.moves({ square: this.selected, verbose: true });
+      for (i = 0; i < moves.length; i++) targets[moves[i].to] = true;
+    }
+    for (k in this.squares) {
+      if (!this.squares.hasOwnProperty(k)) continue;
+      var btn = this.squares[k];
+      var p = this.game.get(k);
+      var cls = btn.className.split(' ').slice(0, 2).join(' ');
+      if (this.last && (this.last.from === k || this.last.to === k)) cls += ' last';
+      if (this.selected === k) cls += ' sel';
+      if (this.hint && this.hint.indexOf(k) !== -1) cls += ' hint';
+      if (targets[k]) cls += ' target' + (p ? ' occ' : '');
+      btn.className = cls;
+      var html = '';
+      if (p) html += '<span class="pc ' + p.color + '" aria-hidden="true">' + GLYPH[p.color][p.type] + '</span>';
+      var file = k.charAt(0), rank = k.charAt(1);
+      var bottomRank = this.orientation === 'w' ? '1' : '8';
+      var leftFile = this.orientation === 'w' ? 'a' : 'h';
+      if (rank === bottomRank) html += '<span class="co f" aria-hidden="true">' + file + '</span>';
+      if (file === leftFile) html += '<span class="co r" aria-hidden="true">' + rank + '</span>';
+      btn.innerHTML = html;
+      btn.setAttribute('aria-label', k + (p ? ', ' + (p.color === 'w' ? 'white ' : 'black ') + NAME[p.type] : ', empty') + (targets[k] ? ', legal move' : ''));
+    }
+  };
+  Board.prototype.clickSquare = function (sq) {
+    if (!this.interactive || !this.game) return;
+    var p = this.game.get(sq);
+    if (this.selected) {
+      if (sq === this.selected) { this.selected = null; this.render(); return; }
+      var legal = this.game.moves({ square: this.selected, verbose: true });
+      var i, found = null;
+      for (i = 0; i < legal.length; i++) if (legal[i].to === sq) { found = legal[i]; break; }
+      if (found) {
+        var from = this.selected;
+        this.selected = null;
+        if (this.onMove) this.onMove(from, sq);
+        return;
+      }
+    }
+    if (p && p.color === this.game.turn()) { this.selected = sq; } else { this.selected = null; }
+    this.render();
+  };
+
+  function sanFor(game, from, to) {
+    var t = new Chess(game.fen());
+    var m = t.move({ from: from, to: to, promotion: 'q' });
+    return m ? m.san : null;
+  }
+  function setFb(el, text, kind) {
+    el.className = 'feedback' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+  }
+
+  function byId(id) { return document.getElementById(id); }
+  function listFor(set) { var out = [], i; for (i = 0; i < POSITIONS.length; i++) if (POSITIONS[i].set === set) out.push(POSITIONS[i]); return out; }
+  var LEARN = listFor('learn'), TRAIN = listFor('train');
+  function sideOf(fen) { return fen.split(' ')[1]; }
+  function sideName(c) { return c === 'w' ? 'White' : 'Black'; }
+  /* Numbered move text starting from any position, e.g. "5...d5 6.Bd3". */
+  function numbered(fen, list, upto, highlightIndex) {
+    var parts = fen.split(' '), black = parts[1] === 'b', n = parseInt(parts[5], 10) || 1, out = [], i;
+    for (i = 0; i < upto; i++) {
+      var txt = (black ? (i === 0 ? n + '...' : '') : n + '.') + list[i];
+      if (i === highlightIndex) txt = '<span class="cur">' + txt + '</span>';
+      out.push(txt);
+      if (black) n++;
+      black = !black;
+    }
+    return out.join(' ');
+  }
+  function orient(board, color) {
+    if (board.orientation !== color) { board.orientation = color; board.build(); }
+  }
+
+  /* ---------- Learn ---------- */
+  var L = { idx: 0, step: 0, game: null };
+  var learnBoard = new Board(byId('learnBoard'), {});
+  function buildLearnTabs() {
+    var ul = byId('learnTabs'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < LEARN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.textContent = LEARN[i].tab;
+      b.setAttribute('aria-pressed', L.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Show: ' + LEARN[i].tab);
+      b.addEventListener('click', (function (n) { return function () { showLearn(n, true); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function renderLearn() {
+    var item = LEARN[L.idx], g = new Chess(item.fen), last = null, i;
+    for (i = 0; i < L.step; i++) last = g.move(item.sol[i]);
+    L.game = g;
+    learnBoard.set(g, last);
+    byId('learnTitle').textContent = item.title;
+    byId('learnFrom').textContent = item.from;
+    setFb(byId('learnText'), item.notes[L.step], L.step === item.sol.length ? 'good' : '');
+    byId('learnMoves').innerHTML = numbered(item.fen, item.sol, L.step, L.step - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' to move</span>';
+    byId('learnPrev').disabled = L.step === 0;
+    byId('learnNext').disabled = L.step >= item.sol.length;
+  }
+  function showLearn(n, focus) {
+    L.idx = n;
+    L.step = 0;
+    orient(learnBoard, sideOf(LEARN[n].fen));
+    buildLearnTabs();
+    renderLearn();
+    if (focus) { var pressed = document.querySelector('#learnTabs button[aria-pressed="true"]'); if (pressed) pressed.focus(); }
+  }
+  byId('learnPrev').addEventListener('click', function () { if (L.step > 0) { L.step--; renderLearn(); } });
+  byId('learnNext').addEventListener('click', function () { if (L.step < LEARN[L.idx].sol.length) { L.step++; renderLearn(); } });
+  byId('learnFlip').addEventListener('click', function () { learnBoard.flip(); });
+
+  /* ---------- Train: find the move ---------- */
+  var T = { idx: 0, ply: 0, game: null, mistakes: 0, hintStage: 0, busy: false, finished: false, solved: {}, shown: {}, timer: null };
+  var trainBoard = new Board(byId('trainBoard'), { onMove: trainMove });
+  var trainFb = byId('trainFeedback');
+  function buildPosPicker() {
+    var ul = byId('posPicker'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < TRAIN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn' + (T.solved[TRAIN[i].id] ? ' done' : '');
+      b.textContent = String(i + 1);
+      b.setAttribute('aria-pressed', T.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Position ' + (i + 1) + (T.solved[TRAIN[i].id] ? ' (solved)' : ''));
+      b.addEventListener('click', (function (n) { return function () { startPos(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function updateTrainUI() {
+    var item = TRAIN[T.idx], count = 0, i;
+    byId('trainMoves').innerHTML = numbered(item.fen, item.sol, T.ply, T.ply - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' to move</span>';
+    for (i = 0; i < TRAIN.length; i++) if (T.solved[TRAIN[i].id]) count++;
+    byId('trainStats').textContent = 'Solved: ' + count + ' / ' + TRAIN.length + ' · Wrong tries here: ' + T.mistakes;
+  }
+  function startPos(n) {
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[n];
+    T.idx = n;
+    T.ply = 0;
+    T.mistakes = 0;
+    T.hintStage = 0;
+    T.busy = false;
+    T.finished = false;
+    T.game = new Chess(item.fen);
+    orient(trainBoard, sideOf(item.fen));
+    trainBoard.interactive = item.type !== 'plan';
+    trainBoard.set(T.game, null);
+    byId('trainTitle').textContent = 'Position ' + (n + 1) + ' of ' + TRAIN.length + ': ' + item.kind;
+    byId('trainFrom').textContent = item.from;
+    byId('trainPrompt').textContent = item.prompt;
+    setFb(trainFb, item.type === 'plan' ? 'Choose a plan for ' + sideName(sideOf(item.fen)) + '.' : 'Your move as ' + sideName(sideOf(item.fen)) + '.', '');
+    buildPlanOpts();
+    buildPosPicker();
+    updateTrainUI();
+  }
+  /* "What's the plan?" positions: three buttons instead of a move on the board. */
+  function buildPlanOpts() {
+    var item = TRAIN[T.idx], ul = byId('planOpts'), i;
+    ul.innerHTML = '';
+    if (item.type !== 'plan') { ul.hidden = true; return; }
+    ul.hidden = false;
+    for (i = 0; i < item.opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn opt';
+      b.textContent = item.opts[i].t;
+      b.addEventListener('click', (function (n) { return function () { choosePlan(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function markPlan() {
+    var item = TRAIN[T.idx], btns = byId('planOpts').getElementsByTagName('button'), i;
+    if (item.type !== 'plan') return;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === item.answer && btns[i].className.indexOf(' right') < 0) btns[i].className += ' right';
+    }
+  }
+  function choosePlan(n) {
+    if (T.finished) return;
+    var item = TRAIN[T.idx], btns = byId('planOpts').getElementsByTagName('button');
+    if (n === item.answer) {
+      var m = T.game.move(item.sol[0]);
+      T.ply = 1;
+      trainBoard.set(T.game, m);
+      finishPos(false);
+    } else {
+      T.mistakes++;
+      btns[n].disabled = true;
+      btns[n].className += ' wrong';
+      setFb(trainFb, 'Not the best plan. ' + item.opts[n].why + ' Try another.', 'bad');
+      updateTrainUI();
+    }
+  }
+  function finishPos(shown) {
+    var item = TRAIN[T.idx];
+    markPlan();
+    T.finished = true;
+    T.busy = false;
+    trainBoard.interactive = false;
+    if (shown) { T.shown[item.id] = true; } else if (!T.shown[item.id]) { T.solved[item.id] = true; }
+    setFb(trainFb, (shown ? 'Solution: ' : (T.mistakes ? 'Solved. ' : 'Solved first time. ')) + (item.type === 'plan' ? numbered(item.fen, item.sol, 1, -1) + '. ' : '') + item.explain, 'good');
+    buildPosPicker();
+    updateTrainUI();
+  }
+  function trainMove(from, to) {
+    if (T.busy || T.finished || TRAIN[T.idx].type === 'plan') return;
+    var item = TRAIN[T.idx], expected = item.sol[T.ply], san = sanFor(T.game, from, to);
+    if (san === expected) {
+      var m = T.game.move(expected);
+      T.ply++;
+      T.hintStage = 0;
+      trainBoard.set(T.game, m);
+      updateTrainUI();
+      if (T.ply >= item.sol.length) { finishPos(false); return; }
+      setFb(trainFb, 'Correct. ' + sideName(T.game.turn()) + ' replies…', 'good');
+      T.busy = true;
+      var doReply = function () {
+        T.timer = null;
+        var r = T.game.move(item.sol[T.ply]);
+        T.ply++;
+        T.busy = false;
+        trainBoard.set(T.game, r);
+        updateTrainUI();
+        if (T.ply >= item.sol.length) { finishPos(false); return; }
+        setFb(trainFb, sideName(r.color) + ' played ' + r.san + '. Now finish it off.', '');
+      };
+      if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
+    } else {
+      T.mistakes++;
+      trainBoard.set(T.game, trainBoard.last);
+      setFb(trainFb, (san || 'That move') + ' is not the move here. Try again, or press Hint.', 'bad');
+      updateTrainUI();
+    }
+  }
+  byId('hintBtn').addEventListener('click', function () {
+    if (T.busy || T.finished) return;
+    var item = TRAIN[T.idx], t = new Chess(T.game.fen()), m = t.move(item.sol[T.ply]);
+    if (item.type === 'plan') { setFb(trainFb, 'Hint: ' + item.hint, ''); return; }
+    if (T.hintStage === 0) {
+      setFb(trainFb, 'Hint: ' + (T.ply === 0 ? item.hint : 'Carry on with the most forcing move.'), '');
+      T.hintStage = 1;
+    } else {
+      trainBoard.hint = [m.from];
+      trainBoard.render();
+      setFb(trainFb, 'Hint: move the ' + NAME[m.piece] + ' on ' + m.from + '.', '');
+    }
+  });
+  byId('solveBtn').addEventListener('click', function () {
+    if (T.finished) return;
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[T.idx], last = trainBoard.last;
+    while (T.ply < item.sol.length) { last = T.game.move(item.sol[T.ply]); T.ply++; }
+    trainBoard.set(T.game, last);
+    finishPos(true);
+  });
+  byId('retryBtn').addEventListener('click', function () { startPos(T.idx); });
+  byId('flipBtn').addEventListener('click', function () { trainBoard.flip(); });
+  byId('nextPosBtn').addEventListener('click', function () { startPos((T.idx + 1) % TRAIN.length); });
+
+  /* ---------- Quiz (multiple choice) ---------- */
+  var Q = { i: 0, score: 0, answered: 0, locked: false };
+  var quizFb = byId('quizFeedback');
+  function updateScore() { byId('quizScore').textContent = 'Score: ' + Q.score + ' / ' + Q.answered; }
+  function loadQuestion() {
+    var item = QUIZ[Q.i], ul = byId('quizOpts'), i;
+    Q.locked = false;
+    byId('quizTitle').textContent = 'Question ' + (Q.i + 1) + ' of ' + QUIZ.length;
+    byId('quizPrompt').textContent = item.q;
+    ul.innerHTML = '';
+    for (i = 0; i < item.opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn opt';
+      b.textContent = item.opts[i];
+      b.addEventListener('click', (function (n) { return function () { answer(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+    setFb(quizFb, 'Choose an answer.', '');
+    byId('quizNext').disabled = true;
+    byId('quizNext').textContent = Q.i === QUIZ.length - 1 ? 'See result' : 'Next question';
+    updateScore();
+  }
+  function answer(n) {
+    if (Q.locked) return;
+    var item = QUIZ[Q.i], btns = byId('quizOpts').getElementsByTagName('button'), ok = n === item.answer, i;
+    Q.locked = true;
+    Q.answered++;
+    if (ok) Q.score++;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === item.answer) btns[i].className += ' right';
+      else if (i === n) btns[i].className += ' wrong';
+    }
+    setFb(quizFb, (ok ? 'Correct. ' : 'Not quite. ') + item.explain, ok ? 'good' : 'bad');
+    byId('quizNext').disabled = false;
+    updateScore();
+  }
+  byId('quizNext').addEventListener('click', function () {
+    if (Q.i < QUIZ.length - 1) { Q.i++; loadQuestion(); return; }
+    var pct = Math.round(100 * Q.score / QUIZ.length);
+    byId('quizTitle').textContent = 'Quiz complete';
+    byId('quizPrompt').textContent = '';
+    byId('quizOpts').innerHTML = '';
+    setFb(quizFb, 'You scored ' + Q.score + ' / ' + QUIZ.length + ' (' + pct + '%). ' + (pct === 100 ? 'Excellent. Now try both sides of the structure in your own games.' : 'Have another look at the model positions, then retry.'), pct >= 70 ? 'good' : '');
+    byId('quizNext').disabled = true;
+  });
+  byId('quizRestart').addEventListener('click', function () { Q.i = 0; Q.score = 0; Q.answered = 0; loadQuestion(); });
+
+  /* ---------- Init ---------- */
+  showLearn(0, false);
+  startPos(0);
+  loadQuestion();
+
+  window.EKSMinor = { POSITIONS: POSITIONS, QUIZ: QUIZ, state: { L: L, T: T, Q: Q } };
+})();
+</script>
+</body>
+</html>
