@@ -94,6 +94,9 @@
   {"page": "openings/french-defence", "lang": "it", "payhip": "fkpA9", "tpt": null, "live": true},
   {"page": "openings/italian-game", "lang": "it", "payhip": "WUlCk", "tpt": null, "live": true},
   {"page": "openings/london-system", "lang": "it", "payhip": "XZtao", "tpt": null, "live": true},
+  {"page": "openings/petroff-defence", "lang": "it", "payhip": "QjoH1", "tpt": null, "live": true},
   {"page": "openings/queens-gambit-declined", "lang": "it", "payhip": "oIUbv", "tpt": null, "live": true},
-  {"page": "openings/ruy-lopez", "lang": "it", "payhip": "JZgW9", "tpt": null, "live": true}
+  {"page": "openings/ruy-lopez", "lang": "it", "payhip": "JZgW9", "tpt": null, "live": true},
+  {"page": "openings/scandinavian-defence", "lang": "it", "payhip": "DwhKQ", "tpt": null, "live": true},
+  {"page": "openings/vienna-game", "lang": "it", "payhip": "YVU9N", "tpt": null, "live": true}
 ]
