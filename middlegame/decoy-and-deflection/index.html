@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decoy and Deflection — Ellis Knowledge Studio Chess</title>
+<meta name="description" content="Learn the chess tactics of decoy and deflection: luring a king or queen onto a fatal square, and dragging a defender away from the back rank, a piece or a passed pawn. Six model positions, ten find-the-move puzzles checked with Stockfish and a short quiz.">
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/middlegame/decoy-and-deflection/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f1e7;
+  --surface: #fffdf8;
+  --ink: #1f2328;
+  --muted: #5d6470;
+  --line: #e2d9c8;
+  --accent: #8a5a2b;
+  --accent-ink: #ffffff;
+  --accent-soft: #f1e4d2;
+  --good: #2f7d4f;
+  --good-soft: #e3f2e8;
+  --bad: #b3402e;
+  --bad-soft: #f7e3df;
+  --sq-light: #efd9b4;
+  --sq-dark: #b58863;
+  --sq-sel: #f4e46a;
+  --sq-last: rgba(214, 196, 60, 0.55);
+  --sq-hint: rgba(47, 125, 79, 0.55);
+  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+/* Header and nav */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
+.logo { text-decoration: none; color: var(--ink); line-height: 1.15; }
+.logo strong { display: block; font-family: var(--font-head); font-size: 1.1rem; }
+.logo span { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.site-nav a { text-decoration: none; color: var(--muted); font-size: .92rem; font-weight: 500; }
+.site-nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 40px 0 24px; }
+.eyebrow { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+h2 { font-size: 1.6rem; margin-top: 8px; }
+h3 { font-size: 1.15rem; }
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 720px; margin: 0 0 16px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tags li { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 600; }
+
+section { padding: 28px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.card p { margin: 0 0 8px; }
+.card ul { margin: 0; padding-left: 20px; }
+.moves-inline { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; }
+
+/* Board */
+.board-shell { width: 100%; max-width: 480px; }
+.board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; aspect-ratio: 1 / 1; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; user-select: none; }
+.sq { position: relative; border: 0; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(1.5rem, 8.2vw, 2.6rem); line-height: 1; cursor: pointer; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.sq.light { background: var(--sq-light); }
+.sq.dark { background: var(--sq-dark); }
+.sq.last::before { content: ""; position: absolute; inset: 0; background: var(--sq-last); }
+.sq.sel::before { content: ""; position: absolute; inset: 0; background: var(--sq-sel); opacity: .8; }
+.sq.hint::before { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 4px var(--sq-hint); background: rgba(47,125,79,.18); }
+.sq.target::after { content: ""; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(31,35,40,.28); }
+.sq.target.occ::after { width: 86%; height: 86%; background: transparent; border: 4px solid rgba(31,35,40,.3); }
+.sq .pc { position: relative; z-index: 1; }
+.sq .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.sq .pc.b { color: #111; }
+.sq .co { position: absolute; z-index: 1; font-family: var(--font-body); font-size: .62rem; font-weight: 600; pointer-events: none; }
+.sq .co.f { right: 3px; bottom: 1px; }
+.sq .co.r { left: 3px; top: 1px; }
+.sq.light .co { color: var(--sq-dark); }
+.sq.dark .co { color: var(--sq-light); }
+.board { touch-action: none; }
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; transform: translate(-50%, -50%); line-height: 1; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.drag-ghost .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.drag-ghost .pc.b { color: #111; }
+
+/* Trainer layout */
+.tool { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 24px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.panel h3 { margin-bottom: 6px; }
+.stage-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.stage-row[hidden] { display: none; }
+.stage-row .line-picker { margin: 0; }
+.line-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.btn { font: inherit; font-size: .92rem; font-weight: 600; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 14px; cursor: pointer; min-height: 40px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn.done::after { content: " \2713"; color: var(--good); }
+.btn:disabled { opacity: .5; cursor: default; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.feedback { border-radius: 8px; padding: 10px 14px; margin: 12px 0; background: var(--accent-soft); min-height: 48px; }
+.feedback.good { background: var(--good-soft); color: var(--good); }
+.feedback.bad { background: var(--bad-soft); color: var(--bad); }
+.movelist { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--bg); border-radius: 8px; padding: 10px 12px; min-height: 44px; word-wrap: break-word; }
+.movelist .cur { background: var(--sq-sel); border-radius: 4px; padding: 0 2px; }
+.small { font-size: .88rem; color: var(--muted); }
+.score { font-weight: 600; }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+.links a { display: inline-block; text-decoration: none; background: var(--accent); color: var(--accent-ink); padding: 10px 18px; border-radius: 8px; font-weight: 600; }
+.links a.alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+
+.site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; margin-top: 24px; font-size: .78rem; letter-spacing: .14em; color: var(--muted); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+@media (max-width: 820px) {
+  .tool { grid-template-columns: 1fr; padding: 14px; }
+  .board-shell { margin: 0 auto; }
+}
+/* Middlegame pages */
+.pos-picker .btn { min-width: 44px; padding: 8px 10px; }
+.quiz-card { max-width: 720px; }
+.opts { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.btn.opt { width: 100%; text-align: left; font-weight: 500; }
+.btn.opt:disabled { opacity: 1; }
+.btn.opt.right { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.btn.opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.card ul li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../../index.html" aria-label="Ellis Knowledge Studio Chess home"><strong>Ellis Knowledge Studio</strong><span>Chess</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../analysis-board.html">Analysis Board</a></li>
+        <li><a href="../../openings-trainer.html">Openings Trainer</a></li>
+        <li><a href="../../openings/">Opening Guides</a></li>
+        <li><a href="../" class="current">Middlegame</a></li>
+        <li><a href="../../checkmate-academy.html">Checkmate Academy</a></li>
+        <li><a href="../../endgames/">Endgames</a></li>
+        <li><a href="../../coach/">AI Coach</a></li>
+        <li><a href="../../junior-coaching.html">Junior Coaching</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">Middlegame · Tactics</p>
+      <h1>Decoy and deflection</h1>
+      <p class="lead">Two tactics that work by moving your opponent's pieces for them. A decoy drags an enemy piece onto a square where something bad happens to it: a fork, a pin, a mate. A deflection drags a piece away from the job it was doing: guarding the back rank, protecting a queen, stopping a pawn. Both usually start with a sacrifice, and both are much easier to find once you know what to ask. This page covers decoys of the king and the queen, decoys into mate, and the three most common deflections.</p>
+      <ul class="tags" aria-label="Page details">
+        <li>Tactics</li>
+        <li>Club level</li>
+        <li>6 model positions</li>
+        <li>10 to solve</li>
+      </ul>
+    </div>
+
+    <section id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Overview</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>What a decoy is</h3>
+          <p>You offer something, usually with check, on a square where an enemy piece has to take it. The piece is now standing exactly where you wanted it: the king on a square where a knight forks it, the queen on a square where she can be attacked with gain of time, a rook on the one square that blocks its own king. What matters in a <strong>decoy</strong> is the square the piece is pulled <strong>to</strong>.</p>
+        </div>
+        <div class="card">
+          <h3>What a deflection is</h3>
+          <p>An enemy piece is doing a job: it guards the back rank, it protects another piece, it blocks a passed pawn. You attack it, or give it something to capture, so that it has to leave. What matters in a <strong>deflection</strong> is the square or the duty the piece is pulled <strong>from</strong>. Very often one move does both things at once, and the name matters less than the idea.</p>
+        </div>
+        <div class="card">
+          <h3>How to spot one</h3>
+          <ul>
+            <li>Find the tactic that nearly works: a fork, a mate or a capture that fails because of one enemy piece.</li>
+            <li>Ask what that piece is doing. If it is the only guard of a square or a piece, it is a target.</li>
+            <li>Ask where you would like the enemy king or queen to stand, and whether a sacrifice can put it there.</li>
+            <li>Look at checks and captures first. They have to be answered, so they move pieces by force.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>How to avoid one</h3>
+          <ul>
+            <li>Be suspicious of anything offered for nothing. Before you take, ask what your piece stops guarding.</li>
+            <li>Do not leave one piece with two jobs, or with the only guard of something important.</li>
+            <li>Give your king an escape square. Most deflections end on the back rank.</li>
+            <li>If you must decline the offer, look for a move that keeps the guard and makes a threat of your own.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="learn" aria-labelledby="learn-h">
+      <h2 id="learn-h">Learn: decoy and deflection</h2>
+      <p class="small">Pick an idea, then step through the moves with Next. Each board shows one model position.</p>
+      <ul class="line-picker" id="learnTabs" aria-label="Decoy and deflection ideas"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="learnBoard" class="board" role="grid" aria-label="Model position board"></div>
+        </div>
+        <div class="panel">
+          <h3 id="learnTitle"></h3>
+          <p class="small" id="learnFrom"></p>
+          <div class="feedback" id="learnText" role="status" aria-live="polite"></div>
+          <div class="movelist" id="learnMoves" aria-label="Moves shown so far"></div>
+          <div class="controls">
+            <button class="btn" id="learnPrev" type="button" aria-label="Previous move">← Prev</button>
+            <button class="btn primary" id="learnNext" type="button" aria-label="Next move">Next →</button>
+            <button class="btn" id="learnFlip" type="button" aria-label="Flip the board">Flip board</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="train" aria-labelledby="train-h">
+      <h2 id="train-h">Train: find the decoy or the deflection</h2>
+      <p class="small">Ten positions. Play the move on the board: click a piece and then its square, or drag it. If the solution is more than one move, the reply is played for you. Every position was checked with Stockfish.</p>
+      <ul class="line-picker pos-picker" id="posPicker" aria-label="Choose a position"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="trainBoard" class="board" role="grid" aria-label="Training board"></div>
+        </div>
+        <div class="panel">
+          <h3 id="trainTitle"></h3>
+          <p class="small" id="trainFrom"></p>
+          <p id="trainPrompt"></p>
+          <div class="feedback" id="trainFeedback" role="status" aria-live="polite"></div>
+          <div class="movelist" id="trainMoves" aria-label="Moves played so far"></div>
+          <div class="controls">
+            <button class="btn" id="hintBtn" type="button" aria-label="Show a hint">Hint</button>
+            <button class="btn" id="solveBtn" type="button" aria-label="Show the solution">Show solution</button>
+            <button class="btn" id="retryBtn" type="button" aria-label="Try this position again">Retry</button>
+            <button class="btn" id="flipBtn" type="button" aria-label="Flip the board">Flip board</button>
+            <button class="btn primary" id="nextPosBtn" type="button" aria-label="Go to the next position">Next position</button>
+          </div>
+          <p class="small score" id="trainStats" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" aria-labelledby="quiz-h">
+      <h2 id="quiz-h">Quick quiz</h2>
+      <div class="card quiz-card">
+        <h3 id="quizTitle"></h3>
+        <p id="quizPrompt"></p>
+        <ul class="opts" id="quizOpts" aria-label="Answers"></ul>
+        <div class="feedback" id="quizFeedback" role="status" aria-live="polite"></div>
+        <div class="controls">
+          <button class="btn primary" id="quizNext" type="button">Next question</button>
+          <button class="btn" id="quizRestart" type="button" aria-label="Start the quiz again">Restart quiz</button>
+        </div>
+        <p class="small score" id="quizScore" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="next" aria-labelledby="next-h">
+      <h2 id="next-h">Keep going</h2>
+      <p>Set up any position from this page on the Analysis Board and try the other moves for yourself. Decoys and deflections are rarely the whole combination: they are the first move that makes a fork, a pin, a skewer or a mate possible, so the pattern pages below are the natural next step.</p>
+      <div class="links">
+        <a href="../../analysis-board.html">Analysis Board →</a>
+        <a class="alt" href="../">Middlegame hub →</a>
+        <a class="alt" href="../forks/">Forks →</a>
+        <a class="alt" href="../pins/">Pins →</a>
+        <a class="alt" href="../skewers-and-x-rays/">Skewers and X-rays →</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">ELLIS KNOWLEDGE STUDIO · CHESS · DECOY AND DEFLECTION</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var REPLY_DELAY = (typeof window.EKS_REPLY_DELAY === 'number') ? window.EKS_REPLY_DELAY : 450;
+  var FILES = 'abcdefgh';
+  var GLYPH = { w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' },
+                b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' } };
+  var NAME = { k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' };
+
+  /* ---------- Positions (every FEN and move checked with chess.js; Train positions checked with Stockfish 19 at depth 20) ----------
+     set: 'learn' (model positions, one per tab) or 'train' (find the move).
+     pre: the opening moves that reach the FEN, where the position comes from a real line.
+     sol: the moves in SAN, starting with the side to move. In Train the user plays moves 1, 3, 5... and the replies are automatic. */
+  var POSITIONS = [
+    {"id": "learn-decoy-king", "set": "learn", "tab": "Decoy: the king", "title": "Decoying the king onto a fork", "from": "A well-known trap in the Modern Defence: 1.e4 d6 2.d4 Nd7 3.Bc4 g6 4.Nf3 Bg7?", "pre": "e4 d6 d4 Nd7 Bc4 g6 Nf3 Bg7", "fen": "r1bqk1nr/pppnppbp/3p2p1/8/2BPP3/5N2/PPP2PPP/RNBQK2R w KQkq - 2 5", "sol": ["Bxf7+", "Kxf7", "Ng5+", "Ke8", "Ne6"], "notes": ["Black has developed naturally, but the knight on d7 takes away the queen's only way out, and the e6 square is guarded by nothing except the pawn on f7. White would love to land a knight on e6. The king has to be moved first.", "The bishop gives itself up on f7. A decoy is a sacrifice that drags an enemy piece onto a bad square. Here the piece is the king and the bad square is f7.", "Black takes. Declining with the king on f8 is no better: the knight comes to g5 anyway and e6 falls.", "Now the knight arrives with check, so Black has no time to cover e6.", "The other squares are worse. On f8 the king walks into a knight fork on e6, and on f6 it is mated at once by the queen on f3.", "The queen is trapped on her own back rank: c7, e7 and d7 are all taken by her own men. White wins the queen for two minor pieces. The bishop sacrifice did nothing except put the king on f7, and that was enough."]},
+    {"id": "learn-decoy-queen", "set": "learn", "tab": "Decoy: the queen", "title": "Decoying the queen onto a fork", "from": "Composed position. White to move.", "fen": "r1b1kbnr/ppp2ppp/2qp4/3Np3/4P3/8/PPP1BPPP/R1BQ1RK1 w kq - 0 1", "sol": ["Bb5", "Qxb5", "Nxc7+", "Kd8", "Nxb5"], "notes": ["Black's queen has come out early to c6, where she attacks the pawns on e4 and c2. White's knight on d5 is looking at c7. A check there would fork the king and the rook on a8, but the queen guards the square.", "The bishop pins the queen against the king, on a square where she can simply take it. That is the point: b5 is exactly the square White wants her on.", "Black takes the bishop. Anything else loses the queen for a bishop straight away, because she cannot leave the diagonal.", "Now the queen no longer guards c7, and from c7 the knight attacks the king, the queen on b5 and the rook on a8 all at once.", "The king must move out of check.", "White has given a bishop and won a queen and a pawn. Notice the two jobs the sacrifice did: it pulled the queen away from c7 and it put her on a square the knight could reach. Decoy and deflection often come in the same move."]},
+    {"id": "learn-decoy-mate", "set": "learn", "tab": "Decoy: into mate", "title": "Decoying the king into a double check", "from": "Composed position, modelled on the finish of Réti – Tartakower, Vienna 1910. White to move.", "fen": "rnb1kbnr/pp2pppp/2p5/7q/8/3Q1N2/PPPB1PPP/2KR1B1R w kq - 0 1", "sol": ["Qd8+", "Kxd8", "Ba5+", "Ke8", "Rd8#"], "notes": ["Black's king is still in the middle and the d-file is open. White has a queen, a bishop and a rook lined up on it. If the bishop on d2 moves, the rook behind it gives check, but for the moment the king is not on the d-file.", "So White puts it there. The queen is sacrificed on d8, where only the king can take it.", "Forced. The king has been decoyed onto the d-file, in front of the loaded gun.", "The bishop moves away with check and uncovers a check from the rook at the same time. Against a double check the king has to move: nothing can be captured or blocked.", "The only square. c7 is covered by the bishop and d7 by the rook.", "Mate. The rook is protected by the bishop on a5, and the king is boxed in by its own pieces. White gave up the queen purely to put the king on d8 for one move."]},
+    {"id": "learn-deflect-backrank", "set": "learn", "tab": "Deflection: the back rank", "title": "Deflecting the back-rank guard", "from": "Bernstein – Capablanca, Moscow 1914, after 29.Rxc3. Black to move.", "pre": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bg5 O-O e3 Nbd7 Rc1 b6 cxd5 exd5 Qa4 Bb7 Ba6 Bxa6 Qxa6 c5 Bxf6 Nxf6 dxc5 bxc5 O-O Qb6 Qe2 c4 Rfd1 Rfd8 Nd4 Bb4 b3 Rac8 bxc4 dxc4 Rc2 Bxc3 Rxc3 Nd5 Rc2 c3 Rdc1 Rc5 Nb3 Rc6 Nd4 Rc7 Nb5 Rc5 Nxc3 Nxc3 Rxc3 Rxc3 Rxc3", "fen": "3r2k1/p4ppp/1q6/8/8/2R1P3/P3QPPP/6K1 b - - 0 29", "sol": ["Qb2", "Qxb2", "Rd1#"], "notes": ["White has just won a pawn on c3 and expected to be safe. But his king has no escape square, and the only piece that guards d1 is the queen on e2. A deflection is a move that drags a defender away from its job. Which move attacks that queen?", "Capablanca's famous reply. The queen attacks the queen on e2 and the rook on c3 at the same time, and she stands on a square where she can be taken.", "If White takes, the queen has left the guard of d1.", "Mate on the back rank. In the game Bernstein resigned after 29...Qb2, because nothing else helps either: 30.Qe1 Qxc3! 31.Qxc3 Rd1+ and mate next move, or 30.Rc2 Qb1+ 31.Qf1 Qxc2, and Black is a rook up. Capablanca also avoided a trap: 29...Qb1+ 30.Qf1 Rd1? would lose to 31.Rc8+, when it is Black who is weak on the back rank."]},
+    {"id": "learn-deflect-guard", "set": "learn", "tab": "Deflection: a piece's guard", "title": "Deflecting the only defender of a piece", "from": "A trap in the Smith-Morra Gambit: 1.e4 c5 2.d4 cxd4 3.c3 dxc3 4.Nxc3 d6 5.Bc4 Nf6 6.e5 dxe5?", "pre": "e4 c5 d4 cxd4 c3 dxc3 Nxc3 d6 Bc4 Nf6 e5 dxe5", "fen": "rnbqkb1r/pp2pppp/5n2/4p3/2B5/2N5/PP3PPP/R1BQK1NR w KQkq - 0 7", "sol": ["Bxf7+", "Kxf7", "Qxd8"], "notes": ["Black has just taken a pawn on e5 and opened the d-file. The two queens now face each other. White's queen is protected by the king and the knight. Black's queen is protected by the king and by nothing else.", "The bishop check drags the king away from the queen. Taking the queens off first would be a mistake: after 7.Qxd8+ Kxd8 the chance has gone.", "The king has no choice: d7 is covered by White's queen, so it must capture.", "The queen falls. White has won a queen for a bishop. When one piece is the only guard of another, look for a check or a threat that forces it to leave. A check is best, because it cannot be ignored."]},
+    {"id": "learn-deflect-pawn", "set": "learn", "tab": "Deflection: the blockader", "title": "Deflecting the piece that stops a pawn", "from": "Composed ending. White to move.", "fen": "3r2k1/3P1ppp/p7/8/8/2b3P1/5PKP/4R3 w - - 0 1", "sol": ["Re8+", "Rxe8", "dxe8=Q#"], "notes": ["White is a bishop down and the rook on e1 is attacked. The pawn on d7 is one step from queening, but Black's rook sits on the queening square. The rook has one job, and it can be made to leave.", "The rook check cannot be ignored. Black's king has no move, so the rook on d8 must capture.", "The blockader has been dragged from d8 to e8.", "The pawn takes the rook, becomes a queen and gives mate. A piece that stands in front of a passed pawn is a natural target for a deflection, because it cannot do anything else without letting the pawn through."]},
+    {"id": "train-bh6", "set": "train", "kind": "Deflection", "from": "Composed position. White to move.", "fen": "4rk2/pp3p1p/2p3p1/n7/8/2N5/PPP2PPP/2B1R1K1 w - - 0 1", "sol": ["Bh6+", "Kg8", "Rxe8#"], "prompt": "White to move. The rook on e8 is protected only by the king. Drive the king away.", "hint": "Find the check the king cannot answer by staying next to its rook.", "explain": "1.Bh6+! The king has one square, g8, and from there it no longer protects the rook: 2.Rxe8 is mate. Taking on e8 at once only exchanges rooks."},
+    {"id": "train-rc8", "set": "train", "kind": "Decoy", "from": "Composed position. White to move.", "fen": "6k1/pp1q1ppp/8/1n1N4/8/1P2B2P/P4PP1/2R3K1 w - - 0 1", "sol": ["Rc8+", "Qxc8", "Ne7+", "Kf8", "Nxc8"], "prompt": "White to move. Your knight would fork king and queen from e7, if only the queen stood on the right square. Put her there.", "hint": "From e7 the knight attacks g8 and c8.", "explain": "1.Rc8+! Black has to take with the queen, because blocking on d8 or e8 allows mate. Then 2.Ne7+ forks the king and the queen, and 3.Nxc8 leaves White a piece up. The rook was given up only to put the queen on c8."},
+    {"id": "train-qxf7", "set": "train", "kind": "Deflection", "from": "Composed position. White to move.", "fen": "5rk1/pp3ppp/8/q7/2B5/5Q2/PPr2PPP/4R1K1 w - - 0 1", "sol": ["Qxf7+", "Rxf7", "Re8#"], "prompt": "White to move. Black threatens your rook on e1 and your bishop on c4. The rook on f8 is the only guard of Black's back rank. Mate in two.", "hint": "Make the rook on f8 capture something, on a square where your bishop pins it.", "explain": "1.Qxf7+! Rxf7 2.Re8 mate. The rook has been dragged off the back rank, and on f7 it is pinned by the bishop on c4, so it cannot come back to block. If the king goes to h8 instead, 2.Qxf8 is mate."},
+    {"id": "train-rh8", "set": "train", "kind": "Decoy", "from": "Composed position with the kings on opposite wings. White to move.", "fen": "4r1k1/pp3pp1/2nq4/6N1/8/5P2/PPPB2P1/1KR4R w - - 0 1", "sol": ["Rh8+", "Kxh8", "Nxf7+", "Kg8", "Nxd6"], "prompt": "White to move. The h-file is open and your knight is close to the king. Win the queen.", "hint": "From f7 your knight would attack d6 and h8.", "explain": "1.Rh8+! Kxh8 2.Nxf7+ and 3.Nxd6. The rook sacrifice put the king on h8, the one square where the knight check on f7 also hits the queen. White ends up a piece ahead, and the knight on d6 attacks the rook on e8 as well."},
+    {"id": "train-bxh7", "set": "train", "kind": "Deflection", "from": "Composed position. White to move.", "fen": "r1b2rk1/ppq2ppp/2n1p3/8/1Q6/3B1N2/PPP2PPP/R4RK1 w - - 0 1", "sol": ["Bxh7+", "Kxh7", "Qxf8"], "prompt": "White to move. Your queen is attacked by the knight, but she is also looking at the rook on f8. Who defends that rook?", "hint": "Only the king protects f8. Find a check that pulls it away.", "explain": "1.Bxh7+! Kxh7 2.Qxf8. The king was the rook's only defender, and the bishop check dragged it away. White wins a rook and a pawn for the bishop, and Black's king has lost its cover. Taking on f8 first would simply lose the queen."},
+    {"id": "train-anastasia", "set": "train", "kind": "Decoy", "from": "Composed position. White to move.", "fen": "r4r1k/pb2Nppp/1q2p3/2p4Q/8/4R3/PPP2PPP/R5K1 w - - 0 1", "sol": ["Qxh7+", "Kxh7", "Rh3#"], "prompt": "White to move. Your knight on e7 takes g8 and g6 away from the king. Mate in two.", "hint": "If the king stood on h7, a rook check on the h-file would be mate.", "explain": "1.Qxh7+! Kxh7 2.Rh3 mate. The queen sacrifice pulls the king onto h7, where the knight covers g8 and g6 and its own pawn blocks g7. This pattern is known as Anastasia's mate."},
+    {"id": "train-rc1", "set": "train", "kind": "Deflection", "from": "Composed ending. Black to move.", "fen": "2r5/5pk1/6p1/7p/3N3P/6P1/1p3P2/1R4K1 b - - 0 1", "sol": ["Rc1+", "Rxc1", "bxc1=Q+"], "prompt": "Black to move. Your pawn on b2 is stopped by the rook on b1, and the knight is coming to round it up. Get the pawn through.", "hint": "Attack the blockading rook with a check.", "explain": "1...Rc1+! The rook on b1 is the only thing that stops the pawn. If it takes, 2...bxc1=Q+ makes a queen with check. If the king steps aside instead, Black takes the rook on b1 and still gets a queen."},
+    {"id": "train-smothered", "set": "train", "kind": "Decoy", "from": "Composed position. White to move.", "fen": "r4r1k/pp4pp/1q5N/8/2Q5/8/PP3PPP/4R1K1 w - - 0 1", "sol": ["Qg8+", "Rxg8", "Nf7#"], "prompt": "White to move. Black's king is in the corner behind its pawns. Mate in two.", "hint": "Your knight can give check on f7. Which black piece would you like to see on g8?", "explain": "1.Qg8+! Rxg8 2.Nf7 mate. The king cannot take the queen, because the knight on h6 protects her, so the rook must. That rook now blocks the king's last square and has stopped guarding f7. This is the smothered mate, and the queen sacrifice that sets it up is a decoy."},
+    {"id": "train-rd8", "set": "train", "kind": "Deflection", "from": "Composed ending. White to move.", "fen": "4r3/4P1pk/p6p/1pn5/7B/P5P1/6KP/3R4 w - - 0 1", "sol": ["Rd8", "Rxe7", "Bxe7"], "prompt": "White to move. Your pawn on e7 is blockaded by the rook on e8. Win material.", "hint": "Attack the blockader with a piece it cannot afford to take.", "explain": "1.Rd8! The rook on e8 is attacked and cannot stay. If it takes on d8, the pawn takes back and becomes a queen. Black's best is to give the rook up for the pawn with 1...Rxe7 2.Bxe7, which leaves White a rook ahead."},
+    {"id": "train-qb7", "set": "train", "kind": "Deflection", "from": "Composed position. The idea is the one from Bernstein – Capablanca on the Learn board, with colours reversed.", "fen": "6k1/p3qppp/2r1p3/8/8/1Q6/P4PPP/3R2K1 w - - 0 1", "sol": ["Qb7"], "prompt": "White to move. Black's queen is the only guard of d8, and the rook on c6 is loose. Find the move that attacks both.", "hint": "Put your queen on a square where she can be taken, and ask what the black queen stops guarding if she does.", "explain": "1.Qb7! attacks the queen and the rook. If 1...Qxb7, then 2.Rd8 is mate. If the queen keeps an eye on d8 with 1...Qf8 or 1...Qe8, then 2.Qxc6 wins the rook (after 1...Qe8 2.Qxc6 Qxc6 there is 3.Rd8+ and mate). And 1...Rc1 is met by 2.Qb8+! (not 2.Qxe7?? Rxd1 mate). White wins at least a rook."}
+  ];
+
+  var QUIZ = [
+    {"q": "What is the difference between a decoy and a deflection?", "opts": ["A decoy drags an enemy piece onto a bad square. A deflection drags it away from a square or a job it was doing", "A decoy is a sacrifice and a deflection never is", "A decoy is aimed at the king and a deflection at the queen"], "answer": 0, "explain": "With a decoy you care about where the piece ends up. With a deflection you care about what it has left behind. One move can do both, and either can be aimed at any piece."},
+    {"q": "Black's king on e8 is the only defender of the queen on d8. White's queen on d1 attacks her down the open d-file, and White's bishop can capture on f7 with check. What is the idea?", "opts": ["Exchange queens on d8 and then take on f7", "Bxf7+: the king must take, and then the queen on d8 falls", "Nothing: a bishop is worth more than a pawn"], "answer": 1, "explain": "The check deflects the king from the defence of its queen. Exchanging queens first throws the chance away."},
+    {"q": "Why are checks and captures the best moves for a decoy or a deflection?", "opts": ["Because they look impressive", "Because they always win material by themselves", "Because the opponent has to answer them, so the piece cannot just stay where it is"], "answer": 2, "explain": "A quiet offer can often be declined. A check has to be answered, and a capture usually has to be recaptured, so the enemy piece is forced to go where you want it."},
+    {"q": "You have a pawn on the seventh rank, and the only thing stopping it is an enemy rook on the queening square. What should you look for?", "opts": ["A way to attack that rook with check or with a piece it cannot safely take, so that it has to leave", "A way to defend your pawn a second time", "A way to exchange your pawn for a knight"], "answer": 0, "explain": "The blockader has a job it cannot leave. Attack it so that it has to move or capture somewhere else, and the pawn goes through."},
+    {"q": "Your queen is the only piece that guards your back rank, and your opponent offers a queen for her on an unprotected square. What do you do?", "opts": ["Take it: a free queen is a free queen", "Work out what your queen stops guarding if she captures, before you touch anything", "Resign"], "answer": 1, "explain": "A piece offered for nothing is usually a deflection. Ask what job your piece is doing now and whether it can still do it from the new square. If it cannot, look for a move that keeps the guard, or make an escape square for the king."}
+  ];
+
+  /* ---------- Board component ---------- */
+  function Board(el, opts) {
+    this.el = el;
+    this.orientation = 'w';
+    this.game = null;
+    this.selected = null;
+    this.last = null;
+    this.hint = null;
+    this.interactive = false;
+    this.onMove = opts.onMove || null;
+    this.squares = {};
+    this.build();
+    this.initDrag();
+  }
+  Board.prototype.build = function () {
+    var self = this, r, f, sq, btn;
+    this.el.innerHTML = '';
+    this.squares = {};
+    for (r = 0; r < 8; r++) {
+      for (f = 0; f < 8; f++) {
+        var file = this.orientation === 'w' ? f : 7 - f;
+        var rank = this.orientation === 'w' ? 8 - r : r + 1;
+        sq = FILES.charAt(file) + rank;
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sq ' + (((file + rank) % 2 === 0) ? 'light' : 'dark');
+        btn.setAttribute('data-sq', sq);
+        btn.setAttribute('role', 'gridcell');
+        btn.tabIndex = (r === 7 && f === 0) ? 0 : -1;
+        btn.addEventListener('click', (function (s) { return function () { self.clickSquare(s); }; })(sq));
+        btn.addEventListener('keydown', (function (s) { return function (e) { self.keyNav(e, s); }; })(sq));
+        this.el.appendChild(btn);
+        this.squares[sq] = btn;
+      }
+    }
+  };
+  Board.prototype.initDrag = function () {
+    var self = this, drag = null;
+    function sqAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      while (el && el !== self.el && !(el.getAttribute && el.getAttribute('data-sq'))) el = el.parentNode;
+      return (el && el !== self.el) ? el.getAttribute('data-sq') : null;
+    }
+    this.el.addEventListener('pointerdown', function (e) {
+      if (!self.interactive || !self.game || e.button !== 0) return;
+      var sq = sqAt(e.clientX, e.clientY);
+      if (!sq) return;
+      var p = self.game.get(sq);
+      if (!p || p.color !== self.game.turn()) return;
+      drag = { from: sq, x: e.clientX, y: e.clientY, ghost: null, moved: false };
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (!drag.moved) {
+        if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return;
+        drag.moved = true;
+        self.selected = drag.from;
+        self.render();
+        var src = self.squares[drag.from], pc = src.querySelector('.pc');
+        var g = document.createElement('div');
+        g.className = 'drag-ghost';
+        g.innerHTML = pc.outerHTML;
+        g.style.fontSize = window.getComputedStyle(src).fontSize;
+        document.body.appendChild(g);
+        drag.ghost = g;
+        pc.style.opacity = '0.25';
+      }
+      e.preventDefault();
+      drag.ghost.style.left = e.clientX + 'px';
+      drag.ghost.style.top = e.clientY + 'px';
+    }, { passive: false });
+    function end(e) {
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      if (!d.moved) return;
+      if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+      var swallow = function (ev) { ev.stopPropagation(); self.el.removeEventListener('click', swallow, true); };
+      self.el.addEventListener('click', swallow, true);
+      setTimeout(function () { self.el.removeEventListener('click', swallow, true); }, 0);
+      var to = e.type === 'pointerup' ? sqAt(e.clientX, e.clientY) : null;
+      var ok = false, legal, i;
+      if (to && to !== d.from) {
+        legal = self.game.moves({ square: d.from, verbose: true });
+        for (i = 0; i < legal.length; i++) if (legal[i].to === to) ok = true;
+      }
+      self.selected = null;
+      self.render();
+      if (ok && self.onMove) self.onMove(d.from, to);
+    }
+    document.addEventListener('pointerup', end);
+    document.addEventListener('pointercancel', end);
+  };
+  Board.prototype.keyNav = function (e, sq) {
+    var dx = 0, dy = 0;
+    if (e.key === 'ArrowLeft') dx = -1; else if (e.key === 'ArrowRight') dx = 1;
+    else if (e.key === 'ArrowUp') dy = 1; else if (e.key === 'ArrowDown') dy = -1;
+    else return;
+    e.preventDefault();
+    if (this.orientation === 'b') { dx = -dx; dy = -dy; }
+    var f = FILES.indexOf(sq.charAt(0)) + dx, r = parseInt(sq.charAt(1), 10) + dy;
+    if (f < 0 || f > 7 || r < 1 || r > 8) return;
+    var next = this.squares[FILES.charAt(f) + r];
+    var k;
+    for (k in this.squares) { if (this.squares.hasOwnProperty(k)) this.squares[k].tabIndex = -1; }
+    next.tabIndex = 0;
+    next.focus();
+  };
+  Board.prototype.flip = function () {
+    this.orientation = this.orientation === 'w' ? 'b' : 'w';
+    this.build();
+    this.render();
+  };
+  Board.prototype.set = function (game, last) {
+    this.game = game;
+    this.last = last || null;
+    this.selected = null;
+    this.hint = null;
+    this.render();
+  };
+  Board.prototype.render = function () {
+    if (!this.game) return;
+    var targets = {}, k, i, moves;
+    if (this.selected) {
+      moves = this.game.moves({ square: this.selected, verbose: true });
+      for (i = 0; i < moves.length; i++) targets[moves[i].to] = true;
+    }
+    for (k in this.squares) {
+      if (!this.squares.hasOwnProperty(k)) continue;
+      var btn = this.squares[k];
+      var p = this.game.get(k);
+      var cls = btn.className.split(' ').slice(0, 2).join(' ');
+      if (this.last && (this.last.from === k || this.last.to === k)) cls += ' last';
+      if (this.selected === k) cls += ' sel';
+      if (this.hint && this.hint.indexOf(k) !== -1) cls += ' hint';
+      if (targets[k]) cls += ' target' + (p ? ' occ' : '');
+      btn.className = cls;
+      var html = '';
+      if (p) html += '<span class="pc ' + p.color + '" aria-hidden="true">' + GLYPH[p.color][p.type] + '</span>';
+      var file = k.charAt(0), rank = k.charAt(1);
+      var bottomRank = this.orientation === 'w' ? '1' : '8';
+      var leftFile = this.orientation === 'w' ? 'a' : 'h';
+      if (rank === bottomRank) html += '<span class="co f" aria-hidden="true">' + file + '</span>';
+      if (file === leftFile) html += '<span class="co r" aria-hidden="true">' + rank + '</span>';
+      btn.innerHTML = html;
+      btn.setAttribute('aria-label', k + (p ? ', ' + (p.color === 'w' ? 'white ' : 'black ') + NAME[p.type] : ', empty') + (targets[k] ? ', legal move' : ''));
+    }
+  };
+  Board.prototype.clickSquare = function (sq) {
+    if (!this.interactive || !this.game) return;
+    var p = this.game.get(sq);
+    if (this.selected) {
+      if (sq === this.selected) { this.selected = null; this.render(); return; }
+      var legal = this.game.moves({ square: this.selected, verbose: true });
+      var i, found = null;
+      for (i = 0; i < legal.length; i++) if (legal[i].to === sq) { found = legal[i]; break; }
+      if (found) {
+        var from = this.selected;
+        this.selected = null;
+        if (this.onMove) this.onMove(from, sq);
+        return;
+      }
+    }
+    if (p && p.color === this.game.turn()) { this.selected = sq; } else { this.selected = null; }
+    this.render();
+  };
+
+  function sanFor(game, from, to) {
+    var t = new Chess(game.fen());
+    var m = t.move({ from: from, to: to, promotion: 'q' });
+    return m ? m.san : null;
+  }
+  function setFb(el, text, kind) {
+    el.className = 'feedback' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+  }
+
+  function byId(id) { return document.getElementById(id); }
+  function listFor(set) { var out = [], i; for (i = 0; i < POSITIONS.length; i++) if (POSITIONS[i].set === set) out.push(POSITIONS[i]); return out; }
+  var LEARN = listFor('learn'), TRAIN = listFor('train');
+  function sideOf(fen) { return fen.split(' ')[1]; }
+  function sideName(c) { return c === 'w' ? 'White' : 'Black'; }
+  /* Numbered move text starting from any position, e.g. "5...d5 6.Bd3". */
+  function numbered(fen, list, upto, highlightIndex) {
+    var parts = fen.split(' '), black = parts[1] === 'b', n = parseInt(parts[5], 10) || 1, out = [], i;
+    for (i = 0; i < upto; i++) {
+      var txt = (black ? (i === 0 ? n + '...' : '') : n + '.') + list[i];
+      if (i === highlightIndex) txt = '<span class="cur">' + txt + '</span>';
+      out.push(txt);
+      if (black) n++;
+      black = !black;
+    }
+    return out.join(' ');
+  }
+  function orient(board, color) {
+    if (board.orientation !== color) { board.orientation = color; board.build(); }
+  }
+
+  /* ---------- Learn ---------- */
+  var L = { idx: 0, step: 0, game: null };
+  var learnBoard = new Board(byId('learnBoard'), {});
+  function buildLearnTabs() {
+    var ul = byId('learnTabs'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < LEARN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.textContent = LEARN[i].tab;
+      b.setAttribute('aria-pressed', L.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Show the model position: ' + LEARN[i].tab);
+      b.addEventListener('click', (function (n) { return function () { showLearn(n, true); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function renderLearn() {
+    var item = LEARN[L.idx], g = new Chess(item.fen), last = null, i;
+    for (i = 0; i < L.step; i++) last = g.move(item.sol[i]);
+    L.game = g;
+    learnBoard.set(g, last);
+    byId('learnTitle').textContent = item.title;
+    byId('learnFrom').textContent = item.from;
+    setFb(byId('learnText'), item.notes[L.step], L.step === item.sol.length ? 'good' : '');
+    byId('learnMoves').innerHTML = numbered(item.fen, item.sol, L.step, L.step - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' to move</span>';
+    byId('learnPrev').disabled = L.step === 0;
+    byId('learnNext').disabled = L.step >= item.sol.length;
+  }
+  function showLearn(n, focus) {
+    L.idx = n;
+    L.step = 0;
+    orient(learnBoard, sideOf(LEARN[n].fen));
+    buildLearnTabs();
+    renderLearn();
+    if (focus) { var pressed = document.querySelector('#learnTabs button[aria-pressed="true"]'); if (pressed) pressed.focus(); }
+  }
+  byId('learnPrev').addEventListener('click', function () { if (L.step > 0) { L.step--; renderLearn(); } });
+  byId('learnNext').addEventListener('click', function () { if (L.step < LEARN[L.idx].sol.length) { L.step++; renderLearn(); } });
+  byId('learnFlip').addEventListener('click', function () { learnBoard.flip(); });
+
+  /* ---------- Train: find the move ---------- */
+  var T = { idx: 0, ply: 0, game: null, mistakes: 0, hintStage: 0, busy: false, finished: false, solved: {}, shown: {}, timer: null };
+  var trainBoard = new Board(byId('trainBoard'), { onMove: trainMove });
+  var trainFb = byId('trainFeedback');
+  function buildPosPicker() {
+    var ul = byId('posPicker'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < TRAIN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn' + (T.solved[TRAIN[i].id] ? ' done' : '');
+      b.textContent = String(i + 1);
+      b.setAttribute('aria-pressed', T.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Position ' + (i + 1) + (T.solved[TRAIN[i].id] ? ' (solved)' : ''));
+      b.addEventListener('click', (function (n) { return function () { startPos(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function updateTrainUI() {
+    var item = TRAIN[T.idx], count = 0, i;
+    byId('trainMoves').innerHTML = numbered(item.fen, item.sol, T.ply, T.ply - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' to move</span>';
+    for (i = 0; i < TRAIN.length; i++) if (T.solved[TRAIN[i].id]) count++;
+    byId('trainStats').textContent = 'Solved: ' + count + ' / ' + TRAIN.length + ' · Wrong tries here: ' + T.mistakes;
+  }
+  function startPos(n) {
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[n];
+    T.idx = n;
+    T.ply = 0;
+    T.mistakes = 0;
+    T.hintStage = 0;
+    T.busy = false;
+    T.finished = false;
+    T.game = new Chess(item.fen);
+    orient(trainBoard, sideOf(item.fen));
+    trainBoard.interactive = true;
+    trainBoard.set(T.game, null);
+    byId('trainTitle').textContent = 'Position ' + (n + 1) + ' of ' + TRAIN.length;
+    byId('trainFrom').textContent = item.from;
+    byId('trainPrompt').textContent = item.prompt;
+    setFb(trainFb, 'Your move as ' + sideName(sideOf(item.fen)) + '.', '');
+    buildPosPicker();
+    updateTrainUI();
+  }
+  function finishPos(shown) {
+    var item = TRAIN[T.idx];
+    T.finished = true;
+    T.busy = false;
+    trainBoard.interactive = false;
+    if (shown) { T.shown[item.id] = true; } else if (!T.shown[item.id]) { T.solved[item.id] = true; }
+    setFb(trainFb, (shown ? 'Solution: ' : (T.mistakes ? 'Solved. ' : 'Solved first time. ')) + item.explain, 'good');
+    buildPosPicker();
+    updateTrainUI();
+  }
+  function trainMove(from, to) {
+    if (T.busy || T.finished) return;
+    var item = TRAIN[T.idx], expected = item.sol[T.ply], san = sanFor(T.game, from, to);
+    if (san === expected) {
+      var m = T.game.move(expected);
+      T.ply++;
+      T.hintStage = 0;
+      trainBoard.set(T.game, m);
+      updateTrainUI();
+      if (T.ply >= item.sol.length) { finishPos(false); return; }
+      setFb(trainFb, 'Correct. ' + sideName(T.game.turn()) + ' replies…', 'good');
+      T.busy = true;
+      var doReply = function () {
+        T.timer = null;
+        var r = T.game.move(item.sol[T.ply]);
+        T.ply++;
+        T.busy = false;
+        trainBoard.set(T.game, r);
+        updateTrainUI();
+        if (T.ply >= item.sol.length) { finishPos(false); return; }
+        setFb(trainFb, sideName(r.color) + ' played ' + r.san + '. Now finish it off.', '');
+      };
+      if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
+    } else {
+      T.mistakes++;
+      trainBoard.set(T.game, trainBoard.last);
+      setFb(trainFb, (san || 'That move') + ' is not the move here. Try again, or press Hint.', 'bad');
+      updateTrainUI();
+    }
+  }
+  byId('hintBtn').addEventListener('click', function () {
+    if (T.busy || T.finished) return;
+    var item = TRAIN[T.idx], t = new Chess(T.game.fen()), m = t.move(item.sol[T.ply]);
+    if (T.hintStage === 0) {
+      setFb(trainFb, 'Hint: ' + (T.ply === 0 ? item.hint : 'Carry on: the piece has gone where you wanted it. Finish the combination.'), '');
+      T.hintStage = 1;
+    } else {
+      trainBoard.hint = [m.from];
+      trainBoard.render();
+      setFb(trainFb, 'Hint: move the ' + NAME[m.piece] + ' on ' + m.from + '.', '');
+    }
+  });
+  byId('solveBtn').addEventListener('click', function () {
+    if (T.finished) return;
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[T.idx], last = trainBoard.last;
+    while (T.ply < item.sol.length) { last = T.game.move(item.sol[T.ply]); T.ply++; }
+    trainBoard.set(T.game, last);
+    finishPos(true);
+  });
+  byId('retryBtn').addEventListener('click', function () { startPos(T.idx); });
+  byId('flipBtn').addEventListener('click', function () { trainBoard.flip(); });
+  byId('nextPosBtn').addEventListener('click', function () { startPos((T.idx + 1) % TRAIN.length); });
+
+  /* ---------- Quiz (multiple choice) ---------- */
+  var Q = { i: 0, score: 0, answered: 0, locked: false };
+  var quizFb = byId('quizFeedback');
+  function updateScore() { byId('quizScore').textContent = 'Score: ' + Q.score + ' / ' + Q.answered; }
+  function loadQuestion() {
+    var item = QUIZ[Q.i], ul = byId('quizOpts'), i;
+    Q.locked = false;
+    byId('quizTitle').textContent = 'Question ' + (Q.i + 1) + ' of ' + QUIZ.length;
+    byId('quizPrompt').textContent = item.q;
+    ul.innerHTML = '';
+    for (i = 0; i < item.opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn opt';
+      b.textContent = item.opts[i];
+      b.addEventListener('click', (function (n) { return function () { answer(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+    setFb(quizFb, 'Choose an answer.', '');
+    byId('quizNext').disabled = true;
+    byId('quizNext').textContent = Q.i === QUIZ.length - 1 ? 'See result' : 'Next question';
+    updateScore();
+  }
+  function answer(n) {
+    if (Q.locked) return;
+    var item = QUIZ[Q.i], btns = byId('quizOpts').getElementsByTagName('button'), ok = n === item.answer, i;
+    Q.locked = true;
+    Q.answered++;
+    if (ok) Q.score++;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === item.answer) btns[i].className += ' right';
+      else if (i === n) btns[i].className += ' wrong';
+    }
+    setFb(quizFb, (ok ? 'Correct. ' : 'Not quite. ') + item.explain, ok ? 'good' : 'bad');
+    byId('quizNext').disabled = false;
+    updateScore();
+  }
+  byId('quizNext').addEventListener('click', function () {
+    if (Q.i < QUIZ.length - 1) { Q.i++; loadQuestion(); return; }
+    var pct = Math.round(100 * Q.score / QUIZ.length);
+    byId('quizTitle').textContent = 'Quiz complete';
+    byId('quizPrompt').textContent = '';
+    byId('quizOpts').innerHTML = '';
+    setFb(quizFb, 'You scored ' + Q.score + ' / ' + QUIZ.length + ' (' + pct + '%). ' + (pct === 100 ? 'Excellent. Now look for pieces standing in a line in your own games.' : 'Have another look at the model positions, then retry.'), pct >= 70 ? 'good' : '');
+    byId('quizNext').disabled = true;
+  });
+  byId('quizRestart').addEventListener('click', function () { Q.i = 0; Q.score = 0; Q.answered = 0; loadQuestion(); });
+
+  /* ---------- Init ---------- */
+  showLearn(0, false);
+  startPos(0);
+  loadQuestion();
+
+  window.EKSDecoy = { POSITIONS: POSITIONS, QUIZ: QUIZ, state: { L: L, T: T, Q: Q } };
+})();
+</script>
+</body>
+</html>
