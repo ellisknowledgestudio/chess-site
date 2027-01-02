@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="eks-i18n" content="fr; source d7bcc7e509f5">
+<meta name="eks-i18n" content="fr; source 4ba697e67ab0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Défense Grünfeld — Ellis Knowledge Studio Échecs</title>
 <link rel="canonical" href="https://chess.ellisknowledgestudio.com/fr/openings/grunfeld-defence/">
@@ -271,7 +271,7 @@ section { padding: 28px 0; }
 
     <section id="traps" aria-labelledby="traps-h">
       <h2 id="traps-h">Le piège à connaître</h2>
-      <p class="small">Celui-ci est un piège que vous pouvez tendre. Après 4.Bg5 Ne4, le fou blanc est attaqué, et prendre le pion d5 ne règle pas le problème. Parcourez-le sur l'échiquier ci-dessous.</p>
+      <p class="small">Celui-ci, c'est à vous de le tendre. Après 4.Nf3 Bg7 5.Bg5 Ne4, le fou blanc semble bien défendu par le cavalier f3, et le pion d5 paraît donc gratuit. Il ne l'est pas. Suivez la séquence sur l'échiquier ci-dessous.</p>
       <div id="trapList"></div>
       <div class="tool">
         <div class="board-shell">
@@ -367,11 +367,11 @@ section { padding: 28px 0; }
   ];
 
   var TRAPS = [
-    { id: 'bishopg5', title: '4.Bg5 Ne4 : le pion d5 est empoisonné',
-      text: 'Après 4.Bg5, votre cavalier saute en e4 et attaque le fou. Si les Blancs prennent le pion d5 au lieu de s\'en occuper, vous prenez simplement le fou.',
-      moves: 'd4 Nf6 c4 g6 Nc3 d5 Bg5 Ne4 Nxd5 Nxg5 h4 Ne6',
-      bad: 8,
-      notes: { 6: '4.Bg5 ne cloue encore rien, mais menace Bxf6.', 7: '4...Ne4! attaque le fou et propose l\'échange des cavaliers.', 8: '5.Nxd5?? — l\'erreur. Les Blancs croient leur cavalier en sécurité en d5. Il faut jouer 5.Bh4 ou 5.cxd5.', 9: '5...Nxg5. Le fou disparaît, et le cavalier d5 n\'attaque rien de valeur.', 10: '6.h4 essaie d\'enfermer le cavalier...', 11: '6...Ne6. Il s\'échappe. Vous avez gagné un fou pour un pion.' } }
+    { id: 'bishopg5', title: '5.Bg5 Ne4 : le pion d5 n\'est pas gratuit',
+      text: 'Après 4.Nf3 Bg7 5.Bg5 Ne4, le cavalier f3 défend le fou, et 6.Nxd5 ressemble donc à un pion de plus sans contrepartie. Mais une fois les pièces échangées en g5, un simple coup de pion attaque les deux cavaliers blancs à la fois.',
+      moves: 'd4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Bg5 Ne4 Nxd5 Nxg5 Nxg5 e6 Nf3 exd5',
+      bad: 10,
+      notes: { 8: '5.Bg5. Le fou est défendu par le cavalier f3.', 9: '5...Ne4 attaque le fou et le cavalier c3. 6.Nxe4 dxe4 frapperait le cavalier f3, puis le pion d4 tombe.', 10: '6.Nxd5?? — l\'erreur. Le pion semble gratuit parce que g5 est défendu. Il fallait jouer 6.cxd5, 6.Bh4 ou 6.Bf4.', 11: '6...Nxg5. D\'abord l\'échange, pour amener l\'autre cavalier en g5.', 12: '7.Nxg5. Les Blancs ont un pion de plus, et tout semble aller bien.', 13: '7...e6! Le pion attaque le cavalier d5 et ouvre la ligne de votre dame vers le cavalier g5. Les Blancs ne peuvent pas sauver les deux.', 14: '8.Nf3 sauve un cavalier. (8.Nxc7+ Qxc7 ne gagne qu\'un deuxième pion.)', 15: '8...exd5 prend l\'autre. Vous avez gagné un cavalier contre un pion.' } }
   ];
 
   var QUIZ = [
@@ -385,8 +385,8 @@ section { padding: 28px 0; }
       explain: '7...c5 est le coup qui donne son sens à la Grünfeld : il attaque d4 une deuxième fois. Roquer d\'abord est bon aussi et transpose.' },
     { pre: 'd4 Nf6 c4 g6 Nc3 d5 Bg5', prompt: 'Les Blancs menacent Bxf6. Quelle est la réponse standard ?', accept: ['Ne4'],
       explain: '4...Ne4 met le cavalier à l\'abri et attaque le fou.' },
-    { pre: 'd4 Nf6 c4 g6 Nc3 d5 Bg5 Ne4 Nxd5', prompt: 'Les Blancs ont pris le pion d5. Qu\'ont-ils manqué ?', accept: ['Nxg5'],
-      explain: '5...Nxg5 gagne le fou. Le cavalier g5 peut toujours s\'échapper, par exemple après 6.h4 Ne6.' }
+    { pre: 'd4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Bg5 Ne4 Nxd5 Nxg5 Nxg5', prompt: 'Les Blancs ont gagné le pion d5. Quel coup tranquille gagne un cavalier ?', accept: ['e6'],
+      explain: '7...e6 attaque le cavalier d5 avec le pion et le cavalier g5 avec la dame. Les Blancs ne peuvent en sauver qu\'un.' }
   ];
 
   function splitMoves(s) { return s ? s.split(' ') : []; }
@@ -653,7 +653,7 @@ section { padding: 28px 0; }
     document.getElementById('trainMoves').innerHTML = movesText(mv, T.ply, T.ply - 1) || '<span class="small">Position de départ<\/span>';
     var count = 0, i;
     for (i = 0; i < LINES.length; i++) if (T.done[doneKey(LINES[i].id)]) count++;
-    document.getElementById('trainStats').textContent = 'Variantes terminées ' + (T.stage ? 'jusqu\'au coup ' + T.stage : 'en entier') + ': ' + count + ' / ' + LINES.length + (T.line ? ' · Fautes dans cette variante : ' + T.mistakes : '');
+    document.getElementById('trainStats').textContent = 'Variantes terminées ' + (T.stage ? 'au trait ' + T.stage : 'en entier') + ': ' + count + ' / ' + LINES.length + (T.line ? ' · Fautes dans cette variante : ' + T.mistakes : '');
   }
   function startLine(n) {
     if (T.timer) { clearTimeout(T.timer); T.timer = null; }
@@ -717,7 +717,7 @@ section { padding: 28px 0; }
     T.done[doneKey(T.line.id)] = true;
     trainBoard.interactive = false;
     setFb(trainFb, (partial ? 'Étape terminée' : 'Variante terminée') + (T.mistakes ? ' avec ' + T.mistakes + ' faute' + (T.mistakes === 1 ? '' : 's') : ' sans faute') + '. ' +
-      (partial ? 'Vous connaissez cette variante jusqu\'au coup ' + T.stage + '. Choisissez une étape plus longue pour aller plus loin.' : T.line.note), 'good');
+      (partial ? 'Vous connaissez cette variante jusqu\'au coup ' + T.stage + '. Choisissez une étape plus longue pour approfondir.' : T.line.note), 'good');
     buildPicker();
     updateTrainUI();
   }
@@ -751,7 +751,7 @@ section { padding: 28px 0; }
       var p = document.createElement('p'); p.textContent = TRAPS[i].text;
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'btn'; b.textContent = 'Voir sur l\'échiquier';
-      b.setAttribute('aria-label', 'Voir ' + TRAPS[i].title + ' sur l\'échiquier');
+      b.setAttribute('aria-label', 'Show ' + TRAPS[i].title + ' sur l\'échiquier');
       b.addEventListener('click', (function (n) { return function () { loadTrap(n); }; })(i));
       d.appendChild(h); d.appendChild(p); d.appendChild(b);
       list.appendChild(d);
