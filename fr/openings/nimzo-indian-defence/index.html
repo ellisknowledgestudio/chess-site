@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="eks-i18n" content="fr; source abe438c25611">
+<meta name="eks-i18n" content="fr; source 4e17ae54e72c">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Défense nimzo-indienne — Ellis Knowledge Studio Échecs</title>
 <link rel="canonical" href="https://chess.ellisknowledgestudio.com/fr/openings/nimzo-indian-defence/">
@@ -291,7 +291,7 @@ section { padding: 28px 0; }
       <h2 id="next-h">Pour continuer</h2>
       <p>Travaillez les variantes avec la répétition espacée dans l'entraîneur d'ouvertures, ou installez n'importe quelle position de cette page sur l'échiquier d'analyse et vérifiez-la avec Stockfish.</p>
       <div class="links">
-        <a href="/fr/openings-trainer.html">Entraîneur d'ouvertures →</a> <a class="alt" href="/fr/analysis-board.html">Échiquier d'analyse →</a> <a class="alt" href="/fr/openings/">Tous les guides d'ouvertures →</a> <a class="alt" href="/fr/middlegame/isolated-queens-pawn/">Plans de milieu de jeu : le pion dame isolé →</a>
+        <a href="/fr/openings-trainer.html">Entraîneur d'ouvertures →</a> <a class="alt" href="/fr/analysis-board.html">Échiquier d'analyse →</a> <a class="alt" href="/fr/openings/">Tous les guides d'ouvertures →</a> <a class="alt" href="/fr/middlegame/isolated-queens-pawn/">Plans de milieu de jeu : le pion dame isolé →</a> <a class="alt" href="/middlegame/bishops-and-outposts/">Plans de milieu de jeu : bons et mauvais fous, avant-postes de cavalier →</a>
       </div>
     </section>
 
@@ -612,7 +612,7 @@ section { padding: 28px 0; }
     document.getElementById('trainMoves').innerHTML = movesText(mv, T.ply, T.ply - 1) || '<span class="small">Position de départ<\/span>';
     var count = 0, i;
     for (i = 0; i < LINES.length; i++) if (T.done[doneKey(LINES[i].id)]) count++;
-    document.getElementById('trainStats').textContent = 'Variantes terminées ' + (T.stage ? 'jusqu\'au coup ' + T.stage : 'en entier') + ': ' + count + ' / ' + LINES.length + (T.line ? ' · Fautes dans cette variante : ' + T.mistakes : '');
+    document.getElementById('trainStats').textContent = 'Variantes terminées ' + (T.stage ? 'au trait ' + T.stage : 'en entier') + ': ' + count + ' / ' + LINES.length + (T.line ? ' · Fautes dans cette variante : ' + T.mistakes : '');
   }
   function startLine(n) {
     if (T.timer) { clearTimeout(T.timer); T.timer = null; }
@@ -676,7 +676,7 @@ section { padding: 28px 0; }
     T.done[doneKey(T.line.id)] = true;
     trainBoard.interactive = false;
     setFb(trainFb, (partial ? 'Étape terminée' : 'Variante terminée') + (T.mistakes ? ' avec ' + T.mistakes + ' faute' + (T.mistakes === 1 ? '' : 's') : ' sans faute') + '. ' +
-      (partial ? 'Vous connaissez cette variante jusqu\'au coup ' + T.stage + '. Choisissez une étape plus longue pour aller plus loin.' : T.line.note), 'good');
+      (partial ? 'Vous connaissez cette variante jusqu\'au coup ' + T.stage + '. Choisissez une étape plus longue pour approfondir.' : T.line.note), 'good');
     buildPicker();
     updateTrainUI();
   }

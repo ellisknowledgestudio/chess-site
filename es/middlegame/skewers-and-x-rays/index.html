@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="eks-i18n" content="es; source 495c8108ff67">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enfiladas y rayos X — Ellis Knowledge Studio Ajedrez</title>
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/es/middlegame/skewers-and-x-rays/">
+<link rel="alternate" hreflang="en" href="https://chess.ellisknowledgestudio.com/middlegame/skewers-and-x-rays/">
+<link rel="alternate" hreflang="es" href="https://chess.ellisknowledgestudio.com/es/middlegame/skewers-and-x-rays/">
+<link rel="alternate" hreflang="x-default" href="https://chess.ellisknowledgestudio.com/middlegame/skewers-and-x-rays/">
+<meta name="description" content="Aprende las enfiladas y los rayos X en ajedrez: enfiladas absolutas y relativas, cómo prepararlas, el ataque y la defensa de rayos X, y cómo responder a una enfilada. Seis posiciones modelo, once ejercicios de encontrar la jugada comprobados con Stockfish y un breve cuestionario.">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f1e7;
+  --surface: #fffdf8;
+  --ink: #1f2328;
+  --muted: #5d6470;
+  --line: #e2d9c8;
+  --accent: #8a5a2b;
+  --accent-ink: #ffffff;
+  --accent-soft: #f1e4d2;
+  --good: #2f7d4f;
+  --good-soft: #e3f2e8;
+  --bad: #b3402e;
+  --bad-soft: #f7e3df;
+  --sq-light: #efd9b4;
+  --sq-dark: #b58863;
+  --sq-sel: #f4e46a;
+  --sq-last: rgba(214, 196, 60, 0.55);
+  --sq-hint: rgba(47, 125, 79, 0.55);
+  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+/* Header and nav */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
+.logo { text-decoration: none; color: var(--ink); line-height: 1.15; }
+.logo strong { display: block; font-family: var(--font-head); font-size: 1.1rem; }
+.logo span { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.site-nav a { text-decoration: none; color: var(--muted); font-size: .92rem; font-weight: 500; }
+.site-nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 40px 0 24px; }
+.eyebrow { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+h2 { font-size: 1.6rem; margin-top: 8px; }
+h3 { font-size: 1.15rem; }
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 720px; margin: 0 0 16px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tags li { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 600; }
+
+section { padding: 28px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.card p { margin: 0 0 8px; }
+.card ul { margin: 0; padding-left: 20px; }
+.moves-inline { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; }
+
+/* Board */
+.board-shell { width: 100%; max-width: 480px; }
+.board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; aspect-ratio: 1 / 1; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; user-select: none; }
+.sq { position: relative; border: 0; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(1.5rem, 8.2vw, 2.6rem); line-height: 1; cursor: pointer; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.sq.light { background: var(--sq-light); }
+.sq.dark { background: var(--sq-dark); }
+.sq.last::before { content: ""; position: absolute; inset: 0; background: var(--sq-last); }
+.sq.sel::before { content: ""; position: absolute; inset: 0; background: var(--sq-sel); opacity: .8; }
+.sq.hint::before { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 4px var(--sq-hint); background: rgba(47,125,79,.18); }
+.sq.target::after { content: ""; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(31,35,40,.28); }
+.sq.target.occ::after { width: 86%; height: 86%; background: transparent; border: 4px solid rgba(31,35,40,.3); }
+.sq .pc { position: relative; z-index: 1; }
+.sq .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.sq .pc.b { color: #111; }
+.sq .co { position: absolute; z-index: 1; font-family: var(--font-body); font-size: .62rem; font-weight: 600; pointer-events: none; }
+.sq .co.f { right: 3px; bottom: 1px; }
+.sq .co.r { left: 3px; top: 1px; }
+.sq.light .co { color: var(--sq-dark); }
+.sq.dark .co { color: var(--sq-light); }
+.board { touch-action: none; }
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; transform: translate(-50%, -50%); line-height: 1; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.drag-ghost .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.drag-ghost .pc.b { color: #111; }
+
+/* Trainer layout */
+.tool { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 24px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.panel h3 { margin-bottom: 6px; }
+.stage-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.stage-row[hidden] { display: none; }
+.stage-row .line-picker { margin: 0; }
+.line-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.btn { font: inherit; font-size: .92rem; font-weight: 600; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 14px; cursor: pointer; min-height: 40px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn.done::after { content: " \2713"; color: var(--good); }
+.btn:disabled { opacity: .5; cursor: default; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.feedback { border-radius: 8px; padding: 10px 14px; margin: 12px 0; background: var(--accent-soft); min-height: 48px; }
+.feedback.good { background: var(--good-soft); color: var(--good); }
+.feedback.bad { background: var(--bad-soft); color: var(--bad); }
+.movelist { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--bg); border-radius: 8px; padding: 10px 12px; min-height: 44px; word-wrap: break-word; }
+.movelist .cur { background: var(--sq-sel); border-radius: 4px; padding: 0 2px; }
+.small { font-size: .88rem; color: var(--muted); }
+.score { font-weight: 600; }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+.links a { display: inline-block; text-decoration: none; background: var(--accent); color: var(--accent-ink); padding: 10px 18px; border-radius: 8px; font-weight: 600; }
+.links a.alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+
+.site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; margin-top: 24px; font-size: .78rem; letter-spacing: .14em; color: var(--muted); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+@media (max-width: 820px) {
+  .tool { grid-template-columns: 1fr; padding: 14px; }
+  .board-shell { margin: 0 auto; }
+}
+/* Middlegame pages */
+.pos-picker .btn { min-width: 44px; padding: 8px 10px; }
+.quiz-card { max-width: 720px; }
+.opts { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.btn.opt { width: 100%; text-align: left; font-weight: 500; }
+.btn.opt:disabled { opacity: 1; }
+.btn.opt.right { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.btn.opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.card ul li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/middlegame/skewers-and-x-rays/" hreflang="en" lang="en">English</a><b>Español</b><span class="lm-note">Notación inglesa: K = rey, Q = dama, R = torre, B = alfil, N = caballo</span></div></div><!-- LANG-MENU:END -->
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/es/" aria-label="Inicio de Ellis Knowledge Studio Ajedrez"><strong>Ellis Knowledge Studio</strong><span>Ajedrez</span></a>
+    <nav class="site-nav" aria-label="Principal">
+      <ul>
+        <li><a href="/es/">Inicio</a></li>
+        <li><a href="/es/analysis-board.html">Tablero de análisis</a></li>
+        <li><a href="/es/openings-trainer.html">Entrenador de aperturas</a></li>
+        <li><a href="/es/openings/">Guías de aperturas</a></li>
+        <li><a href="/es/middlegame/" class="current">Medio juego</a></li>
+        <li><a href="/es/checkmate-academy.html">Academia de mates</a></li>
+        <li><a href="/es/endgames/">Finales</a></li>
+        <li><a href="/coach/">Entrenador IA</a></li>
+        <li><a href="/junior-coaching.html">Clases para jóvenes</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">Medio juego · Táctica</p>
+      <h1>Enfiladas y rayos X</h1>
+      <p class="lead">Una enfilada es una clavada al revés. Un alfil, una torre o una dama ataca una pieza valiosa, esa pieza tiene que moverse y lo que estaba detrás de ella en la misma línea se pierde. Los rayos X son la idea más amplia que hay debajo: una pieza de largo alcance sigue actuando al otro lado de una pieza enemiga. Esta página trata las enfiladas absolutas y relativas, cómo prepararlas, el ataque y la defensa de rayos X, y qué hacer cuando la enfilada va contra ti.</p>
+      <ul class="tags" aria-label="Detalles de la página">
+        <li>Táctica</li>
+        <li>Nivel de club</li>
+        <li>6 posiciones modelo</li>
+        <li>11 para resolver</li>
+      </ul>
+    </div>
+
+    <section id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Resumen</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Qué es una enfilada</h3>
+          <p>Un alfil, una torre o una dama ataca una pieza enemiga, y detrás de ella hay una segunda pieza enemiga en la misma columna, fila o diagonal. La pieza de delante es la más valiosa, así que tiene que apartarse, y la de detrás se captura. Si la pieza de delante es el rey, la enfilada es <strong>absoluta</strong>: llega con jaque y el rey tiene que moverse. Si es una dama o una torre, la enfilada es <strong>relativa</strong>: la pieza puede quedarse, pero quedarse cuesta demasiado.</p>
+        </div>
+        <div class="card">
+          <h3>Qué son los rayos X</h3>
+          <p>Una pieza de largo alcance también actúa más allá de una pieza enemiga que se interpone en su camino. En un <strong>ataque de rayos X</strong> ataca una casilla o una pieza a través de una pieza enemiga, y el ataque se hace real en cuanto esa pieza se mueve o captura. En una <strong>defensa de rayos X</strong> protege de la misma manera una de tus propias piezas a través de una pieza enemiga. Algunos libros usan «rayos X» simplemente como otra palabra para la enfilada.</p>
+        </div>
+        <div class="card">
+          <h3>Cómo detectarlo</h3>
+          <ul>
+            <li>Busca dos piezas enemigas en una misma línea sin nada entre ellas, sobre todo un rey que ha salido de su refugio.</li>
+            <li>En los finales, revisa cada fila, columna y diagonal en la que están los reyes. La mayoría de las enfiladas ocurren ahí.</li>
+            <li>Si las piezas todavía no están alineadas, busca un jaque o un sacrificio que arrastre a una de ellas a la línea.</li>
+            <li>Cuando cuentes atacantes y defensores de una casilla, incluye las piezas que están detrás de una pieza enemiga.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Cómo responder a una</h3>
+          <ul>
+            <li>Captura la pieza atacante, si no está protegida.</li>
+            <li>Bloquea la línea, mejor aún con una jugada que cree una amenaza.</li>
+            <li>Mueve la pieza de delante con jaque, o con una amenaza mayor que la pieza que puedes perder.</li>
+            <li>Mueve la pieza de delante a una casilla desde la que proteja a la de detrás.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="learn" aria-labelledby="learn-h">
+      <h2 id="learn-h">Aprende: enfiladas y rayos X</h2>
+      <p class="small">Elige una idea y recorre las jugadas con Siguiente. Cada tablero muestra una posición modelo.</p>
+      <ul class="line-picker" id="learnTabs" aria-label="Ideas de enfiladas y rayos X"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="learnBoard" class="board" role="grid" aria-label="Tablero de la posición modelo"></div>
+        </div>
+        <div class="panel">
+          <h3 id="learnTitle"></h3>
+          <p class="small" id="learnFrom"></p>
+          <div class="feedback" id="learnText" role="status" aria-live="polite"></div>
+          <div class="movelist" id="learnMoves" aria-label="Jugadas mostradas hasta ahora"></div>
+          <div class="controls">
+            <button class="btn" id="learnPrev" type="button" aria-label="Jugada anterior">← Anterior</button>
+            <button class="btn primary" id="learnNext" type="button" aria-label="Jugada siguiente">Siguiente →</button>
+            <button class="btn" id="learnFlip" type="button" aria-label="Girar el tablero">Girar el tablero</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="train" aria-labelledby="train-h">
+      <h2 id="train-h">Entrena: encuentra la enfilada o los rayos X</h2>
+      <p class="small">Once posiciones. Haz la jugada en el tablero: pulsa una pieza y luego su casilla, o arrástrala. Si la solución tiene más de una jugada, la respuesta se juega automáticamente. Todas las posiciones se comprobaron con Stockfish.</p>
+      <ul class="line-picker pos-picker" id="posPicker" aria-label="Elige una posición"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="trainBoard" class="board" role="grid" aria-label="Tablero de entrenamiento"></div>
+        </div>
+        <div class="panel">
+          <h3 id="trainTitle"></h3>
+          <p class="small" id="trainFrom"></p>
+          <p id="trainPrompt"></p>
+          <div class="feedback" id="trainFeedback" role="status" aria-live="polite"></div>
+          <div class="movelist" id="trainMoves" aria-label="Jugadas realizadas hasta ahora"></div>
+          <div class="controls">
+            <button class="btn" id="hintBtn" type="button" aria-label="Mostrar una pista">Pista</button>
+            <button class="btn" id="solveBtn" type="button" aria-label="Mostrar la solución">Mostrar solución</button>
+            <button class="btn" id="retryBtn" type="button" aria-label="Intentar esta posición de nuevo">Reintentar</button>
+            <button class="btn" id="flipBtn" type="button" aria-label="Girar el tablero">Girar el tablero</button>
+            <button class="btn primary" id="nextPosBtn" type="button" aria-label="Ir a la siguiente posición">Siguiente posición</button>
+          </div>
+          <p class="small score" id="trainStats" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" aria-labelledby="quiz-h">
+      <h2 id="quiz-h">Cuestionario rápido</h2>
+      <div class="card quiz-card">
+        <h3 id="quizTitle"></h3>
+        <p id="quizPrompt"></p>
+        <ul class="opts" id="quizOpts" aria-label="Respuestas"></ul>
+        <div class="feedback" id="quizFeedback" role="status" aria-live="polite"></div>
+        <div class="controls">
+          <button class="btn primary" id="quizNext" type="button">Siguiente pregunta</button>
+          <button class="btn" id="quizRestart" type="button" aria-label="Empezar de nuevo el cuestionario">Reiniciar cuestionario</button>
+        </div>
+        <p class="small score" id="quizScore" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="next" aria-labelledby="next-h">
+      <h2 id="next-h">Sigue avanzando</h2>
+      <p>Coloca cualquier posición de esta página en el Tablero de análisis y prueba tú mismo las demás jugadas. Las enfiladas, las clavadas y los ataques dobles son parientes cercanos: los tres atacan dos cosas a la vez, y en tus propias partidas uno suele llevar al otro.</p>
+      <div class="links">
+        <a href="/es/analysis-board.html">Tablero de análisis →</a> <a class="alt" href="/es/middlegame/">Centro de medio juego →</a> <a class="alt" href="/es/middlegame/pins/">Clavadas →</a> <a class="alt" href="/es/middlegame/forks/">Ataques dobles →</a> <a class="alt" href="/es/middlegame/opposite-side-castling/">Enroques opuestos →</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">ELLIS KNOWLEDGE STUDIO · AJEDREZ · ENFILADAS Y RAYOS X</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var REPLY_DELAY = (typeof window.EKS_REPLY_DELAY === 'number') ? window.EKS_REPLY_DELAY : 450;
+  var FILES = 'abcdefgh';
+  var GLYPH = { w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' },
+                b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' } };
+  var NAME = { k: 'rey', q: 'dama', r: 'torre', b: 'alfil', n: 'caballo', p: 'peón' };
+
+  /* ---------- Positions (every FEN and move checked with chess.js; Train positions checked with Stockfish 18 at depth 20) ----------
+     set: 'learn' (model positions, one per tab) or 'train' (find the move).
+     pre: the opening moves that reach the FEN, where the position comes from a real line.
+     sol: the moves in SAN, starting with the side to move. In Train the user plays moves 1, 3, 5... and the replies are automatic. */
+  var POSITIONS = [
+    {"id": "learn-absolute", "set": "learn", "tab": "Absoluta", "title": "La enfilada absoluta", "from": "Final compuesto. Juegan las blancas.", "fen": "r7/p4ppp/1p6/2pk4/3n4/1P4P1/P4P1P/4RBK1 w - - 0 1", "sol": ["Bg2+", "Kd6", "Bxa8"], "notes": ["El rey negro ha ido a d5 para apoyar al caballo. Mira a lo largo de la gran diagonal: el rey en d5 y la torre en a8 están en la misma línea, sin nada entre ellos. Una enfilada es una clavada al revés: aquí la pieza más valiosa está delante.", "Jaque. Cuando la pieza de delante es el rey, la enfilada es absoluta: el rey tiene que moverse y no puede llevarse la torre consigo.", "El rey sale de la diagonal. Poner el caballo en f3 con jaque no sirve, porque el alfil simplemente lo captura con jaque y la enfilada sigue ahí.", "El alfil captura la torre que se escondía detrás del rey. Las blancas han ganado una torre entera con un solo jaque."]},
+    {"id": "learn-relative", "set": "learn", "tab": "Relativa", "title": "La enfilada relativa", "from": "Posición compuesta. Juegan las blancas.", "fen": "1rb2rk1/pp3ppp/2pq1n2/8/3P4/4BN2/PPPQ1PPP/3R1RK1 w - - 0 1", "sol": ["Bf4", "Qd5", "Bxb8"], "notes": ["La dama negra en d6 y la torre en b8 comparten la diagonal que va de h2 a b8, y la casilla c7 entre ellas está vacía. Nada obliga a la dama a moverse, pero vale mucho más que el alfil que está a punto de atacarla.", "El alfil ataca a la dama y está protegido por la dama de d2, así que las negras no pueden simplemente capturarlo. Es una enfilada relativa: la pieza de delante no es el rey, pero es demasiado valiosa para dejarla donde está.", "La dama tiene que irse a alguna parte, y vaya donde vaya la torre de b8 queda en la línea. Ni siquiera desde d8 podría recapturar en b8, porque su propio alfil de c8 estorba.", "Las blancas ganan la torre. Antes de fiarte de una enfilada relativa, comprueba dos cosas: ¿puede la pieza de delante capturar a tu atacante?, ¿y puede apartarse a una casilla desde la que siga protegiendo a la pieza de detrás?"]},
+    {"id": "learn-setup", "set": "learn", "tab": "Cómo prepararla", "title": "Cómo preparar una enfilada: el truco del peón de torre", "from": "Un final de torres típico. Juegan las blancas.", "fen": "R7/P4k2/8/8/6K1/8/8/r7 w - - 0 1", "sol": ["Rh8", "Rxa7", "Rh7+", "Kf6", "Rxa7"], "notes": ["La torre blanca está atascada delante de su propio peón: si se mueve, el peón cae. Pero el rey negro está en la casilla equivocada. En g7 o h7 estaría a salvo. En f7 está en la misma fila que el peón de a7, y eso es todo lo que necesitan las blancas.", "La torre se aparta y amenaza coronar el peón. El peón se ofrece como cebo.", "Las negras capturan el peón. No había nada mejor: un jaque en a4 solo retrasa las cosas, porque el peón corona igualmente.", "Ahora viene la clave. El jaque llega desde el otro lado, y el rey y la torre están en la misma fila sin nada entre ellos.", "El rey tiene que abandonar la séptima fila.", "Las blancas ganan la torre. Las enfiladas rara vez aparecen solas: busca primero la forma de arrastrar al rey, o a una torre, a la línea. Este truco decide muchísimos finales de torres, así que recuerda dónde tiene que estar el rey defensor: en g7 o h7."]},
+    {"id": "learn-xray-attack", "set": "learn", "tab": "Ataque de rayos X", "title": "El ataque de rayos X", "from": "Posición compuesta. Juegan las blancas.", "fen": "6k1/pp3ppp/8/Q7/8/P7/1q1r1PPP/3R2K1 w - - 0 1", "sol": ["Qd8+", "Rxd8", "Rxd8#"], "notes": ["Cuenta los atacantes de d8. La dama puede llegar desde a5. La torre de d1 parece bloqueada por la torre negra de d2. Pero una torre, un alfil o una dama también actúa más allá de una pieza enemiga en su línea: si esa pieza abandona alguna vez la línea, la casilla de detrás queda controlada. Eso son los rayos X.", "La dama va a d8 con jaque, a una casilla que parece protegida por la torre de d2.", "Las negras tienen que capturar, y la única pieza que puede hacerlo es la torre, que deja abierta tras de sí la columna d.", "La torre de d1 atacaba d8 desde el principio, a través de la torre negra. Recaptura y es mate del pasillo. Cuando cuentes atacantes y defensores, cuenta también las piezas que están detrás de una pieza enemiga."]},
+    {"id": "learn-xray-defence", "set": "learn", "tab": "Defensa de rayos X", "title": "La defensa de rayos X", "from": "Posición compuesta. Juegan las blancas.", "fen": "5rk1/pp2bppp/1qp1p3/2Nr4/1P6/P3P3/4QPPP/R2R2K1 w - - 0 1", "sol": ["Nd7", "Qc7", "Nxf8"], "notes": ["A las blancas les gustaría llevar el caballo a d7, donde hace una horquilla a la dama de b6 y a la torre de f8. La casilla parece imposible: la torre negra de d5 la ataca y nada parece defenderla.", "Funciona, porque la torre de d1 defiende d7 a través de la torre negra. Si las negras juegan ...Rxd7, la columna d se abre y las blancas recapturan con Rxd7, ganando una torre por un caballo. Si las negras capturan primero en d1, las blancas recapturan con la otra torre y la horquilla sigue ahí.", "Así que las negras solo pueden salvar la dama.", "Las blancas capturan la torre de f8 y han ganado la calidad. Una defensa de rayos X protege una de tus propias piezas a través de una pieza enemiga: antes de decidir que una casilla no es segura, busca una pieza propia detrás del atacante."]},
+    {"id": "learn-meeting", "set": "learn", "tab": "Cómo responder a una enfilada", "title": "Cómo responder a una enfilada", "from": "Posición compuesta. Juegan las negras.", "fen": "1rb1r1k1/pp1n1ppp/2pqp3/8/5B2/5NP1/PPP1QP1P/R4RK1 b - - 0 1", "sol": ["e5", "Rad1", "Qe6"], "notes": ["Esta vez la enfilada va contra ti. El alfil blanco de f4 ataca a la dama de d6, y la torre de b8 está detrás de ella. Si la dama simplemente se aparta, la torre se pierde. Busca una jugada que resuelva el problema de toda la línea.", "El peón bloquea la diagonal y a la vez ataca al alfil. Está atacado tres veces y defendido tres veces (dama, caballo y torre). Interponer suele ser la mejor respuesta a una enfilada, y una interposición que llega con amenaza es mejor todavía.", "Las blancas ganan un tiempo atacando a la dama por la columna d abierta.", "La dama sale de la columna d y sigue defendiendo e5. La enfilada ha desaparecido, la torre de b8 está a salvo y las negras han ganado espacio en el centro. Las otras salidas de una enfilada: capturar al atacante, mover la pieza de delante con jaque o con una amenaza mayor, o llevarla a una casilla desde la que proteja a la pieza de detrás."]},
+    {"id": "train-rook-rank", "set": "train", "kind": "Rey y torre", "from": "Final de torres compuesto. Juegan las blancas.", "fen": "8/1r2k3/1p2pp2/p5p1/P5P1/1P3P2/6K1/7R w - - 0 1", "sol": ["Rh7+", "Kd6", "Rxb7"], "prompt": "Juegan las blancas. El rey y la torre negros están en la misma fila. Gana la torre.", "hint": "Da jaque desde el lado en el que el rey es la primera pieza de la línea.", "explain": "1.Rh7+! El rey tiene que abandonar la séptima fila y 2.Rxb7 gana la torre. El jaque tenía que darse desde h7: desde el otro lado la torre de b7 estaría delante, y eso solo sería un ataque a una torre."},
+    {"id": "train-bishop-check", "set": "train", "kind": "Rey y torre", "from": "Final compuesto. Juegan las negras.", "fen": "2b5/2r2pkp/p3p1p1/1p6/1P2KP2/P1PN2P1/7P/7R b - - 0 1", "sol": ["Bb7+", "Ke3", "Bxh1"], "prompt": "Juegan las negras. El rey blanco ha avanzado hasta e4. Castígalo.", "hint": "¿Qué gran diagonal contiene a la vez al rey y a la torre de h1?", "explain": "1...Bb7+! El rey en e4 y la torre en h1 están en la misma gran diagonal. El rey tiene que moverse y 2...Bxh1 gana una torre. Un rey centralizado es una fuerza en el final, pero revisa cada línea en la que está."},
+    {"id": "train-new-queens", "set": "train", "kind": "Rey y dama", "from": "Final de damas compuesto: los dos bandos acaban de coronar. Juegan las blancas.", "fen": "6QK/8/8/8/3k4/8/8/q7 w - - 0 1", "sol": ["Qg7+", "Kd5", "Qxa1"], "prompt": "Juegan las blancas. Los dos bandos acaban de coronar. La tuya mueve primero. Gana la de las negras.", "hint": "Encuentra el jaque que pone tu dama en la misma diagonal que el rey negro y la dama negra.", "explain": "1.Qg7+! El rey en d4 está entre tu dama y la dama de a1. Tiene que salir de la gran diagonal y 2.Qxa1 gana la dama. En una carrera de peones, coronar primero suele ganar precisamente por este jaque."},
+    {"id": "train-ba3", "set": "train", "kind": "Dama y torre", "from": "Posición compuesta. Juegan las blancas.", "fen": "r4rk1/pb2qppp/1p2pn2/3p4/P2P4/1P2PN2/5PPP/R1BQ1RK1 w - - 0 1", "sol": ["Ba3", "Qe8", "Bxf8"], "prompt": "Juegan las blancas. Tu alfil de c1 no tiene futuro detrás de los peones. Encuéntrale una diagonal en la que gane material.", "hint": "La dama en e7 y la torre en f8 están en la misma diagonal. ¿Dónde empieza esa diagonal?", "explain": "1.Ba3! hace una enfilada a la dama y la torre. El alfil está protegido por la torre de a1, las negras no tienen nada que interponer en c5 o b4, y después de que la dama se mueva 2.Bxf8 gana una torre por un alfil. Esta enfilada por la diagonal a3–f8 aparece en muchas aperturas de peón de dama una vez que los peones c han desaparecido."},
+    {"id": "train-bh4", "set": "train", "kind": "Rey y torre", "from": "Final compuesto. Juegan las blancas.", "fen": "3r4/p7/1p3k1p/2n1p3/4P1P1/1P5P/P4BK1/4R3 w - - 0 1", "sol": ["Bh4+", "Ke6", "Bxd8"], "prompt": "Juegan las blancas. El rey negro acaba de llegar a f6. Gana material.", "hint": "Mira la diagonal que va de h4 a d8.", "explain": "1.Bh4+! El rey está delante y la torre de d8 está detrás de él en la misma diagonal. Después de que el rey se mueva, 2.Bxd8 gana una torre. Capturar el caballo con 1.Bxc5 solo cambia alfil por caballo."},
+    {"id": "train-bf5", "set": "train", "kind": "Dama y torre", "from": "Posición compuesta. Juegan las negras.", "fen": "r4rk1/pp1qppbp/2p1bnp1/3p4/2PP4/3QPNP1/PP3PBP/1RB2RK1 b - - 0 1", "sol": ["Bf5", "Qa3", "Bxb1"], "prompt": "Juegan las negras. La dama blanca de d3 y la torre de b1 están en la misma diagonal. Aprovéchalo.", "hint": "Uno de tus alfiles puede atacar a la dama desde una casilla protegida.", "explain": "1...Bf5! ataca a la dama, y la torre de b1 está detrás de ella. Si las blancas interponen con 2.e4, entonces 2...dxe4 hace un ataque doble a la dama y al caballo. Si no, la dama se mueve y 2...Bxb1 gana una torre entera, porque el alfil de c1 impide que la otra torre recapture."},
+    {"id": "train-bishop-queen", "set": "train", "kind": "Rey y dama", "from": "Posición compuesta. Juegan las blancas.", "fen": "1q6/pp4pp/8/4k3/8/8/PP3BPP/3R2K1 w - - 0 1", "sol": ["Bg3+", "Ke4", "Bxb8"], "prompt": "Juegan las blancas. Tienes torre y alfil por la dama, y el rey negro ha salido a e5. Gana la dama.", "hint": "El rey en e5 y la dama en b8 están en la misma diagonal.", "explain": "1.Bg3+! El rey tiene que moverse y 2.Bxb8 gana la dama. La dama no puede capturar el alfil, porque su propio rey está en medio."},
+    {"id": "train-rook-file", "set": "train", "kind": "Rey y dama", "from": "Posición compuesta. Juegan las blancas.", "fen": "3q4/1R6/p5p1/3kp2p/8/7P/P5PK/5R2 w - - 0 1", "sol": ["Rd1+", "Kc6", "Rxd8"], "prompt": "Juegan las blancas. Tienes dos torres por la dama. Gánala.", "hint": "El rey en d5 está delante de su dama.", "explain": "1.Rd1+! El rey tiene que abandonar la columna d y 2.Rxd8 gana la dama. Lo mejor para las negras es 1...Kc6, atacando la torre de b7, pero después de 2.Rxd8 Kxb7 las blancas siguen con una torre de ventaja."},
+    {"id": "train-xray-qe1", "set": "train", "kind": "Ataque de rayos X", "from": "Posición compuesta. Juegan las negras.", "fen": "4r1k1/pQ3ppp/8/q7/8/8/P3RPPP/6K1 b - - 0 1", "sol": ["Qe1+", "Rxe1", "Rxe1#"], "prompt": "Juegan las negras. Las blancas amenazan mate en e8. Adelántate.", "hint": "Tu torre de e8 ataca e1 a través de la torre blanca.", "explain": "1...Qe1+! 2.Rxe1 Rxe1 mate. La torre de e8 atacaba e1 todo el tiempo, a través de la torre blanca de e2. El jaque de dama obliga a esa torre a salir de la columna. Capturar la torre con 1...Rxe2 pierde por el jaque de dama en b8."},
+    {"id": "train-xray-rxe8", "set": "train", "kind": "Ataque de rayos X", "from": "Posición compuesta. Juegan las blancas.", "fen": "4r1k1/pp1b1ppp/1q6/8/Q7/5B2/P1r2PPP/4R1K1 w - - 0 1", "sol": ["Rxe8+", "Bxe8", "Qxe8#"], "prompt": "Juegan las blancas. Las negras amenazan capturar en f2 y tu dama está atacada por el alfil. Encuentra el mate en dos.", "hint": "Tu dama de a4 mira a e8 a través del alfil de d7.", "explain": "1.Rxe8+! Bxe8 2.Qxe8 mate. La dama ataca e8 a través del alfil de d7. Cuando el alfil recaptura, se coloca él mismo en e8 y la dama lo captura. Observa que 1.Qxd7 perdería por 1...Rxe1 mate."},
+    {"id": "train-xray-qh8", "set": "train", "kind": "Ataque de rayos X", "from": "Posición compuesta. La misma idea ganó Euwe – Loman, Róterdam 1923 (17.Qh8+! Bxh8 18.Rxh8 mate).", "fen": "r3rnk1/ppq2pb1/2p1p1p1/8/7Q/1P6/PBP2PP1/2KR3R w - - 0 1", "sol": ["Qh8+", "Bxh8", "Rxh8#"], "prompt": "Juegan las blancas. Tienes un caballo de menos, pero la columna h es tuya. El caballo de f8 controla h7. Mate en dos.", "hint": "Tu alfil de b2 mira a h8 a través del alfil de g7.", "explain": "1.Qh8+! Bxh8 2.Rxh8 mate. El alfil de b2 ataca h8 a través del alfil negro de g7. Una vez que ese alfil ha sido arrastrado a h8 y capturado, la gran diagonal queda abierta, así que la torre de h8 está protegida y g7 también queda controlada."}
+  ];
+
+  var QUIZ = [
+    {"q": "¿Cuál es la diferencia entre una clavada y una enfilada?", "opts": ["En una clavada la pieza menos valiosa está delante. En una enfilada la pieza más valiosa está delante y tiene que moverse, abandonando a la pieza que tiene detrás", "Una clavada la hace un alfil, una enfilada una torre", "No hay diferencia: son dos nombres para lo mismo"], "answer": 0, "explain": "Ambas son ataques a lo largo de una línea a través de una pieza hacia otra. En una clavada la pieza de delante se queda quieta para proteger a la de detrás. En una enfilada la pieza de delante es la valiosa, así que se mueve y la de detrás se captura."},
+    {"q": "¿Qué piezas pueden hacer una enfilada?", "opts": ["Cualquier pieza menos el rey", "Alfiles, torres y damas", "Caballos y damas"], "answer": 1, "explain": "Una enfilada va a lo largo de una columna, fila o diagonal, así que solo las piezas de largo alcance pueden hacerla. Un caballo ataca dos piezas a la vez con una horquilla, nunca con una enfilada."},
+    {"q": "Tu alfil ataca a la dama enemiga, y una torre está detrás de ella en la misma diagonal. ¿Qué debes comprobar antes de jugarlo?", "opts": ["Que tu alfil está en una casilla blanca", "Que la dama está clavada", "Que la dama no puede capturar tu alfil ni moverse a una casilla desde la que siga protegiendo la torre"], "answer": 2, "explain": "En una enfilada relativa, la pieza de delante puede moverse libremente. Si puede capturar al atacante, o apartarse y seguir defendiendo la pieza de detrás, la enfilada no gana nada (o solo la calidad)."},
+    {"q": "Las blancas tienen una torre en d1 y una dama que puede llegar a d8 con jaque. Las negras tienen una torre en d2 y el rey en g8 detrás de peones sin mover. ¿Por qué funciona Qd8+?", "opts": ["Porque la torre negra está clavada", "Porque la torre de d1 ataca d8 a través de la torre negra: después de ...Rxd8 recaptura y da mate", "Porque un jaque de dama nunca se puede capturar"], "answer": 1, "explain": "Eso es un ataque de rayos X. La torre de d1 actúa más allá de la torre enemiga en su columna. Cuando esa torre captura en d8, la columna se abre y Rxd8 es mate."},
+    {"q": "En un final de torres tu torre está en a8, delante de tu propio peón de a7. La torre enemiga está detrás del peón, en a1. ¿Dónde está el rey enemigo a salvo del truco de la enfilada?", "opts": ["En f7 o e7", "En d7", "En g7 o h7"], "answer": 2, "explain": "Con el rey en f7, e7 o d7 juegas Rh8! y después de ...Rxa7 el jaque Rh7+ hace una enfilada al rey y la torre. En g7 o h7 el rey simplemente captura la torre que llega a h8."}
+  ];
+
+  /* ---------- Board component ---------- */
+  function Board(el, opts) {
+    this.el = el;
+    this.orientation = 'w';
+    this.game = null;
+    this.selected = null;
+    this.last = null;
+    this.hint = null;
+    this.interactive = false;
+    this.onMove = opts.onMove || null;
+    this.squares = {};
+    this.build();
+    this.initDrag();
+  }
+  Board.prototype.build = function () {
+    var self = this, r, f, sq, btn;
+    this.el.innerHTML = '';
+    this.squares = {};
+    for (r = 0; r < 8; r++) {
+      for (f = 0; f < 8; f++) {
+        var file = this.orientation === 'w' ? f : 7 - f;
+        var rank = this.orientation === 'w' ? 8 - r : r + 1;
+        sq = FILES.charAt(file) + rank;
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sq ' + (((file + rank) % 2 === 0) ? 'light' : 'dark');
+        btn.setAttribute('data-sq', sq);
+        btn.setAttribute('role', 'gridcell');
+        btn.tabIndex = (r === 7 && f === 0) ? 0 : -1;
+        btn.addEventListener('click', (function (s) { return function () { self.clickSquare(s); }; })(sq));
+        btn.addEventListener('keydown', (function (s) { return function (e) { self.keyNav(e, s); }; })(sq));
+        this.el.appendChild(btn);
+        this.squares[sq] = btn;
+      }
+    }
+  };
+  Board.prototype.initDrag = function () {
+    var self = this, drag = null;
+    function sqAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      while (el && el !== self.el && !(el.getAttribute && el.getAttribute('data-sq'))) el = el.parentNode;
+      return (el && el !== self.el) ? el.getAttribute('data-sq') : null;
+    }
+    this.el.addEventListener('pointerdown', function (e) {
+      if (!self.interactive || !self.game || e.button !== 0) return;
+      var sq = sqAt(e.clientX, e.clientY);
+      if (!sq) return;
+      var p = self.game.get(sq);
+      if (!p || p.color !== self.game.turn()) return;
+      drag = { from: sq, x: e.clientX, y: e.clientY, ghost: null, moved: false };
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (!drag.moved) {
+        if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return;
+        drag.moved = true;
+        self.selected = drag.from;
+        self.render();
+        var src = self.squares[drag.from], pc = src.querySelector('.pc');
+        var g = document.createElement('div');
+        g.className = 'drag-ghost';
+        g.innerHTML = pc.outerHTML;
+        g.style.fontSize = window.getComputedStyle(src).fontSize;
+        document.body.appendChild(g);
+        drag.ghost = g;
+        pc.style.opacity = '0.25';
+      }
+      e.preventDefault();
+      drag.ghost.style.left = e.clientX + 'px';
+      drag.ghost.style.top = e.clientY + 'px';
+    }, { passive: false });
+    function end(e) {
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      if (!d.moved) return;
+      if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+      var swallow = function (ev) { ev.stopPropagation(); self.el.removeEventListener('click', swallow, true); };
+      self.el.addEventListener('click', swallow, true);
+      setTimeout(function () { self.el.removeEventListener('click', swallow, true); }, 0);
+      var to = e.type === 'pointerup' ? sqAt(e.clientX, e.clientY) : null;
+      var ok = false, legal, i;
+      if (to && to !== d.from) {
+        legal = self.game.moves({ square: d.from, verbose: true });
+        for (i = 0; i < legal.length; i++) if (legal[i].to === to) ok = true;
+      }
+      self.selected = null;
+      self.render();
+      if (ok && self.onMove) self.onMove(d.from, to);
+    }
+    document.addEventListener('pointerup', end);
+    document.addEventListener('pointercancel', end);
+  };
+  Board.prototype.keyNav = function (e, sq) {
+    var dx = 0, dy = 0;
+    if (e.key === 'ArrowLeft') dx = -1; else if (e.key === 'ArrowRight') dx = 1;
+    else if (e.key === 'ArrowUp') dy = 1; else if (e.key === 'ArrowDown') dy = -1;
+    else return;
+    e.preventDefault();
+    if (this.orientation === 'b') { dx = -dx; dy = -dy; }
+    var f = FILES.indexOf(sq.charAt(0)) + dx, r = parseInt(sq.charAt(1), 10) + dy;
+    if (f < 0 || f > 7 || r < 1 || r > 8) return;
+    var next = this.squares[FILES.charAt(f) + r];
+    var k;
+    for (k in this.squares) { if (this.squares.hasOwnProperty(k)) this.squares[k].tabIndex = -1; }
+    next.tabIndex = 0;
+    next.focus();
+  };
+  Board.prototype.flip = function () {
+    this.orientation = this.orientation === 'w' ? 'b' : 'w';
+    this.build();
+    this.render();
+  };
+  Board.prototype.set = function (game, last) {
+    this.game = game;
+    this.last = last || null;
+    this.selected = null;
+    this.hint = null;
+    this.render();
+  };
+  Board.prototype.render = function () {
+    if (!this.game) return;
+    var targets = {}, k, i, moves;
+    if (this.selected) {
+      moves = this.game.moves({ square: this.selected, verbose: true });
+      for (i = 0; i < moves.length; i++) targets[moves[i].to] = true;
+    }
+    for (k in this.squares) {
+      if (!this.squares.hasOwnProperty(k)) continue;
+      var btn = this.squares[k];
+      var p = this.game.get(k);
+      var cls = btn.className.split(' ').slice(0, 2).join(' ');
+      if (this.last && (this.last.from === k || this.last.to === k)) cls += ' last';
+      if (this.selected === k) cls += ' sel';
+      if (this.hint && this.hint.indexOf(k) !== -1) cls += ' hint';
+      if (targets[k]) cls += ' target' + (p ? ' occ' : '');
+      btn.className = cls;
+      var html = '';
+      if (p) html += '<span class="pc ' + p.color + '" aria-hidden="true">' + GLYPH[p.color][p.type] + '</span>';
+      var file = k.charAt(0), rank = k.charAt(1);
+      var bottomRank = this.orientation === 'w' ? '1' : '8';
+      var leftFile = this.orientation === 'w' ? 'a' : 'h';
+      if (rank === bottomRank) html += '<span class="co f" aria-hidden="true">' + file + '</span>';
+      if (file === leftFile) html += '<span class="co r" aria-hidden="true">' + rank + '</span>';
+      btn.innerHTML = html;
+      btn.setAttribute('aria-label', k + (p ? ', ' + (p.color === 'w' ? 'blancas, ' : 'negras, ') + NAME[p.type] : ', vacía') + (targets[k] ? ', jugada legal' : ''));
+    }
+  };
+  Board.prototype.clickSquare = function (sq) {
+    if (!this.interactive || !this.game) return;
+    var p = this.game.get(sq);
+    if (this.selected) {
+      if (sq === this.selected) { this.selected = null; this.render(); return; }
+      var legal = this.game.moves({ square: this.selected, verbose: true });
+      var i, found = null;
+      for (i = 0; i < legal.length; i++) if (legal[i].to === sq) { found = legal[i]; break; }
+      if (found) {
+        var from = this.selected;
+        this.selected = null;
+        if (this.onMove) this.onMove(from, sq);
+        return;
+      }
+    }
+    if (p && p.color === this.game.turn()) { this.selected = sq; } else { this.selected = null; }
+    this.render();
+  };
+
+  function sanFor(game, from, to) {
+    var t = new Chess(game.fen());
+    var m = t.move({ from: from, to: to, promotion: 'q' });
+    return m ? m.san : null;
+  }
+  function setFb(el, text, kind) {
+    el.className = 'feedback' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+  }
+
+  function byId(id) { return document.getElementById(id); }
+  function listFor(set) { var out = [], i; for (i = 0; i < POSITIONS.length; i++) if (POSITIONS[i].set === set) out.push(POSITIONS[i]); return out; }
+  var LEARN = listFor('learn'), TRAIN = listFor('train');
+  function sideOf(fen) { return fen.split(' ')[1]; }
+  function sideName(c) { return c === 'w' ? 'Blancas' : 'Negras'; }
+  /* Numbered move text starting from any position, e.g. "5...d5 6.Bd3". */
+  function numbered(fen, list, upto, highlightIndex) {
+    var parts = fen.split(' '), black = parts[1] === 'b', n = parseInt(parts[5], 10) || 1, out = [], i;
+    for (i = 0; i < upto; i++) {
+      var txt = (black ? (i === 0 ? n + '...' : '') : n + '.') + list[i];
+      if (i === highlightIndex) txt = '<span class="cur">' + txt + '</span>';
+      out.push(txt);
+      if (black) n++;
+      black = !black;
+    }
+    return out.join(' ');
+  }
+  function orient(board, color) {
+    if (board.orientation !== color) { board.orientation = color; board.build(); }
+  }
+
+  /* ---------- Learn ---------- */
+  var L = { idx: 0, step: 0, game: null };
+  var learnBoard = new Board(byId('learnBoard'), {});
+  function buildLearnTabs() {
+    var ul = byId('learnTabs'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < LEARN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.textContent = LEARN[i].tab;
+      b.setAttribute('aria-pressed', L.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Show the model position: ' + LEARN[i].tab);
+      b.addEventListener('click', (function (n) { return function () { showLearn(n, true); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function renderLearn() {
+    var item = LEARN[L.idx], g = new Chess(item.fen), last = null, i;
+    for (i = 0; i < L.step; i++) last = g.move(item.sol[i]);
+    L.game = g;
+    learnBoard.set(g, last);
+    byId('learnTitle').textContent = item.title;
+    byId('learnFrom').textContent = item.from;
+    setFb(byId('learnText'), item.notes[L.step], L.step === item.sol.length ? 'good' : '');
+    byId('learnMoves').innerHTML = numbered(item.fen, item.sol, L.step, L.step - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' juegan<\/span>';
+    byId('learnPrev').disabled = L.step === 0;
+    byId('learnNext').disabled = L.step >= item.sol.length;
+  }
+  function showLearn(n, focus) {
+    L.idx = n;
+    L.step = 0;
+    orient(learnBoard, sideOf(LEARN[n].fen));
+    buildLearnTabs();
+    renderLearn();
+    if (focus) { var pressed = document.querySelector('#learnTabs button[aria-pressed="true"]'); if (pressed) pressed.focus(); }
+  }
+  byId('learnPrev').addEventListener('click', function () { if (L.step > 0) { L.step--; renderLearn(); } });
+  byId('learnNext').addEventListener('click', function () { if (L.step < LEARN[L.idx].sol.length) { L.step++; renderLearn(); } });
+  byId('learnFlip').addEventListener('click', function () { learnBoard.flip(); });
+
+  /* ---------- Train: find the move ---------- */
+  var T = { idx: 0, ply: 0, game: null, mistakes: 0, hintStage: 0, busy: false, finished: false, solved: {}, shown: {}, timer: null };
+  var trainBoard = new Board(byId('trainBoard'), { onMove: trainMove });
+  var trainFb = byId('trainFeedback');
+  function buildPosPicker() {
+    var ul = byId('posPicker'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < TRAIN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn' + (T.solved[TRAIN[i].id] ? ' done' : '');
+      b.textContent = String(i + 1);
+      b.setAttribute('aria-pressed', T.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Position ' + (i + 1) + (T.solved[TRAIN[i].id] ? ' (resuelta)' : ''));
+      b.addEventListener('click', (function (n) { return function () { startPos(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function updateTrainUI() {
+    var item = TRAIN[T.idx], count = 0, i;
+    byId('trainMoves').innerHTML = numbered(item.fen, item.sol, T.ply, T.ply - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' juegan<\/span>';
+    for (i = 0; i < TRAIN.length; i++) if (T.solved[TRAIN[i].id]) count++;
+    byId('trainStats').textContent = 'Resueltas: ' + count + ' / ' + TRAIN.length + ' · Intentos fallidos aquí: ' + T.mistakes;
+  }
+  function startPos(n) {
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[n];
+    T.idx = n;
+    T.ply = 0;
+    T.mistakes = 0;
+    T.hintStage = 0;
+    T.busy = false;
+    T.finished = false;
+    T.game = new Chess(item.fen);
+    orient(trainBoard, sideOf(item.fen));
+    trainBoard.interactive = true;
+    trainBoard.set(T.game, null);
+    byId('trainTitle').textContent = 'Posición ' + (n + 1) + ' de ' + TRAIN.length;
+    byId('trainFrom').textContent = item.from;
+    byId('trainPrompt').textContent = item.prompt;
+    setFb(trainFb, 'Te toca jugar con ' + sideName(sideOf(item.fen)) + '.', '');
+    buildPosPicker();
+    updateTrainUI();
+  }
+  function finishPos(shown) {
+    var item = TRAIN[T.idx];
+    T.finished = true;
+    T.busy = false;
+    trainBoard.interactive = false;
+    if (shown) { T.shown[item.id] = true; } else if (!T.shown[item.id]) { T.solved[item.id] = true; }
+    setFb(trainFb, (shown ? 'Solución: ' : (T.mistakes ? 'Resuelta. ' : 'Resuelta a la primera. ')) + item.explain, 'good');
+    buildPosPicker();
+    updateTrainUI();
+  }
+  function trainMove(from, to) {
+    if (T.busy || T.finished) return;
+    var item = TRAIN[T.idx], expected = item.sol[T.ply], san = sanFor(T.game, from, to);
+    if (san === expected) {
+      var m = T.game.move(expected);
+      T.ply++;
+      T.hintStage = 0;
+      trainBoard.set(T.game, m);
+      updateTrainUI();
+      if (T.ply >= item.sol.length) { finishPos(false); return; }
+      setFb(trainFb, 'Correcto. ' + sideName(T.game.turn()) + ' responden…', 'good');
+      T.busy = true;
+      var doReply = function () {
+        T.timer = null;
+        var r = T.game.move(item.sol[T.ply]);
+        T.ply++;
+        T.busy = false;
+        trainBoard.set(T.game, r);
+        updateTrainUI();
+        if (T.ply >= item.sol.length) { finishPos(false); return; }
+        setFb(trainFb, sideName(r.color) + ' jugaron ' + r.san + '. Ahora remátalo.', '');
+      };
+      if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
+    } else {
+      T.mistakes++;
+      trainBoard.set(T.game, trainBoard.last);
+      setFb(trainFb, (san || 'Esa jugada') + ' no es la jugada aquí. Inténtalo de nuevo o pulsa Pista.', 'bad');
+      updateTrainUI();
+    }
+  }
+  byId('hintBtn').addEventListener('click', function () {
+    if (T.busy || T.finished) return;
+    var item = TRAIN[T.idx], t = new Chess(T.game.fen()), m = t.move(item.sol[T.ply]);
+    if (T.hintStage === 0) {
+      setFb(trainFb, 'Pista: ' + (T.ply === 0 ? item.hint : 'Sigue: captura lo que estaba detrás.'), '');
+      T.hintStage = 1;
+    } else {
+      trainBoard.hint = [m.from];
+      trainBoard.render();
+      setFb(trainFb, 'Pista: mueve tu ' + NAME[m.piece] + ' en ' + m.from + '.', '');
+    }
+  });
+  byId('solveBtn').addEventListener('click', function () {
+    if (T.finished) return;
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[T.idx], last = trainBoard.last;
+    while (T.ply < item.sol.length) { last = T.game.move(item.sol[T.ply]); T.ply++; }
+    trainBoard.set(T.game, last);
+    finishPos(true);
+  });
+  byId('retryBtn').addEventListener('click', function () { startPos(T.idx); });
+  byId('flipBtn').addEventListener('click', function () { trainBoard.flip(); });
+  byId('nextPosBtn').addEventListener('click', function () { startPos((T.idx + 1) % TRAIN.length); });
+
+  /* ---------- Quiz (multiple choice) ---------- */
+  var Q = { i: 0, score: 0, answered: 0, locked: false };
+  var quizFb = byId('quizFeedback');
+  function updateScore() { byId('quizScore').textContent = 'Puntuación: ' + Q.score + ' / ' + Q.answered; }
+  function loadQuestion() {
+    var item = QUIZ[Q.i], ul = byId('quizOpts'), i;
+    Q.locked = false;
+    byId('quizTitle').textContent = 'Pregunta ' + (Q.i + 1) + ' de ' + QUIZ.length;
+    byId('quizPrompt').textContent = item.q;
+    ul.innerHTML = '';
+    for (i = 0; i < item.opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn opt';
+      b.textContent = item.opts[i];
+      b.addEventListener('click', (function (n) { return function () { answer(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+    setFb(quizFb, 'Elige una respuesta.', '');
+    byId('quizNext').disabled = true;
+    byId('quizNext').textContent = Q.i === QUIZ.length - 1 ? 'Ver resultado' : 'Siguiente pregunta';
+    updateScore();
+  }
+  function answer(n) {
+    if (Q.locked) return;
+    var item = QUIZ[Q.i], btns = byId('quizOpts').getElementsByTagName('button'), ok = n === item.answer, i;
+    Q.locked = true;
+    Q.answered++;
+    if (ok) Q.score++;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === item.answer) btns[i].className += ' right';
+      else if (i === n) btns[i].className += ' wrong';
+    }
+    setFb(quizFb, (ok ? 'Correcto. ' : 'No exactamente. ') + item.explain, ok ? 'good' : 'bad');
+    byId('quizNext').disabled = false;
+    updateScore();
+  }
+  byId('quizNext').addEventListener('click', function () {
+    if (Q.i < QUIZ.length - 1) { Q.i++; loadQuestion(); return; }
+    var pct = Math.round(100 * Q.score / QUIZ.length);
+    byId('quizTitle').textContent = 'Cuestionario completado';
+    byId('quizPrompt').textContent = '';
+    byId('quizOpts').innerHTML = '';
+    setFb(quizFb, 'Tu puntuación: ' + Q.score + ' / ' + QUIZ.length + ' (' + pct + '%). ' + (pct === 100 ? 'Excelente. Ahora busca piezas alineadas en tus propias partidas.' : 'Repasa las posiciones modelo e inténtalo de nuevo.'), pct >= 70 ? 'good' : '');
+    byId('quizNext').disabled = true;
+  });
+  byId('quizRestart').addEventListener('click', function () { Q.i = 0; Q.score = 0; Q.answered = 0; loadQuestion(); });
+
+  /* ---------- Init ---------- */
+  showLearn(0, false);
+  startPos(0);
+  loadQuestion();
+
+  window.EKSSkewers = { POSITIONS: POSITIONS, QUIZ: QUIZ, state: { L: L, T: T, Q: Q } };
+})();
+</script>
+</body>
+</html>
