@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="eks-i18n" content="es; source abe438c25611">
+<meta name="eks-i18n" content="es; source 4e17ae54e72c">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Defensa Nimzoindia — Ellis Knowledge Studio Ajedrez</title>
 <link rel="canonical" href="https://chess.ellisknowledgestudio.com/es/openings/nimzo-indian-defence/">
@@ -291,7 +291,7 @@ section { padding: 28px 0; }
       <h2 id="next-h">Sigue avanzando</h2>
       <p>Practica las líneas con repetición espaciada en el Entrenador de aperturas, o monta cualquier posición de esta página en el Tablero de análisis y compruébala con Stockfish.</p>
       <div class="links">
-        <a href="/es/openings-trainer.html">Entrenador de aperturas →</a> <a class="alt" href="/es/analysis-board.html">Tablero de análisis →</a> <a class="alt" href="/es/openings/">Todas las guías de aperturas →</a> <a class="alt" href="/es/middlegame/isolated-queens-pawn/">Planes de medio juego: el peón de dama aislado →</a>
+        <a href="/es/openings-trainer.html">Entrenador de aperturas →</a> <a class="alt" href="/es/analysis-board.html">Tablero de análisis →</a> <a class="alt" href="/es/openings/">Todas las guías de aperturas →</a> <a class="alt" href="/es/middlegame/isolated-queens-pawn/">Planes de medio juego: el peón de dama aislado →</a> <a class="alt" href="/es/middlegame/bishops-and-outposts/">Planes de medio juego: alfiles buenos y malos, puestos avanzados del caballo →</a> 
       </div>
     </section>
 
@@ -569,7 +569,7 @@ section { padding: 28px 0; }
       b.className = 'btn' + (T.done[doneKey(LINES[i].id)] ? ' done' : '');
       b.textContent = LINES[i].name;
       b.setAttribute('aria-pressed', T.idx === i && T.line ? 'true' : 'false');
-      b.setAttribute('aria-label', 'Entrenar la línea: ' + LINES[i].name + (T.done[doneKey(LINES[i].id)] ? ' (completada)' : ''));
+      b.setAttribute('aria-label', 'Train line: ' + LINES[i].name + (T.done[doneKey(LINES[i].id)] ? ' (completada)' : ''));
       b.addEventListener('click', (function (n) { return function () { startLine(n); }; })(i));
       li.appendChild(b);
       picker.appendChild(li);
@@ -676,7 +676,7 @@ section { padding: 28px 0; }
     T.done[doneKey(T.line.id)] = true;
     trainBoard.interactive = false;
     setFb(trainFb, (partial ? 'Tramo completado' : 'Línea completada') + (T.mistakes ? ' con ' + T.mistakes + ' fallo' + (T.mistakes === 1 ? '' : 's') : ' sin fallos') + '. ' +
-      (partial ? 'Ya conoces esta línea hasta la jugada ' + T.stage + '. Elige un tramo más largo para profundizar.' : T.line.note), 'good');
+      (partial ? 'Ya conoces esta línea hasta la jugada ' + T.stage + '. Elige una etapa más larga para profundizar.' : T.line.note), 'good');
     buildPicker();
     updateTrainUI();
   }
@@ -686,7 +686,7 @@ section { padding: 28px 0; }
     var m = t.move(lineMoves()[T.ply]);
     if (T.hintStage === 0) {
       trainBoard.hint = [m.from];
-      setFb(trainFb, 'Pista: mueve tu ' + NAME[m.piece] + ' de ' + m.from + '.', '');
+      setFb(trainFb, 'Pista: mueve tu ' + NAME[m.piece] + ' en ' + m.from + '.', '');
       T.hintStage = 1;
     } else {
       trainBoard.hint = [m.from, m.to];
