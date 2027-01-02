@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="eks-i18n" content="es; source b9b7d7ec2168">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alfiles buenos y malos, puestos avanzados del caballo — Ellis Knowledge Studio Ajedrez </title>
+<link rel="canonical" href="https://chess.ellisknowledgestudio.com/es/middlegame/bishops-and-outposts/">
+<link rel="alternate" hreflang="en" href="https://chess.ellisknowledgestudio.com/middlegame/bishops-and-outposts/">
+<link rel="alternate" hreflang="es" href="https://chess.ellisknowledgestudio.com/es/middlegame/bishops-and-outposts/">
+<link rel="alternate" hreflang="x-default" href="https://chess.ellisknowledgestudio.com/middlegame/bishops-and-outposts/">
+<meta name="description" content="Alfiles buenos y malos y puestos avanzados del caballo explicados para jugadores de club: cómo juzgar un alfil por sus peones, tres remedios para un alfil malo, cómo ganar y aprovechar un puesto avanzado, y cuándo un caballo es mejor que un alfil. Cinco posiciones modelo y once para resolver, todas comprobadas con Stockfish. ">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HEX75KWYM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HEX75KWYM8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f1e7;
+  --surface: #fffdf8;
+  --ink: #1f2328;
+  --muted: #5d6470;
+  --line: #e2d9c8;
+  --accent: #8a5a2b;
+  --accent-ink: #ffffff;
+  --accent-soft: #f1e4d2;
+  --good: #2f7d4f;
+  --good-soft: #e3f2e8;
+  --bad: #b3402e;
+  --bad-soft: #f7e3df;
+  --sq-light: #efd9b4;
+  --sq-dark: #b58863;
+  --sq-sel: #f4e46a;
+  --sq-last: rgba(214, 196, 60, 0.55);
+  --sq-hint: rgba(47, 125, 79, 0.55);
+  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+/* Header and nav */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
+.logo { text-decoration: none; color: var(--ink); line-height: 1.15; }
+.logo strong { display: block; font-family: var(--font-head); font-size: 1.1rem; }
+.logo span { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.site-nav a { text-decoration: none; color: var(--muted); font-size: .92rem; font-weight: 500; }
+.site-nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 40px 0 24px; }
+.eyebrow { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+h2 { font-size: 1.6rem; margin-top: 8px; }
+h3 { font-size: 1.15rem; }
+.lead { font-size: 1.08rem; color: var(--muted); max-width: 720px; margin: 0 0 16px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tags li { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 600; }
+
+section { padding: 28px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.card p { margin: 0 0 8px; }
+.card ul { margin: 0; padding-left: 20px; }
+.moves-inline { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; }
+
+/* Board */
+.board-shell { width: 100%; max-width: 480px; }
+.board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; aspect-ratio: 1 / 1; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; user-select: none; }
+.sq { position: relative; border: 0; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(1.5rem, 8.2vw, 2.6rem); line-height: 1; cursor: pointer; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.sq.light { background: var(--sq-light); }
+.sq.dark { background: var(--sq-dark); }
+.sq.last::before { content: ""; position: absolute; inset: 0; background: var(--sq-last); }
+.sq.sel::before { content: ""; position: absolute; inset: 0; background: var(--sq-sel); opacity: .8; }
+.sq.hint::before { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 4px var(--sq-hint); background: rgba(47,125,79,.18); }
+.sq.target::after { content: ""; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(31,35,40,.28); }
+.sq.target.occ::after { width: 86%; height: 86%; background: transparent; border: 4px solid rgba(31,35,40,.3); }
+.sq .pc { position: relative; z-index: 1; }
+.sq .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.sq .pc.b { color: #111; }
+.sq .co { position: absolute; z-index: 1; font-family: var(--font-body); font-size: .62rem; font-weight: 600; pointer-events: none; }
+.sq .co.f { right: 3px; bottom: 1px; }
+.sq .co.r { left: 3px; top: 1px; }
+.sq.light .co { color: var(--sq-dark); }
+.sq.dark .co { color: var(--sq-light); }
+.board { touch-action: none; }
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; transform: translate(-50%, -50%); line-height: 1; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+.drag-ghost .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 1px 1px #000, 1px 0 1px #000, -1px 0 1px #000, 0 -1px 1px #000; }
+.drag-ghost .pc.b { color: #111; }
+
+/* Trainer layout */
+.tool { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 24px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.panel h3 { margin-bottom: 6px; }
+.stage-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.stage-row[hidden] { display: none; }
+.stage-row .line-picker { margin: 0; }
+.line-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.btn { font: inherit; font-size: .92rem; font-weight: 600; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 8px 14px; cursor: pointer; min-height: 40px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn.done::after { content: " \2713"; color: var(--good); }
+.btn:disabled { opacity: .5; cursor: default; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.feedback { border-radius: 8px; padding: 10px 14px; margin: 12px 0; background: var(--accent-soft); min-height: 48px; }
+.feedback.good { background: var(--good-soft); color: var(--good); }
+.feedback.bad { background: var(--bad-soft); color: var(--bad); }
+.movelist { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; background: var(--bg); border-radius: 8px; padding: 10px 12px; min-height: 44px; word-wrap: break-word; }
+.movelist .cur { background: var(--sq-sel); border-radius: 4px; padding: 0 2px; }
+.small { font-size: .88rem; color: var(--muted); }
+.score { font-weight: 600; }
+
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+.links a { display: inline-block; text-decoration: none; background: var(--accent); color: var(--accent-ink); padding: 10px 18px; border-radius: 8px; font-weight: 600; }
+.links a.alt { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); }
+
+.site-footer { border-top: 1px solid var(--line); padding: 24px 0 40px; margin-top: 24px; font-size: .78rem; letter-spacing: .14em; color: var(--muted); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+@media (max-width: 820px) {
+  .tool { grid-template-columns: 1fr; padding: 14px; }
+  .board-shell { margin: 0 auto; }
+}
+/* Middlegame pages */
+.pos-picker .btn { min-width: 44px; padding: 8px 10px; }
+.quiz-card { max-width: 720px; }
+.opts[hidden] { display: none; }
+.opts { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.btn.opt { width: 100%; text-align: left; font-weight: 500; }
+.btn.opt:disabled { opacity: 1; }
+.btn.opt.right { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.btn.opt.wrong { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.card ul li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<!-- ELLIS-BAR:START -->
+<style>
+#ellis-bar,#ellis-bar *{box-sizing:border-box}
+#ellis-bar{background:#0b0d09;border-bottom:1px solid #333c2b;font:500 12px/1.4 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8c9482;text-transform:none}
+#ellis-bar .eb-in{max-width:1180px;margin:0 auto;padding:6px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+#ellis-bar a{color:#8c9482;text-decoration:none;white-space:nowrap;border-bottom:1px solid transparent;padding:2px 0;font:inherit;background:none}
+#ellis-bar a:hover,#ellis-bar a:focus-visible{color:#efe7d2;border-bottom-color:#c9a24b}
+#ellis-bar .eb-home{color:#c9a24b;margin-right:auto}
+#ellis-bar .eb-links a:first-child{color:#efe7d2}
+#ellis-bar .eb-links{display:flex;flex-wrap:wrap;gap:2px 14px}
+@media (max-width:600px){#ellis-bar .eb-in{padding:6px 12px}#ellis-bar .eb-home{flex-basis:100%}}
+@media print{#ellis-bar{display:none}}
+</style>
+<div id="ellis-bar" role="navigation" aria-label="Ellis Knowledge Studio"><div class="eb-in">
+  <a class="eb-home" href="https://ellisknowledgestudio.com/">&larr; Ellis Knowledge Studio</a>
+  <span class="eb-links"><a href="https://classroom.ellisknowledgestudio.com/" title="Free learning tools for kids">Classroom</a><a href="https://ellisknowledgestudio.com/educational-resources" title="Printable packs">Shop</a><a href="https://studio.ellisknowledgestudio.com/" title="Voiceover and translation">Studio</a><a href="https://web.ellisknowledgestudio.com/" title="Websites for local businesses">Web</a></span>
+</div></div>
+<!-- ELLIS-BAR:END -->
+<!-- LANG-MENU:START --><style>#lang-menu{background:#171a13;color:#b9c0ae;font:500 12px/1.5 Inter,system-ui,sans-serif}#lang-menu .lm-in{max-width:1180px;margin:0 auto;padding:5px 18px;display:flex;flex-wrap:wrap;gap:2px 14px}#lang-menu a{color:#efe7d2;text-decoration:underline;text-underline-offset:2px}#lang-menu b{color:#c9a24b;font-weight:600}#lang-menu .lm-note{margin-left:auto}@media (max-width:600px){#lang-menu .lm-in{padding:5px 12px}#lang-menu .lm-note{margin-left:0;flex-basis:100%}}@media print{#lang-menu{display:none}}</style><div id="lang-menu" role="navigation" aria-label="Language"><div class="lm-in"><span aria-hidden="true">🌐</span><a href="/middlegame/bishops-and-outposts/" hreflang="en" lang="en">English</a><b>Español</b><span class="lm-note">Notación inglesa: K = rey, Q = dama, R = torre, B = alfil, N = caballo</span></div></div><!-- LANG-MENU:END -->
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="/es/" aria-label="Inicio de Ellis Knowledge Studio Ajedrez"><strong>Ellis Knowledge Studio</strong><span>Ajedrez</span></a>
+    <nav class="site-nav" aria-label="Principal">
+      <ul>
+        <li><a href="/es/">Inicio</a></li>
+        <li><a href="/es/analysis-board.html">Tablero de análisis</a></li>
+        <li><a href="/es/openings-trainer.html">Entrenador de aperturas</a></li>
+        <li><a href="/es/openings/">Guías de aperturas</a></li>
+        <li><a href="/es/middlegame/" class="current">Medio juego</a></li>
+        <li><a href="/es/checkmate-academy.html">Academia de mates</a></li>
+        <li><a href="/es/endgames/">Finales</a></li>
+        <li><a href="/coach/">Entrenador IA</a></li>
+        <li><a href="/junior-coaching.html">Clases para jóvenes</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="eyebrow">Medio juego · Estrategia </p>
+      <h1>Alfiles buenos y malos, puestos avanzados del caballo </h1>
+      <p class="lead">Un alfil y un caballo valen unos tres peones cada uno, pero en una posición real casi siempre uno de los dos es la mejor pieza. Cuál de ellos depende de los peones. Un alfil vale lo que valen sus diagonales, y sus propios peones pueden cerrárselas. Un caballo vale lo que vale la casilla en la que está, y las mejores casillas son aquellas de las que ningún peón puede echarlo. Esta página muestra cómo distinguir una pieza menor buena de una mala, y qué hacer al respecto. </p>
+      <ul class="tags" aria-label="Detalles de la página">
+        <li>Estrategia</li>
+        <li>Nivel de club</li>
+        <li>5 posiciones modelo</li>
+        <li>11 para resolver</li>
+      </ul>
+    </div>
+
+    <section id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Resumen</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Qué es</h3>
+          <p>Un alfil solo ve casillas de un color. Si tus propios peones centrales están fijos en ese color, lo bloquean: es un <strong>alfil malo</strong>. Si están en el otro color, es un <strong>alfil bueno</strong>. Un <strong>puesto avanzado</strong> es una casilla en la mitad del rival, protegida por uno de tus peones, que ningún peón enemigo puede atacar. Un caballo en un puesto avanzado no puede ser expulsado. </p>
+        </div>
+        <div class="card">
+          <h3>Tres remedios para un alfil malo </h3>
+          <ul>
+            <li><strong>Cámbialo</strong>, mejor que nada por el alfil bueno del rival. </li>
+            <li><strong>Sácalo fuera de los peones</strong> antes de cerrar la cadena detrás de él. </li>
+            <li><strong>Cambia los peones.</strong> Una ruptura de peón puede abrir su diagonal. </li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Cómo aprovechar un puesto avanzado </h3>
+          <ul>
+            <li><strong>Encuentra la ruta.</strong> Razona hacia atrás, desde la casilla hasta tu caballo. </li>
+            <li><strong>Elimina a los guardianes.</strong> Cambia las piezas que pueden disputar la casilla. </li>
+            <li><strong>Refuérzalo.</strong> Una segunda pieza lista para recapturar mantiene ocupado el puesto avanzado. </li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Reglas prácticas</h3>
+          <ul>
+            <li>Las posiciones bloqueadas favorecen a los caballos. Las abiertas, a los alfiles. </li>
+            <li>Un alfil malo fuera de sus peones puede ser una pieza muy buena. </li>
+            <li>Antes de cambiar piezas menores, pregúntate con qué se queda cada bando. </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="openings" aria-labelledby="openings-h">
+      <h2 id="openings-h">¿Qué aperturas llevan aquí?</h2>
+      <div class="card">
+        <p>Toda apertura deja a alguien con la mejor pieza menor. Estas guías del sitio llevan a las posiciones de esta página: </p>
+        <ul>
+          <li><a href="/es/openings/french-defence/">Defensa Francesa</a>: el alfil de c8, encerrado detrás de e6 y d5, es el alfil malo más famoso del ajedrez. Los planes de las negras para él empiezan en la primera jugada. </li>
+          <li><a href="/es/openings/sicilian-sveshnikov/">Siciliana Sveshnikov</a>: las negras juegan ...e5 y aceptan un puesto avanzado blanco en d5. Toda la apertura es una lucha por esa casilla. </li>
+          <li><a href="/es/openings/nimzo-indian-defence/">Defensa Nimzoindia</a>: las negras a menudo entregan un alfil por el caballo de c3 y luego mantienen la posición cerrada para que los caballos sean las mejores piezas. </li>
+          <li><a href="/es/openings/ruy-lopez/">Apertura Española</a>: las blancas dedican varias jugadas (Ba4, Bb3, c3, Bc2) solo a conservar el alfil de casillas blancas. </li>
+          <li><a href="/es/openings/london-system/">Sistema Londres</a> y <a href="/es/openings/caro-kann/">Defensa Caro-Kann</a>: ambos sacan el alfil de dama fuera de la cadena de peones antes de cerrarla con el peón e. </li>
+          <li><a href="/es/openings/dutch-defence/">Defensa Holandesa</a>: la guía trata la Leningrado. En el otro gran esquema de la Holandesa, el Stonewall (peones en c6, d5, e6 y f5), las negras tienen un alfil malo en c8 y las blancas un puesto avanzado en e5. </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="learn" aria-labelledby="learn-h">
+      <h2 id="learn-h">Aprende: las ideas clave</h2>
+      <p class="small">Elige una idea y recorre las jugadas con Siguiente. Los dos primeros tableros tratan de los alfiles, el tercero del puesto avanzado, y los dos últimos son finales que muestran a cada pieza en su mejor momento. </p>
+      <ul class="line-picker" id="learnTabs" aria-label="Idea"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="learnBoard" class="board" role="grid" aria-label="Tablero de la posición modelo"></div>
+        </div>
+        <div class="panel">
+          <h3 id="learnTitle"></h3>
+          <p class="small" id="learnFrom"></p>
+          <div class="feedback" id="learnText" role="status" aria-live="polite"></div>
+          <div class="movelist" id="learnMoves" aria-label="Jugadas mostradas hasta ahora"></div>
+          <div class="controls">
+            <button class="btn" id="learnPrev" type="button" aria-label="Jugada anterior">← Anterior</button>
+            <button class="btn primary" id="learnNext" type="button" aria-label="Jugada siguiente">Siguiente →</button>
+            <button class="btn" id="learnFlip" type="button" aria-label="Girar el tablero">Girar el tablero</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="train" aria-labelledby="train-h">
+      <h2 id="train-h">Entrena: encuentra la jugada, encuentra el plan</h2>
+      <p class="small">Once posiciones. En <strong>¿Cuál es el plan?</strong>, elige uno de tres planes. En <strong>Encuentra la jugada</strong>, haz la jugada en el tablero: haz clic en una pieza y luego en su casilla, o arrástrala; las respuestas se juegan solas. Todas las posiciones se comprobaron con Stockfish. </p>
+      <ul class="line-picker pos-picker" id="posPicker" aria-label="Elige una posición"></ul>
+      <div class="tool">
+        <div class="board-shell">
+          <div id="trainBoard" class="board" role="grid" aria-label="Tablero de entrenamiento"></div>
+        </div>
+        <div class="panel">
+          <h3 id="trainTitle"></h3>
+          <p class="small" id="trainFrom"></p>
+          <p id="trainPrompt"></p>
+          <ul class="opts" id="planOpts" aria-label="Planes para elegir" hidden></ul>
+          <div class="feedback" id="trainFeedback" role="status" aria-live="polite"></div>
+          <div class="movelist" id="trainMoves" aria-label="Jugadas realizadas hasta ahora"></div>
+          <div class="controls">
+            <button class="btn" id="hintBtn" type="button" aria-label="Mostrar una pista">Pista</button>
+            <button class="btn" id="solveBtn" type="button" aria-label="Mostrar la solución">Mostrar solución</button>
+            <button class="btn" id="retryBtn" type="button" aria-label="Intentar esta posición de nuevo">Reintentar</button>
+            <button class="btn" id="flipBtn" type="button" aria-label="Girar el tablero">Girar el tablero</button>
+            <button class="btn primary" id="nextPosBtn" type="button" aria-label="Ir a la siguiente posición">Siguiente posición</button>
+          </div>
+          <p class="small score" id="trainStats" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" aria-labelledby="quiz-h">
+      <h2 id="quiz-h">Cuestionario rápido</h2>
+      <div class="card quiz-card">
+        <h3 id="quizTitle"></h3>
+        <p id="quizPrompt"></p>
+        <ul class="opts" id="quizOpts" aria-label="Respuestas"></ul>
+        <div class="feedback" id="quizFeedback" role="status" aria-live="polite"></div>
+        <div class="controls">
+          <button class="btn primary" id="quizNext" type="button">Siguiente pregunta</button>
+          <button class="btn" id="quizRestart" type="button" aria-label="Empezar de nuevo el cuestionario">Reiniciar cuestionario</button>
+        </div>
+        <p class="small score" id="quizScore" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="next" aria-labelledby="next-h">
+      <h2 id="next-h">Sigue avanzando</h2>
+      <p>Monta cualquier posición de esta página en el Tablero de análisis y prueba tú mismo las otras jugadas. Los alfiles malos nacen de peones bloqueados, así que la página de cadenas de peones es la compañera natural de esta. La casilla situada delante de un peón aislado también es un puesto avanzado, y por eso el caballo bloqueador es el protagonista de esa página. </p>
+      <div class="links">
+        <a href="/es/analysis-board.html">Tablero de análisis →</a> <a class="alt" href="/es/middlegame/">Portada del medio juego →</a> <a class="alt" href="/middlegame/pawn-chains/">Cadenas de peones →</a> <a class="alt" href="/es/middlegame/isolated-queens-pawn/">El peón de dama aislado →</a> <a class="alt" href="/es/middlegame/making-a-plan/">Crear un plan →</a> <a class="alt" href="/es/openings/">Guías de aperturas →</a> 
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">ELLIS KNOWLEDGE STUDIO · AJEDREZ · ALFILES Y PUESTOS AVANZADOS </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var REPLY_DELAY = (typeof window.EKS_REPLY_DELAY === 'number') ? window.EKS_REPLY_DELAY : 450;
+  var FILES = 'abcdefgh';
+  var GLYPH = { w: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' },
+                b: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' } };
+  var NAME = { k: 'rey', q: 'dama', r: 'torre', b: 'alfil', n: 'caballo', p: 'peón' };
+
+  /* ---------- Positions (every FEN and move checked with chess.js; Train positions checked with Stockfish 16) ----------
+     set: 'learn' (model positions, one per tab) or 'train'.
+     type (train only): 'move' = find the move on the board; 'plan' = choose one of three plans (opts, answer).
+     pre: the moves that reach the FEN, where the position comes from a real line or game.
+     sol: the moves in SAN, starting with the side to move. In 'move' positions the user plays moves 1, 3, 5... and the replies are automatic.
+     In 'plan' positions sol holds the first move of the right plan. */
+  var POSITIONS = [
+    { id: "learn-good-bad",
+      set: "learn",
+      tab: "Bueno y malo",
+      title: "Cuenta los peones centrales ",
+      from: "Defensa Francesa, Variante del Avance: 1.e4 e6 2.d4 d5 3.e5 c5 4.c3 ",
+      pre: "e4 e6 d4 d5 e5 c5 c3",
+      fen: "rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/2P5/PP3PPP/RNBQKBNR b KQkq - 0 4",
+      sol: ["Nc6", "Nf3", "Bd7", "Be2", "Nge7", "O-O"],
+      notes: ["El centro está bloqueado. Los peones negros de e6 y d5 están en casillas blancas y no van a moverse. Eso decide el valor de los alfiles durante mucho tiempo. ", "Fíjate en el alfil negro de c8. Es un alfil de casillas blancas detrás de peones en casillas blancas: e6 lo bloquea por un lado y b7 por el otro. Es un alfil malo. El alfil de f8 corre por casillas negras, donde ningún peón central negro le estorba. Ese es el alfil bueno. ", "Ahora las blancas. Los peones de d4 y e5 están en casillas negras, así que, con la misma cuenta, el alfil de c1 es el alfil malo de las blancas y el de f1 el bueno. Pero vuelve a mirar: el alfil de c1 ya tiene una diagonal abierta hasta h6. Un alfil que puede ponerse delante de sus peones tiene mucho menos de lo que quejarse. El alfil negro de c8 no tiene una diagonal así. ", "La mejor casilla que el alfil puede encontrar. Desde d7 no ve casi nada: su propio caballo y su propio peón están en sus dos diagonales. Las negras tendrán que hacer algo con esta pieza. Las primeras posiciones de Entrena muestran cómo. ", "El alfil bueno de las blancas se desarrolla. En e2 o d3 ningún peón blanco le estorba. ", "El caballo va a f5 para atacar d4. A los caballos no les importa de qué color son las casillas de los peones, y por eso a menudo se sienten más cómodos que los alfiles en una posición bloqueada. ", "La prueba que hay que recordar: cuenta tus propios peones centrales fijos en el color del alfil. Cuantos más haya, y cuanto menos puedan moverse, peor es el alfil. Luego hazte una pregunta más: ¿está el alfil detrás de esos peones o delante de ellos? "] },
+    { id: "learn-outside",
+      set: "learn",
+      tab: "Dentro o fuera",
+      title: "Saca el alfil antes de cerrar la puerta ",
+      from: "Sistema Londres: 1.d4 d5 2.Bf4 Nf6 ",
+      pre: "d4 d5 Bf4 Nf6",
+      fen: "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/8/PPP1PPPP/RN1QKBNR w KQkq - 2 3",
+      sol: ["e3", "e6", "Nf3", "c5", "c3", "Nc6", "Nbd2", "Bd6", "Bg3"],
+      notes: ["Las blancas han desarrollado el alfil de dama antes que nada. La razón llega en la próxima jugada. ", "Ahora los peones de d4 y e3 están en casillas negras, el color de ese alfil. Según la cuenta, es un alfil malo. Pero está fuera de los peones, en una diagonal abierta, y es una de las mejores piezas blancas. Esta es toda la idea del Sistema Londres. ", "Las negras hacen lo contrario. El peón de e6 le cierra la puerta al alfil de c8, que ahora queda dentro de la cadena e6 y d5. La posición negra es sólida, pero ese alfil necesitará un plan propio. ", "Las blancas se desarrollan.", "Las negras atacan el centro. ", "El triángulo de peones c3, d4, e3: todos en casillas negras, con el alfil de casillas negras delante de ellos. ", "Desarrollo.", "El caballo va a d2, detrás de los peones, donde apoya un futuro e4. ", "Las negras ofrecen cambiar los alfiles de casillas negras. Fíjate en qué alfiles son: el alfil «malo» y activo de las blancas y el bueno de las negras. Las negras están dispuestas a entregar su alfil bueno solo porque el de las blancas trabaja tanto. ", "Las blancas dejan que las negras capturen en g3 si quieren, lo que abriría la columna h para la torre. Así que hay tres remedios para un alfil malo. Sácalo antes de que el peón cierre la puerta, como han hecho aquí las blancas y como hacen las negras con ...Bf5 en la Caro-Kann. Cámbialo. O cambia la estructura de peones con una ruptura para que se abra su diagonal. "] },
+    { id: "learn-outpost",
+      set: "learn",
+      tab: "El puesto avanzado",
+      title: "Una casilla que ningún peón puede atacar ",
+      from: "Siciliana Sveshnikov: 1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 e5 ",
+      pre: "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5",
+      fen: "r1bqkb1r/pp1p1ppp/2n2n2/4p3/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq e6 0 6",
+      sol: ["Ndb5", "d6", "Bg5", "a6", "Na3", "b5", "Nd5", "Be7", "Bxf6", "Bxf6"],
+      notes: ["Las negras acaban de jugar ...e5. Ganan tiempo y espacio, pero renuncian a algo para siempre. Fíjate en la casilla d5. El peón c negro ha desaparecido y el peón e ya ha avanzado más allá, así que ningún peón negro podrá volver a atacar d5. ", "El caballo amenaza dar jaque en d6, así que la respuesta negra es prácticamente forzada. ", "Ahora d5 es un puesto avanzado para las blancas: una casilla en la mitad negra, protegida por un peón blanco (e4), que ningún peón negro puede atacar. Las piezas todavía pueden disputarla, y de eso tratan las próximas jugadas. ", "Las blancas clavan el caballo de f6, la pieza que protege d5. Este es el método: ir a por los defensores de la casilla del puesto avanzado. ", "Las negras empujan el caballo a la banda. ", "El caballo de a3 parece malo, y de momento lo es. Encontrarle una ruta de vuelta al juego es un problema que las blancas tendrán que resolver. ", "Las negras le quitan la casilla c4 a ese caballo y amenazan ...b4, con ataque doble a los dos caballos. ", "El caballo se instala en el puesto avanzado y esquiva el ataque doble. Desde d5 ataca b6, c7, e7 y f6, y ningún peón puede echarlo. ", "Las negras deshacen la clavada.", "Las blancas entregan un alfil para eliminar el caballo que podría haberse cambiado por el de d5. ", "Cuenta lo que queda para luchar por d5. Las blancas tienen allí un caballo y otro que puede dar la vuelta para ayudar. El alfil negro de casillas negras nunca podrá tocar una casilla blanca, así que solo el alfil de c8 y el caballo de c6 (pasando por e7) pueden disputarla. ¿Qué deben hacer ahora las blancas? Es la posición 8 de Entrena. "] },
+    { id: "learn-knight-v-bishop",
+      set: "learn",
+      tab: "Caballo contra alfil malo ",
+      title: "El alfil solo puede mirar ",
+      from: "Posición construida",
+      fen: "8/5b2/p2k2p1/1p1p3p/1P1K1N1P/P3P3/6P1/8 w - - 0 1",
+      sol: ["g3", "Be6", "Nxg6", "Bg4", "Nf4"],
+      notes: ["Un final que muestra por qué todo esto importa. Todos los peones negros están fijos en casillas blancas, el color del alfil negro. El alfil está atado a dos de ellos, d5 y g6. El caballo blanco ataca a los dos desde f4, y todos los peones blancos están en casillas negras, donde el alfil no puede tocarlos. ", "Las blancas simplemente pasan. Las negras están en zugzwang: cualquier jugada pierde algo. Si el rey se aparta, el rey blanco entra por c5 o e5, o el caballo captura en d5. Queda el alfil. ", "El mejor intento. Tras 1...Be8 el alfil sigue protegiendo g6, pero 2.Nxd5 gana el peón central. Tras 1...Bg8 sigue protegiendo d5, pero 2.Nxg6 gana el otro. ", "El alfil tuvo que renunciar a una de sus dos tareas. Las blancas tienen un peón limpio de más. ", "Por fin el alfil se activa, con un peón de retraso. ", "De vuelta a la mejor casilla, atacando d5 y h5. El caballo podía llegar a todos los peones débiles. El alfil solo podía defender, porque las blancas no tienen nada en casilla blanca que pueda atacar. Eso es el caballo bueno contra el alfil malo. "] },
+    { id: "learn-bishop-wins",
+      set: "learn",
+      tab: "Cuando gana el alfil ",
+      title: "Un caballo en la banda ",
+      from: "Posición construida",
+      fen: "8/k6p/p5p1/1p5n/8/2B4P/PP4P1/6K1 w - - 0 1",
+      sol: ["Be5", "Kb6", "g4", "Kc5", "gxh5"],
+      notes: ["La otra cara de la historia. Peones en ambos flancos, nada bloqueado y un caballo en la banda. Las posiciones abiertas como esta son del alfil. ", "Una sola jugada le quita al caballo sus cuatro casillas: f6, g7, f4 y g3. Desde el centro, un alfil puede dominar por completo a un caballo. Un caballo nunca puede hacerle eso a un alfil. ", "El rey negro está demasiado lejos para ayudar. ", "El caballo está atacado y no tiene jugada. ", "El rey llega una jugada tarde para molestar al alfil. ", "Las blancas han ganado una pieza. Un alfil es una pieza de largo alcance: quiere diagonales abiertas y juego en ambos lados del tablero. Un caballo es una pieza de corto alcance: quiere una posición bloqueada y una casilla segura cerca de la acción. Cuando elijas cuál conservar, mira primero los peones. "] },
+    { id: "plan-bxe7",
+      set: "train",
+      type: "plan",
+      kind: "¿Cuál es el plan?",
+      from: "Defensa Francesa, Variante Clásica: 1.e4 e6 2.d4 d5 3.Nc3 Nf6 4.Bg5 Be7 5.e5 Nfd7 ",
+      pre: "e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7",
+      fen: "rnbqk2r/pppnbppp/4p3/3pP1B1/3P4/2N5/PPP2PPP/R2QKBNR w KQkq - 1 6",
+      sol: ["Bxe7"],
+      answer: 1,
+      prompt: "Juegan las blancas. Tus peones de d4 y e5 están en casillas negras, y tu alfil de g5 está atacado. ¿Qué haces con él? ",
+      hint: "¿Cuál de los dos alfiles negros es el bueno? ",
+      opts: [{"t": "Jugar 6.Be3: conservar el alfil y usarlo para defender d4 ", "move": "Be3", "why": "El alfil se retira detrás de sus propios peones y se convierte en un alfil malo para siempre, mientras la mejor pieza menor negra sigue en el tablero. Tras 6...c5 las negras tienen una partida cómoda. "}, {"t": "Jugar 6.Bxe7: cambiarlo por el alfil negro ", "move": "Bxe7", "why": "Tu alfil es el que está encerrado por d4 y e5. El alfil negro de e7 es el bueno de las negras. Tras 6...Qxe7 has cambiado tu alfil malo por su alfil bueno, y a las negras les queda la pieza problemática de c8. El motor valora todavía un poco mejor el gambito 6.h4; esa jugada ofrece el mismo alfil de otra manera. "}, {"t": "Jugar 6.Bf4: mantener el alfil fuera de los peones ", "move": "Bf4", "why": "Fuera de los peones es el lugar adecuado para él, pero aquí cuesta demasiado tiempo. Tras 6...c5 las negras ya atacan d4 y su alfil bueno sigue en el tablero. El motor prefiere a las negras. "}],
+      explain: "Tu alfil es el que está encerrado por d4 y e5. El alfil negro de e7 es el bueno de las negras. Tras 6...Qxe7 has cambiado tu alfil malo por su alfil bueno, y a las negras les queda la pieza problemática de c8. El motor valora todavía un poco mejor el gambito 6.h4; esa jugada ofrece el mismo alfil de otra manera. " },
+    { id: "plan-wade",
+      set: "train",
+      type: "plan",
+      kind: "¿Cuál es el plan?",
+      from: "Defensa Francesa, Variante del Avance (Variante Wade): 1.e4 e6 2.d4 d5 3.e5 c5 4.c3 Qb6 5.Nf3 Bd7 6.Be2 ",
+      pre: "e4 e6 d4 d5 e5 c5 c3 Qb6 Nf3 Bd7 Be2",
+      fen: "rn2kbnr/pp1b1ppp/1q2p3/2ppP3/3P4/2P2N2/PP2BPPP/RNBQK2R b KQkq - 4 6",
+      sol: ["Bb5"],
+      answer: 0,
+      prompt: "Juegan las negras. El alfil de d7 es tu alfil malo. ¿Cuál es tu plan para él? ",
+      hint: "El alfil blanco de e2 es el bueno de las blancas. ¿Puedes librarte de los dos a la vez? ",
+      opts: [{"t": "Jugar 6...Bb5: ofrecer el cambio de los alfiles de casillas blancas ", "move": "Bb5", "why": "Por eso el alfil fue a d7 y la dama a b6. Tu alfil malo se cambia por el alfil bueno de las blancas, y con él se va la pieza que protege las casillas blancas del rival. Es la primera opción del motor. La respuesta más aguda de las blancas es 7.c4, y ahí las negras también están bien. "}, {"t": "Jugar 6...c4: ganar espacio en el flanco de dama ", "move": "c4", "why": "Un peón más en casilla blanca. Le quita b5 a tu propio alfil y alivia la presión sobre d4, y las blancas rompen los peones con 7.b3. El motor da a las blancas bastante más de un peón. "}, {"t": "Jugar 6...f6: atacar la cabeza de la cadena para abrir la posición ", "move": "f6", "why": "Una ruptura de peón puede liberar un alfil malo, pero no a este, todavía no. Tu flanco de rey sigue en casa y el alfil de d7 no mejora después. El motor prefiere a las blancas por casi un peón. "}],
+      explain: "Por eso el alfil fue a d7 y la dama a b6. Tu alfil malo se cambia por el alfil bueno de las blancas, y con él se va la pieza que protege las casillas blancas del rival. Es la primera opción del motor. La respuesta más aguda de las blancas es 7.c4, y ahí las negras también están bien. " },
+    { id: "train-g4",
+      set: "train",
+      type: "move",
+      kind: "Encuentra la jugada",
+      from: "Defensa Caro-Kann, Variante del Avance: 1.e4 c6 2.d4 d5 3.e5 Bf5 4.h4 e6? ",
+      pre: "e4 c6 d4 d5 e5 Bf5 h4 e6",
+      fen: "rn1qkbnr/pp3ppp/2p1p3/3pPb2/3P3P/8/PPP2PP1/RNBQKBNR w KQkq - 0 5",
+      sol: ["g4", "Be4", "f3"],
+      prompt: "Juegan las blancas. Las negras sacaron el alfil antes de jugar ...e6, que es la idea correcta. Pero ahora no tiene vuelta atrás. Gánalo. ",
+      hint: "Persíguelo con peones. Cuenta las casillas que le quedan. ",
+      explain: "5.g4! El alfil está fuera de la cadena, y eso significa que el peón de e6 le ha cortado la retirada. Tras 5...Be4 6.f3 está perdido, y 5...Bg6 6.h5 Be4 7.f3 no es mejor. Por eso las negras responden a 4.h4 con 4...h5 o 4...h6, que conserva una casilla para el alfil. Un alfil fuera de sus peones es activo, pero necesita adónde ir cuando lo atacan. " },
+    { id: "plan-bc2",
+      set: "train",
+      type: "plan",
+      kind: "¿Cuál es el plan?",
+      from: "Apertura Española, Cerrada (Chigorin): 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 d6 8.c3 O-O 9.h3 Na5 ",
+      pre: "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5",
+      fen: "r1bq1rk1/2p1bppp/p2p1n2/np2p3/4P3/1BP2N1P/PP1P1PP1/RNBQR1K1 w - - 1 10",
+      sol: ["Bc2"],
+      answer: 1,
+      prompt: "Juegan las blancas. El caballo negro ataca tu alfil de b3. ¿Y ahora qué? ",
+      hint: "¿Cambiarías un alfil que apunta al rey por un caballo en la banda? ",
+      opts: [{"t": "Jugar 10.d4: tomar el centro y dejar que las negras capturen en b3 ", "move": "d4", "why": "Las negras capturan: 10...Nxb3. Un caballo que estaba en la banda se ha cambiado por tu mejor pieza de ataque, y las negras tienen la pareja de alfiles. La valoración del motor pasa de una clara ventaja blanca a, como mucho, igualdad. "}, {"t": "Jugar 10.Bc2: conservar el alfil ", "move": "Bc2", "why": "El alfil está a salvo en c2 y sigue apuntando al flanco de rey desde detrás del peón e. El caballo negro se queda en la banda y, tras 10...c5 11.d4, las blancas tienen además el centro. Esta es una de las razones por las que las blancas juegan c3 en la Española: le da al alfil esta retirada. "}, {"t": "Jugar 10.Bd5: poner el alfil en la fuerte casilla central ", "move": "Bd5", "why": "Un alfil no puede aprovechar una casilla central como un caballo aprovecha un puesto avanzado. Las negras simplemente lo capturan, 10...Nxd5 11.exd5, y has perdido tu mejor alfil y estropeado tu centro. El motor da a las negras casi dos peones. "}],
+      explain: "El alfil está a salvo en c2 y sigue apuntando al flanco de rey desde detrás del peón e. El caballo negro se queda en la banda y, tras 10...c5 11.d4, las blancas tienen además el centro. Esta es una de las razones por las que las blancas juegan c3 en la Española: le da al alfil esta retirada. " },
+    { id: "train-noah",
+      set: "train",
+      type: "move",
+      kind: "Encuentra la jugada",
+      from: "Apertura Española (la trampa del Arca de Noé): 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 d6 5.d4 b5 6.Bb3 Nxd4 7.Nxd4 exd4 8.Qxd4? ",
+      pre: "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 d4 b5 Bb3 Nxd4 Nxd4 exd4 Qxd4",
+      fen: "r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R b KQkq - 0 8",
+      sol: ["c5", "Qe3", "c4"],
+      prompt: "Juegan las negras. Esta vez el alfil blanco de b3 no tiene peón en c3 ni retirada. Castiga la última jugada de las blancas. ",
+      hint: "Gana un tiempo sobre la dama y luego mira las casillas del alfil. ",
+      explain: "8...c5! ataca la dama, y en la próxima jugada ...c4 encierra al alfil: no tiene ninguna casilla. Tras 9.Qe3 c4 las negras ganan el alfil por uno o dos peones, y 9.Qd5 Be6 10.Qc6+ Bd7 11.Qd5 c4 viene a ser lo mismo. Es la trampa del Arca de Noé. Compárala con la posición 4, donde el peón de c3 le daba al alfil la casilla c2. Un alfil necesita una diagonal en la que trabajar y otra por la que retirarse. " },
+    { id: "plan-ba3",
+      set: "train",
+      type: "plan",
+      kind: "¿Cuál es el plan?",
+      from: "Defensa Holandesa, Stonewall: 1.d4 f5 2.g3 Nf6 3.Bg2 e6 4.Nf3 d5 5.O-O Bd6 6.c4 c6 7.b3 O-O ",
+      pre: "d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 b3 O-O",
+      fen: "rnbq1rk1/pp4pp/2pbpn2/3p1p2/2PP4/1P3NP1/P3PPBP/RNBQ1RK1 w - - 1 8",
+      sol: ["Ba3"],
+      answer: 2,
+      prompt: "Juegan las blancas. Los peones negros de c6, d5, e6 y f5 están todos en casillas blancas. ¿Qué plan aprovecha mejor eso? ",
+      hint: "¿Qué pieza negra protege las casillas negras, sobre todo e5? ",
+      opts: [{"t": "Jugar 8.c5: ganar espacio y hacer retroceder al alfil ", "move": "c5", "why": "Cierra el flanco de dama, donde las blancas quieren abrir líneas, y el alfil simplemente se retira a c7 y sigue protegiendo e5. El motor valora la posición igualada. "}, {"t": "Jugar 8.Bf4: ofrecer el cambio de alfiles en f4 ", "move": "Bf4", "why": "La idea correcta en la casilla equivocada. Tras 8...Bxf4 9.gxf4 los alfiles se han cambiado, pero has tenido que recapturar con el peón g y debilitar a tu propio rey. Hay una forma más limpia. "}, {"t": "Jugar 8.Ba3: cambiar los alfiles de casillas negras ", "move": "Ba3", "why": "El alfil de d6 es el alfil bueno de las negras y la única pieza menor que tienen para proteger las casillas negras. Una vez desaparecido, e5 es un puesto avanzado para un caballo blanco (la ruta habitual es Na3, c2, e1, d3) y a las negras les queda el alfil de c8 detrás de cuatro peones propios de su color. Por eso los jugadores del Stonewall suelen impedir la idea con 7...Qe7. "}],
+      explain: "El alfil de d6 es el alfil bueno de las negras y la única pieza menor que tienen para proteger las casillas negras. Una vez desaparecido, e5 es un puesto avanzado para un caballo blanco (la ruta habitual es Na3, c2, e1, d3) y a las negras les queda el alfil de c8 detrás de cuatro peones propios de su color. Por eso los jugadores del Stonewall suelen impedir la idea con 7...Qe7. " },
+    { id: "train-nd6",
+      set: "train",
+      type: "move",
+      kind: "Encuentra la jugada",
+      from: "Defensa Siciliana: 1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 e5 5.Nb5 Nge7?? ",
+      pre: "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nb5 Nge7",
+      fen: "r1bqkb1r/pp1pnppp/2n5/1N2p3/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 2 6",
+      sol: ["Nd6#"],
+      prompt: "Juegan las blancas. El ...e5 de las negras dejó un agujero en d6, y su última jugada ha tapado el alfil que lo protegía. ",
+      hint: "Ningún peón negro puede cubrir d6. ¿Puede alguna pieza negra? ",
+      explain: "6.Nd6 mate. Tras ...e5 ningún peón puede proteger d6, y tras 5...Nge7 tampoco lo protege ninguna pieza, porque el caballo estorba al alfil de f8. El rey queda asfixiado por sus propias piezas: un mate de la coz. Las negras deben jugar 5...d6 y tapar el agujero con un peón. Un agujero en tu posición hay que vigilarlo durante el resto de la partida, y aquí las negras lo olvidaron durante una jugada. " },
+    { id: "plan-c3",
+      set: "train",
+      type: "plan",
+      kind: "¿Cuál es el plan?",
+      from: "Siciliana Sveshnikov: 1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 e5 6.Ndb5 d6 7.Bg5 a6 8.Na3 b5 9.Nd5 Be7 10.Bxf6 Bxf6 ",
+      pre: "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Nd5 Be7 Bxf6 Bxf6",
+      fen: "r1bqk2r/5ppp/p1np1b2/1p1Np3/4P3/N7/PPP2PPP/R2QKB1R w KQkq - 0 11",
+      sol: ["c3"],
+      answer: 0,
+      prompt: "Juegan las blancas. Tienes un caballo en el puesto avanzado de d5 y otro en a3 sin hacer nada. ¿Cuál es tu plan? ",
+      hint: "Un caballo en d5 se puede cambiar. ¿Y si hubiera un segundo listo para ocupar su lugar? ",
+      opts: [{"t": "Jugar 11.c3: llevar el caballo de a3 a c2 y e3 ", "move": "c3", "why": "El peón les quita b4 y d4 a las piezas negras y abre la ruta Na3, c2, e3. Entonces, si las negras cambian alguna vez en d5, un caballo recaptura y el puesto avanzado sigue ocupado. Reforzar un puesto avanzado con una segunda pieza importa más que ocuparlo con una sola. "}, {"t": "Jugar 11.Nxf6+: capturar el alfil mientras puedas ", "move": "Nxf6+", "why": "Entregas tu mejor pieza por el alfil malo de las negras, el que está encerrado por los peones de d6 y e5, y el puesto avanzado vuelve a quedar vacío. Ahora el motor prefiere ligeramente a las negras. "}, {"t": "Jugar 11.Nxb5: sacrificar en b5 para meter en juego el caballo de a3 ", "move": "Nxb5", "why": "Tras 11...axb5 12.Bxb5 Bb7 las blancas tienen dos peones por la pieza y ningún ataque. El motor da a las negras unos dos peones. "}],
+      explain: "El peón les quita b4 y d4 a las piezas negras y abre la ruta Na3, c2, e3. Entonces, si las negras cambian alguna vez en d5, un caballo recaptura y el puesto avanzado sigue ocupado. Reforzar un puesto avanzado con una segunda pieza importa más que ocuparlo con una sola. " },
+    { id: "plan-bg5",
+      set: "train",
+      type: "plan",
+      kind: "¿Cuál es el plan?",
+      from: "Siciliana Sveshnikov: 1.e4 c5 2.Nf3 Nc6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 e5 6.Ndb5 d6 7.Bg5 a6 8.Na3 b5 9.Nd5 Be7 10.Bxf6 Bxf6 11.c3 O-O 12.Nc2 ",
+      pre: "e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Nd5 Be7 Bxf6 Bxf6 c3 O-O Nc2",
+      fen: "r1bq1rk1/5ppp/p1np1b2/1p1Np3/4P3/2P5/PPN2PPP/R2QKB1R b KQ - 2 12",
+      sol: ["Bg5"],
+      answer: 2,
+      prompt: "Juegan las negras. La misma partida dos jugadas después, desde el otro lado. Tus peones de d6 y e5 convierten el alfil de f6 en un alfil malo, y el segundo caballo blanco se dirige a e3. ¿Qué juegas? ",
+      hint: "Un alfil malo solo es malo mientras está detrás de sus peones. ",
+      opts: [{"t": "Jugar 12...Be7: resguardar el alfil y defender d6 ", "move": "Be7", "why": "Ahora sí es un alfil malo de verdad: detrás de sus peones, haciendo el trabajo de un peón. Las blancas siguen con a4 y Nce3 con las manos libres. "}, {"t": "Jugar 12...Ne7: desafiar de inmediato al caballo de d5 ", "move": "Ne7", "why": "La idea correcta, una jugada demasiado pronto. Las blancas capturan el alfil con jaque, 13.Nxf6+ gxf6, y tus peones del flanco de rey quedan destrozados. "}, {"t": "Jugar 12...Bg5: sacar el alfil fuera de los peones ", "move": "Bg5", "why": "En g5 el alfil está fuera de la cadena, en su mejor diagonal. Controla e3, así que el caballo blanco no puede instalarse allí con comodidad, y libera f6 para que ...Ne7 pueda desafiar al caballo de d5 a continuación. Un alfil malo activo es una buena pieza. "}],
+      explain: "En g5 el alfil está fuera de la cadena, en su mejor diagonal. Controla e3, así que el caballo blanco no puede instalarse allí con comodidad, y libera f6 para que ...Ne7 pueda desafiar al caballo de d5 a continuación. Un alfil malo activo es una buena pieza. " },
+    { id: "train-fork",
+      set: "train",
+      type: "move",
+      kind: "Encuentra la jugada",
+      from: "Posición construida",
+      fen: "2r1r1k1/pbq2ppp/4p3/1p1pP3/2N5/2P5/PP1Q1PPP/3RR1K1 w - - 0 1",
+      sol: ["Nd6"],
+      prompt: "Juegan las blancas. Las negras acaban de atacar tu caballo con ...b5. ¿Adónde debe ir? ",
+      hint: "El peón de e5 protege una casilla muy dentro de la posición negra. ",
+      explain: "1.Nd6! El peón de e5 convierte d6 en un puesto avanzado en la sexta fila. Desde allí el caballo hace un ataque doble a las torres de c8 y e8 y ataca además b7 y f7, y las negras no pueden capturarlo: 1...Qxd6 2.exd6 simplemente pierde la dama. Las blancas ganan la calidad. El alfil negro de b7, encerrado por sus propios peones de d5 y e6, no puede hacer nada contra un caballo en casilla negra. " },
+    { id: "plan-hubner",
+      set: "train",
+      type: "plan",
+      kind: "¿Cuál es el plan?",
+      from: "Defensa Nimzoindia, Variante Hübner: 1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.e3 c5 5.Bd3 Nc6 6.Nf3 Bxc3+ 7.bxc3 ",
+      pre: "d4 Nf6 c4 e6 Nc3 Bb4 e3 c5 Bd3 Nc6 Nf3 Bxc3+ bxc3",
+      fen: "r1bqk2r/pp1p1ppp/2n1pn2/2p5/2PP4/2PBPN2/P4PPP/R1BQK2R b KQkq - 0 7",
+      sol: ["d6"],
+      answer: 1,
+      prompt: "Juegan las negras. Has entregado un alfil por un caballo: las blancas tienen dos alfiles y tú dos caballos. ¿Cómo colocas tus peones? ",
+      hint: "Los alfiles necesitan líneas abiertas. ¿Qué necesitan los caballos? ",
+      opts: [{"t": "Jugar 7...d5: luchar por el centro de la forma clásica ", "move": "d5", "why": "Invita a cambios de peones en el centro, y cada cambio abre otra línea para los dos alfiles. El motor prefiere a las blancas por casi un peón. "}, {"t": "Jugar 7...d6 y luego ...e5: peones en casillas negras, posición cerrada ", "move": "d6", "why": "Tras 8.e4 e5 9.d5 Ne7 el centro está bloqueado. Los alfiles blancos no tienen diagonales abiertas, los peones c doblados no pueden moverse y tus caballos tienen tiempo de encontrar buenas casillas. Entregaste tu alfil de casillas negras, así que tus peones van a casillas negras para hacer su trabajo. Es la Variante Hübner, y es la primera opción del motor. "}, {"t": "Jugar 7...e5 de inmediato ", "move": "e5", "why": "Demasiado rápido: 8.Nxe5 simplemente gana un peón. El peón tiene que ir primero a d6 para apoyar ...e5. "}],
+      explain: "Tras 8.e4 e5 9.d5 Ne7 el centro está bloqueado. Los alfiles blancos no tienen diagonales abiertas, los peones c doblados no pueden moverse y tus caballos tienen tiempo de encontrar buenas casillas. Entregaste tu alfil de casillas negras, así que tus peones van a casillas negras para hacer su trabajo. Es la Variante Hübner, y es la primera opción del motor. " }
+  ];
+  var QUIZ = [
+    { q: "¿Qué convierte a un alfil en un alfil «malo»? ",
+      opts: ["Todavía no se ha desarrollado ", "Sus propios peones centrales están fijos en casillas de su color ", "Está en el borde del tablero "],
+      answer: 1,
+      explain: "Un alfil se juzga por sus propios peones. Los peones fijos en su color bloquean sus diagonales y, además, le impiden atacar más allá de ellos. " },
+    { q: "¿Cuál de estas es un puesto avanzado? ",
+      opts: ["Cualquier casilla del centro del tablero ", "Una casilla junto al rey enemigo ", "Una casilla en la mitad del rival, protegida por tu peón, que ningún peón enemigo puede atacar "],
+      answer: 2,
+      explain: "Las tres partes importan. En la mitad del rival, para que una pieza allí haga daño. Protegida por un peón, para que sea segura. Fuera del alcance de los peones enemigos, para que pueda quedarse. " },
+    { q: "Tienes un alfil malo. ¿Cuál de estos NO es uno de los remedios habituales? ",
+      opts: ["Poner más peones en su color para que pueda protegerlos ", "Cambiarlo, mejor que nada por el alfil bueno del rival ", "Sacarlo fuera de la cadena de peones, o abrir su diagonal con una ruptura de peón "],
+      answer: 0,
+      explain: "Más peones en su color lo empeoran. Cámbialo, actívalo fuera de los peones o cambia la estructura de peones. " },
+    { q: "El centro está completamente bloqueado por peones. ¿Qué pieza menor suele rendir más? ",
+      opts: ["El alfil, porque es una pieza de largo alcance ", "El caballo, porque puede saltar por encima de los peones e instalarse en una casilla que ellos no pueden atacar ", "Ninguna: los peones no cambian nada "],
+      answer: 1,
+      explain: "Las posiciones bloqueadas favorecen a los caballos. Las posiciones abiertas con peones en ambos flancos favorecen a los alfiles. " },
+    { q: "En la Siciliana Sveshnikov las blancas juegan Bg5 y luego Bxf6. ¿Por qué entregar un alfil por un caballo? ",
+      opts: ["Para doblar los peones negros, pase lo que pase ", "Porque el alfil de g5 era un alfil malo ", "Para eliminar el caballo que protege d5, de modo que un caballo blanco pueda quedarse en el puesto avanzado "],
+      answer: 2,
+      explain: "El caballo de f6 es la pieza que puede disputar d5. Una vez eliminado, el alfil de casillas negras que les queda a las negras nunca podrá atacar una casilla blanca. " },
+    { q: "En la Holandesa Stonewall, las negras suelen responder a b3 con ...Qe7. ¿Cuál es la idea? ",
+      opts: ["Impedir Ba3, que cambiaría el alfil bueno de casillas negras de las negras ", "Preparar ...e5 de inmediato ", "Atacar el peón de b3 "],
+      answer: 0,
+      explain: "Con los peones negros en casillas blancas, el alfil de d6 protege las casillas negras, sobre todo e5. A las blancas les gustaría cambiarlo, y ...Qe7 controla a3. " }
+  ];
+
+  /* ---------- Board component ---------- */
+  function Board(el, opts) {
+    this.el = el;
+    this.orientation = 'w';
+    this.game = null;
+    this.selected = null;
+    this.last = null;
+    this.hint = null;
+    this.interactive = false;
+    this.onMove = opts.onMove || null;
+    this.squares = {};
+    this.build();
+    this.initDrag();
+  }
+  Board.prototype.build = function () {
+    var self = this, r, f, sq, btn;
+    this.el.innerHTML = '';
+    this.squares = {};
+    for (r = 0; r < 8; r++) {
+      for (f = 0; f < 8; f++) {
+        var file = this.orientation === 'w' ? f : 7 - f;
+        var rank = this.orientation === 'w' ? 8 - r : r + 1;
+        sq = FILES.charAt(file) + rank;
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sq ' + (((file + rank) % 2 === 0) ? 'light' : 'dark');
+        btn.setAttribute('data-sq', sq);
+        btn.setAttribute('role', 'gridcell');
+        btn.tabIndex = (r === 7 && f === 0) ? 0 : -1;
+        btn.addEventListener('click', (function (s) { return function () { self.clickSquare(s); }; })(sq));
+        btn.addEventListener('keydown', (function (s) { return function (e) { self.keyNav(e, s); }; })(sq));
+        this.el.appendChild(btn);
+        this.squares[sq] = btn;
+      }
+    }
+  };
+  Board.prototype.initDrag = function () {
+    var self = this, drag = null;
+    function sqAt(x, y) {
+      var el = document.elementFromPoint(x, y);
+      while (el && el !== self.el && !(el.getAttribute && el.getAttribute('data-sq'))) el = el.parentNode;
+      return (el && el !== self.el) ? el.getAttribute('data-sq') : null;
+    }
+    this.el.addEventListener('pointerdown', function (e) {
+      if (!self.interactive || !self.game || e.button !== 0) return;
+      var sq = sqAt(e.clientX, e.clientY);
+      if (!sq) return;
+      var p = self.game.get(sq);
+      if (!p || p.color !== self.game.turn()) return;
+      drag = { from: sq, x: e.clientX, y: e.clientY, ghost: null, moved: false };
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      if (!drag.moved) {
+        if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return;
+        drag.moved = true;
+        self.selected = drag.from;
+        self.render();
+        var src = self.squares[drag.from], pc = src.querySelector('.pc');
+        var g = document.createElement('div');
+        g.className = 'drag-ghost';
+        g.innerHTML = pc.outerHTML;
+        g.style.fontSize = window.getComputedStyle(src).fontSize;
+        document.body.appendChild(g);
+        drag.ghost = g;
+        pc.style.opacity = '0.25';
+      }
+      e.preventDefault();
+      drag.ghost.style.left = e.clientX + 'px';
+      drag.ghost.style.top = e.clientY + 'px';
+    }, { passive: false });
+    function end(e) {
+      if (!drag) return;
+      var d = drag;
+      drag = null;
+      if (!d.moved) return;
+      if (d.ghost && d.ghost.parentNode) d.ghost.parentNode.removeChild(d.ghost);
+      var swallow = function (ev) { ev.stopPropagation(); self.el.removeEventListener('click', swallow, true); };
+      self.el.addEventListener('click', swallow, true);
+      setTimeout(function () { self.el.removeEventListener('click', swallow, true); }, 0);
+      var to = e.type === 'pointerup' ? sqAt(e.clientX, e.clientY) : null;
+      var ok = false, legal, i;
+      if (to && to !== d.from) {
+        legal = self.game.moves({ square: d.from, verbose: true });
+        for (i = 0; i < legal.length; i++) if (legal[i].to === to) ok = true;
+      }
+      self.selected = null;
+      self.render();
+      if (ok && self.onMove) self.onMove(d.from, to);
+    }
+    document.addEventListener('pointerup', end);
+    document.addEventListener('pointercancel', end);
+  };
+  Board.prototype.keyNav = function (e, sq) {
+    var dx = 0, dy = 0;
+    if (e.key === 'ArrowLeft') dx = -1; else if (e.key === 'ArrowRight') dx = 1;
+    else if (e.key === 'ArrowUp') dy = 1; else if (e.key === 'ArrowDown') dy = -1;
+    else return;
+    e.preventDefault();
+    if (this.orientation === 'b') { dx = -dx; dy = -dy; }
+    var f = FILES.indexOf(sq.charAt(0)) + dx, r = parseInt(sq.charAt(1), 10) + dy;
+    if (f < 0 || f > 7 || r < 1 || r > 8) return;
+    var next = this.squares[FILES.charAt(f) + r];
+    var k;
+    for (k in this.squares) { if (this.squares.hasOwnProperty(k)) this.squares[k].tabIndex = -1; }
+    next.tabIndex = 0;
+    next.focus();
+  };
+  Board.prototype.flip = function () {
+    this.orientation = this.orientation === 'w' ? 'b' : 'w';
+    this.build();
+    this.render();
+  };
+  Board.prototype.set = function (game, last) {
+    this.game = game;
+    this.last = last || null;
+    this.selected = null;
+    this.hint = null;
+    this.render();
+  };
+  Board.prototype.render = function () {
+    if (!this.game) return;
+    var targets = {}, k, i, moves;
+    if (this.selected) {
+      moves = this.game.moves({ square: this.selected, verbose: true });
+      for (i = 0; i < moves.length; i++) targets[moves[i].to] = true;
+    }
+    for (k in this.squares) {
+      if (!this.squares.hasOwnProperty(k)) continue;
+      var btn = this.squares[k];
+      var p = this.game.get(k);
+      var cls = btn.className.split(' ').slice(0, 2).join(' ');
+      if (this.last && (this.last.from === k || this.last.to === k)) cls += ' last';
+      if (this.selected === k) cls += ' sel';
+      if (this.hint && this.hint.indexOf(k) !== -1) cls += ' hint';
+      if (targets[k]) cls += ' target' + (p ? ' occ' : '');
+      btn.className = cls;
+      var html = '';
+      if (p) html += '<span class="pc ' + p.color + '" aria-hidden="true">' + GLYPH[p.color][p.type] + '</span>';
+      var file = k.charAt(0), rank = k.charAt(1);
+      var bottomRank = this.orientation === 'w' ? '1' : '8';
+      var leftFile = this.orientation === 'w' ? 'a' : 'h';
+      if (rank === bottomRank) html += '<span class="co f" aria-hidden="true">' + file + '</span>';
+      if (file === leftFile) html += '<span class="co r" aria-hidden="true">' + rank + '</span>';
+      btn.innerHTML = html;
+      btn.setAttribute('aria-label', k + (p ? ', ' + (p.color === 'w' ? 'blancas, ' : 'negras, ') + NAME[p.type] : ', vacía') + (targets[k] ? ', jugada legal' : ''));
+    }
+  };
+  Board.prototype.clickSquare = function (sq) {
+    if (!this.interactive || !this.game) return;
+    var p = this.game.get(sq);
+    if (this.selected) {
+      if (sq === this.selected) { this.selected = null; this.render(); return; }
+      var legal = this.game.moves({ square: this.selected, verbose: true });
+      var i, found = null;
+      for (i = 0; i < legal.length; i++) if (legal[i].to === sq) { found = legal[i]; break; }
+      if (found) {
+        var from = this.selected;
+        this.selected = null;
+        if (this.onMove) this.onMove(from, sq);
+        return;
+      }
+    }
+    if (p && p.color === this.game.turn()) { this.selected = sq; } else { this.selected = null; }
+    this.render();
+  };
+
+  function sanFor(game, from, to) {
+    var t = new Chess(game.fen());
+    var m = t.move({ from: from, to: to, promotion: 'q' });
+    return m ? m.san : null;
+  }
+  function setFb(el, text, kind) {
+    el.className = 'feedback' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+  }
+
+  function byId(id) { return document.getElementById(id); }
+  function listFor(set) { var out = [], i; for (i = 0; i < POSITIONS.length; i++) if (POSITIONS[i].set === set) out.push(POSITIONS[i]); return out; }
+  var LEARN = listFor('learn'), TRAIN = listFor('train');
+  function sideOf(fen) { return fen.split(' ')[1]; }
+  function sideName(c) { return c === 'w' ? 'Blancas' : 'Negras'; }
+  /* Numbered move text starting from any position, e.g. "5...d5 6.Bd3". */
+  function numbered(fen, list, upto, highlightIndex) {
+    var parts = fen.split(' '), black = parts[1] === 'b', n = parseInt(parts[5], 10) || 1, out = [], i;
+    for (i = 0; i < upto; i++) {
+      var txt = (black ? (i === 0 ? n + '...' : '') : n + '.') + list[i];
+      if (i === highlightIndex) txt = '<span class="cur">' + txt + '</span>';
+      out.push(txt);
+      if (black) n++;
+      black = !black;
+    }
+    return out.join(' ');
+  }
+  function orient(board, color) {
+    if (board.orientation !== color) { board.orientation = color; board.build(); }
+  }
+
+  /* ---------- Learn ---------- */
+  var L = { idx: 0, step: 0, game: null };
+  var learnBoard = new Board(byId('learnBoard'), {});
+  function buildLearnTabs() {
+    var ul = byId('learnTabs'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < LEARN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.textContent = LEARN[i].tab;
+      b.setAttribute('aria-pressed', L.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Show: ' + LEARN[i].tab);
+      b.addEventListener('click', (function (n) { return function () { showLearn(n, true); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function renderLearn() {
+    var item = LEARN[L.idx], g = new Chess(item.fen), last = null, i;
+    for (i = 0; i < L.step; i++) last = g.move(item.sol[i]);
+    L.game = g;
+    learnBoard.set(g, last);
+    byId('learnTitle').textContent = item.title;
+    byId('learnFrom').textContent = item.from;
+    setFb(byId('learnText'), item.notes[L.step], L.step === item.sol.length ? 'good' : '');
+    byId('learnMoves').innerHTML = numbered(item.fen, item.sol, L.step, L.step - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' juegan<\/span>';
+    byId('learnPrev').disabled = L.step === 0;
+    byId('learnNext').disabled = L.step >= item.sol.length;
+  }
+  function showLearn(n, focus) {
+    L.idx = n;
+    L.step = 0;
+    orient(learnBoard, sideOf(LEARN[n].fen));
+    buildLearnTabs();
+    renderLearn();
+    if (focus) { var pressed = document.querySelector('#learnTabs button[aria-pressed="true"]'); if (pressed) pressed.focus(); }
+  }
+  byId('learnPrev').addEventListener('click', function () { if (L.step > 0) { L.step--; renderLearn(); } });
+  byId('learnNext').addEventListener('click', function () { if (L.step < LEARN[L.idx].sol.length) { L.step++; renderLearn(); } });
+  byId('learnFlip').addEventListener('click', function () { learnBoard.flip(); });
+
+  /* ---------- Train: find the move ---------- */
+  var T = { idx: 0, ply: 0, game: null, mistakes: 0, hintStage: 0, busy: false, finished: false, solved: {}, shown: {}, timer: null };
+  var trainBoard = new Board(byId('trainBoard'), { onMove: trainMove });
+  var trainFb = byId('trainFeedback');
+  function buildPosPicker() {
+    var ul = byId('posPicker'), i;
+    ul.innerHTML = '';
+    for (i = 0; i < TRAIN.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn' + (T.solved[TRAIN[i].id] ? ' done' : '');
+      b.textContent = String(i + 1);
+      b.setAttribute('aria-pressed', T.idx === i ? 'true' : 'false');
+      b.setAttribute('aria-label', 'Position ' + (i + 1) + (T.solved[TRAIN[i].id] ? ' (resuelta)' : ''));
+      b.addEventListener('click', (function (n) { return function () { startPos(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function updateTrainUI() {
+    var item = TRAIN[T.idx], count = 0, i;
+    byId('trainMoves').innerHTML = numbered(item.fen, item.sol, T.ply, T.ply - 1) || '<span class="small">' + sideName(sideOf(item.fen)) + ' juegan<\/span>';
+    for (i = 0; i < TRAIN.length; i++) if (T.solved[TRAIN[i].id]) count++;
+    byId('trainStats').textContent = 'Resueltas: ' + count + ' / ' + TRAIN.length + ' · Intentos fallidos aquí: ' + T.mistakes;
+  }
+  function startPos(n) {
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[n];
+    T.idx = n;
+    T.ply = 0;
+    T.mistakes = 0;
+    T.hintStage = 0;
+    T.busy = false;
+    T.finished = false;
+    T.game = new Chess(item.fen);
+    orient(trainBoard, sideOf(item.fen));
+    trainBoard.interactive = item.type !== 'plan';
+    trainBoard.set(T.game, null);
+    byId('trainTitle').textContent = 'Posición ' + (n + 1) + ' de ' + TRAIN.length + ': ' + item.kind;
+    byId('trainFrom').textContent = item.from;
+    byId('trainPrompt').textContent = item.prompt;
+    setFb(trainFb, item.type === 'plan' ? 'Elige un plan para ' + sideName(sideOf(item.fen)) + '.' : 'Te toca jugar con ' + sideName(sideOf(item.fen)) + '.', '');
+    buildPlanOpts();
+    buildPosPicker();
+    updateTrainUI();
+  }
+  /* "What's the plan?" positions: three buttons instead of a move on the board. */
+  function buildPlanOpts() {
+    var item = TRAIN[T.idx], ul = byId('planOpts'), i;
+    ul.innerHTML = '';
+    if (item.type !== 'plan') { ul.hidden = true; return; }
+    ul.hidden = false;
+    for (i = 0; i < item.opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn opt';
+      b.textContent = item.opts[i].t;
+      b.addEventListener('click', (function (n) { return function () { choosePlan(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+  }
+  function markPlan() {
+    var item = TRAIN[T.idx], btns = byId('planOpts').getElementsByTagName('button'), i;
+    if (item.type !== 'plan') return;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === item.answer && btns[i].className.indexOf(' right') < 0) btns[i].className += ' right';
+    }
+  }
+  function choosePlan(n) {
+    if (T.finished) return;
+    var item = TRAIN[T.idx], btns = byId('planOpts').getElementsByTagName('button');
+    if (n === item.answer) {
+      var m = T.game.move(item.sol[0]);
+      T.ply = 1;
+      trainBoard.set(T.game, m);
+      finishPos(false);
+    } else {
+      T.mistakes++;
+      btns[n].disabled = true;
+      btns[n].className += ' wrong';
+      setFb(trainFb, 'No es el mejor plan. ' + item.opts[n].why + ' Prueba con otro.', 'bad');
+      updateTrainUI();
+    }
+  }
+  function finishPos(shown) {
+    var item = TRAIN[T.idx];
+    markPlan();
+    T.finished = true;
+    T.busy = false;
+    trainBoard.interactive = false;
+    if (shown) { T.shown[item.id] = true; } else if (!T.shown[item.id]) { T.solved[item.id] = true; }
+    setFb(trainFb, (shown ? 'Solución: ' : (T.mistakes ? 'Resuelta. ' : 'Resuelta a la primera. ')) + (item.type === 'plan' ? numbered(item.fen, item.sol, 1, -1) + '. ' : '') + item.explain, 'good');
+    buildPosPicker();
+    updateTrainUI();
+  }
+  function trainMove(from, to) {
+    if (T.busy || T.finished || TRAIN[T.idx].type === 'plan') return;
+    var item = TRAIN[T.idx], expected = item.sol[T.ply], san = sanFor(T.game, from, to);
+    if (san === expected) {
+      var m = T.game.move(expected);
+      T.ply++;
+      T.hintStage = 0;
+      trainBoard.set(T.game, m);
+      updateTrainUI();
+      if (T.ply >= item.sol.length) { finishPos(false); return; }
+      setFb(trainFb, 'Correcto. ' + sideName(T.game.turn()) + ' responden…', 'good');
+      T.busy = true;
+      var doReply = function () {
+        T.timer = null;
+        var r = T.game.move(item.sol[T.ply]);
+        T.ply++;
+        T.busy = false;
+        trainBoard.set(T.game, r);
+        updateTrainUI();
+        if (T.ply >= item.sol.length) { finishPos(false); return; }
+        setFb(trainFb, sideName(r.color) + ' jugaron ' + r.san + '. Ahora remátalo.', '');
+      };
+      if (REPLY_DELAY > 0) T.timer = setTimeout(doReply, REPLY_DELAY); else doReply();
+    } else {
+      T.mistakes++;
+      trainBoard.set(T.game, trainBoard.last);
+      setFb(trainFb, (san || 'Esa jugada') + ' no es la jugada aquí. Inténtalo de nuevo o pulsa Pista.', 'bad');
+      updateTrainUI();
+    }
+  }
+  byId('hintBtn').addEventListener('click', function () {
+    if (T.busy || T.finished) return;
+    var item = TRAIN[T.idx], t = new Chess(T.game.fen()), m = t.move(item.sol[T.ply]);
+    if (item.type === 'plan') { setFb(trainFb, 'Pista: ' + item.hint, ''); return; }
+    if (T.hintStage === 0) {
+      setFb(trainFb, 'Pista: ' + (T.ply === 0 ? item.hint : 'Sigue con la jugada más forzada.'), '');
+      T.hintStage = 1;
+    } else {
+      trainBoard.hint = [m.from];
+      trainBoard.render();
+      setFb(trainFb, 'Pista: mueve tu ' + NAME[m.piece] + ' en ' + m.from + '.', '');
+    }
+  });
+  byId('solveBtn').addEventListener('click', function () {
+    if (T.finished) return;
+    if (T.timer) { clearTimeout(T.timer); T.timer = null; }
+    var item = TRAIN[T.idx], last = trainBoard.last;
+    while (T.ply < item.sol.length) { last = T.game.move(item.sol[T.ply]); T.ply++; }
+    trainBoard.set(T.game, last);
+    finishPos(true);
+  });
+  byId('retryBtn').addEventListener('click', function () { startPos(T.idx); });
+  byId('flipBtn').addEventListener('click', function () { trainBoard.flip(); });
+  byId('nextPosBtn').addEventListener('click', function () { startPos((T.idx + 1) % TRAIN.length); });
+
+  /* ---------- Quiz (multiple choice) ---------- */
+  var Q = { i: 0, score: 0, answered: 0, locked: false };
+  var quizFb = byId('quizFeedback');
+  function updateScore() { byId('quizScore').textContent = 'Puntuación: ' + Q.score + ' / ' + Q.answered; }
+  function loadQuestion() {
+    var item = QUIZ[Q.i], ul = byId('quizOpts'), i;
+    Q.locked = false;
+    byId('quizTitle').textContent = 'Pregunta ' + (Q.i + 1) + ' de ' + QUIZ.length;
+    byId('quizPrompt').textContent = item.q;
+    ul.innerHTML = '';
+    for (i = 0; i < item.opts.length; i++) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn opt';
+      b.textContent = item.opts[i];
+      b.addEventListener('click', (function (n) { return function () { answer(n); }; })(i));
+      li.appendChild(b);
+      ul.appendChild(li);
+    }
+    setFb(quizFb, 'Elige una respuesta.', '');
+    byId('quizNext').disabled = true;
+    byId('quizNext').textContent = Q.i === QUIZ.length - 1 ? 'Ver resultado' : 'Siguiente pregunta';
+    updateScore();
+  }
+  function answer(n) {
+    if (Q.locked) return;
+    var item = QUIZ[Q.i], btns = byId('quizOpts').getElementsByTagName('button'), ok = n === item.answer, i;
+    Q.locked = true;
+    Q.answered++;
+    if (ok) Q.score++;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+      if (i === item.answer) btns[i].className += ' right';
+      else if (i === n) btns[i].className += ' wrong';
+    }
+    setFb(quizFb, (ok ? 'Correcto. ' : 'No exactamente. ') + item.explain, ok ? 'good' : 'bad');
+    byId('quizNext').disabled = false;
+    updateScore();
+  }
+  byId('quizNext').addEventListener('click', function () {
+    if (Q.i < QUIZ.length - 1) { Q.i++; loadQuestion(); return; }
+    var pct = Math.round(100 * Q.score / QUIZ.length);
+    byId('quizTitle').textContent = 'Cuestionario completado';
+    byId('quizPrompt').textContent = '';
+    byId('quizOpts').innerHTML = '';
+    setFb(quizFb, 'Tu puntuación: ' + Q.score + ' / ' + QUIZ.length + ' (' + pct + '%). ' + (pct === 100 ? 'Excelente. Ahora prueba los dos lados de la estructura en tus propias partidas.' : 'Repasa las posiciones modelo e inténtalo de nuevo.'), pct >= 70 ? 'good' : '');
+    byId('quizNext').disabled = true;
+  });
+  byId('quizRestart').addEventListener('click', function () { Q.i = 0; Q.score = 0; Q.answered = 0; loadQuestion(); });
+
+  /* ---------- Init ---------- */
+  showLearn(0, false);
+  startPos(0);
+  loadQuestion();
+
+  window.EKSMinor = { POSITIONS: POSITIONS, QUIZ: QUIZ, state: { L: L, T: T, Q: Q } };
+})();
+</script>
+</body>
+</html>

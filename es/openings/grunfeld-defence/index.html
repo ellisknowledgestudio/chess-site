@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="eks-i18n" content="es; source d7bcc7e509f5">
+<meta name="eks-i18n" content="es; source 4ba697e67ab0">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Defensa Grünfeld — Ellis Knowledge Studio Ajedrez</title>
 <link rel="canonical" href="https://chess.ellisknowledgestudio.com/es/openings/grunfeld-defence/">
@@ -271,7 +271,7 @@ section { padding: 28px 0; }
 
     <section id="traps" aria-labelledby="traps-h">
       <h2 id="traps-h">Una trampa que hay que conocer</h2>
-      <p class="small">Esta trampa la tiendes tú. Tras 4.Bg5 Ne4 el alfil blanco está atacado, y capturar el peón de d5 no lo resuelve. Recórrela paso a paso en el tablero de abajo.</p>
+      <p class="small">Esta trampa la tiendes tú. Tras 4.Nf3 Bg7 5.Bg5 Ne4 el alfil blanco parece bien defendido por el caballo de f3, así que el peón de d5 parece gratis. No lo es. Recórrela paso a paso en el tablero de abajo. </p>
       <div id="trapList"></div>
       <div class="tool">
         <div class="board-shell">
@@ -367,11 +367,11 @@ section { padding: 28px 0; }
   ];
 
   var TRAPS = [
-    { id: 'bishopg5', title: '4.Bg5 Ne4: el peón de d5 está envenenado',
-      text: 'Tras 4.Bg5 tu caballo salta a e4 y ataca el alfil. Si las blancas capturan el peón de d5 en lugar de atender esa amenaza, simplemente capturas el alfil.',
-      moves: 'd4 Nf6 c4 g6 Nc3 d5 Bg5 Ne4 Nxd5 Nxg5 h4 Ne6',
-      bad: 8,
-      notes: { 6: '4.Bg5 todavía no clava nada, pero amenaza Bxf6.', 7: '4...Ne4! ataca el alfil y ofrece el cambio de caballos.', 8: '5.Nxd5??: el error. Las blancas confían en que el caballo de d5 está seguro. Lo correcto es 5.Bh4 o 5.cxd5.', 9: '5...Nxg5. Cae el alfil, y el caballo de d5 no ataca nada de valor.', 10: '6.h4 intenta atrapar el caballo...', 11: '6...Ne6. Se aparta. Has ganado un alfil por un peón.' } }
+    { id: 'bishopg5', title: '5.Bg5 Ne4: el peón de d5 no es gratis ',
+      text: 'Tras 4.Nf3 Bg7 5.Bg5 Ne4 el caballo de f3 defiende el alfil, así que 6.Nxd5 parece un peón de ventaja limpio. Pero en cuanto se cambian las piezas en g5, una tranquila jugada de peón ataca a la vez los dos caballos blancos. ',
+      moves: 'd4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Bg5 Ne4 Nxd5 Nxg5 Nxg5 e6 Nf3 exd5',
+      bad: 10,
+      notes: { 8: '5.Bg5. El alfil está defendido por el caballo de f3. ', 9: '5...Ne4 ataca el alfil y el caballo de c3. 6.Nxe4 dxe4 atacaría el caballo de f3, y luego cae el peón de d4. ', 10: '6.Nxd5?? — el error. El peón parece gratis porque g5 está defendido. Lo correcto es 6.cxd5, 6.Bh4 o 6.Bf4. ', 11: '6...Nxg5. Primero cambia, para llevar el otro caballo a g5. ', 12: '7.Nxg5. Las blancas tienen un peón de más y todo parece ir bien. ', 13: '7...e6! El peón ataca el caballo de d5 y abre la línea de tu dama hacia el caballo de g5. Las blancas no pueden salvar los dos. ', 14: '8.Nf3 salva un caballo. (8.Nxc7+ Qxc7 solo gana un segundo peón). ', 15: '8...exd5 captura el otro. Has ganado un caballo por un peón. ' } }
   ];
 
   var QUIZ = [
@@ -385,8 +385,8 @@ section { padding: 28px 0; }
       explain: '7...c5 es la jugada que hace funcionar la Grünfeld: ataca d4 por segunda vez. Enrocar primero también está bien y transpone.' },
     { pre: 'd4 Nf6 c4 g6 Nc3 d5 Bg5', prompt: 'Las blancas amenazan Bxf6. ¿Cuál es la respuesta habitual?', accept: ['Ne4'],
       explain: '4...Ne4 aparta el caballo y ataca el alfil.' },
-    { pre: 'd4 Nf6 c4 g6 Nc3 d5 Bg5 Ne4 Nxd5', prompt: 'Las blancas han capturado el peón de d5. ¿Qué se les escapó?', accept: ['Nxg5'],
-      explain: '5...Nxg5 gana el alfil. El caballo de g5 siempre puede escapar, por ejemplo tras 6.h4 Ne6.' }
+    { pre: 'd4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Bg5 Ne4 Nxd5 Nxg5 Nxg5', prompt: 'Las blancas han ganado el peón de d5. ¿Qué jugada tranquila gana un caballo? ', accept: ['e6'],
+      explain: '7...e6 ataca el caballo de d5 con el peón y el de g5 con la dama. Las blancas solo pueden salvar uno de los dos. ' }
   ];
 
   function splitMoves(s) { return s ? s.split(' ') : []; }
@@ -610,7 +610,7 @@ section { padding: 28px 0; }
       b.className = 'btn' + (T.done[doneKey(LINES[i].id)] ? ' done' : '');
       b.textContent = LINES[i].name;
       b.setAttribute('aria-pressed', T.idx === i && T.line ? 'true' : 'false');
-      b.setAttribute('aria-label', 'Entrenar la línea: ' + LINES[i].name + (T.done[doneKey(LINES[i].id)] ? ' (completada)' : ''));
+      b.setAttribute('aria-label', 'Train line: ' + LINES[i].name + (T.done[doneKey(LINES[i].id)] ? ' (completada)' : ''));
       b.addEventListener('click', (function (n) { return function () { startLine(n); }; })(i));
       li.appendChild(b);
       picker.appendChild(li);
@@ -717,7 +717,7 @@ section { padding: 28px 0; }
     T.done[doneKey(T.line.id)] = true;
     trainBoard.interactive = false;
     setFb(trainFb, (partial ? 'Tramo completado' : 'Línea completada') + (T.mistakes ? ' con ' + T.mistakes + ' fallo' + (T.mistakes === 1 ? '' : 's') : ' sin fallos') + '. ' +
-      (partial ? 'Ya conoces esta línea hasta la jugada ' + T.stage + '. Elige un tramo más largo para profundizar.' : T.line.note), 'good');
+      (partial ? 'Ya conoces esta línea hasta la jugada ' + T.stage + '. Elige una etapa más larga para profundizar.' : T.line.note), 'good');
     buildPicker();
     updateTrainUI();
   }
@@ -727,7 +727,7 @@ section { padding: 28px 0; }
     var m = t.move(lineMoves()[T.ply]);
     if (T.hintStage === 0) {
       trainBoard.hint = [m.from];
-      setFb(trainFb, 'Pista: mueve tu ' + NAME[m.piece] + ' de ' + m.from + '.', '');
+      setFb(trainFb, 'Pista: mueve tu ' + NAME[m.piece] + ' en ' + m.from + '.', '');
       T.hintStage = 1;
     } else {
       trainBoard.hint = [m.from, m.to];
@@ -751,7 +751,7 @@ section { padding: 28px 0; }
       var p = document.createElement('p'); p.textContent = TRAPS[i].text;
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'btn'; b.textContent = 'Ver en el tablero';
-      b.setAttribute('aria-label', 'Ver ' + TRAPS[i].title + ' en el tablero');
+      b.setAttribute('aria-label', 'Show ' + TRAPS[i].title + ' en el tablero');
       b.addEventListener('click', (function (n) { return function () { loadTrap(n); }; })(i));
       d.appendChild(h); d.appendChild(p); d.appendChild(b);
       list.appendChild(d);
